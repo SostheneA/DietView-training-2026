@@ -322,179 +322,109 @@
     "text": "Exercises: 00-template. Every chunk below is run when the site is rendered, so the numbers on this page are the ones your code should give (see also Data for known issues).\n\nExercise 0.1 · Class shares of cod\n\ntree_cod &lt;- dv_tree(prep_cod)\ncls &lt;- rank_share(tree_cod, \"Class\")\nhead(cls[, c(\"label\", \"pct_occ\", \"pct_w\")], 4)\n#&gt;           label  pct_occ     pct_w\n#&gt; 5  Malacostraca 43.35938 22.361624\n#&gt; 10    Teleostei 27.08333 68.898369\n#&gt; 7            NA 18.40278  4.311939\n#&gt; 9    Polychaeta  6.25000  3.720842\n\n\n\n\n\n\n\nTipExpected result\n\n\n\nMalacostraca dominates by records (43.4 %), Teleostei by weight (68.9 %).\n\n\n\n\n\n\n\n\nImportantCommon pitfall\n\n\n\ndv_rank_table() has one NA row per parent; rank_share() adds them up.\n\n\n\n\nExercise 0.2 · One more question\n\nlength(unique(prep_cod$data$stomach_id))\n#&gt; [1] 991\n\n\n\n\n\n\n\nTipExpected result\n\n\n\n991 cod stomachs after the cleaning of exercise 1.6."
   },
   {
-    "objectID": "data.html",
-    "href": "data.html",
-    "title": "The course data",
+    "objectID": "sessions/s3-comparing.html",
+    "href": "sessions/s3-comparing.html",
+    "title": "Session 3 · Comparing diets",
     "section": "",
-    "text": "The main course dataset is public ICES stomach content data for 2020–2024 (new ICES stomach format), North Sea, Skagerrak-Kattegat and Baltic Sea, mostly 2022–2024, as shipped in the R package stomachr (Lindmark 2026, MIT licence). The raw tables, and the WoRMS classification that stomachr built for their AphiaIDs, are copied in data/raw/. The script data-raw/build_training_data.R reshapes them into the three course files in data/ (see How to rebuild).\n\n\n\n\n\n\n\nFile in data/raw/\nContent\n\n\n\n\nFile_information.csv\nOne row per upload, with the reporting country.\n\n\nHaulInformation.csv\nHauls: survey, position, ICES rectangle, depth.\n\n\nPredatorInformation.csv\nPredators (stomachs): species, length, weight, empty and regurgitated flags, number of fish pooled.\n\n\nPreyInformation.csv\nPrey rows: AphiaID, digestion stage, count, weight, length, other items.\n\n\nworms_lookup_stomachr.csv\nAphiaID → WoRMS name, rank and classification.\n\n\nstomachr_LICENSE.txt\nThe MIT licence of stomachr (2026, Max Lindmark).\n\n\nICES_data_terms_Disclaimer.txt\nThe ICES data terms and disclaimer that come with ICES downloads.\n\n\n\nTwo small datasets ship with DietView itself and are used for demonstrations: the bundled example (dietview_example.csv, 24 invented records, 11 stomachs) and a simulated survey with a known diet (dietview_sim.csv, dietview_sim_lineage.csv; vignette “A known diet”), used in exercise 2.6."
+    "text": "By the end of this session: participants can (1) stratify and cross diets by covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.\nTrainer notes for this session: Session 3 notes (not for participants)."
   },
   {
-    "objectID": "data.html#provenance",
-    "href": "data.html#provenance",
-    "title": "The course data",
+    "objectID": "sessions/s3-comparing.html#stratified-diets",
+    "href": "sessions/s3-comparing.html#stratified-diets",
+    "title": "Session 3 · Comparing diets",
+    "section": "Stratified diets",
+    "text": "Stratified diets\n0:00–0:40\n\n\nView slides in full screen Exercise 3.1 Answers"
+  },
+  {
+    "objectID": "sessions/s3-comparing.html#how-much-is-enough-sampling-sufficiency",
+    "href": "sessions/s3-comparing.html#how-much-is-enough-sampling-sufficiency",
+    "title": "Session 3 · Comparing diets",
+    "section": "How much is enough? Sampling sufficiency",
+    "text": "How much is enough? Sampling sufficiency\n0:40–1:15\n\n\nView slides in full screen Exercise 3.2 Answers"
+  },
+  {
+    "objectID": "sessions/s3-comparing.html#break",
+    "href": "sessions/s3-comparing.html#break",
+    "title": "Session 3 · Comparing diets",
+    "section": "Break",
+    "text": "Break\n1:15–1:25 · 10 minutes."
+  },
+  {
+    "objectID": "sessions/s3-comparing.html#resolution-robust-aggregation",
+    "href": "sessions/s3-comparing.html#resolution-robust-aggregation",
+    "title": "Session 3 · Comparing diets",
+    "section": "Resolution-robust aggregation",
+    "text": "Resolution-robust aggregation\n1:25–1:55\n\n\nView slides in full screen Exercise 3.3 Answers"
+  },
+  {
+    "objectID": "sessions/s3-comparing.html#matrices-overlap-nmds-permanova",
+    "href": "sessions/s3-comparing.html#matrices-overlap-nmds-permanova",
+    "title": "Session 3 · Comparing diets",
+    "section": "Matrices, overlap, NMDS, PERMANOVA",
+    "text": "Matrices, overlap, NMDS, PERMANOVA\n1:55–2:30\n\n\nView slides in full screen Exercise 3.4 Answers"
+  },
+  {
+    "objectID": "sessions/s1-from-stomachs.html",
+    "href": "sessions/s1-from-stomachs.html",
+    "title": "Session 1 · From stomachs to a DietView object",
     "section": "",
-    "text": "The main course dataset is public ICES stomach content data for 2020–2024 (new ICES stomach format), North Sea, Skagerrak-Kattegat and Baltic Sea, mostly 2022–2024, as shipped in the R package stomachr (Lindmark 2026, MIT licence). The raw tables, and the WoRMS classification that stomachr built for their AphiaIDs, are copied in data/raw/. The script data-raw/build_training_data.R reshapes them into the three course files in data/ (see How to rebuild).\n\n\n\n\n\n\n\nFile in data/raw/\nContent\n\n\n\n\nFile_information.csv\nOne row per upload, with the reporting country.\n\n\nHaulInformation.csv\nHauls: survey, position, ICES rectangle, depth.\n\n\nPredatorInformation.csv\nPredators (stomachs): species, length, weight, empty and regurgitated flags, number of fish pooled.\n\n\nPreyInformation.csv\nPrey rows: AphiaID, digestion stage, count, weight, length, other items.\n\n\nworms_lookup_stomachr.csv\nAphiaID → WoRMS name, rank and classification.\n\n\nstomachr_LICENSE.txt\nThe MIT licence of stomachr (2026, Max Lindmark).\n\n\nICES_data_terms_Disclaimer.txt\nThe ICES data terms and disclaimer that come with ICES downloads.\n\n\n\nTwo small datasets ship with DietView itself and are used for demonstrations: the bundled example (dietview_example.csv, 24 invented records, 11 stomachs) and a simulated survey with a known diet (dietview_sim.csv, dietview_sim_lineage.csv; vignette “A known diet”), used in exercise 2.6."
+    "text": "By the end of this session: participants can (1) turn raw stomach tables into the DietView input contract, (2) declare a spec and validate data, (3) attach a taxonomy offline or from WoRMS and audit it, (4) build covariates.\nTrainer notes for this session: Session 1 notes (not for participants)."
   },
   {
-    "objectID": "data.html#attribution",
-    "href": "data.html#attribution",
-    "title": "The course data",
-    "section": "Attribution",
-    "text": "Attribution\nThis text must appear on every slide, handout or figure that shows the course data (it is already in the footer of every page and deck):\n\nICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).\n\nWhen a figure from the data leaves the room (a screenshot in a report, a dashboard on a server), the attribution goes with it."
+    "objectID": "sessions/s1-from-stomachs.html#why-dietview-tour-of-the-course-data",
+    "href": "sessions/s1-from-stomachs.html#why-dietview-tour-of-the-course-data",
+    "title": "Session 1 · From stomachs to a DietView object",
+    "section": "Why DietView; tour of the course data",
+    "text": "Why DietView; tour of the course data\n0:00–0:15\n\n\nView slides in full screen"
   },
   {
-    "objectID": "data.html#licence-and-terms-of-use",
-    "href": "data.html#licence-and-terms-of-use",
-    "title": "The course data",
-    "section": "Licence and terms of use",
-    "text": "Licence and terms of use\n\nICES data policy. The ICES terms of use apply (data/raw/ICES_data_terms_Disclaimer.txt, and the ICES data policy page given in that file). In short: correct interpretation is the user’s responsibility; users must not imply that ICES endorses their results; data sources must be acknowledged; restrictions on use must be respected; users should tell ICES about suspected problems in the data.\nThe “Data acknowledgment” section of that file is ICES’s generic text and lists older references (the 2010 stomach dataset, Cooperative Research Reports 164 and 219). For the course, use the attribution above; for a publication, check the current ICES citation for the stomach database.\nstomachr is under the MIT licence; the licence covers the package, not the data, for which the ICES terms apply. DietView is under the MIT licence."
+    "objectID": "sessions/s1-from-stomachs.html#the-input-contract-dv_spec-dv_validate",
+    "href": "sessions/s1-from-stomachs.html#the-input-contract-dv_spec-dv_validate",
+    "title": "Session 1 · From stomachs to a DietView object",
+    "section": "The input contract: dv_spec(), dv_validate()",
+    "text": "The input contract: dv_spec(), dv_validate()\n0:15–0:45\n\n\nView slides in full screen Exercise 1.1–1.2 Answers"
   },
   {
-    "objectID": "data.html#the-files",
-    "href": "data.html#the-files",
-    "title": "The course data",
-    "section": "The files",
-    "text": "The files\nDownload: ices_prey.csv · ices_stomachs.csv · ices_lineage.csv. In R, use the course reader, which sets the NA conventions (empty cells and \"NA\" are missing):\nsource(\"R/course-setup.R\")   # defines read_course(), prey, stomachs, lineage, ...\n\n\n\n\n\n\n\n\n\n\n\nfile\nrows\ncolumns\ncontent\n\n\n\n\nices_prey.csv\n10,018\n28\nprey records from 4,610 stomachs of 22 predator species\n\n\nices_stomachs.csv\n8,886\n20\nstomachs examined, empty ones included (23 predator species)\n\n\nices_lineage.csv\n461\n10\nprey taxa, frozen WoRMS lineage\n\n\n\n\n\n\nices_prey.csv: one row per prey record\nThe DietView input table. Prey-level columns first, then the stomach-level columns copied onto each record (long table).\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\nstomach_id\nStomach ID: S + the ICES predator record ID (unique across the table).\n\n\nprey_aphia_id\nWoRMS AphiaID of the prey; empty for unidentified material and non-food items. Key to ices_lineage.csv.\n\n\nprey_name\nPrey name as reported (WoRMS name), or \"Unidentified material\", or the non-food item.\n\n\nitem_type\nprey, unidentified or non_food (sand, stone, plastic, wood).\n\n\ndigestion_stage\nICES digestion code 0, 1, 2 (empty if not recorded).\n\n\ndigestion_label\n\"0 pristine\", \"1 affected\", \"2 skeletal remains\", \"not recorded\" (labels inferred, see below).\n\n\nprey_count\nNumber of prey items in the record.\n\n\nprey_weight_g\nPrey weight, g (mg converted).\n\n\nprey_length_cm\nPrey length, cm (mm converted).\n\n\nhaul_id\nHaul ID: H + the ICES haul ID.\n\n\ncountry\nReporting country (BE, DE, DK, NL, NO, SE).\n\n\nsurvey\nICES survey code (e.g. IBTS, BITS, MEGS22, SSS).\n\n\nyear, month, quarter\nDate of the haul; quarter from the month.\n\n\nlat, lon\nHaul position (decimal degrees; may be empty).\n\n\nices_rectangle\nICES statistical rectangle.\n\n\ndepth_m\nDepth, m.\n\n\nregion\nNorth Sea, Skagerrak-Kattegat or Baltic Sea (from survey and position; empty for a few hauls).\n\n\npredator_aphia_id, predator_latin, predator_common\nPredator species (AphiaID, scientific and common name).\n\n\nn_fish_pooled\nNumber of fish pooled in the stomach sample (empty = 1).\n\n\nlength_cm\nPredator length, “cm” (Belgian values are in mm: see known issues).\n\n\nweight_g\nPredator weight, “g” (Danish values are in kg: see known issues).\n\n\nstomach_empty\n1 if the stomach was flagged empty.\n\n\nregurgitated\n1 if the stomach was flagged regurgitated.\n\n\n\n\n\nices_stomachs.csv: one row per stomach examined\nSame stomach-level columns as above (stomach_id, haul_id, country, survey, year, month, quarter, lat, lon, ices_rectangle, depth_m, region, predator_aphia_id, predator_latin, predator_common, n_fish_pooled, length_cm, weight_g, stomach_empty, regurgitated), for all 8,886 stomachs, including the 1,197 flagged empty and those without any prey record. 23 predator species: twaite shad has only empty stomachs.\n\n\nices_lineage.csv: frozen WoRMS lineage\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\nprey_aphia_id\nAphiaID (key, same name as in ices_prey.csv).\n\n\nscientific_name\nWoRMS accepted name.\n\n\nworms_rank\nWoRMS rank of the name (Species, Genus, Family, …).\n\n\nkingdom, phylum, class, order, family, genus, species\nThe seven ranks DietView uses; empty where WoRMS gives no value or the name is coarser.\n\n\n\nThe kingdom is inferred from the phylum (Chlorophyta → Plantae, Ochrophyta → Chromista, all others Animalia). species is filled only for names whose WoRMS rank is species or subspecies (a subspecies is reported under its species)."
+    "objectID": "sessions/s1-from-stomachs.html#taxonomy-frozen-lineage-worms-provenance",
+    "href": "sessions/s1-from-stomachs.html#taxonomy-frozen-lineage-worms-provenance",
+    "title": "Session 1 · From stomachs to a DietView object",
+    "section": "Taxonomy: frozen lineage, WoRMS, provenance",
+    "text": "Taxonomy: frozen lineage, WoRMS, provenance\n0:45–1:15\n\n\nView slides in full screen Exercise 1.3–1.4 Answers"
   },
   {
-    "objectID": "data.html#main-predators",
-    "href": "data.html#main-predators",
-    "title": "The course data",
-    "section": "Main predators",
-    "text": "Main predators\nBy stomachs (raw): Atlantic mackerel 1,051, Atlantic cod 1,025, Whiting 979, European plaice 935. By records: mackerel 2,423, cod 2,421, plaice 2,147, whiting 1,811. Then horse mackerel, hake, tub gurnard, turbot, thorny skate and others. These four are main4 in R/course-setup.R."
+    "objectID": "sessions/s1-from-stomachs.html#break",
+    "href": "sessions/s1-from-stomachs.html#break",
+    "title": "Session 1 · From stomachs to a DietView object",
+    "section": "Break",
+    "text": "Break\n1:15–1:25 · 10 minutes."
   },
   {
-    "objectID": "data.html#known-issues",
-    "href": "data.html#known-issues",
-    "title": "The course data",
-    "section": "Known issues",
-    "text": "Known issues\nThe data are real and come with real problems. They are not cleaned before the course, because finding, deciding and reporting is part of what the course teaches (exercise 1.6). They are there on purpose.\n\n\n\n\n\n\n\n\nIssue\nWhat the data give\nWhere it is worked\n\n\n\n\nUnidentified records\n1,932 records of “Unidentified material” (kept: they become the NA nodes)\n1.3, all of session 2\n\n\nNon-food items\n67 records: sand 47, stone 14, plastic 5, wood 1; plastic in 5 stomachs\n1.6\n\n\nNematoda\n1,042 records (1,021 “Nematoda”, 21 Anisakis), 827 of them in mackerel: mostly parasites, not prey\n1.6\n\n\nPredator lengths in mm\nAll 242 Belgian stomachs (221 whiting, 21 grey gurnard): whiting 138–349 “cm” (hence a “349 cm” whiting), grey gurnard 68–283\n1.5, 1.6\n\n\nPredator weights in kg\nDanish stomachs (2,463): Fulton’s K about 0.0009 against 0.8–0.9 elsewhere\n1.6\n\n\nPlaceholder rows\nOf the 1,197 stomachs flagged empty, 818 have no record and 379 (all NL) carry one bare “Unidentified material” row with no weight, count or digestion stage\n1.6\n\n\nPooled samples\n17 stomachs with n_fish_pooled = 2 (13 hake, 4 plaice); only 7 have prey records (7 records)\n1.6\n\n\nMissing digestion stage\n3,628 records “not recorded”\n1.1, 2.5\n\n\nStomachs without prey and without an empty flag\n3,451 stomachs in ices_stomachs.csv have no prey record and no empty flag\n1.6\n\n\nYears outside the periods\n30 records from 2020–2021: NA in the period covariate of exercise 1.5\n1.5\n\n\nGaps in the WoRMS classification\n27 lineage taxa have no class; 14 polychaete and lancelet taxa have no order\n1.3, 2.1\n\n\n\nThe 379 Dutch placeholders survive the build because their raw “other items” text reads “unidentifiable organic matter and/or sand”: it is not empty, and “organic” keeps it out of the non-food rule. Only a cross-check with the stomach table catches them.\n\nThe cleaning used from session 2 on\nR/course-setup.R applies the decisions of exercise 1.6 and stores the result in clean (and prep): Belgian lengths ÷ 10 and Danish predator weights × 1000 (fixes), then removal of Nematoda (1,042 records), placeholder rows in flagged-empty stomachs (379), non-food items (67) and pooled samples (7). Result: 8,523 records, 4,215 stomachs, 22 predators. The raw table stays available as prey.\n\n\nCaveat: the digestion labels\nThe new ICES format gives digestion as codes 0, 1 and 2 without labels. The labels in digestion_label (“0 pristine”, “1 affected”, “2 skeletal remains”) are inferred from the older ICES format (“Pristine”, “Affected by digestion”, “Skeletal remains”), whose category shares match codes 0/1/2 closely. Say so whenever you show them, and check them against the ICES vocabulary before quoting them in a report.\n\n\nWhere earlier plans and the data differ\n\n\n\n\n\n\n\nEarlier plans said\nThe data give\n\n\n\n\nAtlantic cod 2,409 records / 1,024 stomachs\n2,421 records / 1,025 stomachs (raw); 2,304 / 991 after the cleaning\n\n\n“one predator length of 349 cm”\nall 242 Belgian stomachs are in mm; the 349 cm whiting is the largest of them\n\n\n“~1,000 Nematoda records”\n1,042\n\n\n23 predator species\n22 in ices_prey.csv, 23 in ices_stomachs.csv"
+    "objectID": "sessions/s1-from-stomachs.html#the-prepared-object-covariates",
+    "href": "sessions/s1-from-stomachs.html#the-prepared-object-covariates",
+    "title": "Session 1 · From stomachs to a DietView object",
+    "section": "The prepared object; covariates",
+    "text": "The prepared object; covariates\n1:25–2:00\n\n\nView slides in full screen Exercise 1.5 Answers"
   },
   {
-    "objectID": "data.html#how-to-rebuild",
-    "href": "data.html#how-to-rebuild",
-    "title": "The course data",
-    "section": "How to rebuild",
-    "text": "How to rebuild\nFrom the project folder:\nRscript data-raw/build_training_data.R\nIt needs only base R and, in order: builds the lineage (seven ranks) from worms_lookup_stomachr.csv; builds one row per stomach with country, survey, position, quarter and region (BITS, G1022, G2829 → Baltic Sea; latitude above 57° N and longitude above 7.5° E → Skagerrak-Kattegat; otherwise North Sea); drops the rows the ICES export uses to give an empty stomach a prey row (same rule as stomachr::join_stomach_data()); converts mg to g and mm to cm for prey; classifies rows without an AphiaID as non_food (sand, stone, plastic, wood, not “organic”) or unidentified; adds the digestion labels; copies the stomach variables onto each prey row.\nIt prints the counts it wrote. If they differ from 10,018 records / 8,886 stomachs / 461 taxa, the raw files have changed: re-render the answers and check the numbers quoted in the slides before teaching."
+    "objectID": "sessions/s1-from-stomachs.html#data-quality-clinic-and-wrap-up",
+    "href": "sessions/s1-from-stomachs.html#data-quality-clinic-and-wrap-up",
+    "title": "Session 1 · From stomachs to a DietView object",
+    "section": "Data-quality clinic and wrap-up",
+    "text": "Data-quality clinic and wrap-up\n2:00–2:30\n\n\nView slides in full screen Exercise 1.6 Answers"
   },
   {
-    "objectID": "00-plan.html",
-    "href": "00-plan.html",
-    "title": "Course plan",
+    "objectID": "schedule.html",
+    "href": "schedule.html",
+    "title": "Schedule",
     "section": "",
-    "text": "This page is the single reference for every course material (slides, exercises, answers, trainer notes, cheat sheet). Keep them consistent with it. Where a number here and the rendered answers disagree, the answers (and the data) win; see Data."
+    "text": "Session\n\n\n\nTopics\n\n\n\n\n\n\n\n\n\n\n\nSession 1 · From stomachs to a DietView object\n\n\ninput contract, taxonomy, the prepared object, data quality\n\n\n\n\n\n\n\n\n\nSession 2 · Counting the diet honestly\n\n\ndiet trees, frequency of occurrence, sunbursts, digestion\n\n\n\n\n\n\n\n\n\nSession 3 · Comparing diets\n\n\nstrata, sampling sufficiency, aggregation, multivariate analysis\n\n\n\n\n\n\n\n\n\nSession 4 · Sharing and extending\n\n\ndashboard, species cards, Shiny app, capstone\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "00-plan.html#format",
-    "href": "00-plan.html#format",
-    "title": "Course plan",
-    "section": "Format",
-    "text": "Format\n\nLanguage: English.\nAudience: advanced R users (fisheries and ecology analysts, comfortable with data frames, functions, dplyr or base R, R Markdown/Quarto, git). The course does not teach R; it teaches DietView, the reasoning behind it, and good practice with stomach-content data.\nDuration: 4 half-days of 2 h 30 (150 min each, including one 10-min break): 10 hours.\nPackage version: DietView as corrected in October 2026 (24 exported functions; photo_source for species cards; dv_tree(); dv_palette_tree()).\nSoftware: R ≥ 4.1, DietView, dplyr, plotly, htmltools, jsonlite, knitr, testthat; optional: worrms (WoRMS, and the offline rehearsal of 1.4), shiny + DT (app), rmarkdown (self-contained HTML), vegan (session 3), withr. Quarto ≥ 1.4 to render the course website (not needed to do the exercises). See Setup."
-  },
-  {
-    "objectID": "00-plan.html#data-used-in-the-course",
-    "href": "00-plan.html#data-used-in-the-course",
-    "title": "Course plan",
-    "section": "Data used in the course",
-    "text": "Data used in the course\n\nICES stomach content data, 2020–2024 (main dataset, data/): 10,018 prey records from 4,610 stomachs of 22 predator species; 8,886 stomachs examined; a frozen WoRMS lineage for 461 prey taxa. Details, attribution, terms and known issues: Data.\nDietView bundled example (dietview_example.csv, 24 records, 11 stomachs): quick demos of mechanics where small numbers help.\nDietView simulated survey with a known diet (dietview_sim.csv, dietview_sim_lineage.csv; vignette “A known diet”): the methodological point about dropping unidentified prey (session 2).\n\nEvery slide or handout that shows the ICES data carries the attribution: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026)."
-  },
-  {
-    "objectID": "00-plan.html#session-1-from-stomachs-to-a-dietview-object",
-    "href": "00-plan.html#session-1-from-stomachs-to-a-dietview-object",
-    "title": "Course plan",
-    "section": "Session 1 · From stomachs to a DietView object",
-    "text": "Session 1 · From stomachs to a DietView object\nLearning objectives: participants can (1) turn raw stomach tables into the DietView input contract, (2) declare a spec and validate data, (3) attach a taxonomy offline or from WoRMS and audit it, (4) build covariates.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:15\nWhy DietView: identification depth is uneven; dropping or lumping unidentified prey changes the diet. Tour of the course data.\n—\n—\n\n\n0:15–0:45\nThe input contract: one row per prey record; stomachs vs records; empty stomachs and placeholder rows; non-food items; the spec object.\ndv_spec(), dv_validate()\n1.1 build the ICES spec; 1.2 make dv_validate() fail on purpose (missing column, negative weight, shared stomach IDs) and read its report\n\n\n0:45–1:15\nTaxonomy: taxonomy = \"table\", \"columns\", \"worms\", \"auto\"; provenance log, match types (id, id_synonym, exact, fuzzy/TAXAMATCH), homonyms, cache and cache_max_age; freezing the lineage.\ndv_prepare(), dv_taxonomy_worms(), dv_taxonomy_report()\n1.3 prepare the ICES data with the frozen lineage; list what stays unresolved; 1.4 (online optional) resolve a handful of names with WoRMS and compare with the frozen lineage\n\n\n1:15–1:25\nBreak\n\n\n\n\n1:25–2:00\nThe prepared object: print(), $data, $ranks, $spec, $taxonomy_source, $taxonomy_log; covariates.\nprint.dietview_prep, dv_add_period(), dv_size_bins()\n1.5 add a period (2022 vs 2023–2024) and predator-specific length classes; check out-of-range lengths\n\n\n2:00–2:30\nData-quality clinic and wrap-up: parasites (Nematoda), the Belgian lengths in mm, the Danish weights in kg, pooled fish, placeholder rows, stomachs without prey; what goes in the methods section.\nbase R / dplyr on prep$data\n1.6 decide and code exclusions, re-prepare, report counts"
-  },
-  {
-    "objectID": "00-plan.html#session-2-counting-the-diet-honestly",
-    "href": "00-plan.html#session-2-counting-the-diet-honestly",
-    "title": "Course plan",
-    "section": "Session 2 · Counting the diet honestly",
-    "text": "Session 2 · Counting the diet honestly\nLearning objectives: participants can (1) compute within-rank importance in each currency and explain the explicit-NA rule, (2) distinguish record share from frequency of occurrence, (3) draw comparable sunbursts, (4) quantify identification loss with digestion and its effect on diet estimates.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:40\nThe diet tree: every record reaches every rank (taxon or NA); each ring sums to 100 %; parent = sum of children; currencies: records, numbers (count), weight; value_item, value_occ, pct_occ, value_w, pct_w.\ndv_tree(), dv_build_tree(), dv_rank_table()\n2.1 verify the invariants on the cod tree by hand; 2.2 records vs numbers vs weight for cod: what changes and why\n\n\n0:40–1:15\nRecord share vs frequency of occurrence: %FO counts stomachs, not records; when they diverge; per-rank %FO with and without NA.\ndv_fo_table()\n2.3 %FO vs record share at class rank for cod and whiting; explain the largest gap\n\n\n1:15–1:25\nBreak\n\n\n\n\n1:25–1:55\nSunbursts: modes, colours stable across panels, white NA wedges; customising the plotly object; saving.\ndv_sunburst(), dv_palette(), dv_palette_tree()\n2.4 cod vs whiting sunbursts with one shared palette; customise and save as HTML\n\n\n1:55–2:30\nDigestion: finest resolved rank by digestion stage; what a known diet shows about dropping unidentified records.\ndv_digestion_diagnostic(), simulated survey\n2.5 diagnostic by predator on ICES data; 2.6 known-diet simulation: truth vs kept vs dropped"
-  },
-  {
-    "objectID": "00-plan.html#session-3-comparing-diets",
-    "href": "00-plan.html#session-3-comparing-diets",
-    "title": "Course plan",
-    "section": "Session 3 · Comparing diets",
-    "text": "Session 3 · Comparing diets\nLearning objectives: participants can (1) stratify and cross diets by covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:40\nStratified diets: one tree per stratum, crossing two covariates, unequal sample sizes, covariate NA vs taxonomic NA.\ndv_tree() on subsets, dv_sunburst()\n3.1 cod diet by length class × region; small-cell warning\n\n\n0:40–1:15\nHow much is enough? Sample summary and prey-accumulation curves at a stated rank, by group.\ndv_summary(), dv_prey_accumulation()\n3.2 accumulation curves for the four main predators at family rank; which ones are not saturated\n\n\n1:15–1:25\nBreak\n\n\n\n\n1:25–1:55\nResolution-robust aggregation: collapse rare prey upward, pooled vs per-predator, min_predators, residual “(other)” categories, choosing the threshold.\ndv_aggregate_threshold(), dv_threshold_sweep()\n3.3 sweep thresholds, pick one, justify it in two sentences\n\n\n1:55–2:30\nMatrices for multivariate work: stomach × category matrix; diet overlap; NMDS and PERMANOVA with vegan.\ndv_matrix(), vegan\n3.4 Schoener overlap cod vs whiting; NMDS of the four predators; PERMANOVA by predator and region"
-  },
-  {
-    "objectID": "00-plan.html#session-4-sharing-and-extending",
-    "href": "00-plan.html#session-4-sharing-and-extending",
-    "title": "Course plan",
-    "section": "Session 4 · Sharing and extending",
-    "text": "Session 4 · Sharing and extending\nLearning objectives: participants can (1) build and deploy a self-contained dashboard, (2) add species cards with properly credited photos, (3) use the Shiny explorer, (4) adapt DietView to another survey and make the pipeline reproducible.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:35\nThe self-contained dashboard: bands, strata, crossed rows, currency, length ranges; deployment.\ndv_build_html(), dv_deploy()\n4.1 dashboard for the four main predators by region and quarter\n\n\n0:35–1:05\nSpecies cards: local photos with credits, iNaturalist and Wikimedia sources, licences (CC0, CC BY, CC BY-SA by default), credit lines, .json credit files, offline default.\ndv_species_card_assets()\n4.2 cards from local photos with author/licence; (online optional) iNaturalist with licenses\n\n\n1:05–1:15\nBreak\n\n\n\n\n1:15–1:35\nThe Shiny explorer.\nrun_dietview()\n4.3 explore the ICES data in the app; find one pattern worth checking in code\n\n\n1:35–2:20\nExtending and reproducing: your own column names and ranks, freshwater/terrestrial prey, a lineage you check and freeze, a scripted pipeline (renv, targets or a Quarto report), exporting for other tools.\nall; website article “Adapting DietView to your survey”\n4.4 capstone: end-to-end analysis of one predator (or participants’ own data) as a Quarto/R Markdown report\n\n\n2:20–2:30\nWrap-up, evaluation, where to get help (issues, documentation site, citation).\ncitation(\"DietView\")\n—"
-  },
-  {
-    "objectID": "00-plan.html#materials-per-block",
-    "href": "00-plan.html#materials-per-block",
-    "title": "Course plan",
-    "section": "Materials per block",
-    "text": "Materials per block\n\n\n\n\n\n\n\n\nSession\nSlides\nExercises (and answers)\n\n\n\n\n1\n01-why-dietview, 02-input-contract, 03-taxonomy, 04-prepared-object, 05-data-quality\n01-exercise-input-and-taxonomy (1.1–1.4), 02-exercise-covariates-and-quality (1.5–1.6)\n\n\n2\n06-diet-tree, 07-frequency-of-occurrence, 08-sunbursts, 09-digestion\n03-exercise-trees-and-fo (2.1–2.3), 04-exercise-sunbursts-and-digestion (2.4–2.6)\n\n\n3\n10-covariates, 11-sampling-sufficiency, 12-aggregation, 13-multivariate\n05-exercise-strata-and-sufficiency (3.1–3.2), 06-exercise-aggregation-and-multivariate (3.3–3.4)\n\n\n4\n14-dashboard, 15-species-cards, 16-shiny-and-extending, 17-wrap-up\n07-exercise-dashboard-and-cards (4.1–4.3), 08-exercise-capstone (4.4)\n\n\n\nTrainer notes: trainer/00-before-the-course, 01-session-notes … 04-session-notes, 05-faq-troubleshooting, 06-quiz-and-feedback."
-  },
-  {
-    "objectID": "00-plan.html#function-coverage-all-24-exports",
-    "href": "00-plan.html#function-coverage-all-24-exports",
-    "title": "Course plan",
-    "section": "Function coverage (all 24 exports)",
-    "text": "Function coverage (all 24 exports)\n\n\n\nFunction\nSession\n\n\n\n\ndv_spec, dv_validate\n1\n\n\ndv_prepare, dv_taxonomy_worms, dv_taxonomy_report\n1\n\n\ndv_add_period, dv_size_bins\n1 (used again in 3)\n\n\ndv_tree, dv_build_tree, dv_rank_table\n2\n\n\ndv_fo_table\n2\n\n\ndv_sunburst, dv_palette, dv_palette_tree\n2\n\n\ndv_digestion_diagnostic\n2\n\n\ndv_summary, dv_prey_accumulation\n3\n\n\ndv_aggregate_threshold, dv_threshold_sweep, dv_matrix\n3\n\n\ndv_build_html, dv_deploy\n4\n\n\ndv_species_card_assets\n4\n\n\nrun_dietview\n4\n\n\n\n(Plus the print() method for prepared objects, session 1.)"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "DietView: a 10-hour course",
-    "section": "",
-    "text": "Hands-on training in the R package DietView, which builds hierarchical views of predator diet from stomach-content records and keeps the prey that could not be identified in view at every taxonomic rank.\nSlides, exercises, answers, the cheat sheet and the course data are all in this project. Everything runs offline."
-  },
-  {
-    "objectID": "index.html#what-the-course-is",
-    "href": "index.html#what-the-course-is",
-    "title": "DietView: a 10-hour course",
-    "section": "What the course is",
-    "text": "What the course is\nFour half-days of 2 h 30 (150 min each, with a 10-minute break), ten hours in all. Each session alternates short talks (the slides) with exercises on a real extract of the ICES Stomach Content Database: 10,018 prey records from 4,610 stomachs of 22 predator species, North Sea, Skagerrak-Kattegat and Baltic Sea, 2020–2024. The data have real problems in them (parasites, unit errors, placeholder rows), on purpose: finding them and deciding what to do is part of the course."
-  },
-  {
-    "objectID": "index.html#who-it-is-for",
-    "href": "index.html#who-it-is-for",
-    "title": "DietView: a 10-hour course",
-    "section": "Who it is for",
-    "text": "Who it is for\nAdvanced R users: fisheries and ecology analysts at ease with data frames, functions, dplyr or base R, R Markdown or Quarto, and git. The course does not teach R. It teaches DietView, the reasoning behind it, and good practice with stomach-content data. No prior DietView experience is needed."
-  },
-  {
-    "objectID": "index.html#learning-objectives",
-    "href": "index.html#learning-objectives",
-    "title": "DietView: a 10-hour course",
-    "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of the course, participants can:\n\nturn raw stomach tables into the DietView input contract, validate them and attach a taxonomy (frozen lineage or WoRMS) they can audit;\ncompute within-rank importance in records, numbers and weight, explain the explicit-NA rule, and tell record share from frequency of occurrence;\ndraw comparable sunbursts and quantify how digestion limits identification;\ncompare diets across strata, judge sampling sufficiency, aggregate rare prey to a defensible resolution and run a first multivariate analysis;\nshare results as a self-contained dashboard with credited species cards, explore them in the Shiny app, and adapt the pipeline to their own survey."
-  },
-  {
-    "objectID": "index.html#schedule",
-    "href": "index.html#schedule",
-    "title": "DietView: a 10-hour course",
-    "section": "Schedule",
-    "text": "Schedule\nTimes are from the start of each session. Exercises link to the statement; answers are rendered with their output. Full timings and the function coverage are in the course plan.\n\nSession 1 · From stomachs to a DietView object\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:15\nWhy DietView; tour of the course data\n01\n—\n—\n\n\n0:15–0:45\nThe input contract: dv_spec(), dv_validate()\n02\n1.1–1.2\nanswers\n\n\n0:45–1:15\nTaxonomy: frozen lineage, WoRMS, provenance\n03\n1.3–1.4\nanswers\n\n\n1:15–1:25\nBreak\n\n\n\n\n\n1:25–2:00\nThe prepared object; covariates\n04\n1.5\nanswers\n\n\n2:00–2:30\nData-quality clinic and wrap-up\n05\n1.6\nanswers\n\n\n\n\n\nSession 2 · Counting the diet honestly\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:40\nThe diet tree and its currencies\n06\n2.1–2.2\nanswers\n\n\n0:40–1:15\nRecord share vs frequency of occurrence\n07\n2.3\nanswers\n\n\n1:15–1:25\nBreak\n\n\n\n\n\n1:25–1:55\nSunbursts and shared palettes\n08\n2.4\nanswers\n\n\n1:55–2:30\nDigestion; a known diet\n09\n2.5–2.6\nanswers\n\n\n\n\n\nSession 3 · Comparing diets\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:40\nStratified diets\n10\n3.1\nanswers\n\n\n0:40–1:15\nHow much is enough? Sampling sufficiency\n11\n3.2\nanswers\n\n\n1:15–1:25\nBreak\n\n\n\n\n\n1:25–1:55\nResolution-robust aggregation\n12\n3.3\nanswers\n\n\n1:55–2:30\nMatrices, overlap, NMDS, PERMANOVA\n13\n3.4\nanswers\n\n\n\n\n\nSession 4 · Sharing and extending\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:35\nThe self-contained dashboard\n14\n4.1\nanswers\n\n\n0:35–1:05\nSpecies cards and photo credits\n15\n4.2\nanswers\n\n\n1:05–1:15\nBreak\n\n\n\n\n\n1:15–1:35\nThe Shiny explorer\n16\n4.3\nanswers\n\n\n1:35–2:20\nExtending and reproducing; capstone\n16\n4.4\nanswers\n\n\n2:20–2:30\nWrap-up, evaluation, getting help\n17\n—\n—"
-  },
-  {
-    "objectID": "index.html#materials",
-    "href": "index.html#materials",
-    "title": "DietView: a 10-hour course",
-    "section": "Materials",
-    "text": "Materials\n\nSetup: what to install and how to check it, before session 1.\nData: provenance, attribution, columns, known issues.\nSlides (menu above): one short Quarto/reveal.js deck per block. Press F for full screen, S for the speaker view, ? for all shortcuts.\nExercises and Answers (menus above): one page per pair of blocks. Each exercise page is also available as a plain R script in scripts/ for those who prefer to work outside Quarto.\nCheat sheet: two A4 pages, the 24 functions.\nCourse plan: sessions, blocks, timings, function coverage."
-  },
-  {
-    "objectID": "index.html#using-this-project-locally",
-    "href": "index.html#using-this-project-locally",
-    "title": "DietView: a 10-hour course",
-    "section": "Using this project locally",
-    "text": "Using this project locally\n\nGet the folder (clone or unzip) and open DietView-training-2026.Rproj in RStudio (or cd into the folder). Every path in the course is relative to this folder.\nInstall the packages and run the setup check: source(\"setup/check_setup.R\").\nWork through the exercises: open exercises/NN-exercise-*.qmd (or scripts/NN-exercise-*.R). Each one starts with\nsource(\"R/course-setup.R\")\nwhich reads the data, applies the cleaning of exercise 1.6 and builds the prepared objects (prep, prep4, …), so any exercise can be run on its own.\nTo browse the course as a website, either preview it\nquarto preview\nor render everything and open _site/index.html:\nsource(\"make.R\")                         # whole site + scripts/\nRscript make.R slides/06-diet-tree.qmd   # one file\n\nFigures, dashboards and reports made during the exercises go to out_dir, a folder in tempdir(), never into the project."
-  },
-  {
-    "objectID": "index.html#citation-and-data-attribution",
-    "href": "index.html#citation-and-data-attribution",
-    "title": "DietView: a 10-hour course",
-    "section": "Citation and data attribution",
-    "text": "Citation and data attribution\nTo cite DietView, run citation(\"DietView\") in R.\nThe course data must be attributed on every slide, handout or figure that uses them:\n\nICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).\n\nThe ICES data policy and terms of use apply; see Data. stomachr and DietView are under the MIT licence.\nThis project’s layout follows the sdmTMB DSAF 2026 workshop."
+    "objectID": "schedule.html#block-by-block",
+    "href": "schedule.html#block-by-block",
+    "title": "Schedule",
+    "section": "Block by block",
+    "text": "Block by block\nTimes are from the start of each session. Exercises link to the statement; answers are rendered with their output. Full timings and the function coverage are in the course plan.\n\nSession 1 · From stomachs to a DietView object\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:15\nWhy DietView; tour of the course data\n01\n—\n—\n\n\n0:15–0:45\nThe input contract: dv_spec(), dv_validate()\n02\n1.1–1.2\nanswers\n\n\n0:45–1:15\nTaxonomy: frozen lineage, WoRMS, provenance\n03\n1.3–1.4\nanswers\n\n\n1:15–1:25\nBreak\n\n\n\n\n\n1:25–2:00\nThe prepared object; covariates\n04\n1.5\nanswers\n\n\n2:00–2:30\nData-quality clinic and wrap-up\n05\n1.6\nanswers\n\n\n\n\n\nSession 2 · Counting the diet honestly\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:40\nThe diet tree and its currencies\n06\n2.1–2.2\nanswers\n\n\n0:40–1:15\nRecord share vs frequency of occurrence\n07\n2.3\nanswers\n\n\n1:15–1:25\nBreak\n\n\n\n\n\n1:25–1:55\nSunbursts and shared palettes\n08\n2.4\nanswers\n\n\n1:55–2:30\nDigestion; a known diet\n09\n2.5–2.6\nanswers\n\n\n\n\n\nSession 3 · Comparing diets\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:40\nStratified diets\n10\n3.1\nanswers\n\n\n0:40–1:15\nHow much is enough? Sampling sufficiency\n11\n3.2\nanswers\n\n\n1:15–1:25\nBreak\n\n\n\n\n\n1:25–1:55\nResolution-robust aggregation\n12\n3.3\nanswers\n\n\n1:55–2:30\nMatrices, overlap, NMDS, PERMANOVA\n13\n3.4\nanswers\n\n\n\n\n\nSession 4 · Sharing and extending\n\n\n\nTime\nBlock\nSlides\nExercises\nAnswers\n\n\n\n\n0:00–0:35\nThe self-contained dashboard\n14\n4.1\nanswers\n\n\n0:35–1:05\nSpecies cards and photo credits\n15\n4.2\nanswers\n\n\n1:05–1:15\nBreak\n\n\n\n\n\n1:15–1:35\nThe Shiny explorer\n16\n4.3\nanswers\n\n\n1:35–2:20\nExtending and reproducing; capstone\n16\n4.4\nanswers\n\n\n2:20–2:30\nWrap-up, evaluation, getting help\n17\n—\n—"
   },
   {
     "objectID": "00-install.html",
@@ -560,11 +490,242 @@
     "text": "Getting help\n\nInstalled vignettes: vignette(package = \"DietView\") (getting-started, data-model, taxonomy-worms, digestion, known-diet, dashboard).\nArticles (extending, covariates, tour, exploration, within-rank-na, species-cards, shiny-app): https://sosthenea.github.io/DietView/articles/.\nIssues: https://github.com/SostheneA/DietView/issues."
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "DietView: a 10-hour course",
+    "section": "",
+    "text": "A hands-on course on the R package DietView\n📆  Four half-days of 2 h 30 (ten hours)\n💻  R ≥ 4.1 and the DietView package; runs offline\n🐟  Public ICES stomach-content data, 2020–2024\nDietView builds hierarchical views of predator diet from stomach-content records and keeps the prey that could not be identified in view at every taxonomic rank. Slides, exercises, answers, the cheat sheet and the course data are all in this project."
+  },
+  {
+    "objectID": "index.html#is-this-course-for-me",
+    "href": "index.html#is-this-course-for-me",
+    "title": "DietView: a 10-hour course",
+    "section": "Is this course for me?",
+    "text": "Is this course for me?\nAdvanced R users: fisheries and ecology analysts at ease with data frames, functions, dplyr or base R, R Markdown or Quarto, and git. The course does not teach R. It teaches DietView, the reasoning behind it, and good practice with stomach-content data. No prior DietView experience is needed."
+  },
+  {
+    "objectID": "index.html#learning-objectives",
+    "href": "index.html#learning-objectives",
+    "title": "DietView: a 10-hour course",
+    "section": "Learning objectives",
+    "text": "Learning objectives\nBy the end of the course, participants can:\n\nturn raw stomach tables into the DietView input contract, validate them and attach a taxonomy (frozen lineage or WoRMS) they can audit;\ncompute within-rank importance in records, numbers and weight, explain the explicit-NA rule, and tell record share from frequency of occurrence;\ndraw comparable sunbursts and quantify how digestion limits identification;\ncompare diets across strata, judge sampling sufficiency, aggregate rare prey to a defensible resolution and run a first multivariate analysis;\nshare results as a self-contained dashboard with credited species cards, explore them in the Shiny app, and adapt the pipeline to their own survey."
+  },
+  {
+    "objectID": "00-plan.html",
+    "href": "00-plan.html",
+    "title": "Course plan",
+    "section": "",
+    "text": "This page is the single reference for every course material (slides, exercises, answers, trainer notes, cheat sheet). Keep them consistent with it. Where a number here and the rendered answers disagree, the answers (and the data) win; see Data."
+  },
+  {
+    "objectID": "00-plan.html#format",
+    "href": "00-plan.html#format",
+    "title": "Course plan",
+    "section": "Format",
+    "text": "Format\n\nLanguage: English.\nAudience: advanced R users (fisheries and ecology analysts, comfortable with data frames, functions, dplyr or base R, R Markdown/Quarto, git). The course does not teach R; it teaches DietView, the reasoning behind it, and good practice with stomach-content data.\nDuration: 4 half-days of 2 h 30 (150 min each, including one 10-min break): 10 hours.\nPackage version: DietView as corrected in October 2026 (24 exported functions; photo_source for species cards; dv_tree(); dv_palette_tree()).\nSoftware: R ≥ 4.1, DietView, dplyr, plotly, htmltools, jsonlite, knitr, testthat; optional: worrms (WoRMS, and the offline rehearsal of 1.4), shiny + DT (app), rmarkdown (self-contained HTML), vegan (session 3), withr. Quarto ≥ 1.4 to render the course website (not needed to do the exercises). See Setup."
+  },
+  {
+    "objectID": "00-plan.html#data-used-in-the-course",
+    "href": "00-plan.html#data-used-in-the-course",
+    "title": "Course plan",
+    "section": "Data used in the course",
+    "text": "Data used in the course\n\nICES stomach content data, 2020–2024 (main dataset, data/): 10,018 prey records from 4,610 stomachs of 22 predator species; 8,886 stomachs examined; a frozen WoRMS lineage for 461 prey taxa. Details, attribution, terms and known issues: Data.\nDietView bundled example (dietview_example.csv, 24 records, 11 stomachs): quick demos of mechanics where small numbers help.\nDietView simulated survey with a known diet (dietview_sim.csv, dietview_sim_lineage.csv; vignette “A known diet”): the methodological point about dropping unidentified prey (session 2).\n\nEvery slide or handout that shows the ICES data carries the attribution: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026)."
+  },
+  {
+    "objectID": "00-plan.html#session-1-from-stomachs-to-a-dietview-object",
+    "href": "00-plan.html#session-1-from-stomachs-to-a-dietview-object",
+    "title": "Course plan",
+    "section": "Session 1 · From stomachs to a DietView object",
+    "text": "Session 1 · From stomachs to a DietView object\nLearning objectives: participants can (1) turn raw stomach tables into the DietView input contract, (2) declare a spec and validate data, (3) attach a taxonomy offline or from WoRMS and audit it, (4) build covariates.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:15\nWhy DietView: identification depth is uneven; dropping or lumping unidentified prey changes the diet. Tour of the course data.\n—\n—\n\n\n0:15–0:45\nThe input contract: one row per prey record; stomachs vs records; empty stomachs and placeholder rows; non-food items; the spec object.\ndv_spec(), dv_validate()\n1.1 build the ICES spec; 1.2 make dv_validate() fail on purpose (missing column, negative weight, shared stomach IDs) and read its report\n\n\n0:45–1:15\nTaxonomy: taxonomy = \"table\", \"columns\", \"worms\", \"auto\"; provenance log, match types (id, id_synonym, exact, fuzzy/TAXAMATCH), homonyms, cache and cache_max_age; freezing the lineage.\ndv_prepare(), dv_taxonomy_worms(), dv_taxonomy_report()\n1.3 prepare the ICES data with the frozen lineage; list what stays unresolved; 1.4 (online optional) resolve a handful of names with WoRMS and compare with the frozen lineage\n\n\n1:15–1:25\nBreak\n\n\n\n\n1:25–2:00\nThe prepared object: print(), $data, $ranks, $spec, $taxonomy_source, $taxonomy_log; covariates.\nprint.dietview_prep, dv_add_period(), dv_size_bins()\n1.5 add a period (2022 vs 2023–2024) and predator-specific length classes; check out-of-range lengths\n\n\n2:00–2:30\nData-quality clinic and wrap-up: parasites (Nematoda), the Belgian lengths in mm, the Danish weights in kg, pooled fish, placeholder rows, stomachs without prey; what goes in the methods section.\nbase R / dplyr on prep$data\n1.6 decide and code exclusions, re-prepare, report counts"
+  },
+  {
+    "objectID": "00-plan.html#session-2-counting-the-diet-honestly",
+    "href": "00-plan.html#session-2-counting-the-diet-honestly",
+    "title": "Course plan",
+    "section": "Session 2 · Counting the diet honestly",
+    "text": "Session 2 · Counting the diet honestly\nLearning objectives: participants can (1) compute within-rank importance in each currency and explain the explicit-NA rule, (2) distinguish record share from frequency of occurrence, (3) draw comparable sunbursts, (4) quantify identification loss with digestion and its effect on diet estimates.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:40\nThe diet tree: every record reaches every rank (taxon or NA); each ring sums to 100 %; parent = sum of children; currencies: records, numbers (count), weight; value_item, value_occ, pct_occ, value_w, pct_w.\ndv_tree(), dv_build_tree(), dv_rank_table()\n2.1 verify the invariants on the cod tree by hand; 2.2 records vs numbers vs weight for cod: what changes and why\n\n\n0:40–1:15\nRecord share vs frequency of occurrence: %FO counts stomachs, not records; when they diverge; per-rank %FO with and without NA.\ndv_fo_table()\n2.3 %FO vs record share at class rank for cod and whiting; explain the largest gap\n\n\n1:15–1:25\nBreak\n\n\n\n\n1:25–1:55\nSunbursts: modes, colours stable across panels, white NA wedges; customising the plotly object; saving.\ndv_sunburst(), dv_palette(), dv_palette_tree()\n2.4 cod vs whiting sunbursts with one shared palette; customise and save as HTML\n\n\n1:55–2:30\nDigestion: finest resolved rank by digestion stage; what a known diet shows about dropping unidentified records.\ndv_digestion_diagnostic(), simulated survey\n2.5 diagnostic by predator on ICES data; 2.6 known-diet simulation: truth vs kept vs dropped"
+  },
+  {
+    "objectID": "00-plan.html#session-3-comparing-diets",
+    "href": "00-plan.html#session-3-comparing-diets",
+    "title": "Course plan",
+    "section": "Session 3 · Comparing diets",
+    "text": "Session 3 · Comparing diets\nLearning objectives: participants can (1) stratify and cross diets by covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:40\nStratified diets: one tree per stratum, crossing two covariates, unequal sample sizes, covariate NA vs taxonomic NA.\ndv_tree() on subsets, dv_sunburst()\n3.1 cod diet by length class × region; small-cell warning\n\n\n0:40–1:15\nHow much is enough? Sample summary and prey-accumulation curves at a stated rank, by group.\ndv_summary(), dv_prey_accumulation()\n3.2 accumulation curves for the four main predators at family rank; which ones are not saturated\n\n\n1:15–1:25\nBreak\n\n\n\n\n1:25–1:55\nResolution-robust aggregation: collapse rare prey upward, pooled vs per-predator, min_predators, residual “(other)” categories, choosing the threshold.\ndv_aggregate_threshold(), dv_threshold_sweep()\n3.3 sweep thresholds, pick one, justify it in two sentences\n\n\n1:55–2:30\nMatrices for multivariate work: stomach × category matrix; diet overlap; NMDS and PERMANOVA with vegan.\ndv_matrix(), vegan\n3.4 Schoener overlap cod vs whiting; NMDS of the four predators; PERMANOVA by predator and region"
+  },
+  {
+    "objectID": "00-plan.html#session-4-sharing-and-extending",
+    "href": "00-plan.html#session-4-sharing-and-extending",
+    "title": "Course plan",
+    "section": "Session 4 · Sharing and extending",
+    "text": "Session 4 · Sharing and extending\nLearning objectives: participants can (1) build and deploy a self-contained dashboard, (2) add species cards with properly credited photos, (3) use the Shiny explorer, (4) adapt DietView to another survey and make the pipeline reproducible.\n\n\n\n\n\n\n\n\n\nTime\nBlock\nFunctions / content\nExercise\n\n\n\n\n0:00–0:35\nThe self-contained dashboard: bands, strata, crossed rows, currency, length ranges; deployment.\ndv_build_html(), dv_deploy()\n4.1 dashboard for the four main predators by region and quarter\n\n\n0:35–1:05\nSpecies cards: local photos with credits, iNaturalist and Wikimedia sources, licences (CC0, CC BY, CC BY-SA by default), credit lines, .json credit files, offline default.\ndv_species_card_assets()\n4.2 cards from local photos with author/licence; (online optional) iNaturalist with licenses\n\n\n1:05–1:15\nBreak\n\n\n\n\n1:15–1:35\nThe Shiny explorer.\nrun_dietview()\n4.3 explore the ICES data in the app; find one pattern worth checking in code\n\n\n1:35–2:20\nExtending and reproducing: your own column names and ranks, freshwater/terrestrial prey, a lineage you check and freeze, a scripted pipeline (renv, targets or a Quarto report), exporting for other tools.\nall; website article “Adapting DietView to your survey”\n4.4 capstone: end-to-end analysis of one predator (or participants’ own data) as a Quarto/R Markdown report\n\n\n2:20–2:30\nWrap-up, evaluation, where to get help (issues, documentation site, citation).\ncitation(\"DietView\")\n—"
+  },
+  {
+    "objectID": "00-plan.html#materials-per-block",
+    "href": "00-plan.html#materials-per-block",
+    "title": "Course plan",
+    "section": "Materials per block",
+    "text": "Materials per block\n\n\n\n\n\n\n\n\nSession\nSlides\nExercises (and answers)\n\n\n\n\n1\n01-why-dietview, 02-input-contract, 03-taxonomy, 04-prepared-object, 05-data-quality\n01-exercise-input-and-taxonomy (1.1–1.4), 02-exercise-covariates-and-quality (1.5–1.6)\n\n\n2\n06-diet-tree, 07-frequency-of-occurrence, 08-sunbursts, 09-digestion\n03-exercise-trees-and-fo (2.1–2.3), 04-exercise-sunbursts-and-digestion (2.4–2.6)\n\n\n3\n10-covariates, 11-sampling-sufficiency, 12-aggregation, 13-multivariate\n05-exercise-strata-and-sufficiency (3.1–3.2), 06-exercise-aggregation-and-multivariate (3.3–3.4)\n\n\n4\n14-dashboard, 15-species-cards, 16-shiny-and-extending, 17-wrap-up\n07-exercise-dashboard-and-cards (4.1–4.3), 08-exercise-capstone (4.4)\n\n\n\nTrainer notes: trainer/00-before-the-course, 01-session-notes … 04-session-notes, 05-faq-troubleshooting, 06-quiz-and-feedback."
+  },
+  {
+    "objectID": "00-plan.html#function-coverage-all-24-exports",
+    "href": "00-plan.html#function-coverage-all-24-exports",
+    "title": "Course plan",
+    "section": "Function coverage (all 24 exports)",
+    "text": "Function coverage (all 24 exports)\n\n\n\nFunction\nSession\n\n\n\n\ndv_spec, dv_validate\n1\n\n\ndv_prepare, dv_taxonomy_worms, dv_taxonomy_report\n1\n\n\ndv_add_period, dv_size_bins\n1 (used again in 3)\n\n\ndv_tree, dv_build_tree, dv_rank_table\n2\n\n\ndv_fo_table\n2\n\n\ndv_sunburst, dv_palette, dv_palette_tree\n2\n\n\ndv_digestion_diagnostic\n2\n\n\ndv_summary, dv_prey_accumulation\n3\n\n\ndv_aggregate_threshold, dv_threshold_sweep, dv_matrix\n3\n\n\ndv_build_html, dv_deploy\n4\n\n\ndv_species_card_assets\n4\n\n\nrun_dietview\n4\n\n\n\n(Plus the print() method for prepared objects, session 1.)"
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "The course data",
+    "section": "",
+    "text": "The main course dataset is public ICES stomach content data for 2020–2024 (new ICES stomach format), North Sea, Skagerrak-Kattegat and Baltic Sea, mostly 2022–2024, as shipped in the R package stomachr (Lindmark 2026, MIT licence). The raw tables, and the WoRMS classification that stomachr built for their AphiaIDs, are copied in data/raw/. The script data-raw/build_training_data.R reshapes them into the three course files in data/ (see How to rebuild).\n\n\n\n\n\n\n\nFile in data/raw/\nContent\n\n\n\n\nFile_information.csv\nOne row per upload, with the reporting country.\n\n\nHaulInformation.csv\nHauls: survey, position, ICES rectangle, depth.\n\n\nPredatorInformation.csv\nPredators (stomachs): species, length, weight, empty and regurgitated flags, number of fish pooled.\n\n\nPreyInformation.csv\nPrey rows: AphiaID, digestion stage, count, weight, length, other items.\n\n\nworms_lookup_stomachr.csv\nAphiaID → WoRMS name, rank and classification.\n\n\nstomachr_LICENSE.txt\nThe MIT licence of stomachr (2026, Max Lindmark).\n\n\nICES_data_terms_Disclaimer.txt\nThe ICES data terms and disclaimer that come with ICES downloads.\n\n\n\nTwo small datasets ship with DietView itself and are used for demonstrations: the bundled example (dietview_example.csv, 24 invented records, 11 stomachs) and a simulated survey with a known diet (dietview_sim.csv, dietview_sim_lineage.csv; vignette “A known diet”), used in exercise 2.6."
+  },
+  {
+    "objectID": "data.html#provenance",
+    "href": "data.html#provenance",
+    "title": "The course data",
+    "section": "",
+    "text": "The main course dataset is public ICES stomach content data for 2020–2024 (new ICES stomach format), North Sea, Skagerrak-Kattegat and Baltic Sea, mostly 2022–2024, as shipped in the R package stomachr (Lindmark 2026, MIT licence). The raw tables, and the WoRMS classification that stomachr built for their AphiaIDs, are copied in data/raw/. The script data-raw/build_training_data.R reshapes them into the three course files in data/ (see How to rebuild).\n\n\n\n\n\n\n\nFile in data/raw/\nContent\n\n\n\n\nFile_information.csv\nOne row per upload, with the reporting country.\n\n\nHaulInformation.csv\nHauls: survey, position, ICES rectangle, depth.\n\n\nPredatorInformation.csv\nPredators (stomachs): species, length, weight, empty and regurgitated flags, number of fish pooled.\n\n\nPreyInformation.csv\nPrey rows: AphiaID, digestion stage, count, weight, length, other items.\n\n\nworms_lookup_stomachr.csv\nAphiaID → WoRMS name, rank and classification.\n\n\nstomachr_LICENSE.txt\nThe MIT licence of stomachr (2026, Max Lindmark).\n\n\nICES_data_terms_Disclaimer.txt\nThe ICES data terms and disclaimer that come with ICES downloads.\n\n\n\nTwo small datasets ship with DietView itself and are used for demonstrations: the bundled example (dietview_example.csv, 24 invented records, 11 stomachs) and a simulated survey with a known diet (dietview_sim.csv, dietview_sim_lineage.csv; vignette “A known diet”), used in exercise 2.6."
+  },
+  {
+    "objectID": "data.html#attribution",
+    "href": "data.html#attribution",
+    "title": "The course data",
+    "section": "Attribution",
+    "text": "Attribution\nThis text must appear on every slide, handout or figure that shows the course data (it is already in the footer of every page and deck):\n\nICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).\n\nWhen a figure from the data leaves the room (a screenshot in a report, a dashboard on a server), the attribution goes with it."
+  },
+  {
+    "objectID": "data.html#licence-and-terms-of-use",
+    "href": "data.html#licence-and-terms-of-use",
+    "title": "The course data",
+    "section": "Licence and terms of use",
+    "text": "Licence and terms of use\n\nICES data policy. The ICES terms of use apply (data/raw/ICES_data_terms_Disclaimer.txt, and the ICES data policy page given in that file). In short: correct interpretation is the user’s responsibility; users must not imply that ICES endorses their results; data sources must be acknowledged; restrictions on use must be respected; users should tell ICES about suspected problems in the data.\nThe “Data acknowledgment” section of that file is ICES’s generic text and lists older references (the 2010 stomach dataset, Cooperative Research Reports 164 and 219). For the course, use the attribution above; for a publication, check the current ICES citation for the stomach database.\nstomachr is under the MIT licence; the licence covers the package, not the data, for which the ICES terms apply. DietView is under the MIT licence."
+  },
+  {
+    "objectID": "data.html#the-files",
+    "href": "data.html#the-files",
+    "title": "The course data",
+    "section": "The files",
+    "text": "The files\nDownload: ices_prey.csv · ices_stomachs.csv · ices_lineage.csv. In R, use the course reader, which sets the NA conventions (empty cells and \"NA\" are missing):\nsource(\"R/course-setup.R\")   # defines read_course(), prey, stomachs, lineage, ...\n\n\n\n\n\n\n\n\n\n\n\nfile\nrows\ncolumns\ncontent\n\n\n\n\nices_prey.csv\n10,018\n28\nprey records from 4,610 stomachs of 22 predator species\n\n\nices_stomachs.csv\n8,886\n20\nstomachs examined, empty ones included (23 predator species)\n\n\nices_lineage.csv\n461\n10\nprey taxa, frozen WoRMS lineage\n\n\n\n\n\n\nices_prey.csv: one row per prey record\nThe DietView input table. Prey-level columns first, then the stomach-level columns copied onto each record (long table).\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\nstomach_id\nStomach ID: S + the ICES predator record ID (unique across the table).\n\n\nprey_aphia_id\nWoRMS AphiaID of the prey; empty for unidentified material and non-food items. Key to ices_lineage.csv.\n\n\nprey_name\nPrey name as reported (WoRMS name), or \"Unidentified material\", or the non-food item.\n\n\nitem_type\nprey, unidentified or non_food (sand, stone, plastic, wood).\n\n\ndigestion_stage\nICES digestion code 0, 1, 2 (empty if not recorded).\n\n\ndigestion_label\n\"0 pristine\", \"1 affected\", \"2 skeletal remains\", \"not recorded\" (labels inferred, see below).\n\n\nprey_count\nNumber of prey items in the record.\n\n\nprey_weight_g\nPrey weight, g (mg converted).\n\n\nprey_length_cm\nPrey length, cm (mm converted).\n\n\nhaul_id\nHaul ID: H + the ICES haul ID.\n\n\ncountry\nReporting country (BE, DE, DK, NL, NO, SE).\n\n\nsurvey\nICES survey code (e.g. IBTS, BITS, MEGS22, SSS).\n\n\nyear, month, quarter\nDate of the haul; quarter from the month.\n\n\nlat, lon\nHaul position (decimal degrees; may be empty).\n\n\nices_rectangle\nICES statistical rectangle.\n\n\ndepth_m\nDepth, m.\n\n\nregion\nNorth Sea, Skagerrak-Kattegat or Baltic Sea (from survey and position; empty for a few hauls).\n\n\npredator_aphia_id, predator_latin, predator_common\nPredator species (AphiaID, scientific and common name).\n\n\nn_fish_pooled\nNumber of fish pooled in the stomach sample (empty = 1).\n\n\nlength_cm\nPredator length, “cm” (Belgian values are in mm: see known issues).\n\n\nweight_g\nPredator weight, “g” (Danish values are in kg: see known issues).\n\n\nstomach_empty\n1 if the stomach was flagged empty.\n\n\nregurgitated\n1 if the stomach was flagged regurgitated.\n\n\n\n\n\nices_stomachs.csv: one row per stomach examined\nSame stomach-level columns as above (stomach_id, haul_id, country, survey, year, month, quarter, lat, lon, ices_rectangle, depth_m, region, predator_aphia_id, predator_latin, predator_common, n_fish_pooled, length_cm, weight_g, stomach_empty, regurgitated), for all 8,886 stomachs, including the 1,197 flagged empty and those without any prey record. 23 predator species: twaite shad has only empty stomachs.\n\n\nices_lineage.csv: frozen WoRMS lineage\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\nprey_aphia_id\nAphiaID (key, same name as in ices_prey.csv).\n\n\nscientific_name\nWoRMS accepted name.\n\n\nworms_rank\nWoRMS rank of the name (Species, Genus, Family, …).\n\n\nkingdom, phylum, class, order, family, genus, species\nThe seven ranks DietView uses; empty where WoRMS gives no value or the name is coarser.\n\n\n\nThe kingdom is inferred from the phylum (Chlorophyta → Plantae, Ochrophyta → Chromista, all others Animalia). species is filled only for names whose WoRMS rank is species or subspecies (a subspecies is reported under its species)."
+  },
+  {
+    "objectID": "data.html#main-predators",
+    "href": "data.html#main-predators",
+    "title": "The course data",
+    "section": "Main predators",
+    "text": "Main predators\nBy stomachs (raw): Atlantic mackerel 1,051, Atlantic cod 1,025, Whiting 979, European plaice 935. By records: mackerel 2,423, cod 2,421, plaice 2,147, whiting 1,811. Then horse mackerel, hake, tub gurnard, turbot, thorny skate and others. These four are main4 in R/course-setup.R."
+  },
+  {
+    "objectID": "data.html#known-issues",
+    "href": "data.html#known-issues",
+    "title": "The course data",
+    "section": "Known issues",
+    "text": "Known issues\nThe data are real and come with real problems. They are not cleaned before the course, because finding, deciding and reporting is part of what the course teaches (exercise 1.6). They are there on purpose.\n\n\n\n\n\n\n\n\nIssue\nWhat the data give\nWhere it is worked\n\n\n\n\nUnidentified records\n1,932 records of “Unidentified material” (kept: they become the NA nodes)\n1.3, all of session 2\n\n\nNon-food items\n67 records: sand 47, stone 14, plastic 5, wood 1; plastic in 5 stomachs\n1.6\n\n\nNematoda\n1,042 records (1,021 “Nematoda”, 21 Anisakis), 827 of them in mackerel: mostly parasites, not prey\n1.6\n\n\nPredator lengths in mm\nAll 242 Belgian stomachs (221 whiting, 21 grey gurnard): whiting 138–349 “cm” (hence a “349 cm” whiting), grey gurnard 68–283\n1.5, 1.6\n\n\nPredator weights in kg\nDanish stomachs (2,463): Fulton’s K about 0.0009 against 0.8–0.9 elsewhere\n1.6\n\n\nPlaceholder rows\nOf the 1,197 stomachs flagged empty, 818 have no record and 379 (all NL) carry one bare “Unidentified material” row with no weight, count or digestion stage\n1.6\n\n\nPooled samples\n17 stomachs with n_fish_pooled = 2 (13 hake, 4 plaice); only 7 have prey records (7 records)\n1.6\n\n\nMissing digestion stage\n3,628 records “not recorded”\n1.1, 2.5\n\n\nStomachs without prey and without an empty flag\n3,451 stomachs in ices_stomachs.csv have no prey record and no empty flag\n1.6\n\n\nYears outside the periods\n30 records from 2020–2021: NA in the period covariate of exercise 1.5\n1.5\n\n\nGaps in the WoRMS classification\n27 lineage taxa have no class; 14 polychaete and lancelet taxa have no order\n1.3, 2.1\n\n\n\nThe 379 Dutch placeholders survive the build because their raw “other items” text reads “unidentifiable organic matter and/or sand”: it is not empty, and “organic” keeps it out of the non-food rule. Only a cross-check with the stomach table catches them.\n\nThe cleaning used from session 2 on\nR/course-setup.R applies the decisions of exercise 1.6 and stores the result in clean (and prep): Belgian lengths ÷ 10 and Danish predator weights × 1000 (fixes), then removal of Nematoda (1,042 records), placeholder rows in flagged-empty stomachs (379), non-food items (67) and pooled samples (7). Result: 8,523 records, 4,215 stomachs, 22 predators. The raw table stays available as prey.\n\n\nCaveat: the digestion labels\nThe new ICES format gives digestion as codes 0, 1 and 2 without labels. The labels in digestion_label (“0 pristine”, “1 affected”, “2 skeletal remains”) are inferred from the older ICES format (“Pristine”, “Affected by digestion”, “Skeletal remains”), whose category shares match codes 0/1/2 closely. Say so whenever you show them, and check them against the ICES vocabulary before quoting them in a report.\n\n\nWhere earlier plans and the data differ\n\n\n\n\n\n\n\nEarlier plans said\nThe data give\n\n\n\n\nAtlantic cod 2,409 records / 1,024 stomachs\n2,421 records / 1,025 stomachs (raw); 2,304 / 991 after the cleaning\n\n\n“one predator length of 349 cm”\nall 242 Belgian stomachs are in mm; the 349 cm whiting is the largest of them\n\n\n“~1,000 Nematoda records”\n1,042\n\n\n23 predator species\n22 in ices_prey.csv, 23 in ices_stomachs.csv"
+  },
+  {
+    "objectID": "data.html#how-to-rebuild",
+    "href": "data.html#how-to-rebuild",
+    "title": "The course data",
+    "section": "How to rebuild",
+    "text": "How to rebuild\nFrom the project folder:\nRscript data-raw/build_training_data.R\nIt needs only base R and, in order: builds the lineage (seven ranks) from worms_lookup_stomachr.csv; builds one row per stomach with country, survey, position, quarter and region (BITS, G1022, G2829 → Baltic Sea; latitude above 57° N and longitude above 7.5° E → Skagerrak-Kattegat; otherwise North Sea); drops the rows the ICES export uses to give an empty stomach a prey row (same rule as stomachr::join_stomach_data()); converts mg to g and mm to cm for prey; classifies rows without an AphiaID as non_food (sand, stone, plastic, wood, not “organic”) or unidentified; adds the digestion labels; copies the stomach variables onto each prey row.\nIt prints the counts it wrote. If they differ from 10,018 records / 8,886 stomachs / 461 taxa, the raw files have changed: re-render the answers and check the numbers quoted in the slides before teaching."
+  },
+  {
     "objectID": "cheatsheet.html",
     "href": "cheatsheet.html",
     "title": "Cheat sheet",
     "section": "",
     "text": "Download the PDF Open the HTML version\n\n\nYour browser cannot show the PDF here: download it.\n\n\nThe source is cheatsheet/DietView_cheatsheet.html; cheatsheet/render.sh prints it to PDF with headless Chromium (A4 landscape, 2 pages).\n\nData: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026)."
+  },
+  {
+    "objectID": "sessions/s2-counting.html",
+    "href": "sessions/s2-counting.html",
+    "title": "Session 2 · Counting the diet honestly",
+    "section": "",
+    "text": "By the end of this session: participants can (1) compute within-rank importance in each currency and explain the explicit-NA rule, (2) distinguish record share from frequency of occurrence, (3) draw comparable sunbursts, (4) quantify identification loss with digestion and its effect on diet estimates.\nTrainer notes for this session: Session 2 notes (not for participants)."
+  },
+  {
+    "objectID": "sessions/s2-counting.html#the-diet-tree-and-its-currencies",
+    "href": "sessions/s2-counting.html#the-diet-tree-and-its-currencies",
+    "title": "Session 2 · Counting the diet honestly",
+    "section": "The diet tree and its currencies",
+    "text": "The diet tree and its currencies\n0:00–0:40\n\n\nView slides in full screen Exercise 2.1–2.2 Answers"
+  },
+  {
+    "objectID": "sessions/s2-counting.html#record-share-vs-frequency-of-occurrence",
+    "href": "sessions/s2-counting.html#record-share-vs-frequency-of-occurrence",
+    "title": "Session 2 · Counting the diet honestly",
+    "section": "Record share vs frequency of occurrence",
+    "text": "Record share vs frequency of occurrence\n0:40–1:15\n\n\nView slides in full screen Exercise 2.3 Answers"
+  },
+  {
+    "objectID": "sessions/s2-counting.html#break",
+    "href": "sessions/s2-counting.html#break",
+    "title": "Session 2 · Counting the diet honestly",
+    "section": "Break",
+    "text": "Break\n1:15–1:25 · 10 minutes."
+  },
+  {
+    "objectID": "sessions/s2-counting.html#sunbursts-and-shared-palettes",
+    "href": "sessions/s2-counting.html#sunbursts-and-shared-palettes",
+    "title": "Session 2 · Counting the diet honestly",
+    "section": "Sunbursts and shared palettes",
+    "text": "Sunbursts and shared palettes\n1:25–1:55\n\n\nView slides in full screen Exercise 2.4 Answers"
+  },
+  {
+    "objectID": "sessions/s2-counting.html#digestion-a-known-diet",
+    "href": "sessions/s2-counting.html#digestion-a-known-diet",
+    "title": "Session 2 · Counting the diet honestly",
+    "section": "Digestion; a known diet",
+    "text": "Digestion; a known diet\n1:55–2:30\n\n\nView slides in full screen Exercise 2.5–2.6 Answers"
+  },
+  {
+    "objectID": "sessions/s4-sharing.html",
+    "href": "sessions/s4-sharing.html",
+    "title": "Session 4 · Sharing and extending",
+    "section": "",
+    "text": "By the end of this session: participants can share results as a self-contained dashboard with credited species cards, explore them in the Shiny app, and adapt the pipeline to their own survey.\nTrainer notes for this session: Session 4 notes (not for participants)."
+  },
+  {
+    "objectID": "sessions/s4-sharing.html#the-self-contained-dashboard",
+    "href": "sessions/s4-sharing.html#the-self-contained-dashboard",
+    "title": "Session 4 · Sharing and extending",
+    "section": "The self-contained dashboard",
+    "text": "The self-contained dashboard\n0:00–0:35\n\n\nView slides in full screen Exercise 4.1 Answers"
+  },
+  {
+    "objectID": "sessions/s4-sharing.html#species-cards-and-photo-credits",
+    "href": "sessions/s4-sharing.html#species-cards-and-photo-credits",
+    "title": "Session 4 · Sharing and extending",
+    "section": "Species cards and photo credits",
+    "text": "Species cards and photo credits\n0:35–1:05\n\n\nView slides in full screen Exercise 4.2 Answers"
+  },
+  {
+    "objectID": "sessions/s4-sharing.html#break",
+    "href": "sessions/s4-sharing.html#break",
+    "title": "Session 4 · Sharing and extending",
+    "section": "Break",
+    "text": "Break\n1:05–1:15 · 10 minutes."
+  },
+  {
+    "objectID": "sessions/s4-sharing.html#the-shiny-explorer",
+    "href": "sessions/s4-sharing.html#the-shiny-explorer",
+    "title": "Session 4 · Sharing and extending",
+    "section": "The Shiny explorer",
+    "text": "The Shiny explorer\n1:15–1:35\n\n\nView slides in full screen Exercise 4.3 Answers"
+  },
+  {
+    "objectID": "sessions/s4-sharing.html#extending-and-reproducing-capstone",
+    "href": "sessions/s4-sharing.html#extending-and-reproducing-capstone",
+    "title": "Session 4 · Sharing and extending",
+    "section": "Extending and reproducing; capstone",
+    "text": "Extending and reproducing; capstone\n1:35–2:20\n\nSlides: second half of deck 16 Exercise 4.4 Answers"
+  },
+  {
+    "objectID": "sessions/s4-sharing.html#wrap-up-evaluation-getting-help",
+    "href": "sessions/s4-sharing.html#wrap-up-evaluation-getting-help",
+    "title": "Session 4 · Sharing and extending",
+    "section": "Wrap-up, evaluation, getting help",
+    "text": "Wrap-up, evaluation, getting help\n2:20–2:30\n\n\nView slides in full screen"
   },
   {
     "objectID": "exercises/00-template.html",
