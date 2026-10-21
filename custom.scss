@@ -1,0 +1,51 @@
+/*-- scss:defaults --*/
+// Colours of the DietView cheat sheet (cheatsheet/DietView_cheatsheet.html).
+// slides/theme.scss uses the same values: change both together.
+$dv-teal:       #0f5c66;
+$dv-teal-tint:  #e9f2f3;
+$dv-amber:      #a8521a;
+$dv-amber-tint: #fbf1e8;
+$dv-ink:        #1d2327;
+$dv-muted:      #55606a;
+$dv-line:       #b9c4c8;
+$dv-code-bg:    #f3f5f6;
+
+$primary:   $dv-teal;
+$secondary: $dv-muted;
+$info:      $dv-teal;
+$warning:   $dv-amber;
+$body-color: $dv-ink;
+$link-color: $dv-teal;
+$code-color: $dv-amber;
+$code-block-bg: $dv-code-bg;
+$border-color: $dv-line;
+
+// Local fonts only (the site must work offline); falls back to system fonts.
+$font-family-sans-serif: "Inter", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+
+$navbar-bg: $dv-teal;
+$footer-bg: $dv-teal-tint;
+
+/*-- scss:rules --*/
+h1, h2, h3 { color: $dv-teal; }
+.title { color: $dv-teal; }
+
+// course schedule table on the home page
+table.schedule td, table.schedule th { vertical-align: top; }
+
+// "expected result" callouts in the answers use .callout-tip
+.callout.callout-tip { border-left-color: $dv-teal; }
+.callout.callout-warning { border-left-color: $dv-amber; }
+
+// the trainer-notes banner
+.trainer-banner { background: $dv-amber-tint; border-left: 5px solid $dv-amber;
+  padding: .6rem 1rem; margin-bottom: 1rem; font-weight: 600; color: $dv-amber; }
+
+.attribution { font-size: .9em; color: $dv-muted; border-left: 3px solid $dv-line;
+  padding-left: .8rem; }
+
+.nav-footer { font-size: .85em; color: $dv-muted; }
+
+/* Plain ASCII operators in code: no ligatures, so `<-` and `!=` copy and read as typed. */
+code, pre, .sourceCode, .reveal pre code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

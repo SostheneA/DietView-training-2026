@@ -1,0 +1,527 @@
+---
+title: "Session 2 notes"
+subtitle: "Counting the diet honestly"
+---
+
+## Learning objectives
+
+Participants can (1) compute within-rank importance in each currency and
+explain the explicit-NA rule, (2) distinguish record share from frequency of
+occurrence, (3) draw comparable sunbursts, and (4) quantify identification
+loss with digestion and its effect on diet estimates.
+
+Materials: decks [06-diet-tree](../slides/06-diet-tree.qmd),
+[07-frequency-of-occurrence](../slides/07-frequency-of-occurrence.qmd),
+[08-sunbursts](../slides/08-sunbursts.qmd),
+[09-digestion](../slides/09-digestion.qmd); exercises
+[03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.qmd)
+(2.1–2.3, [answers](../exercises/03-exercise-trees-and-fo-answers.qmd)) and
+[04-exercise-sunbursts-and-digestion](../exercises/04-exercise-sunbursts-and-digestion.qmd)
+(2.4–2.6, [answers](../exercises/04-exercise-sunbursts-and-digestion-answers.qmd)).
+Plain R versions: `scripts/03-exercise-trees-and-fo.R`,
+`scripts/04-exercise-sunbursts-and-digestion.R`.
+
+## Run sheet
+
+| Time | Block | What happens | Materials |
+|:--|:------|:--------|:------|
+| 0:00–0:05 | Recap | The sticky notes from session 1; the setup chunk sources `R/course-setup.R`. | [06-diet-tree](../slides/06-diet-tree.qmd) |
+| 0:05–0:13 | The diet tree | Explicit NA, invariants, currencies. Demo. | [06-diet-tree](../slides/06-diet-tree.qmd) |
+| 0:13–0:27 | Exercise 2.1 | Invariants on the cod tree: (1)–(3) core, (4)–(5) stretch. | [exercise 03](../exercises/03-exercise-trees-and-fo.qmd) |
+| 0:27–0:37 | Exercise 2.2 | Records vs numbers vs weight for cod. | [exercise 03](../exercises/03-exercise-trees-and-fo.qmd) |
+| 0:37–0:40 | Debrief | What each currency rewards. | [answers 03](../exercises/03-exercise-trees-and-fo-answers.qmd) |
+| 0:40–0:47 | Record share vs %FO | Definitions; when they diverge. Demo. | [07-frequency-of-occurrence](../slides/07-frequency-of-occurrence.qmd) |
+| 0:47–1:09 | Exercise 2.3 | %FO vs record share, cod and whiting. | [exercise 03](../exercises/03-exercise-trees-and-fo.qmd) |
+| 1:09–1:15 | Debrief | The largest gaps and why. | [answers 03](../exercises/03-exercise-trees-and-fo-answers.qmd) |
+| 1:15–1:25 | **Break** | | |
+| 1:25–1:31 | Sunbursts | Modes, palettes, white NA wedges. Demo. | [08-sunbursts](../slides/08-sunbursts.qmd) |
+| 1:31–1:51 | Exercise 2.4 | Cod vs whiting with one palette; save as HTML. | [exercise 04](../exercises/04-exercise-sunbursts-and-digestion.qmd) |
+| 1:51–1:55 | Debrief | Comparing panels by colour, not angle. | [answers 04](../exercises/04-exercise-sunbursts-and-digestion-answers.qmd) |
+| 1:55–2:00 | Digestion | Finest rank by digestion stage; the known diet. | [09-digestion](../slides/09-digestion.qmd) |
+| 2:00–2:13 | Exercise 2.5 | Diagnostic by predator. | [exercise 04](../exercises/04-exercise-sunbursts-and-digestion.qmd) |
+| 2:13–2:25 | Exercise 2.6 | Known diet: truth vs kept vs dropped. | [exercise 04](../exercises/04-exercise-sunbursts-and-digestion.qmd) |
+| 2:25–2:30 | Debrief and close | | [answers 04](../exercises/04-exercise-sunbursts-and-digestion-answers.qmd) |
+
+## Before the session
+
+Start a fresh R session in the project and source the shared setup. It
+rebuilds the cleaned data of exercise 1.6 and creates every object today's
+demos use: `prep`, `prep4`, `prep_cod`, `prep_whi`, `pal_all`, `rank_share()`
+and `out_dir`.
+
+```{r}
+#| label: setup
+#| eval: false
+source("R/course-setup.R")
+```
+
+Participants do the same: the setup chunk of exercise pages 03 and 04 sources
+the file, and the plain scripts start with `source("R/course-setup.R")`. A
+participant who missed session 1 starts from here with nothing to catch up.
+
+## Block 1 (0:00–0:40): The diet tree and its currencies {#block-1}
+
+Deck: [06-diet-tree](../slides/06-diet-tree.qmd). Exercises 2.1–2.2:
+[03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.qmd).
+
+**Key messages**
+
+- Every record reaches every rank, under a taxon or under the "NA" node just
+  below its deepest identified rank. Nothing is dropped, so every rank has the
+  same denominator.
+- Invariants: each ring (rank) sums to 100 %, NA included; a parent equals the
+  sum of its children. Draw the three-ring diagram from the cheat sheet on the
+  board (Arthropoda 60 = Malacostraca 50 + NA 10).
+- Tree columns: `id` (path "Animalia|Arthropoda|…"), `parent`, `label`,
+  `rank` (a label such as "Class"), `value_item` (distinct prey items under
+  the node), `value_occ` (records, or individuals with the numbers currency),
+  `pct_occ`, `value_w`, `pct_w`.
+- One "NA" node per parent: records named only to Arthropoda and records named
+  to nothing are different things, and the tree keeps them apart. To get one
+  line per taxon at a rank, add the NA rows up (the course helper
+  `rank_share()` in `R/course-setup.R`).
+- Currencies: records (default: each record counts 1), numbers
+  (`dv_tree(prep, currency = "numbers")`: each record counts its `count`;
+  records without a count add 0, with a warning), weight (`pct_w`; records
+  without a weight add 0 g).
+- Tree functions take rank **labels** ("Class"); `dv_fo_table()`,
+  `dv_summary()`, `dv_matrix()` and `dv_prey_accumulation()` take rank
+  **columns** ("class"). Expect this mistake ten times today.
+
+**Live demo** (5 minutes, after the setup):
+
+```{r}
+#| label: demo-2-1
+#| eval: false
+tree_cod <- dv_tree(prep_cod)
+head(tree_cod[, c("id", "rank", "value_occ", "pct_occ", "pct_w")])
+tapply(tree_cod$pct_occ, tree_cod$rank, sum)          # 100 at every rank
+dv_rank_table(tree_cod, "Class")[1:6, ]
+tree_n <- dv_tree(prep_cod, currency = "numbers")      # read the warning
+```
+
+### Exercise 2.1 · Verify the invariants on the cod tree (14 min) {#ex-2-1}
+
+[Exercise](../exercises/03-exercise-trees-and-fo.qmd) ·
+[answers](../exercises/03-exercise-trees-and-fo-answers.qmd)
+
+**Goal.** Trust the numbers because you checked them.
+
+**How to introduce it.** "Write `check_tree()` returning four TRUE/FALSE
+values, and `stopifnot()` on it. Then the two puzzles: is every child of an NA
+node NA? And how many NA rows does the Class ring have?"
+
+::: {.callout-important}
+## Common mistakes and how to unblock
+- Comparing floating-point sums with `==`: use `isTRUE(all.equal(...))` for
+  weights and percentages.
+- Summing the weight with `NA`s: `sum(..., na.rm = TRUE)` (the tree counts
+  missing weights as 0).
+- For (3), `aggregate(cbind(value_occ, value_w, value_item) ~ parent, data =
+  tree[tree$parent != "", ], FUN = sum)`, then match to the parents' ids.
+- For (5), merging by-hand class shares with `dv_rank_table()` without first
+  adding up the NA rows: the row counts differ.
+:::
+
+::: {.callout-tip}
+## Expected result
+- All four checks TRUE: every record at every rank (records and weight), each
+  ring sums to 100 %, parent = sum of children (records, weight, items).
+- NA nodes with a named child exist. In cod, the ids
+  `Priapulida|NA|Priapulomorpha` and `Polychaeta|NA|Arenicolidae` (shown here
+  without their leading kingdom). WoRMS gives no order to 14 polychaete and
+  lancelet taxa (e.g. Arenicolidae, Capitellidae) and no class to Priapulida:
+  an NA there is a gap in the classification, not an identification failure.
+- The Class ring has 7 NA nodes (one per parent); summed, 18.4 % of cod
+  records are unidentified at class. Hand-computed class shares agree with
+  `dv_rank_table()`.
+:::
+
+**Debrief questions**
+
+- So is "NA at order" always "unidentified at order"? What would you check
+  before reporting it? (The NA rows that have named children.)
+- Why is it useful that a parent equals the sum of its children? (Rings nest;
+  a sunburst can be read at any depth.)
+
+### Exercise 2.2 · Records vs numbers vs weight (10 min) {#ex-2-2}
+
+[Exercise](../exercises/03-exercise-trees-and-fo.qmd) ·
+[answers](../exercises/03-exercise-trees-and-fo-answers.qmd)
+
+**Goal.** See what each currency rewards.
+
+**How to introduce it.** "Build the numbers tree, read its warning, then one
+table at Class and one at Order with the three currencies side by side."
+
+::: {.callout-important}
+## Common mistakes and how to unblock
+- Treating the numbers warning as an error. It says which records count 0;
+  read it, keep going.
+- Merging by `label` without `all = TRUE`: taxa absent in one currency
+  disappear.
+:::
+
+::: {.callout-tip}
+## Expected result
+Cod, Class:
+
+| Class | % records | % numbers | % weight |
+|:------|--:|--:|--:|
+| Malacostraca | 43.4 | 55.0 | 22.4 |
+| Teleostei | 27.1 | 25.9 | 68.9 |
+| NA (not identified to class) | 18.4 | 6.5 | 4.3 |
+| Polychaeta | 6.2 | 4.9 | 3.7 |
+| Ophiuroidea | 2.2 | 5.3 | 0.3 |
+
+- Numbers warning: 461 cod records have no count (they count 0). 95 cod
+  records have no weight.
+- Order rank: Decapoda 37.4 / 40.6 / 22.2; Gadiformes 7.7 % of records but
+  48.9 % of weight; Amphipoda 3.6 % records, 7.3 % numbers, 0.1 % weight.
+:::
+
+**Debrief questions**
+
+- Why does the NA share shrink in numbers (18.4 → 6.5)? (Unidentified material
+  usually has no count; it adds 0.)
+- Fish are 27 % of records but 69 % of weight. Which number answers "what does
+  cod eat?" and which answers "where does cod's energy come from"?
+
+## Block 2 (0:40–1:15): Record share versus frequency of occurrence {#block-2}
+
+Deck: [07-frequency-of-occurrence](../slides/07-frequency-of-occurrence.qmd).
+Exercise 2.3: [03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.qmd).
+
+**Key messages**
+
+- Record share (`pct_occ`): records of the taxon ÷ all records at that rank.
+  Additive: it sums to 100 % and can be drawn as a sunburst.
+- %FO (`dv_fo_table()$pct_fo`): stomachs containing the taxon ÷ stomachs in
+  the group (stomachs with records). Not additive: it is recomputed at each
+  rank and sums to more than 100 %.
+- They agree only when no stomach holds two records of the taxon, which
+  rarely holds at coarse ranks.
+- `pct_fo / pct_occ` = (records per stomach, all stomachs) ÷ (records per
+  stomach, among stomachs containing the taxon).
+- `include_na = FALSE` drops the NA row; the taxon rows do not change (the
+  denominator is still all stomachs).
+- %FO counts stomachs: this is where unique stomach IDs (exercise 1.2 c)
+  matter.
+
+**Live demo** (4 minutes; `tree_cod` from the block 1 demo):
+
+```{r}
+#| label: demo-2-2
+#| eval: false
+fo <- dv_fo_table(prep_cod, rank = "class")
+head(fo)
+sum(fo$pct_fo)                                  # above 100
+rank_share(tree_cod, "Class")[1:5, c("label", "pct_occ")]
+```
+
+### Exercise 2.3 · %FO vs record share, cod and whiting (22 min) {#ex-2-3}
+
+[Exercise](../exercises/03-exercise-trees-and-fo.qmd) ·
+[answers](../exercises/03-exercise-trees-and-fo-answers.qmd)
+
+**Goal.** Never confuse %FO (share of stomachs) with the share of records.
+
+**How to introduce it.** "One function, `fo_vs_share()`, applied to cod and
+to whiting (`prep_cod`, `prep_whi`). Sort by the absolute gap. Explain the
+largest gap in each predator, then prove the ratio formula on cod."
+
+::: {.callout-important}
+## Common mistakes and how to unblock
+- `dv_fo_table(prep, rank = "Class")`: error "rank(s) not found". It takes the
+  column name, `"class"`; `rank_share()` takes the label, `"Class"`.
+- Merging %FO (one NA row) with the raw `dv_rank_table()` (seven NA rows):
+  use `rank_share()`, which adds them up.
+- Computing records per stomach over all stomachs instead of stomachs
+  containing the taxon.
+:::
+
+::: {.callout-tip}
+## Expected result
+- Cod (991 stomachs): largest gap **Malacostraca, %FO 62.4 vs 43.4 % of
+  records (gap 19.0)**; NA 32.6 vs 18.4; Polychaeta 13.7 vs 6.2; Teleostei
+  33.5 vs 27.1.
+- Whiting (892 stomachs): largest gap **NA (unidentified at class), %FO 65.3
+  vs 44.0 % (gap 21.2)**; Malacostraca 41.0 vs 33.4; Teleostei 22.5 vs 15.5.
+- Sum of %FO over classes: cod 153.2, whiting 141.4.
+- Ratio: cod has 2.32 records per stomach. Malacostraca: 1.62 records per
+  stomach containing it → ratio 1.44. Polychaeta: 1.06 → ratio 2.2.
+- `include_na = FALSE` leaves the taxon rows unchanged (TRUE).
+:::
+
+**Debrief questions**
+
+- In whiting, 65 % of stomachs contain something not identified to class.
+  What does that do to any class-level comparison between cod and whiting?
+- A colleague reports "%FO of Malacostraca = 62 %, so crustaceans are 62 % of
+  the diet". What do you answer?
+- Which would you report in a paper: %FO, record share, or both? (Both, named;
+  they answer different questions.)
+
+## Break (1:15–1:25)
+
+"After the break: pictures. Have `tree_cod` ready; if exercise 2.3 is not
+finished, the [answers page](../exercises/03-exercise-trees-and-fo-answers.qmd)
+has it." Check that plotly figures display on every laptop: open one
+sunburst on each screen during the break if you can (the
+[troubleshooting page](05-faq-troubleshooting.qmd#plotly) lists the fixes).
+
+## Block 3 (1:25–1:55): Sunbursts {#block-3}
+
+Deck: [08-sunbursts](../slides/08-sunbursts.qmd). Exercise 2.4:
+[04-exercise-sunbursts-and-digestion](../exercises/04-exercise-sunbursts-and-digestion.qmd).
+
+**Key messages**
+
+- `dv_sunburst(x, mode = ...)`: `"count"` (distinct prey items, **the
+  default**), `"occurrence"` (prey records) or `"weight"`. For a diet figure
+  you almost always want `"occurrence"` or `"weight"`, and you say which in the
+  subtitle.
+- Wedges are sized from leaf values (`branchvalues = "remainder"`), so a
+  parent equals the sum of its children. Unidentified wedges are white with a
+  thin grey outline; hover says "Not identified at this rank".
+- Colours: `dv_palette(labels)` gives one colour per taxon name (20 colours,
+  reused after 20; NA always white). `dv_palette_tree(tree, base_rank = 2)`
+  gives one hue per node at `base_rank` (2 = phylum) and lighter tints below,
+  keyed by node id. Build it from the **pooled** tree, then pass it to every
+  panel: colours then mean the same thing in every figure. The setup's
+  `pal_all` is such a palette, built from the four main predators.
+- Compare panels by colour, not by angle: angles depend on what else is in
+  the panel.
+- The result is an ordinary plotly object: `plotly::layout()`,
+  `plotly::config()`, `htmlwidgets::saveWidget()` all work.
+
+**Live demo** (4 minutes):
+
+```{r}
+#| label: demo-2-3
+#| eval: false
+pal <- dv_palette_tree(tree_cod, base_rank = 3)
+dv_sunburst(tree_cod, mode = "occurrence", colors = pal,
+            title = "Atlantic cod", subtitle = "share of prey records")
+dv_sunburst(tree_cod, title = "Same tree, default mode")    # mode = "count"
+```
+
+### Exercise 2.4 · Cod vs whiting with one shared palette (20 min) {#ex-2-4}
+
+[Exercise](../exercises/04-exercise-sunbursts-and-digestion.qmd) ·
+[answers](../exercises/04-exercise-sunbursts-and-digestion-answers.qmd)
+
+**Goal.** Two figures a reader can compare by colour.
+
+**How to introduce it.** "One palette from the pooled cod + whiting tree;
+which `base_rank` gives fish and crustaceans different hues? Then two
+sunbursts, a programmatic check that shared taxa have the same colour, and one
+HTML file with both side by side, written to `out_dir`."
+
+::: {.callout-important}
+## Common mistakes and how to unblock
+- Leaving `mode` at its default (`"count"`): the figure shows distinct prey
+  items, not the diet. Use `"occurrence"`.
+- Building the palette from each predator's own tree: colours then differ
+  between panels.
+- `base_rank = 2` (phylum): Teleostei and every other chordate share a hue.
+  Use 3 (class).
+- Saving with `htmltools::save_html()` without `libdir`: the JavaScript lands
+  in a `lib/` folder next to the file; the file does not work without it. For
+  one self-contained file per figure, use
+  `htmlwidgets::saveWidget(fig, file, selfcontained = TRUE)` (needs pandoc).
+- Saving into the project folder: write to `file.path(out_dir, ...)`.
+:::
+
+::: {.callout-tip}
+## Expected result
+`dv_palette_tree(pooled cod + whiting tree, base_rank = 3)`; 221 node ids are
+shared by the two trees and get identical colours in both figures (the check
+with `plotly::plotly_build(fig)$x$data[[1]]` passes). The HTML file is
+written in `out_dir`.
+:::
+
+**Debrief questions**
+
+- Where in the two figures is the white area largest, and does it change how
+  you read the coloured wedges?
+- Would you put these figures in a paper, or the table of exercise 2.3? Both?
+
+## Block 4 (1:55–2:30): Digestion and the known diet {#block-4}
+
+Deck: [09-digestion](../slides/09-digestion.qmd). Exercises 2.5–2.6:
+[04-exercise-sunbursts-and-digestion](../exercises/04-exercise-sunbursts-and-digestion.qmd).
+
+**Key messages**
+
+- `dv_digestion_diagnostic(prep, by = )`: for each digestion level, the share
+  of records (and of weight) whose finest resolved rank is kingdom … species,
+  or unresolved. It needs `digestion` in the spec (the setup's `spec` maps it
+  to `digestion_label`).
+- As digestion advances, records shift to coarse ranks. That is the
+  mechanism behind the bias: prey that digest fast are under-identified.
+- The labels of ICES codes 0/1/2 are inferred. Say it.
+- In a real survey you never know the truth. DietView's simulated survey
+  (vignette "A known diet") has a known diet, so you can see what dropping the
+  unidentified records does: it rescales the identified ones to 100 % and
+  hides the bias. Keeping them gives a bound: each class's true share lies in
+  [kept, kept + unidentified].
+- The direction of the bias in the simulation is an input of the simulation,
+  not a finding.
+
+::: {.callout-warning}
+## The digestion labels are inferred
+"0 pristine", "1 affected" and "2 skeletal remains" are our reading of the
+ICES codes, from the older format. Check them before the session
+([Before the course](00-before-the-course.qmd#digestion-labels)) and say so
+whenever they are on screen.
+:::
+
+**Live demo** (3 minutes):
+
+```{r}
+#| label: demo-2-4
+#| eval: false
+dg <- dv_digestion_diagnostic(prep_cod)
+head(dg)
+xtabs(p_records ~ finest_rank + digestion, data = dg)
+```
+
+### Exercise 2.5 · Digestion diagnostic by predator (13 min) {#ex-2-5}
+
+[Exercise](../exercises/04-exercise-sunbursts-and-digestion.qmd) ·
+[answers](../exercises/04-exercise-sunbursts-and-digestion-answers.qmd)
+
+**Goal.** Show how identification depth depends on digestion, per predator.
+
+**How to introduce it.** "Diagnostic by predator on the four main predators
+(`prep4`); order the stages from fresh to digested with 'not recorded' last;
+one summary row per predator and stage; one stacked bar per predator. Which
+predator's diagnostic tells you little?" Remind: labels inferred.
+
+::: {.callout-important}
+## Common mistakes and how to unblock
+- Typos in the factor levels (the labels contain spaces): every value becomes
+  `NA`. Copy them from `unique(dg$digestion)`.
+- Here alphabetical order happens to be right (digits sort before letters). A
+  scale such as "fresh / partly digested / digested" would not be: always set
+  the levels explicitly.
+- Summing `p_records` across predators: they are percentages within each
+  predator × stage.
+:::
+
+::: {.callout-tip}
+## Expected result
+Records; labels of codes 0/1/2 inferred.
+
+| Predator | Stage | n | % species | % unresolved | % weight to species |
+|:------|:------|--:|--:|--:|--:|
+| Cod | 0 pristine | 159 | 68.6 | 11.9 | 93.9 |
+| Cod | 1 affected | 1,237 | 50.9 | 0.0 | 82.4 |
+| Cod | 2 skeletal remains | 393 | 15.0 | 6.4 | 36.7 |
+| Cod | not recorded | 515 | 20.0 | 28.7 | 40.0 |
+| Whiting | 0 | 284 | 26.8 | 13.4 | 55.3 |
+| Whiting | 1 | 656 | 26.4 | 2.9 | 54.5 |
+| Whiting | 2 | 483 | 9.5 | 10.8 | 14.4 |
+| Whiting | not recorded | 182 | 9.3 | 43.4 | 33.0 |
+| Plaice | 0 | 3 | 33.3 | 0.0 | 30.4 |
+| Plaice | 1 | 644 | 2.2 | 0.5 | 4.9 |
+| Plaice | 2 | 1,002 | 0.4 | 17.4 | 0.1 |
+| Plaice | not recorded | 238 | 0.0 | 34.9 | 0.0 |
+| Mackerel | 0 | 66 | 1.5 | 0.0 | 3.6 |
+| Mackerel | 1 | 262 | 9.9 | 0.0 | 18.9 |
+| Mackerel | 2 | 73 | 0.0 | 0.0 | 0.0 |
+| Mackerel | not recorded | 1,192 | 0.1 | 68.5 | 0.1 |
+
+Raw digestion labels (all 10,018 records of `prey`): 0 pristine 670,
+1 affected 3,504, 2 skeletal remains 2,216, not recorded 3,628.
+
+Reading: for cod the species share falls from 69 % (stage 0) to 51 % and 15 %;
+the species share of weight falls with it. Plaice has 3 records at stage 0, so
+that bar means nothing, and plaice prey are rarely named to species at any
+stage. Mackerel tells least: three quarters of its records have no stage, and
+almost nothing is named to species.
+:::
+
+**Debrief questions**
+
+- Why can "% unresolved" be higher at stage 0 than at stage 1 for cod (11.9 vs
+  0.0)? (Look at who records what: unidentified material, by country and
+  survey. The diagnostic describes the data, it does not explain them.)
+- What would you write in a methods section about digestion for mackerel?
+
+### Exercise 2.6 · Known diet: truth vs kept vs dropped (12 min) {#ex-2-6}
+
+[Exercise](../exercises/04-exercise-sunbursts-and-digestion.qmd) ·
+[answers](../exercises/04-exercise-sunbursts-and-digestion-answers.qmd)
+
+**Goal.** See, where the truth is known, what dropping unidentified records
+does.
+
+**How to introduce it.** "The simulated survey that ships with DietView: two
+predators, 150 stomachs each, six prey species, identification degraded with
+digestion, faster for copepods than for malacostracans than for fish. The
+true species of each record is in `true_species`. Build truth, kept, dropped
+and the bound at class rank, pooled and per predator."
+
+::: {.callout-important}
+## Common mistakes and how to unblock
+- Taking the true class from `dietview_sim_lineage.csv`: the true species are
+  looked up in `dietview_example_lineage.csv` (`verified_name` → `class`).
+- Forgetting `dv_build_tree()` needs the ranks: `dv_build_tree(d,
+  sim_prep$ranks)`.
+- "Dropped" computed as kept ÷ 100: it is kept ÷ (sum of identified shares) ×
+  100.
+- Naming the simulated prepared object `prep`: it overwrites the ICES `prep`
+  of the setup. Use `sim_prep`.
+:::
+
+::: {.callout-tip}
+## Expected result
+Class, pooled:
+
+| Class | Truth | Kept | Dropped | Bound [kept, kept + unid] |
+|:------|--:|--:|--:|:------|
+| Copepoda | 21.9 | 17.1 | 18.6 | 17.1–25.4 |
+| Malacostraca | 48.7 | 45.8 | 49.9 | 45.8–54.1 |
+| Teleostei | 29.4 | 28.9 | 31.5 | 28.9–37.2 |
+
+- 8.3 % of records are unidentified at class; the truth lies in the bound for
+  every class, pooled and per predator.
+- Dropping: copepods −3.3 points, fish +2.0 (alewife: copepods −4.5).
+- Share of records not identified at class, by true class: Copepoda 22 %,
+  Malacostraca 6 %, Teleostei 2 %.
+- Simulated digestion: species share 62.1 % (score 1) → 46.9 → 17.7 → 4.3 →
+  0 % (score 5); unresolved 26.8 % at score 5.
+:::
+
+**Debrief questions**
+
+- "Dropped" looks more precise than "kept + bound". Is it more accurate?
+- Why must the direction of the bias here not be quoted as a finding? (It was
+  put into the simulation.)
+- In the ICES data, which prey would you expect to be under-identified, and
+  how would you check? (Exercise 2.5.)
+
+## If you run late
+
+::: {.callout-warning}
+## Timing risks and what to cut
+- The sunburst block overruns when plotly does not display (see
+  [troubleshooting](05-faq-troubleshooting.qmd#plotly)). Fix it in the
+  break, not during the exercise.
+- Cut first: 2.1 (4)–(5) (show them in the debrief), then 2.4 step 4 (saving
+  to HTML; show it), then 2.5 step 4 (the bar chart).
+- Keep 2.3 and 2.6: they carry the two ideas of the day.
+:::
+
+## End of session
+
+::: {.callout-tip}
+## Say
+"Three currencies, two kinds of percentage, and one rule: the unidentified
+share stays in the denominator. Next time we compare predators and strata,
+and ask whether we sampled enough."
+:::
+
+Collect the "least clear" sticky notes.

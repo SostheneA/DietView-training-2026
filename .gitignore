@@ -1,0 +1,15 @@
+# Quarto / rendering (keep _freeze/ tracked: it stores the computed results)
+_site/
+.quarto/
+*_files/
+
+# outputs written by exercises (normally in tempdir())
+outputs/
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+
+/.quarto/

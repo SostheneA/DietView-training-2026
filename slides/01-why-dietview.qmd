@@ -1,0 +1,328 @@
+---
+title: "Why DietView"
+subtitle: "DietView course · Session 1 · From stomachs to a DietView object"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+library(ggplot2)
+teal <- "#0F5C66"; amber <- "#A8521A"; ink <- "#1D2327"; muted <- "#55606A"
+theme_dv <- function(base = 13) {
+  theme_minimal(base_size = base) +
+    theme(text = element_text(colour = ink), axis.text = element_text(colour = muted),
+          panel.grid.minor = element_blank(), legend.position = "bottom",
+          plot.caption = element_text(colour = muted, hjust = 0, size = base - 4))
+}
+fmt <- function(x) format(x, big.mark = ",")
+# the raw table with the frozen lineage (no cleaning yet)
+spec_raw <- dv_spec(predator = "predator_common", stomach = "stomach_id",
+                    prey_id = "prey_aphia_id", prey_name = "prey_name")
+prep_raw <- dv_prepare(prey, spec_raw, taxonomy = "table", lineage = lineage, verbose = FALSE)
+finest <- rep("Unresolved", nrow(prep_raw$data))
+for (r in prep_raw$ranks) finest[!is.na(prep_raw$data[[r]])] <- r
+finest <- factor(tools::toTitleCase(finest),
+                 levels = tools::toTitleCase(c(prep_raw$ranks, "unresolved")))
+fr <- round(100 * prop.table(table(finest)), 1)
+```
+
+## Welcome
+
+:::: {.columns}
+
+::: {.column width="55%"}
+**Four half-days, ten hours**
+
+| Session | Theme |
+|:--|:--|
+| 1 | From stomachs to a DietView object |
+| 2 | Counting the diet honestly |
+| 3 | Comparing diets |
+| 4 | Sharing and extending |
+
+Each block: a short talk, then an exercise on real ICES data.
+:::
+
+::: {.column width="45%"}
+**Today you will learn to**
+
+1. turn raw stomach tables into the DietView input contract;
+2. declare a spec and validate data;
+3. attach a taxonomy offline or from WoRMS, and audit it;
+4. build covariates you can defend.
+:::
+
+::::
+
+::: notes
+[0:00–0:01] Welcome. Session 1 of 4: 2 h 30 with one 10-minute break at 1:15.
+Today is about getting data *into* DietView correctly. Participants are
+advanced R users, so we skip R basics and spend the time on decisions and
+their consequences. Check that everyone ran `setup/check_setup.R` (see the
+Setup page) before starting.
+:::
+
+## Session 1 at a glance
+
+| Time | Block | Functions | Exercises |
+|:--|:--|:--|:--|
+| 0:00–0:15 | Why DietView; tour of the course data | — | — |
+| 0:15–0:45 | The input contract and the spec | `dv_spec()`, `dv_validate()` | 1.1 · 1.2 |
+| 0:45–1:15 | Taxonomy: table, columns, WoRMS, auto | `dv_prepare()`, `dv_taxonomy_worms()`, `dv_taxonomy_report()` | 1.3 · 1.4 |
+| 1:15–1:25 | *Break* | | |
+| 1:25–2:00 | The prepared object; covariates | `dv_add_period()`, `dv_size_bins()` | 1.5 |
+| 2:00–2:30 | Data-quality clinic and wrap-up | base R / dplyr on `prep$data` | 1.6 |
+
+[Exercise pages are linked from the navbar; each has an answers page with
+the numbers to check against. Exercise 1.4 is optional and can run offline.]{.small}
+
+::: notes
+[0:01–0:02] Walk through the five blocks. Each block is a short input (10–15
+min) followed by an exercise. Every exercise page is also available as a plain
+R script in `scripts/`. Exercise 1.4 needs internet for live WoRMS; an offline
+rehearsal is built in.
+:::
+
+## Identification depth is uneven
+
+:::: {.columns}
+
+::: {.column width="32%"}
+Raw course table:
+
+- **`r fr[["Species"]]`%** named to species
+- **`r fr[["Phylum"]]`%** stop at phylum
+- **`r fr[["Unresolved"]]`%** named at no rank
+
+::: {.key}
+Every diet summary must decide what to do with the coarse material.
+:::
+:::
+
+::: {.column width="68%"}
+```{r}
+#| label: finest-rank
+#| echo: false
+#| fig-width: 7.5
+#| fig-height: 4.6
+#| fig-alt: "Bar chart of the finest rank with a name for each prey record in the raw ICES table: about a quarter stop at phylum, 16 percent reach species, 20 percent are unresolved."
+d <- as.data.frame(fr)
+ggplot(d, aes(finest, Freq, fill = finest == "Unresolved")) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = sprintf("%.1f%%", Freq)), vjust = -0.4, size = 4.2, colour = ink) +
+  scale_fill_manual(values = c(`FALSE` = teal, `TRUE` = amber), guide = "none") +
+  scale_y_continuous(limits = c(0, 29), expand = c(0, 0)) +
+  labs(x = "Finest rank with a name", y = "% of prey records",
+       caption = "Raw ices_prey.csv with the frozen WoRMS lineage. Data: ICES Stomach Content Database (via stomachr).") +
+  theme_dv(13)
+```
+:::
+
+::::
+
+::: notes
+[0:03–0:06] Real stomach data mix records named to species with records named
+only to phylum, and some named to nothing. In the raw course table only 15.6%
+of records reach species, a quarter stop at phylum, and 20% are not resolved at
+any rank (the 1,932 unidentified and 67 non-food rows). The figure is computed
+live from the data. Ask the room: what does your lab do with "unidentified
+fish remains"?
+:::
+
+## Three ways to handle what you could not name
+
+::: {.grid3}
+::: {.card .amber}
+[Drop]{.ct}
+
+Remove unidentified records; rescale the rest to 100 %.
+
+**Hides the bias: prey that are hard to identify are under-represented.**
+:::
+::: {.card .amber}
+[Lump]{.ct}
+
+Report everything at one coarse rank (e.g. class).
+
+**Throws away the species-level detail you did get.**
+:::
+::: {.card}
+[Keep an explicit NA]{.ct}
+
+Every record reaches every rank, as a taxon or as "NA".
+
+**Same denominator at every rank; the uncertainty stays visible. This is DietView.**
+:::
+:::
+
+::: notes
+[0:06–0:09] Dropping unidentified records rescales everything else to 100% and
+silently assumes the unidentified material had the same composition as the
+identified one. Lumping at one coarse rank throws away the detail you did get.
+DietView keeps every record at every rank, with an explicit NA node where
+identification stops. In session 2 we show why this is the honest choice, with
+a simulated survey where the true diet is known.
+:::
+
+## The course data: ICES stomach contents 2020–2024 {.smaller}
+
+:::: {.columns}
+
+::: {.column width="45%"}
+| File (`data/`) | One row per | Rows |
+|:--|:--|--:|
+| `ices_prey.csv` | prey record | `r fmt(nrow(prey))` |
+| `ices_stomachs.csv` | stomach (empty included) | `r fmt(nrow(stomachs))` |
+| `ices_lineage.csv` | taxon (frozen WoRMS lineage) | `r fmt(nrow(lineage))` |
+
+North Sea, Skagerrak-Kattegat, Baltic Sea · `r n_distinct(prey$predator_common)`
+predators with prey records · `r fmt(n_distinct(prey$stomach_id))` stomachs
+with records · mostly 2022–2024.
+
+Also used: DietView's bundled example (24 records) and its simulated survey
+with a known diet.
+:::
+
+::: {.column width="55%"}
+```{r}
+#| label: predators
+#| echo: false
+#| fig-width: 6.4
+#| fig-height: 4.4
+#| fig-alt: "Records and stomachs for the ten most sampled predators; mackerel and cod lead, then plaice and whiting."
+top <- prey |> count(predator_common, name = "records") |>
+  left_join(prey |> group_by(predator_common) |>
+              summarise(stomachs = n_distinct(stomach_id)), by = "predator_common") |>
+  slice_max(records, n = 10)
+top$predator_common <- factor(top$predator_common, levels = rev(top$predator_common))
+long <- tidyr::pivot_longer(top, c(records, stomachs), names_to = "what", values_to = "n")
+ggplot(long, aes(n, predator_common, fill = what)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
+  scale_fill_manual(values = c(records = teal, stomachs = "#7FB2B8"),
+                    labels = c("prey records", "stomachs with records"), name = NULL) +
+  scale_x_continuous(labels = scales::comma) +
+  labs(x = NULL, y = NULL) + theme_dv(12)
+```
+:::
+
+::::
+
+::: notes
+[0:09–0:11] The main dataset is a public extract of the ICES Stomach Content
+Database, as shipped with the R package stomachr by Max Lindmark (MIT licence).
+Three files: prey records, stomachs (including empty ones) and a frozen WoRMS
+lineage. By records mackerel (2,423) is just ahead of cod (2,421), then plaice
+and whiting: these four are the "main predators" of the course.
+:::
+
+## Data attribution
+
+::: {.key}
+**ICES Stomach Content Database, ICES, Copenhagen; extract distributed with
+the R package stomachr (Lindmark 2026).**
+:::
+
+- Required on every slide, report and figure that shows these data; the deck
+  footer carries a short form.
+- Terms of use: `data/raw/ICES_data_terms_Disclaimer.txt` (acknowledge the
+  source, do not imply endorsement by ICES, report suspected problems).
+- stomachr and DietView are MIT-licensed; the licence covers the code, not the
+  data.
+- Details and known issues: the [Data](../data.qmd) page.
+
+::: notes
+[0:11–0:12] Read the attribution aloud. It must travel with any figure that
+leaves the room: a screenshot in a report, a dashboard on a server. For a
+publication, check the current ICES citation for the stomach database.
+:::
+
+## Real data, real problems {.smaller}
+
+```{r}
+#| label: facts
+#| include: false
+phy <- lineage$phylum[match(prey$prey_aphia_id, lineage$prey_aphia_id)]
+n_unid  <- sum(prey$item_type == "unidentified")
+n_nf    <- sum(prey$item_type == "non_food")
+n_nem   <- sum(phy %in% "Nematoda")
+n_nodig <- sum(prey$digestion_label == "not recorded")
+n_be    <- sum(stomachs$country %in% "BE")
+n_ph    <- n_distinct(prey$stomach_id[prey$stomach_id %in%
+             stomachs$stomach_id[stomachs$stomach_empty %in% 1]])
+```
+
+::: {.grid3}
+::: {.card}
+[`r fmt(n_unid)`]{.num} unidentified records
+:::
+::: {.card .amber}
+[`r n_nf`]{.num} non-food items: sand, stone, plastic, wood
+:::
+::: {.card}
+[`r fmt(n_nem)`]{.num} Nematoda records: mostly parasites
+:::
+::: {.card .amber}
+[`r fmt(n_nodig)`]{.num} records without a digestion stage
+:::
+::: {.card}
+[`r n_be`]{.num} Belgian stomachs with lengths in mm (the "349-cm" whiting)
+:::
+::: {.card .amber}
+[`r n_ph`]{.num} flagged-empty stomachs that still carry a placeholder row
+:::
+:::
+
+[Plus: Danish predator weights in kg, 17 pooled stomachs (2 fish), and
+thousands of stomachs with no prey record and no empty flag.]{.muted}
+
+::: notes
+[0:12–0:13] These teaching points are built into the real data (all numbers
+computed live). We deal with them in the clinic at 2:00. Do not solve them now,
+just plant them.
+:::
+
+## Warm-up: three counts (2 min)
+
+```{r}
+#| label: warmup
+c(records  = nrow(prey),                   # one row per prey record
+  with_rec = n_distinct(prey$stomach_id),  # stomachs with >= 1 record
+  examined = nrow(stomachs))               # stomachs examined
+```
+
+::: {.key}
+Why do the last two differ? Empty stomachs have no prey record, so they never
+reach DietView. Vacuity comes from the stomach table.
+:::
+
+::: notes
+[0:13–0:15] Two-minute warm-up: participants run these three lines after
+`source("R/course-setup.R")`. Expected: 10,018 records, 4,610 stomachs with
+records, 8,886 examined. Then move to block 2, the input contract.
+:::

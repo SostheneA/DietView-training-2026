@@ -1,0 +1,215 @@
+---
+title: "Exercises 4.1–4.3: Dashboard, species cards and the app"
+subtitle: "Session 4"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")   # chunks run from the project root
+```
+
+::: {.callout-note}
+## How to use this page
+These exercises follow the slides
+[14 · The self-contained dashboard](../slides/14-dashboard.qmd) (4.1),
+[15 · Species cards](../slides/15-species-cards.qmd) (4.2) and
+[16 · The Shiny explorer and extending DietView](../slides/16-shiny-and-extending.qmd)
+(4.3). Time: about 80 minutes. Copy each chunk into your own script or
+Quarto file, replace every `___` and run it. `___` is not valid R, which is
+why the exercise chunks are not run here (`#| eval: false`). The same
+exercises as a plain R script: `scripts/07-exercise-dashboard-and-cards.R`.
+Answers: [07-exercise-dashboard-and-cards-answers](07-exercise-dashboard-and-cards-answers.qmd).
+:::
+
+Objects ready to use (from `R/course-setup.R`): `prep`, `prep4` (the four
+main predators), `main4`, `subset_prep()`, `rank_share()`, `%||%`, `ONLINE`
+and `out_dir`. Every dashboard, image and HTML file goes to `out_dir`, a
+temporary folder; open them with `browseURL()`.
+
+Help: `?dv_build_html`, `?dv_deploy`, `?dv_species_card_assets`,
+`?run_dietview`, `vignette("dashboard", package = "DietView")`; the
+"species-cards", "shiny-app" and "extending" articles on
+<https://sosthenea.github.io/DietView/articles/>.
+
+# Exercise 4.1 · Dashboard for the four main predators (~30 min)
+
+**Goal:** one self-contained HTML file a colleague can open without R.
+
+**Task**
+
+1. `dv_build_html()` for `prep4` into `out_dir`, with: strata `region` and
+   `quarter`; crossed rows of `length_class` within `region`; the records and
+   weight bands only (why might you drop the "distinct prey items" band?);
+   length ranges on the cards (`length_col`). Time it and report the file
+   size.
+2. Open it in a browser. Which predator × quarter panels are empty, and why
+   (check with a table)? Where do the 17 whiting records without a region
+   go?
+3. `dv_deploy()` a lighter version (one stratum, one band) as `index.html`
+   in `out_dir/site`.
+
+```{r}
+#| label: ex-4-1
+#| eval: false
+dash <- file.path(out_dir, "ices_main4_dashboard.html")
+t0 <- Sys.time()
+dv_build_html(prep4, output = dash,
+              strata = ___, cross = ___, bands = ___, length_col = ___,
+              title = "ICES stomach contents 2020-2024: four main predators",
+              self_contained = rmarkdown::pandoc_available())
+Sys.time() - t0
+file.size(dash) / 1e6     # MB
+# browseURL(dash)
+
+# 2. which panels are empty?
+table(prep4$data$___, prep4$data$___)
+
+# 3. a lighter version, deployed
+deployed <- dv_deploy(prep4, file = "index.html", dir = file.path(out_dir, "site"), ___)
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+`strata = c("region", "quarter")`, `cross = list(c("length_class", "region"))`,
+`bands = c("occurrence", "weight")`, `length_col = "length_cm"`. For
+`dv_deploy()`, the same arguments as `dv_build_html()`: e.g.
+`strata = "region", bands = "occurrence"`.
+:::
+
+# Exercise 4.2 · Species cards from local photos with credits (~30 min)
+
+**Goal:** cards whose photos carry author and license, built offline.
+
+**Task**
+
+1. Draw four placeholder PNG images with `grDevices::png()` (one per main
+   predator) and put them where `dv_species_card_assets()` will find them,
+   using each of the routes: a file named after the predator in `image_dir`,
+   a file named after the Latin name, an explicit path in `species_info`,
+   and an image with a `.json` credit file next to it.
+2. Give `author`/`license`/`url` in `species_info` for some predators and
+   leave one without credit on purpose.
+3. Call `dv_species_card_assets()` for each predator (offline:
+   `photo_source = "none"`, the default) and tabulate photo, source, author,
+   license, credit. Which card would be shared without a credit line?
+4. Build the dashboard with the cards. Count the photos and credit lines in
+   the HTML file.
+5. (Optional, online) An iNaturalist photo for cod with the default
+   `licenses`. What does the `.json` file next to the downloaded image hold?
+   When would you add `"cc-by-nc"`?
+
+```{r}
+#| label: ex-4-2
+#| eval: false
+img_dir <- file.path(out_dir, "images")
+dir.create(img_dir, showWarnings = FALSE)
+draw_placeholder <- function(file, label, col) {
+  # TODO: png(), a colored rectangle with the label, dev.off()
+  ___
+}
+# TODO: four images (four routes), one .json credit file
+___
+
+species_info <- list(
+  "Atlantic cod" = list(desc = ___, author = ___, license = ___, url = ___),
+  ___
+)
+```
+
+```{r}
+#| label: ex-4-2b
+#| eval: false
+latin_of <- c("Atlantic cod" = "Gadus morhua", "Whiting" = "Merlangius merlangus",
+              "European plaice" = "Pleuronectes platessa",
+              "Atlantic mackerel" = "Scomber scombrus")
+cards <- do.call(rbind, lapply(main4, function(p) {
+  a <- dv_species_card_assets(p, latin = latin_of[[p]], info = ___, image_dir = ___)
+  data.frame(predator = p, photo = basename(a$path %||% NA_character_),
+             source = a$source %||% NA, author = a$author %||% NA,
+             license = a$license %||% NA, credit = a$credit %||% NA)
+}))
+cards
+
+# 4. the dashboard with the cards
+dash_cards <- file.path(out_dir, "ices_cards_dashboard.html")
+dv_build_html(prep4, output = dash_cards, strata = "region", bands = "occurrence",
+              length_col = "length_cm", species_info = ___, image_dir = ___,
+              title = "ICES four predators, with cards",
+              self_contained = rmarkdown::pandoc_available())
+html <- paste(readLines(dash_cards, warn = FALSE), collapse = "\n")
+# TODO: count class="species-photo" and class="photo-credit"
+```
+
+Optional, online (needs the network; never run when the site is built):
+
+```{r}
+#| label: ex-4-2-online
+#| eval: false
+if (ONLINE) {
+  a <- dv_species_card_assets("Atlantic cod", latin = "Gadus morhua",
+                              photo_source = ___, licenses = ___,
+                              image_dir = file.path(out_dir, "inat"))
+  a[c("credit", "author", "license", "source", "url")]
+  list.files(file.path(out_dir, "inat"))
+}
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+Placeholder: `grDevices::png(file, width = 360, height = 220)`, `plot.new()`,
+`rect(0, 0, 1, 1, col = col, border = NA)`, `text(0.5, 0.5, label, col = "white")`,
+`grDevices::dev.off()`. File names are lower case with underscores:
+`atlantic_cod.png`, `merlangius_merlangus.png`. The credit file has the same
+name as the image with `.json`, written with
+`jsonlite::write_json(list(author = , license = , url = ), file, auto_unbox = TRUE)`.
+An explicit path goes in `species_info[["European plaice"]]$photo`.
+:::
+
+::: {.callout-important}
+## Photo licenses
+Only CC0, CC BY and CC BY-SA are accepted by default. Add `"cc-by-nc"` only
+if every use of the dashboard is non-commercial, and never share a card
+without its credit line.
+:::
+
+# Exercise 4.3 · The Shiny explorer (~20 min)
+
+**Goal:** use the app to find a pattern, then check it in code.
+
+**Task**
+
+1. In an interactive R session, run the app on `prep4`. Explore: predator,
+   currency, facet by a covariate, cross with a second one, importance table
+   rank.
+2. Write down ONE pattern worth checking (e.g. a prey class whose share
+   changes between regions for one predator).
+3. Check it in code: %FO by region (`dv_fo_table(by = )`) next to the record
+   share, with the number of stomachs per region. Does it hold? Is it
+   supported by enough stomachs?
+
+```{r}
+#| label: ex-4-3
+#| eval: false
+if (interactive()) {
+  run_dietview(prep4)
+}
+```
+
+```{r}
+#| label: ex-4-3b
+#| eval: false
+# the check in code, e.g. for plaice
+prep_pla <- subset_prep(prep, prep$data$predator_common == ___)
+fo_reg <- dv_fo_table(prep_pla, rank = ___, by = ___)
+xtabs(pct_fo ~ taxon + region, data = fo_reg[fo_reg$taxon %in% c(___), ])
+unique(fo_reg[, c("region", "n_total")])
+# TODO: the record share per region (rank_share() on one tree per region)
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+The app stops when you close its browser tab or press Esc in the R
+console. For the record share per region:
+`sapply(split(prep_pla$data, prep_pla$data$region), function(d) { pr <- prep_pla; pr$data <- d; rs <- rank_share(dv_tree(pr), "Class"); ... })`.
+:::

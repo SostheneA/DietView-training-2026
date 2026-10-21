@@ -1,0 +1,329 @@
+---
+title: "Digestion and a known diet"
+subtitle: "DietView course · Session 2 · How deep can identification go, and what does dropping the rest do?"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+library(ggplot2)
+teal <- "#0F5C66"; amber <- "#A8521A"; ink <- "#1D2327"; muted <- "#55606A"
+theme_dv <- function(base = 13) {
+  theme_minimal(base_size = base) +
+    theme(text = element_text(colour = ink), axis.text = element_text(colour = muted),
+          panel.grid.minor = element_blank(), legend.position = "bottom",
+          strip.text = element_text(face = "bold", colour = teal),
+          plot.caption = element_text(colour = muted, hjust = 0, size = base - 4))
+}
+fmt <- function(x) format(x, big.mark = ",")
+dig_levels <- c("0 pristine", "1 affected", "2 skeletal remains", "not recorded")
+```
+
+## ICES digestion codes: what we know, what we infer
+
+:::: {.columns}
+
+::: {.column width="45%"}
+```{r}
+#| label: raw-labels
+count(prey, digestion_stage,
+      digestion_label) |>
+  knitr::kable(col.names = c("code", "label",
+                             "records (raw)"),
+               format.args = list(big.mark = ","))
+```
+:::
+
+::: {.column width="55%"}
+::: {.callout-warning}
+## The labels for codes 0/1/2 are inferred
+
+The new ICES stomach format records digestion as codes 0, 1 and 2. The labels
+"pristine", "affected" and "skeletal remains" are **inferred** from the older
+ICES format, whose shares match closely; they are not taken from the new
+format's documentation. Check the current ICES vocabulary before you quote
+them, and say so on any figure that shows them.
+:::
+
+More than a third of the records have **no stage at all**.
+:::
+
+::::
+
+::: notes
+[1:55–1:58] Block 4, 35 minutes: about 12 minutes of input, then exercises 2.5
+and 2.6. Be candid here. The codes are real; the words are our best reading.
+3,628 of the 10,018 raw records have no stage: `digestion_label` keeps them as
+a level of their own, "not recorded", instead of dropping them as NA. That is
+why the spec uses `digestion_label`.
+:::
+
+## `dv_digestion_diagnostic()`
+
+```{r}
+#| label: diagnostic
+dg <- dv_digestion_diagnostic(prep4, by = "predator_common")
+dg$digestion <- factor(dg$digestion, levels = dig_levels)
+head(dg[dg$by == "Atlantic cod" & dg$digestion == "0 pristine", ], 7) |>
+  knitr::kable(digits = 1, row.names = FALSE)
+```
+
+[One row per group × stage × **finest rank**: share of records (`p_records`)
+and of weight (`p_weight`) whose identification stops at that rank.]{.small}
+
+::: notes
+[1:58–2:00] Declared through the spec's `digestion` role; `by` splits by any
+column. Order the stages fresh → digested, "not recorded" last, before you
+plot. Cod at stage 0: 69% of records named to species, 94% of the weight.
+:::
+
+## Identification depth falls with digestion
+
+```{r}
+#| label: digestion-fig
+#| echo: false
+#| fig-width: 12
+#| fig-height: 4.9
+#| fig-alt: "Stacked bars of the finest identified rank by digestion stage for cod, mackerel, plaice and whiting: the share named to species falls from stage 0 to stage 2; mackerel records are mostly without a stage and unresolved."
+rank_lv <- c("Unresolved", "Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species")
+dg$finest_rank <- factor(dg$finest_rank, levels = rank_lv)
+nlab <- dg |> group_by(by, digestion) |> summarise(n = sum(n_records), .groups = "drop")
+rank_cols <- c("Unresolved" = "#FFFFFF", "Kingdom" = "#EEF3F4", "Phylum" = "#D3E4E6",
+               "Class" = "#A9CBCF", "Order" = "#7FB2B8", "Family" = "#4C8D95",
+               "Genus" = "#2A737C", "Species" = "#0F5C66")
+ggplot(dg, aes(digestion, p_records, fill = finest_rank)) +
+  geom_col(width = 0.75, colour = "#9AA5AA", linewidth = 0.2) +
+  geom_text(data = nlab, aes(digestion, 104, label = paste0("n=", scales::comma(n))),
+            inherit.aes = FALSE, size = 3.4, colour = muted) +
+  facet_wrap(~by, nrow = 1) +
+  scale_fill_manual(values = rank_cols, name = "Finest rank", drop = FALSE) +
+  scale_x_discrete(labels = c("0", "1", "2", "n.r.")) +
+  scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 25), expand = c(0, 0)) +
+  labs(x = "Digestion code (n.r. = not recorded)", y = "% of records",
+       caption = "Labels of codes 0/1/2 (pristine / affected / skeletal remains) are inferred from the older ICES format. Data: ICES Stomach Content Database (via stomachr).") +
+  theme_dv(14) + guides(fill = guide_legend(nrow = 1, reverse = TRUE))
+```
+
+::: notes
+[2:00–2:03] For each predator and stage, the share of records whose finest
+rank is species, genus… down to unresolved, with n above each bar. Cod:
+species share falls from 69% at stage 0 to 51% and 15%. Whiting 27, 26, 10%.
+Plaice has 3 records at stage 0, so that bar means nothing. Mackerel tells us
+least: three quarters of its records have no stage, and almost nothing is
+named to species.
+:::
+
+## Cod and whiting: the numbers behind the bars
+
+```{r}
+#| label: digestion-summary
+dg |> filter(by %in% c("Atlantic cod", "Whiting")) |>
+  group_by(predator = by, digestion) |>
+  summarise(n = sum(n_records),
+            species = sum(p_records[finest_rank == "Species"]),
+            unresolved = sum(p_records[finest_rank == "Unresolved"]),
+            weight_to_species = sum(p_weight[finest_rank == "Species"]),
+            .groups = "drop") |>
+  knitr::kable(digits = 1, format.args = list(big.mark = ","))
+```
+
+::: notes
+[2:03–2:05] The weight column matters: for cod, 94% of the weight at stage 0 is
+identified to species but only 37% at stage 2. If heavily digested prey differ
+from fresh ones, for example because soft prey digest faster, the identified
+part of the diet is a biased sample of the whole. Labels of 0/1/2 inferred.
+:::
+
+## A known diet: the simulated survey
+
+```{r}
+#| label: sim
+f <- function(x) system.file("extdata", x, package = "DietView")
+sim     <- read.csv(f("dietview_sim.csv"), na.strings = c("NA", ""))
+sim_lin <- read.csv(f("dietview_sim_lineage.csv"), na.strings = c("NA", ""))
+sim_spec <- dv_spec(predator = "predator_species_common_name",
+                    stomach = "stomach_id", prey_name = "verified_name",
+                    weight = "prey_weight", digestion = "digestion_level_id")
+sim_prep <- dv_prepare(sim, sim_spec, taxonomy = "table",
+                       lineage = sim_lin, verbose = FALSE)
+```
+
+- Shipped with DietView (article "A known diet"): `r n_distinct(sim$predator_species_common_name)`
+  predators × 150 stomachs, six prey species, `r nrow(sim)` records.
+- Identification **degraded with digestion** (scores 1–5), faster for copepods
+  than for crustaceans than for fish. `true_species` keeps the truth.
+
+::: notes
+[2:05–2:06] Because the truth is known, we can compare what each way of
+handling unidentified records gives. Stress that the simulation is built that
+way: the direction of the bias is an input, not a finding about real fish.
+:::
+
+## Truth vs kept vs dropped
+
+```{r}
+#| label: known-diet
+#| echo: false
+full_lin <- read.csv(f("dietview_example_lineage.csv"), na.strings = c("NA", ""))
+true_class <- full_lin$class[match(sim_prep$data$true_species, full_lin$verified_name)]
+obs   <- dv_rank_table(dv_build_tree(sim_prep$data, sim_prep$ranks), "Class")
+truth <- 100 * prop.table(table(true_class))
+ident <- obs[obs$label != "NA", ]
+unid  <- sum(obs$pct_occ[obs$label == "NA"])
+kd <- data.frame(class = names(truth), truth = as.numeric(truth))
+kd$kept    <- as.vector(ident$pct_occ[match(kd$class, ident$label)])
+kd$dropped <- 100 * kd$kept / sum(ident$pct_occ)
+kd$bound   <- sprintf("%.1f–%.1f", kd$kept, kd$kept + unid)
+```
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{r}
+#| label: known-diet-fig
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4.4
+#| fig-alt: "Grouped bars of truth, kept and dropped class shares in the simulated survey, with an amber band showing the bound from kept to kept plus unidentified; the truth lies inside the band for each class."
+long <- rbind(data.frame(class = kd$class, what = "truth", v = kd$truth),
+              data.frame(class = kd$class, what = "kept (NA shown)", v = kd$kept),
+              data.frame(class = kd$class, what = "dropped (rescaled)", v = kd$dropped))
+long$what <- factor(long$what, levels = c("truth", "kept (NA shown)", "dropped (rescaled)"))
+kd$x <- as.numeric(factor(kd$class))
+ggplot(long, aes(class, v, fill = what)) +
+  geom_blank() +                                   # sets the discrete x scale first
+  geom_rect(data = kd, aes(xmin = x - 0.42, xmax = x + 0.42, ymin = kept, ymax = kept + unid),
+            inherit.aes = FALSE, fill = amber, alpha = 0.15, colour = amber, linewidth = 0.4) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.72) +
+  scale_fill_manual(values = c(muted, teal, "#7FB2B8"), name = NULL) +
+  scale_y_continuous(limits = c(0, 58), expand = c(0, 0)) +
+  labs(x = NULL, y = "% of records (Class)",
+       caption = "Amber band: [kept, kept + unidentified]. DietView simulated survey.") +
+  theme_dv(13)
+```
+:::
+
+::: {.column width="50%"}
+::: {style="font-size: 0.85em"}
+```{r}
+#| label: known-diet-table
+#| echo: false
+knitr::kable(kd[, c("class", "truth", "kept", "dropped", "bound")], digits = 1,
+             row.names = FALSE, col.names = c("class", "truth", "kept", "dropped", "bound"))
+```
+:::
+
+- `r round(unid, 1)` % of records are not identified to class.
+- The truth always lies in **[kept, kept + unid.]**; dropping does not.
+:::
+
+::::
+
+::: notes
+[2:06–2:08] Dropping the 8.3% unidentified at class rescales the rest: copepods
+come out 3.3 points too low, fish 2.0 too high. Keeping them gives a bound:
+the truth lies between the kept share and kept plus unidentified, for every
+class, pooled and per predator. Again: these directions are inputs of the
+simulation, not findings. Launch 2.5 and 2.6.
+:::
+
+## Exercises 2.5–2.6 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~17 min, finish at home)
+
+**2.5 Digestion diagnostic by predator.** `dv_digestion_diagnostic(prep4, by = "predator_common")`;
+order the stages; per predator × stage: n, % species, % genus or finer, %
+unresolved, % weight to species; one stacked bar chart per predator. Which
+predator's diagnostic tells you little, and why? Write one sentence stating
+that the labels are inferred.
+
+**2.6 Known diet: truth vs kept vs dropped.** Class rank, pooled and per
+predator; check that the truth lies in the bound; which true class lost its
+identity most often? Why must the direction not be quoted as a finding?
+
+- Exercise: [04-exercise-sunbursts-and-digestion](../exercises/04-exercise-sunbursts-and-digestion.qmd)
+- Plain R script: `scripts/04-exercise-sunbursts-and-digestion.R`
+:::
+
+::: notes
+[2:08–2:25] 2.5: key numbers on the answers page (cod 68.6 / 50.9 / 15.0% to
+species at stages 0/1/2; whiting 26.8 / 26.4 / 9.5). Step 5: mackerel (1,192
+of its 1,593 records not recorded, 68.5% unresolved there) and plaice stage 0
+(n = 3). Insist on the inferred-labels sentence. 2.6 pooled: Copepoda truth
+21.9, kept 17.1, dropped 18.6, bound 17.1–25.4; Malacostraca 48.7 / 45.8 /
+49.9; Teleostei 29.4 / 28.9 / 31.5. Not identified at class, by true class:
+copepods 22%, Malacostraca 6%, fish 2%.
+:::
+
+## Session 2 in five lines
+
+1. Every record reaches every rank (taxon or "NA"): each ring sums to 100 %
+   and a parent equals the sum of its children.
+2. Records, numbers and weight answer different questions; say which currency
+   you use.
+3. %FO counts stomachs and is not additive; the record share counts records
+   and is. They diverge with records per stomach.
+4. Compare sunbursts by colour, with one `dv_palette_tree()` palette built
+   from the pooled tree.
+5. Digestion limits identification; keeping unidentified records shows how
+   large the bias could be. The ICES 0/1/2 labels are inferred.
+
+::: notes
+[2:25–2:28] Five take-aways. Ask: which of your current diet tables would
+change if you kept the unidentified records explicit?
+:::
+
+## Next time: comparing diets
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Session 3**
+
+- Strata and small cells
+- Is the sample big enough?
+- Aggregating rare prey to a threshold
+- Matrices, overlap, NMDS
+:::
+
+::: {.column width="50%"}
+**Before then**
+
+- Check that `vegan` is installed
+- Finish 2.4 or 2.5 if needed
+- Think of one comparison you need in your own work
+:::
+
+::::
+
+::: notes
+[2:28–2:30] Next session compares diets across strata and predators, and hands
+DietView output to vegan. Make sure vegan is installed.
+:::

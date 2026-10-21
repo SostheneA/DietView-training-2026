@@ -1,0 +1,110 @@
+---
+title: "Exercise 4.4: Capstone report"
+subtitle: "Session 4"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")   # chunks run from the project root
+```
+
+::: {.callout-note}
+## How to use this page
+This exercise follows the slides
+[16 · The Shiny explorer and extending DietView](../slides/16-shiny-and-extending.qmd)
+and closes the course before [17 · Wrap-up](../slides/17-wrap-up.qmd). Time:
+about 45 minutes. You work in an R Markdown report, not on this page: the
+chunks below render it. Replace every `___` and run them. The same code as a
+plain R script: `scripts/08-exercise-capstone.R`. Answers, with the key
+results of the template for whiting:
+[08-exercise-capstone-answers](08-exercise-capstone-answers.qmd).
+:::
+
+# Exercise 4.4 · Capstone: an end-to-end report for one predator (~45 min)
+
+**Goal:** a report you could hand in, rebuilt from the raw data by one
+command.
+
+## The template
+
+**Download:** [capstone-template.Rmd](capstone-template.Rmd){download="capstone-template.Rmd"}
+(it is also in the course folder, `exercises/capstone-template.Rmd`).
+
+The template is an R Markdown file with two parameters, `predator` (default
+"Atlantic cod") and `course_root` (the course folder, which holds `data/`).
+It runs as it is, from the raw CSV files, and has one section per step of
+the course:
+
+| Section | What it does | Course |
+|:--|:--|:--|
+| Data | reads `ices_prey.csv`, `ices_stomachs.csv`, `ices_lineage.csv` | 1.1 |
+| Cleaning | the decisions of exercise 1.6, counted for your predator; period and length classes | 1.5–1.6 |
+| Preparation | `dv_spec()`, `dv_prepare()` with the frozen lineage | 1.1–1.3 |
+| Diet at class rank | % records, % weight and %FO side by side; a sunburst | 2.1–2.4 |
+| Identification and digestion | finest rank by digestion stage | 2.5 |
+| Sampling sufficiency | accumulation curve at family rank | 3.2 |
+| Aggregated categories | threshold sweep and `dv_aggregate_threshold()` | 3.3 |
+| By region | %FO by region with the number of stomachs | 3.1, 4.3 |
+| Methods paragraph | counts and versions written by inline R | 1.6 |
+
+Each section ends with a *TODO* note in italics: these are the decisions
+that are yours to make and justify.
+
+**Task**
+
+1. Render the template once as it is for a predator of your choice (code
+   below), output to `out_dir`. Open the result.
+2. Work through its TODO notes: length classes for your predator, which
+   currency you report, the threshold and its justification, which regional
+   differences are supported by enough stomachs, the methods paragraph.
+3. Or adapt it to your own data: replace the Data and Cleaning sections
+   (your columns go in `dv_spec()`; freeze your lineage) and keep the rest.
+4. Note what you would add to make it reproducible beyond the report
+   (`renv`, a frozen and dated lineage, `citation("DietView")`).
+
+```{r}
+#| label: ex-4-4
+#| eval: false
+template <- course_path("exercises", "capstone-template.Rmd")
+rendered <- rmarkdown::render(template, output_dir = out_dir, intermediates_dir = out_dir,
+                              params = list(predator = ___, course_root = course_root),
+                              envir = new.env())
+# browseURL(rendered)
+```
+
+To edit the template, copy it to your own folder first, and keep pointing
+`course_root` to the course folder (it is an absolute path in
+`course_root`, so the copy can live anywhere):
+
+```{r}
+#| label: ex-4-4b
+#| eval: false
+my_report <- file.path(___, "my_capstone.Rmd")      # a folder of your own
+file.copy(course_path("exercises", "capstone-template.Rmd"), my_report)
+# ... edit my_report, then:
+rendered <- rmarkdown::render(my_report, output_dir = out_dir, intermediates_dir = out_dir,
+                              params = list(predator = ___, course_root = course_root),
+                              envir = new.env())
+```
+
+::: {.callout-important}
+## Common pitfalls
+- R Markdown runs the code from the folder that holds the `.Rmd`, not from
+  the course folder. That is why `course_root` is a parameter: pass an
+  absolute path (`course_root` from the setup, or `normalizePath(".")` from
+  the course folder), evaluated **before** `render()`.
+- The "Knit" button writes the HTML next to the `.Rmd`; `render()` with
+  `output_dir = out_dir` keeps the course folder clean.
+- `envir = new.env()` renders in a fresh environment, so that objects of
+  your session (e.g. the course's `prep`) cannot leak into the report.
+:::
+
+::: {.callout-note collapse="true"}
+## Hint: length classes for your predator
+The template takes the quartiles of your predator's lengths as breaks. For
+cod, whiting, plaice and mackerel the course used readable edges instead
+(`length_breaks` in `R/course-setup.R`, e.g. cod `c(0, 20, 30, 40, 120)`);
+copy them into the `clean` chunk of the template as `br`. Say in the methods paragraph which breaks you
+used and why.
+:::

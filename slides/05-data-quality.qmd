@@ -1,0 +1,304 @@
+---
+title: "Data-quality clinic"
+subtitle: "DietView course · Session 1 · Evidence, decision, code, count"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+library(ggplot2)
+teal <- "#0F5C66"; amber <- "#A8521A"; ink <- "#1D2327"; muted <- "#55606A"
+theme_dv <- function(base = 13) {
+  theme_minimal(base_size = base) +
+    theme(text = element_text(colour = ink), axis.text = element_text(colour = muted),
+          panel.grid.minor = element_blank(), legend.position = "bottom",
+          strip.text = element_text(face = "bold", colour = teal),
+          plot.caption = element_text(colour = muted, hjust = 0, size = base - 4))
+}
+fmt <- function(x) format(x, big.mark = ",")
+```
+
+## Every exclusion is a decision
+
+::: {.grid4}
+::: {.card}
+[1 · Evidence]{.ct}
+a table or a figure that shows the problem
+:::
+::: {.card}
+[2 · Decision]{.ct}
+fix, exclude, or keep, with one sentence why
+:::
+::: {.card}
+[3 · Code]{.ct}
+one logical vector per step, applied in order
+:::
+::: {.card .amber}
+[4 · Count]{.ct}
+records and stomachs removed, in the methods
+:::
+:::
+
+Six cases in the course data: parasites (Nematoda), Belgian lengths in mm,
+Danish weights in kg, placeholder rows, non-food items, pooled fish.
+
+::: notes
+[2:00–2:01] Block 5, 30 minutes. The clinic is mostly exercise time: about 7
+minutes of input on the issues, then exercise 1.6, recap at 2:25. The rule:
+nothing is removed without evidence, a sentence, code and a count.
+:::
+
+## Two unit errors, one diagnostic: Fulton's K
+
+```{r}
+#| label: fulton
+#| echo: false
+#| fig-width: 11
+#| fig-height: 4.3
+#| fig-alt: "Box plots of Fulton's condition factor by country, before and after the unit fixes: Belgian and Danish values are about a thousand times too small before, and in line with the other countries after."
+k <- function(w, l) 100 * w / l^3
+fixed_w <- ifelse(stomachs$country %in% "DK", stomachs$weight_g * 1000, stomachs$weight_g)
+fixed_l <- ifelse(stomachs$country %in% "BE", stomachs$length_cm / 10, stomachs$length_cm)
+kd <- rbind(data.frame(stage = "as delivered", country = stomachs$country,
+                       K = k(stomachs$weight_g, stomachs$length_cm)),
+            data.frame(stage = "after fix: BE length / 10, DK weight x 1000",
+                       country = stomachs$country, K = k(fixed_w, fixed_l)))
+kd <- kd[is.finite(kd$K) & kd$K > 0, ]
+kd$stage <- factor(kd$stage, levels = unique(kd$stage))
+ggplot(kd, aes(country, K)) +
+  geom_boxplot(outlier.size = 0.4, fill = "#E9F2F3", colour = teal, width = 0.6) +
+  scale_y_log10(breaks = c(1e-4, 1e-2, 1), labels = c("0.0001", "0.01", "1")) +
+  facet_wrap(~stage) +
+  labs(x = NULL, y = "K = 100 W / L³ (log)",
+       caption = "Stomach table (one row per fish). Data: ICES Stomach Content Database (via stomachr).") +
+  theme_dv(14)
+```
+
+[**BE**: `r sum(stomachs$country %in% "BE")` stomachs, lengths in mm ·
+**DK**: `r fmt(sum(stomachs$country %in% "DK"))` stomachs, weights in kg ·
+these are **fixes, not exclusions**.]{.small}
+
+::: notes
+[2:01–2:03] The "349-cm whiting" is not one fish: all 242 Belgian stomachs have
+lengths in millimetres. Fulton's condition factor K = 100 W / L³ should be near
+1; it exposes a second problem: Danish predator weights are in kilograms
+(2,463 stomachs). Fixes, not exclusions: BE lengths divided by 10, DK weights
+multiplied by 1000. After the fix, median K is 0.78–0.94 everywhere. The figure
+is computed live from `stomachs`.
+:::
+
+## Nematoda: parasites or prey?
+
+```{r}
+#| label: nematoda
+phylum <- lineage$phylum[match(prey$prey_aphia_id, lineage$prey_aphia_id)]
+nem <- phylum %in% "Nematoda"
+round(100 * tapply(nem, prey$predator_common, mean), 1)[main4]
+```
+
+::: {.key}
+`r fmt(sum(nem))` records, mostly parasites, and a third of mackerel's records.
+Decision in the course: exclude them as parasites, and say so.
+:::
+
+::: notes
+[2:03–2:04] Nematodes in stomachs are mostly parasites (Anisakis and kin), not
+prey. Expected: mackerel 34.1%, whiting 6.7%, cod 3.0%, plaice 0%. Leaving
+them in would make nematodes a main prey of mackerel. If your study is about
+parasites, the decision is different: that is the point of writing it down.
+:::
+
+## Placeholders, non-food, pooled fish
+
+```{r}
+#| label: other-issues
+flag_empty  <- stomachs$stomach_id[stomachs$stomach_empty %in% 1]
+placeholder <- prey$stomach_id %in% flag_empty
+c(placeholder_rows = sum(placeholder),
+  non_food = sum(prey$item_type == "non_food"),
+  pooled   = sum(prey$n_fish_pooled %in% 2))
+table(prey$prey_name[prey$item_type == "non_food"])
+```
+
+[Placeholders: one bare "Unidentified material" row in a stomach flagged
+empty (all NL). Non-food: remove, but report (plastic!). Pooled: two fish in
+one stomach record.]{.small}
+
+::: notes
+[2:04–2:05] Placeholder rows: 379 flagged-empty stomachs carry one bare row,
+with no weight, count or digestion: not prey. Non-food items: 67 (sand 47,
+stone 14, plastic 5 — note the inconsistent capitalisation — wood 1).
+Pooled samples: 17 stomachs with `n_fish_pooled = 2`, 7 of them with records.
+:::
+
+## Exclusions, in order, with counts
+
+```{r}
+#| label: exclusion-log
+steps <- list(nematoda = nem, placeholder = placeholder,
+              non_food = prey$item_type == "non_food",
+              pooled   = prey$n_fish_pooled %in% 2)
+drop <- rep(FALSE, nrow(prey)); log <- NULL
+for (s in names(steps)) {
+  new  <- steps[[s]] & !drop; drop <- drop | new
+  log  <- rbind(log, data.frame(step = s, removed = sum(new),
+                  stomachs_left = n_distinct(prey$stomach_id[!drop])))
+}
+knitr::kable(log, format.args = list(big.mark = ","))
+```
+
+::: notes
+[2:05–2:06] Four exclusions, applied in this order, each logged. Expected:
+Nematoda 1,042 (4,602 stomachs left); placeholders 379 (4,223); non-food 67
+(4,222); pooled 7 (4,215). The order matters for the counts, not for the
+result. This is exactly how `clean` is built in `R/course-setup.R`.
+:::
+
+## The cleaned table
+
+```{r}
+#| label: raw-vs-clean
+count_by <- function(d) d |> filter(predator_common %in% main4) |>
+  group_by(predator_common) |>
+  summarise(records = n(), stomachs = n_distinct(stomach_id))
+left_join(count_by(prey), count_by(clean), by = "predator_common",
+          suffix = c("_raw", "_clean")) |> knitr::kable(format.args = list(big.mark = ","))
+```
+
+::: {.key}
+Clean: **`r fmt(nrow(clean))` records · `r fmt(n_distinct(clean$stomach_id))`
+stomachs · `r n_distinct(clean$predator_common)` predators**: the starting point
+of sessions 2–4 (`clean`, `prep` in the course setup).
+:::
+
+::: notes
+[2:06–2:07] Mackerel loses a third of its records (the nematodes), plaice
+loses about 200 stomachs (the placeholders, all Dutch). Cod 2,421 → 2,304,
+whiting 1,811 → 1,605. Also note what DietView cannot know: after cleaning,
+395 stomachs that had records hold no prey at all.
+:::
+
+## What goes in the methods section
+
+```{r}
+#| label: methods
+txt <- sprintf(paste(
+  "We started from %s prey records in %s stomachs (%s examined).",
+  "We removed %s Nematoda records (treated as parasites), %s placeholder",
+  "records, %s non-food items and %s records from pooled stomachs, leaving",
+  "%s records in %s stomachs."),
+  fmt(nrow(prey)), fmt(n_distinct(prey$stomach_id)), fmt(nrow(stomachs)),
+  fmt(log$removed[1]), log$removed[2], log$removed[3], log$removed[4],
+  fmt(nrow(prey) - sum(log$removed)), fmt(tail(log$stomachs_left, 1)))
+cat(strwrap(txt, 90), sep = "\n")
+```
+
+[Also: every fix (BE lengths, DK weights) with its count; the lineage source,
+date and number of taxa. **Numbers from code, never typed.**]{.small}
+
+::: notes
+[2:07–2:08] The deliverable of 1.6 is a methods paragraph built with
+`sprintf()` so every number comes from the code. Launch 1.6 now; it is the
+longest exercise of the day.
+:::
+
+## Exercise 1.6 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~17 min here, finish at home)
+
+**Data-quality clinic.** For each case: evidence, decision, code, count.
+
+\(a) Nematoda: parasites or prey? · (b) the 349-cm whiting: lengths and
+Fulton's K by country (two problems) · (c) flagged-empty stomachs that still
+have a record · (d) non-food items · (e) pooled fish · (f) stomachs with no
+prey record vs `stomach_empty`. Apply in order, re-prepare, write the methods
+paragraph.
+
+- Exercise: [02-exercise-covariates-and-quality](../exercises/02-exercise-covariates-and-quality.qmd)
+- Plain R script: `scripts/02-exercise-covariates-and-quality.R`
+:::
+
+::: notes
+[2:08–2:25] 30 minutes nominal; give about 17 and let people finish at home.
+Expected log: Nematoda 1,042 removed (4,602 stomachs left); placeholders 379
+(4,223); non-food 67 (4,222); pooled 7 (4,215). Clean: 8,523 records, 4,215
+stomachs. Nematoda share: mackerel 34.1%, whiting 6.7%, cod 3.0%, plaice 0%.
+4,276 stomachs have no prey record (818 flagged empty, 7 flagged not empty,
+3,451 no flag). Median K after the fix: BE 0.78, DE 0.94, DK 0.87, NL 0.80,
+NO 0.86, SE 0.89.
+:::
+
+## Session 1 in five lines
+
+1. One row = one prey record. Empty stomachs and vacuity live in the stomach
+   table, not in DietView.
+2. `dv_spec()` maps your columns to roles once; `dv_validate()` stops or warns
+   but never repairs.
+3. Attach taxonomy with a frozen, dated lineage (`taxonomy = "table"`); use the
+   WoRMS log and `dv_taxonomy_report()` to build it.
+4. Covariates are decisions: check period breaks and per-predator length
+   classes; out-of-range values become `NA`.
+5. Clean with evidence → decision → code → count, and write the methods from
+   the code.
+
+::: notes
+[2:25–2:28] Five take-aways. Ask one participant which decision of the clinic
+they would make differently for their own data. Remind them that the cleaned
+table (8,523 records) is rebuilt by `R/course-setup.R`, so nobody is left
+behind.
+:::
+
+## Next time: counting the diet honestly
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Session 2**
+
+- The diet tree and its invariants
+- Record share vs %FO
+- Sunbursts with a shared palette
+- Digestion and a known diet
+:::
+
+::: {.column width="50%"}
+**Before then**
+
+- Finish 1.6 if needed (the answers page has it)
+- Skim the DietView article "A known diet"
+- Bring a question about your own %FO tables
+:::
+
+::::
+
+::: notes
+[2:28–2:30] Next time we count: trees, currencies, %FO and sunbursts, then
+digestion. Thank everyone; collect quick feedback on pace.
+:::

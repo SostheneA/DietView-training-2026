@@ -1,0 +1,283 @@
+---
+title: "Sunbursts"
+subtitle: "DietView course · Session 2 · Every rank at once, and figures a reader can compare"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+fmt <- function(x) format(x, big.mark = ",")
+tree_cod <- dv_tree(prep_cod)
+tree_whi <- dv_tree(prep_whi)
+cls_cod  <- rank_share(tree_cod, "Class")
+# compact layout for a sunburst on a slide
+fit <- function(fig, size = 470) {
+  fig <- plotly::layout(fig, margin = list(t = 50, l = 5, r = 5, b = 5),
+                        font = list(size = 12))
+  fig$width <- size; fig$height <- size        # size of the widget container
+  plotly::config(fig, displaylogo = FALSE)
+}
+```
+
+## Reading a DietView sunburst
+
+:::: {.columns}
+
+::: {.column width="45%"}
+```{r}
+#| label: sb-cod
+#| echo: false
+#| fig-alt: "Interactive sunburst of the Atlantic cod diet, share of prey records, rings from kingdom at the centre to species at the edge, with white wedges for records not identified at a rank."
+fit(dv_sunburst(tree_cod, mode = "occurrence", title = "Atlantic cod",
+                subtitle = sprintf("share of %s prey records", fmt(nrow(prep_cod$data)))))
+```
+:::
+
+::: {.column width="55%"}
+- Rings: kingdom (centre) → species (edge)
+- Angle = share **within the rank**
+- **White wedges** = not identified at this rank
+- Fixed orientation; compare panels **by colour, not angle**
+
+| `mode =` | Wedges sized by |
+|:--|:--|
+| `"count"` (default) | distinct prey items |
+| `"occurrence"` | prey records (or individuals) |
+| `"weight"` | prey weight |
+:::
+
+::::
+
+::: notes
+[1:25–1:29] Block 3, 30 minutes: about 10 minutes of input with a live demo,
+then exercise 2.4. The figure is live: hover, click a wedge to zoom, click the
+centre to come back. Rings from the centre outward are the ranks. Wedge angle
+is the within-rank share, because every ring has the same denominator. White
+wedges with a grey outline are records not identified at that rank; the hover
+says "Not identified at this rank". Compare panels by colour, not by angle: a
+missing taxon shifts every wedge after it. Note the default `mode = "count"`
+(distinct prey items): say which mode you use.
+:::
+
+## Same cod, two currencies
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{r}
+#| label: sb-records
+#| echo: false
+#| fig-alt: "Interactive sunburst of the cod diet by share of records: crustaceans dominate."
+fit(dv_sunburst(tree_cod, mode = "occurrence", title = "Cod: records"), 520)
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+#| label: sb-weight
+#| echo: false
+#| fig-alt: "Interactive sunburst of the cod diet by share of prey weight: fish, mainly Gadiformes, take most of the circle."
+fit(dv_sunburst(tree_cod, mode = "weight", title = "Cod: weight"), 520)
+```
+:::
+
+::::
+
+[Teleostei: **`r round(cls_cod$pct_occ[cls_cod$label == "Teleostei"])` %** of
+records, **`r round(cls_cod$pct_w[cls_cod$label == "Teleostei"])` %** of
+weight.]{.accent}
+
+::: notes
+[1:29–1:32] Same 2,304 records, two modes. In records, crustaceans dominate
+(Teleostei 27%); in weight, fish take most of the circle (Teleostei 69%,
+Gadiformes alone 49%). The NA share also changes: many unidentified records
+are light fragments. Neither is "the" diet: choose the currency for the
+question and say which one you used.
+:::
+
+## One palette for comparable panels
+
+:::: {.columns}
+
+::: {.column width="55%"}
+```{r}
+#| label: palette
+prep_cw <- subset_prep(prep,
+  prep$data$predator_common %in%
+    c("Atlantic cod", "Whiting"))
+pal <- dv_palette_tree(dv_tree(prep_cw),
+                       base_rank = 3)   # class
+sb_cod <- dv_sunburst(tree_cod,
+  mode = "occurrence", colors = pal,
+  title = "Atlantic cod")
+sb_whi <- dv_sunburst(tree_whi,
+  mode = "occurrence", colors = pal,
+  title = "Whiting")
+```
+:::
+
+::: {.column width="45%"}
+- Default: each figure colours **its own** labels (`dv_palette()`): the same
+  taxon can change colour between panels.
+- `dv_palette_tree()`: one palette from the **pooled** tree, keyed by node id.
+- One hue per branch at `base_rank`, lighter shades below.
+- Course setup: `pal_all`, the same for the four main predators.
+:::
+
+::::
+
+::: notes
+[1:32–1:34] By default each sunburst gets colours from `dv_palette()` for its
+own labels, so the same taxon can change colour between figures.
+`dv_palette_tree()` builds one palette from a pooled tree, keyed by node id:
+one hue per branch at `base_rank`, lighter shades below. `base_rank = 3`
+(class) separates fish, malacostracans and polychaetes; the default, phylum,
+gives every chordate one hue.
+:::
+
+## Cod and whiting, one palette
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{r}
+#| label: sb-cod-pal
+#| echo: false
+#| fig-alt: "Interactive sunburst of the cod diet coloured with the palette shared with whiting: malacostracans in red, fish in brown."
+fit(sb_cod, 520)
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+#| label: sb-whi-pal
+#| echo: false
+#| fig-alt: "Interactive sunburst of the whiting diet with the same palette: the same taxa have the same colours as in the cod figure; whiting has more white, unidentified wedges."
+fit(sb_whi, 520)
+```
+:::
+
+::::
+
+::: notes
+[1:34–1:36] Now colour means the same thing in both panels: red branch =
+Malacostraca, brown = Teleostei. Whiting has much more white: 44% of its
+records are not identified to class (vs 18% in cod). Compare by colour, not by
+angle.
+:::
+
+## Check it, don't eyeball it
+
+```{r}
+#| label: check-colours
+d_cod <- plotly::plotly_build(sb_cod)$x$data[[1]]
+d_whi <- plotly::plotly_build(sb_whi)$x$data[[1]]
+shared <- intersect(d_cod$ids, d_whi$ids)
+same <- d_cod$marker$colors[match(shared, d_cod$ids)] ==
+        d_whi$marker$colors[match(shared, d_whi$ids)]
+c(shared_nodes = length(shared), same_colour = sum(same))
+```
+
+::: {.key}
+The palette is keyed by **node id** (the full path), not by label: two
+different "NA" nodes, or two homonyms, never borrow each other's colour.
+:::
+
+::: notes
+[1:36–1:38] `plotly_build(fig)$x$data[[1]]` holds the ids and colours actually
+drawn. Expected: 221 node ids shared by cod and whiting, all with identical
+colours. This is step 3 of exercise 2.4.
+:::
+
+## It is a plotly object: customise and save
+
+:::: {.columns}
+
+::: {.column width="58%"}
+```{r}
+#| label: customise
+customise <- function(fig) {
+  fig <- plotly::layout(fig,
+    font = list(family = "Arial", size = 11),
+    margin = list(t = 70, l = 10, r = 10, b = 10),
+    uniformtext = list(minsize = 9, mode = "hide"))
+  plotly::config(fig, displaylogo = FALSE,
+    toImageButtonOptions = list(format = "svg"))
+}
+```
+
+```{r}
+#| label: save
+#| eval: false
+htmlwidgets::saveWidget(customise(sb_cod),
+  file.path(out_dir, "cod.html"), selfcontained = TRUE)
+htmltools::save_html(htmltools::tagList(
+  customise(sb_cod), customise(sb_whi)),
+  file.path(out_dir, "cod_whiting.html"))
+```
+:::
+
+::: {.column width="42%"}
+- `uniformtext`: hide labels too small to read
+- `config()`: no logo; the camera button exports **SVG**
+- Side by side: `htmltools::save_html()`
+- One self-contained file: `htmlwidgets::saveWidget()`
+- Write to `out_dir`, never into the project
+:::
+
+::::
+
+::: notes
+[1:38–1:40] `dv_sunburst()` returns an ordinary plotly figure, so everything in
+plotly applies: fonts, margins, `uniformtext` to hide unreadable labels,
+`config()` to remove the logo or set the export format. Launch 2.4.
+:::
+
+## Exercise 2.4 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~15 min, finish at home)
+
+**Cod vs whiting sunbursts with one shared palette.**
+
+1. Build ONE palette with `dv_palette_tree()` from the pooled tree; which `base_rank`?
+2. Draw both sunbursts; which `mode` do you want here?
+3. Check programmatically that shared taxa get the same colour.
+4. Customise (font, margins, `uniformtext`, `config`).
+5. Save both side by side in one HTML file in `out_dir`.
+
+- Exercise: [04-exercise-sunbursts-and-digestion](../exercises/04-exercise-sunbursts-and-digestion.qmd)
+- Plain R script: `scripts/04-exercise-sunbursts-and-digestion.R`
+:::
+
+::: notes
+[1:40–1:55] 30 minutes nominal; aim for 15 and keep step 4 for home if short.
+Expected: `base_rank = 3`, `mode = "occurrence"`; 221 shared node ids with
+identical colours. Remind them `dv_sunburst()` defaults to `mode = "count"`.
+:::

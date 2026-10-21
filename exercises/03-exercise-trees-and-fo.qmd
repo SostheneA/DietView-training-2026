@@ -1,0 +1,174 @@
+---
+title: "Exercises 2.1–2.3: Diet trees and frequency of occurrence"
+subtitle: "Session 2"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")   # chunks run from the project root
+```
+
+::: {.callout-note}
+## How to use this page
+These exercises follow the slides
+[06 · The diet tree](../slides/06-diet-tree.qmd) (2.1–2.2) and
+[07 · Record share vs frequency of occurrence](../slides/07-frequency-of-occurrence.qmd)
+(2.3). Time: about 65 minutes. Copy each chunk into your own script or
+Quarto file, replace every `___` and run it. `___` is not valid R, which is
+why the exercise chunks are not run here (`#| eval: false`). The same
+exercises as a plain R script: `scripts/03-exercise-trees-and-fo.R`.
+Answers: [03-exercise-trees-and-fo-answers](03-exercise-trees-and-fo-answers.qmd).
+:::
+
+From session 2 on, start from the cleaned data of exercise 1.6, which
+`source("R/course-setup.R")` builds for you. Objects ready to use:
+
+- `prep`: all 22 predators, cleaned (8,523 records, 4,215 stomachs);
+- `prep_cod`, `prep_whi`: `prep` restricted to Atlantic cod and whiting;
+- `rank_share(tree, rank)`: one row per taxon at a rank (the per-parent `NA`
+  rows added up);
+- `subset_prep(prep, keep)`, `lineage`.
+
+Tree functions use rank **labels** (`"Class"`); `dv_fo_table()` and friends
+use rank **column names** (`"class"`).
+
+# Exercise 2.1 · Verify the tree invariants on the cod tree (~20 min)
+
+**Goal:** trust the numbers because you checked them, not because the
+package says so.
+
+**Task.** Write `check_tree(tree, records, weight_col)` returning a named
+logical vector, and `stopifnot()` on it, for these invariants:
+
+1. every record reaches every rank: per rank, `sum(value_occ)` = number of
+   records and `sum(value_w)` = total weight;
+2. `pct_occ` and `pct_w` sum to 100 within each rank;
+3. a parent's `value_occ`, `value_w` and `value_item` equal the sums over its
+   children (use the `parent` column).
+
+Then:
+
+4. Is every child of an `"NA"` node itself `"NA"`? Find the exceptions and
+   explain them with the lineage table. What does this mean when you read the
+   `NA` share at order rank?
+5. Recompute the class shares of records by hand from `prep_cod$data` and
+   compare them with `dv_rank_table(tree, "Class")`. Careful: how many `"NA"`
+   rows does the Class ring have, and why?
+
+```{r}
+#| label: ex-2-1
+#| eval: false
+tree_cod <- dv_tree(prep_cod)
+head(tree_cod)
+
+check_tree <- function(tree, records, weight_col) {
+  # TODO
+  ___
+}
+inv <- check_tree(tree_cod, prep_cod$data, "prey_weight_g")
+inv
+stopifnot(all(inv))
+```
+
+```{r}
+#| label: ex-2-1b
+#| eval: false
+# (4) children of "NA" nodes that are not "NA"
+na_ids <- tree_cod$id[tree_cod$label == "NA"]
+tree_cod[tree_cod$parent %in% na_ids & tree_cod$label != ___, c("id", "rank", "value_occ")]
+lineage[!is.na(lineage$family) & is.na(lineage$___), c("scientific_name", "class", "family")]
+
+# (5) class shares by hand
+by_hand <- prep_cod$data %>%
+  mutate(class = ifelse(is.na(class), "NA", class)) %>%
+  count(___) %>% mutate(pct = ___)
+cls_cod <- dv_rank_table(tree_cod, "Class")
+# TODO: compare (how many "NA" rows does cls_cod have?)
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+`split(tree, tree$rank)` gives one data frame per rank. Compare doubles
+with `isTRUE(all.equal(a, b))`, not `==`. For (3):
+`aggregate(cbind(value_occ, value_w, value_item) ~ parent, data = tree[tree$parent != "", ], FUN = sum)`,
+then `match()` the parents back to `tree$id`.
+:::
+
+# Exercise 2.2 · Records vs numbers vs weight for cod (~20 min)
+
+**Goal:** see what each currency rewards.
+
+**Task**
+
+1. Build the cod tree in the numbers currency
+   (`dv_tree(..., currency = "numbers")`). Read the warning: which records
+   does it concern?
+2. Make one table at Class rank, then at Order rank, with % records,
+   % numbers and % weight side by side (use `rank_share()`).
+3. In three sentences: which taxa gain or lose between currencies, and why?
+   What happens to the unidentified share in the numbers currency?
+
+```{r}
+#| label: ex-2-2
+#| eval: false
+tree_cod_n <- ___
+three <- function(rank) {
+  # TODO: merge rank_share() of the two trees
+  ___
+}
+three("Class")
+three("Order")
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+`rank_share(tree_cod, rank)` gives `pct_occ` (records) and `pct_w`
+(weight); `rank_share(tree_cod_n, rank)$pct_occ` is the share of numbers.
+Rename the columns before `merge(..., by = "taxon", all = TRUE)`.
+:::
+
+# Exercise 2.3 · %FO vs record share at class rank, cod and whiting (~25 min)
+
+**Goal:** never confuse %FO (share of stomachs) with the share of records.
+
+**Task**
+
+1. For cod and for whiting: `dv_fo_table(rank = "class")` next to the record
+   share at Class, plus records per stomach containing the taxon. Sort by
+   the absolute gap `pct_fo - pct_occ`.
+2. Which class has the largest gap in each predator, and why?
+3. Show that `pct_fo / pct_occ` = (records per stomach, all stomachs) /
+   (records per stomach, stomachs containing the taxon).
+4. Sum %FO over classes. Why is it above 100?
+5. %FO with `include_na = FALSE`: what changes, what does not?
+
+```{r}
+#| label: ex-2-3
+#| eval: false
+fo_vs_share <- function(prep_x) {
+  fo <- dv_fo_table(prep_x, rank = ___)
+  sh <- rank_share(dv_tree(prep_x), ___)
+  # TODO: merge, records_per_stomach, gap
+  ___
+}
+fo_cod <- fo_vs_share(prep_cod)
+fo_whi <- fo_vs_share(prep_whi)
+head(fo_cod)
+head(fo_whi)
+
+# 3. the ratio
+rps_cod <- ___      # records per stomach, all cod stomachs
+
+# 4. and 5.
+c(cod = sum(fo_cod$pct_fo), whiting = ___)
+fo_nna <- dv_fo_table(prep_cod, rank = "class", include_na = ___)
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+`dv_fo_table()` returns `taxon`, `n_stomachs`, `n_total` and `pct_fo`;
+`rank_share()` returns `label`, `value_occ` and `pct_occ`. Merge with
+`by.x = "taxon", by.y = "label"`. Records per stomach containing the taxon
+= `value_occ / n_stomachs`.
+:::

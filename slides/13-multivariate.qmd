@@ -1,0 +1,269 @@
+---
+title: "Matrices and multivariate analysis"
+subtitle: "DietView course · Session 3 · From a diet tree to overlap, ordination and PERMANOVA"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+library(ggplot2)
+pred_cols <- c("Atlantic cod" = "#0F5C66", "Atlantic mackerel" = "#A8521A",
+               "European plaice" = "#6E9A3C", "Whiting" = "#5A6FA8")
+theme_set(theme_minimal(base_size = 13) +
+            theme(legend.position = "right", panel.grid.minor = element_blank()))
+agg <- dv_aggregate_threshold(prep4, threshold = 40)   # block 3: 30 categories
+```
+
+## `dv_matrix()`: units × categories
+
+```{r}
+#| label: matrix
+m_st <- dv_matrix(agg, currency = "occurrence", include_na = FALSE)  # stomach rows
+dim(m_st)
+round(100 * mean(m_st == 0), 1)    # % of empty cells
+m_pred <- dv_matrix(agg, unit = "predator_common", currency = "occurrence",
+                    include_na = FALSE)
+m_pred[, 1:4]
+```
+
+::: {.small}
+Rows: stomachs (default) or any `unit` column. Columns: `prey_category` after aggregation, or a `rank`. Currency: `"weight"` (default), `"occurrence"` (records) or `"fo"` (presence).
+:::
+
+::: notes
+[1:55–1:58] Block 4, 35 minutes: 12 minutes of input, then exercise 3.4.
+DietView does not run multivariate analyses; `dv_matrix()` is the hand-off.
+After aggregation the columns are the 30 categories. A stomach-level matrix
+is almost all zeros, because many stomachs hold one or two records, so we
+will pool stomachs by haul × predator for the ordination.
+:::
+
+## Diet overlap: Schoener's index
+
+<p class="accent" style="font-size:1.1em;margin:0.2em 0;">C = 1 − ½ Σ<sub>i</sub> |p<sub>i</sub> − q<sub>i</sub>| <span class="muted" style="font-size:0.6em;font-weight:400;">p, q: diet proportions of two predators over the same categories</span></p>
+
+```{r}
+#| label: schoener
+schoener <- function(p, q) 1 - 0.5 * sum(abs(p - q))
+cod_whi <- function(currency, include_na) {
+  m <- prop.table(dv_matrix(agg, unit = "predator_common", currency = currency,
+                            include_na = include_na), 1)
+  round(schoener(m["Atlantic cod", ], m["Whiting", ]), 3)
+}
+c(records = cod_whi("occurrence", FALSE), records_with_NA = cod_whi("occurrence", TRUE),
+  weight = cod_whi("weight", FALSE), weight_with_NA = cod_whi("weight", TRUE))
+```
+
+::: {.key}
+Shared ignorance looks like a shared diet: report overlap **without** the NA column, and say so.
+:::
+
+::: notes
+[1:58–2:00] p and q are the diet proportions of the two predators across the
+same categories. Cod vs whiting: 0.626 in records without the unidentified
+column, 0.645 with it: the unidentified material inflates the overlap. In
+weight it is 0.424. The "0.6 = biologically significant" mark often quoted
+is a convention, and an arbitrary one.
+:::
+
+## All pairs at once
+
+```{r}
+#| label: all-pairs
+p <- prop.table(m_pred, 1)
+round(1 - 0.5 * as.matrix(dist(p, method = "manhattan")), 3)
+```
+
+::: {.small}
+The Manhattan distance between two rows is Σ |p<sub>i</sub> − q<sub>i</sub>|, so this is Schoener's C for every pair.
+:::
+
+::: notes
+[2:00–2:01] Cod and whiting overlap most; mackerel and whiting share sandeels
+(0.460); plaice, a benthic feeder, overlaps little with anyone, and almost
+not at all with mackerel (0.023). One line of base R gives the full table.
+:::
+
+## From stomachs to haul × predator units
+
+```{r}
+#| label: units
+agg$data$unit <- paste(agg$data$haul_id, agg$data$predator_common, sep = " | ")
+units <- agg$data %>% group_by(unit, predator_common, region) %>%
+  summarise(stomachs = n_distinct(stomach_id), .groups = "drop") %>%
+  filter(stomachs >= 3, !is.na(region))
+m <- dv_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
+m <- m[rownames(m) %in% units$unit, ]
+m <- m[rowSums(m) > 0, colSums(m) > 0]
+meta <- units[match(rownames(m), units$unit), ]
+dim(m)
+```
+
+::: {.small}
+Pooling the stomachs of one predator in one haul: fewer zeros, and a unit closer to independent. Keep units with ≥ 3 stomachs and a known region.
+:::
+
+::: notes
+[2:01–2:03] Stomachs from the same haul share a place and a time, so they are
+not independent either; the haul × predator unit is a common compromise.
+386 units, 30 categories. `meta` holds the predator and region of each row:
+the explanatory table for the tests.
+:::
+
+## NMDS on Bray–Curtis distances
+
+```{r}
+#| label: nmds
+rel  <- vegan::decostand(m, method = "total")       # proportions per unit
+dist <- vegan::vegdist(rel, method = "bray")
+set.seed(2026)
+nmds <- vegan::metaMDS(dist, k = 2, trymax = 30, trace = 0,
+                       autotransform = FALSE)
+round(nmds$stress, 3)
+```
+
+::: {.small}
+Stress < 0.1 good, 0.1–0.2 usable as a guide, > 0.2 suspect. With
+`r nrow(m)` units in two dimensions, `r round(nmds$stress, 3)` is a guide, not a precise map.
+:::
+
+::: notes
+[2:03–2:04] Proportions per unit, Bray–Curtis, two dimensions, seed 2026 as
+in the answers. This chunk takes about 25 seconds. Stress 0.164: usable to
+see broad patterns. Another vegan version may give a slightly different
+stress; the picture should not change.
+:::
+
+## Plaice stands apart; cod and whiting overlap
+
+```{r}
+#| label: nmds-plot
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-alt: "NMDS ordination of 386 haul by predator diets coloured by predator and shaped by region, with 68% ellipses; plaice separates clearly, cod and whiting overlap, mackerel sits apart with few units."
+sc <- as.data.frame(vegan::scores(nmds)); names(sc) <- c("NMDS1", "NMDS2")
+sc$predator <- meta$predator_common; sc$region <- meta$region
+ggplot(sc, aes(NMDS1, NMDS2, colour = predator, shape = region)) +
+  geom_point(size = 2, alpha = 0.85) +
+  stat_ellipse(aes(group = predator), level = 0.68, linewidth = 0.7, show.legend = FALSE) +
+  scale_colour_manual(values = pred_cols, name = NULL) +
+  scale_shape_manual(values = c(16, 17, 15), name = NULL) +
+  coord_equal()
+```
+
+::: notes
+[2:04–2:05] Each point is one predator in one haul. Plaice separates
+clearly; cod and whiting overlap broadly, as the Schoener index said;
+mackerel sits apart with few units, sampled almost only in the North Sea.
+Ellipses cover about 68% of each predator's units.
+:::
+
+## PERMANOVA: marginal tests
+
+```{r}
+#| label: permanova
+set.seed(2026)
+res <- vegan::adonis2(dist ~ predator_common + region, data = meta,
+                      permutations = 999, by = "margin")
+round(as.data.frame(res)[, c("Df", "R2", "F", "Pr(>F)")], 3)
+```
+
+::: {.small}
+`by = "margin"`: each term is tested after the other, because the design is unbalanced (mackerel almost only in the North Sea).
+:::
+
+::: notes
+[2:05–2:07] Sequential tests (the default) depend on the order of the terms
+when predators and regions are confounded. Marginal tests ask: what does
+predator add once region is in, and vice versa. Predator explains 22% of the
+variation (F 39.1), region 2% (F 5.5); both p = 0.001, the smallest possible
+with 999 permutations.
+:::
+
+## Check dispersion before you read PERMANOVA
+
+```{r}
+#| label: betadisper
+disp <- vegan::betadisper(dist, meta$predator_common)
+round(tapply(disp$distances, disp$group, mean), 3)   # distance to centroid
+set.seed(2026)
+pt <- vegan::permutest(disp, permutations = 999)
+round(pt$tab[1, c("F", "Pr(>F)")], 3)
+```
+
+::: {.key}
+Dispersions differ: part of the "predator effect" is a difference in diet
+**breadth**, not only in diet **location**.
+:::
+
+::: notes
+[2:07–2:09] PERMANOVA reacts to spread as well as to location. Whiting and
+cod units are more variable than plaice units (0.52 vs 0.45). So report both:
+predators differ in what they eat and in how variable their diets are.
+Launch 3.4.
+:::
+
+## Exercise 3.4 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~16 min): overlap, NMDS and PERMANOVA
+
+1. Schoener's C, cod vs whiting: records and weight, with and without NA; then all pairs.
+2. Haul × predator units (≥ 3 stomachs, region known); proportions; Bray–Curtis; `metaMDS(k = 2)`.
+3. `adonis2(~ predator + region, by = "margin")`: why marginal?
+4. `betadisper()` + `permutest()`: what does it add?
+
+- Exercise: [06-exercise-aggregation-and-multivariate](../exercises/06-exercise-aggregation-and-multivariate.qmd)
+- Plain R script: `scripts/06-exercise-aggregation-and-multivariate.R`
+:::
+
+::: notes
+[2:09–2:25] NMDS and PERMANOVA can be finished at home. Expected: Schoener
+0.626 (records, no NA), 0.645 with NA, weight 0.424 / 0.428; NMDS 386 units
+× 30 categories, stress 0.164; PERMANOVA predator R² 0.224, F 39.1; region
+R² 0.021, F 5.5; betadisper F 6.6. Other vegan versions may give slightly
+different stress, F and p.
+:::
+
+## Session 3 in five lines
+
+1. Stratify by subsetting; count **stomachs** per cell and flag small cells before reading diets.
+2. Bootstrap stomachs, not records.
+3. Sufficiency is rank-specific: read a curve next to the share of records resolved at that rank.
+4. `dv_aggregate_threshold()` merges rare prey upward; pick the threshold with a written rule from `dv_threshold_sweep()`.
+5. `dv_matrix()` feeds vegan; leave out the NA column for overlap, and check dispersion before reading PERMANOVA.
+
+::: notes
+[2:25–2:28] Five take-aways. If time allows, ask one person to read their
+`sprintf()` justification of the threshold aloud.
+:::
+
+## Next session: sharing and extending
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Session 4**
+
+- a self-contained dashboard
+- species cards with credited photos
+- the Shiny explorer
+- capstone: your own end-to-end report
+:::
+
+::: {.column width="50%"}
+**Before you come**
+
+- check that `rmarkdown` finds pandoc: `rmarkdown::pandoc_available()`
+- optional: bring your own stomach data
+- pick a predator for your capstone
+:::
+
+::::
+
+::: notes
+[2:28–2:30] Last session: sharing results and adapting DietView to your own
+survey. Encourage people to bring their own data for the capstone.
+:::

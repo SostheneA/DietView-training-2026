@@ -1,0 +1,66 @@
+---
+title: "Template deck"
+subtitle: "DietView course · Session 0 · conventions for slides/NN-topic.qmd"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Every deck starts with this chunk. Chunks run from the project root
+# (execute-dir: project), so the path is the same in every file.
+source("R/course-setup.R")
+```
+
+## A code chunk and its output
+
+Code is shown by default (`echo: true` in `slides/_metadata.yml`).
+
+```{r}
+#| label: cod-classes
+tree_cod <- dv_tree(prep_cod)
+head(rank_share(tree_cod, "Class")[, c("label", "pct_occ", "pct_w")], 4)
+```
+
+::: notes
+Speaker notes go in a `::: notes` block. Press `S` in the browser to open the
+speaker view. Say where the numbers come from: `prep_cod` is built by
+`R/course-setup.R` from the cleaned data of exercise 1.6.
+:::
+
+## Two columns: text and a pre-rendered figure
+
+:::: {.columns}
+
+::: {.column width="40%"}
+- Images live in `slides/images/` and are referenced **relative to the deck**:
+  `images/s2_cod_currencies.png`.
+- Regenerate them with `slides/make_figures.R`.
+
+::: {.key}
+Records, numbers and weight tell different stories.
+:::
+:::
+
+::: {.column width="60%"}
+![](images/s2_cod_currencies.png){fig-alt="Cod diet at class rank in three currencies" width="100%"}
+:::
+
+::::
+
+<p class="small">Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).</p>
+
+## Exercise 2.2 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~15 min)
+
+Records vs numbers vs weight for cod: what changes and why?
+
+- Exercise: [03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.qmd)
+- Plain R script: `scripts/03-exercise-trees-and-fo.R`
+:::
+
+::: notes
+Walk around. Common mistake: comparing `pct_occ` of one rank with `pct_w` of
+another.
+:::

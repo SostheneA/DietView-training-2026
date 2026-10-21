@@ -1,0 +1,260 @@
+---
+title: "Record share vs frequency of occurrence"
+subtitle: "DietView course · Session 2 · %FO counts stomachs, not records"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+library(ggplot2)
+teal <- "#0F5C66"; amber <- "#A8521A"; ink <- "#1D2327"; muted <- "#55606A"
+theme_dv <- function(base = 13) {
+  theme_minimal(base_size = base) +
+    theme(text = element_text(colour = ink), axis.text = element_text(colour = muted),
+          panel.grid.minor = element_blank(), legend.position = "bottom",
+          strip.text = element_text(face = "bold", colour = teal),
+          plot.caption = element_text(colour = muted, hjust = 0, size = base - 4))
+}
+fmt <- function(x) format(x, big.mark = ",")
+tab <- function(d, digits = 1, ...) {   # a rounded kable
+  d <- as.data.frame(lapply(d, function(v) if (is.numeric(v)) round(as.vector(v), digits) else v))
+  knitr::kable(d, row.names = FALSE, ...)
+}
+# %FO next to the record share, one row per class
+fo_vs_share <- function(p) {
+  fo <- dv_fo_table(p, rank = "class")
+  sh <- rank_share(dv_tree(p), "Class")
+  out <- merge(fo[, c("taxon", "n_stomachs", "pct_fo")],
+               sh[, c("label", "value_occ", "pct_occ")], by.x = "taxon", by.y = "label")
+  out$gap <- out$pct_fo - out$pct_occ
+  out[order(-abs(out$gap)), ]
+}
+cmp_cod <- fo_vs_share(prep_cod)
+cmp_whi <- fo_vs_share(prep_whi)
+n_cod <- n_distinct(prep_cod$data$stomach_id)
+n_whi <- n_distinct(prep_whi$data$stomach_id)
+```
+
+## Two numbers that are easily confused
+
+::: {.grid2}
+::: {.card}
+[Record share · `pct_occ`]{.ct}
+
+records of the taxon ÷ all records at that rank
+
+**Additive:** sums to 100 % per rank. What a sunburst draws.
+:::
+::: {.card .amber}
+[%FO · `dv_fo_table()$pct_fo`]{.ct}
+
+stomachs containing the taxon ÷ stomachs
+
+**Not additive:** sums above 100 %. Recomputed at each rank.
+:::
+:::
+
+They are equal only if every stomach holds exactly one record, and no stomach
+holds two records of the same taxon.
+
+::: notes
+[0:40–0:43] Block 2, 35 minutes: about 10 minutes of input, then exercise 2.3
+(25 min). The record share, `pct_occ`, is records of the taxon divided by all
+records at that rank; it is additive and that is what a sunburst draws. %FO,
+from `dv_fo_table()`, is stomachs containing the taxon divided by stomachs; it
+is not additive and is recomputed at each rank.
+:::
+
+## `dv_fo_table()`
+
+```{r}
+#| label: fo-table
+fo <- dv_fo_table(prep_cod, rank = "class")     # rank COLUMN name
+head(fo, 6) |> tab()
+sum(fo$pct_fo)
+```
+
+::: notes
+[0:43–0:45] `rank = "class"`, lower case: `dv_fo_table()` reads `prep$data`
+directly, so it takes the rank column name. `n_total` is 991 cod stomachs. The
+NA row is the stomachs that contain at least one record not identified to
+class. Summed over classes, %FO is 153.2: a stomach holds several classes.
+:::
+
+## Cod and whiting: where the two diverge
+
+```{r}
+#| label: fo-fig
+#| echo: false
+#| fig-width: 11
+#| fig-height: 4.6
+#| fig-alt: "Paired bars of percent frequency of occurrence and record share at class rank for cod and whiting; percent FO is higher for every class, most for Malacostraca in cod and the not-identified class in whiting."
+top5 <- function(d, who) { d <- d[order(-d$pct_fo), ][1:5, ]; d$predator <- who; d }
+fd <- rbind(top5(cmp_cod, sprintf("Atlantic cod (%s stomachs)", fmt(n_cod))),
+            top5(cmp_whi, sprintf("Whiting (%s stomachs)", fmt(n_whi))))
+fd$taxon[fd$taxon == "NA"] <- "NA (unid.)"
+long <- rbind(data.frame(fd[, c("taxon", "predator")], metric = "%FO (stomachs)", v = fd$pct_fo),
+              data.frame(fd[, c("taxon", "predator")], metric = "% of records", v = fd$pct_occ))
+long$metric <- factor(long$metric, levels = c("%FO (stomachs)", "% of records"))
+long$taxon <- reorder(long$taxon, -long$v)
+ggplot(long, aes(taxon, v, fill = metric)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+  geom_text(aes(label = sprintf("%.0f", v)), position = position_dodge(width = 0.8),
+            vjust = -0.35, size = 3.8, colour = ink) +
+  facet_wrap(~predator, scales = "free_x") +
+  scale_fill_manual(values = c(amber, teal), name = NULL) +
+  scale_y_continuous(limits = c(0, 75), expand = c(0, 0)) +
+  labs(x = NULL, y = "%", caption = "Class rank, five largest classes by %FO. Data: ICES Stomach Content Database (via stomachr).") +
+  theme_dv(14) + theme(axis.text.x = element_text(angle = 20, hjust = 1))
+```
+
+::: notes
+[0:45–0:48] For cod the largest gap is Malacostraca: 62.4% of stomachs but
+43.4% of records. For whiting the largest gap is the unidentified class: 65.3%
+of stomachs contain something not identified to class, but it is 44.0% of
+records. Ask: which number would you put in a food-web model, and which in a
+statement about how often cod eat crustaceans?
+:::
+
+## The gap, sorted
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Cod** (`r fmt(n_cod)` stomachs)
+
+```{r}
+#| label: gap-cod
+#| echo: false
+head(cmp_cod[, c("taxon", "pct_fo", "pct_occ", "gap")], 5) |>
+  tab(col.names = c("class", "%FO", "% rec.", "gap"))
+```
+:::
+
+::: {.column width="50%"}
+**Whiting** (`r fmt(n_whi)` stomachs)
+
+```{r}
+#| label: gap-whi
+#| echo: false
+head(cmp_whi[, c("taxon", "pct_fo", "pct_occ", "gap")], 5) |>
+  tab(col.names = c("class", "%FO", "% rec.", "gap"))
+```
+:::
+
+::::
+
+[%FO counts **stomachs**; the record share counts **records**
+(`r fmt(nrow(prep_cod$data))` cod, `r fmt(nrow(prep_whi$data))` whiting).]{.small}
+
+::: notes
+[0:48–0:50] Same numbers as the figure, sorted by the size of the gap. This
+merge of `dv_fo_table()` and `rank_share()` is step 1 of exercise 2.3; the
+code is in the answers.
+:::
+
+## Why they differ: records per stomach
+
+::: {.key}
+`pct_fo / pct_occ` = (records per stomach, all stomachs) ÷ (records per stomach, among stomachs containing the taxon)
+:::
+
+```{r}
+#| label: ratio
+rps_all <- nrow(prep_cod$data) / n_cod                  # records per stomach
+x <- cmp_cod[cmp_cod$taxon %in% c("Malacostraca", "Polychaeta"), ]
+x$rps_taxon <- x$value_occ / x$n_stomachs
+x$ratio     <- x$pct_fo / x$pct_occ
+cbind(x[, c("taxon", "rps_taxon", "ratio")], check = rps_all / x$rps_taxon) |> tab(2)
+```
+
+::: notes
+[0:50–0:53] The ratio of the two is exact. Cod average 2.32 records per
+stomach; stomachs with malacostracans hold 1.62 malacostracan records, ratio
+1.44; polychaetes 1.06, ratio 2.2. A taxon that tends to come several records
+per stomach gets a relatively larger record share; a taxon that turns up once
+per stomach gets a relatively larger %FO.
+:::
+
+## `include_na = FALSE` hides a row, not a bias
+
+```{r}
+#| label: include-na
+with_na <- dv_fo_table(prep_cod, rank = "class")
+no_na   <- dv_fo_table(prep_cod, rank = "class", include_na = FALSE)
+all.equal(with_na[with_na$taxon != "NA", ], no_na, check.attributes = FALSE)
+```
+
+::: {.key}
+%FO of a taxon does not depend on the unidentified records (the denominator is
+stomachs). Dropping the NA row only hides how many stomachs held material you
+could not name.
+:::
+
+::: notes
+[0:53–0:55] `include_na = FALSE` removes the NA row but leaves the taxon rows
+unchanged. Contrast with the record share, where dropping NA would rescale
+everything. Launch 2.3.
+:::
+
+## Exercise 2.3 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~20 min)
+
+**%FO vs record share at class rank, for cod and whiting.**
+
+1. `dv_fo_table(rank = "class")` next to the record share.
+2. Add records per stomach containing the taxon; sort by the gap.
+3. Which class has the largest gap, and why?
+4. Show the ratio identity numerically.
+5. Sum %FO over classes; then `include_na = FALSE`.
+
+- Exercise: [03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.qmd)
+- Plain R script: `scripts/03-exercise-trees-and-fo.R`
+:::
+
+::: notes
+[0:55–1:15] Cod (991 stomachs): Malacostraca %FO 62.4 vs 43.4% of records, gap
+19.0; NA 32.6 vs 18.4; Polychaeta 13.7 vs 6.2; Teleostei 33.5 vs 27.1.
+Whiting (892): NA 65.3 vs 44.0, gap 21.2; Malacostraca 41.0 vs 33.4;
+Teleostei 22.5 vs 15.5. Sum of %FO: cod 153.2, whiting 141.4.
+`include_na = FALSE` leaves the taxon rows identical.
+:::
+
+## Break · 10 minutes
+
+::: {.key}
+Next: sunbursts, colours you can compare across panels, and saving them.
+:::
+
+::: notes
+[1:15–1:25] Break. While people are away, open a sunburst in the browser so
+you can demo the hover.
+:::

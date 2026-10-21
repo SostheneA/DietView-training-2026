@@ -1,0 +1,180 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project          # every R chunk runs from the project root
+  render:                       # README.md, CONTRIBUTING.md and *.Rmd are not pages
+    - index.qmd
+    - 00-plan.qmd
+    - 00-install.qmd
+    - data.qmd
+    - cheatsheet.qmd
+    - slides/*.qmd
+    - exercises/*.qmd
+    - trainer/*.qmd
+  resources:
+    - cheatsheet/DietView_cheatsheet.pdf
+    - cheatsheet/DietView_cheatsheet.html
+    - setup/check_setup.R
+    - R/course-setup.R
+    - data/*.csv
+    - scripts/*.R
+    - exercises/capstone-template.Rmd
+
+execute:
+  freeze: auto
+
+website:
+  title: "DietView course 2026"
+  description: "A 10-hour hands-on course on the DietView R package, with ICES stomach content data."
+  search: true
+  page-navigation: false
+  reader-mode: false
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Home
+      - href: index.qmd#schedule
+        text: Schedule
+      - href: 00-install.qmd
+        text: Setup
+      - href: data.qmd
+        text: Data
+      - text: Slides
+        menu:
+          - text: "Session 1"
+          - href: slides/01-why-dietview.qmd
+            text: "01 · Why DietView"
+          - href: slides/02-input-contract.qmd
+            text: "02 · The input contract"
+          - href: slides/03-taxonomy.qmd
+            text: "03 · Taxonomy"
+          - href: slides/04-prepared-object.qmd
+            text: "04 · The prepared object"
+          - href: slides/05-data-quality.qmd
+            text: "05 · Data-quality clinic"
+          - text: "---"
+          - text: "Session 2"
+          - href: slides/06-diet-tree.qmd
+            text: "06 · The diet tree"
+          - href: slides/07-frequency-of-occurrence.qmd
+            text: "07 · Record share vs frequency of occurrence"
+          - href: slides/08-sunbursts.qmd
+            text: "08 · Sunbursts"
+          - href: slides/09-digestion.qmd
+            text: "09 · Digestion"
+          - text: "---"
+          - text: "Session 3"
+          - href: slides/10-covariates.qmd
+            text: "10 · Stratified diets (covariates)"
+          - href: slides/11-sampling-sufficiency.qmd
+            text: "11 · How much is enough? Sampling sufficiency"
+          - href: slides/12-aggregation.qmd
+            text: "12 · Resolution-robust aggregation"
+          - href: slides/13-multivariate.qmd
+            text: "13 · Matrices and multivariate analysis"
+          - text: "---"
+          - text: "Session 4"
+          - href: slides/14-dashboard.qmd
+            text: "14 · The self-contained dashboard"
+          - href: slides/15-species-cards.qmd
+            text: "15 · Species cards"
+          - href: slides/16-shiny-and-extending.qmd
+            text: "16 · The Shiny explorer and extending DietView"
+          - href: slides/17-wrap-up.qmd
+            text: "17 · Wrap-up"
+      - text: Exercises
+        menu:
+          - text: "Session 1"
+          - href: exercises/01-exercise-input-and-taxonomy.qmd
+            text: "1.1–1.4 · Input contract and taxonomy"
+          - href: exercises/02-exercise-covariates-and-quality.qmd
+            text: "1.5–1.6 · Covariates and data quality"
+          - text: "---"
+          - text: "Session 2"
+          - href: exercises/03-exercise-trees-and-fo.qmd
+            text: "2.1–2.3 · Diet trees and frequency of occurrence"
+          - href: exercises/04-exercise-sunbursts-and-digestion.qmd
+            text: "2.4–2.6 · Sunbursts and digestion"
+          - text: "---"
+          - text: "Session 3"
+          - href: exercises/05-exercise-strata-and-sufficiency.qmd
+            text: "3.1–3.2 · Strata and sampling sufficiency"
+          - href: exercises/06-exercise-aggregation-and-multivariate.qmd
+            text: "3.3–3.4 · Aggregation and multivariate analysis"
+          - text: "---"
+          - text: "Session 4"
+          - href: exercises/07-exercise-dashboard-and-cards.qmd
+            text: "4.1–4.3 · Dashboard, species cards and the app"
+          - href: exercises/08-exercise-capstone.qmd
+            text: "4.4 · Capstone report"
+      - text: Answers
+        menu:
+          - text: "Session 1"
+          - href: exercises/01-exercise-input-and-taxonomy-answers.qmd
+            text: "1.1–1.4 · Input contract and taxonomy (answers)"
+          - href: exercises/02-exercise-covariates-and-quality-answers.qmd
+            text: "1.5–1.6 · Covariates and data quality (answers)"
+          - text: "---"
+          - text: "Session 2"
+          - href: exercises/03-exercise-trees-and-fo-answers.qmd
+            text: "2.1–2.3 · Diet trees and frequency of occurrence (answers)"
+          - href: exercises/04-exercise-sunbursts-and-digestion-answers.qmd
+            text: "2.4–2.6 · Sunbursts and digestion (answers)"
+          - text: "---"
+          - text: "Session 3"
+          - href: exercises/05-exercise-strata-and-sufficiency-answers.qmd
+            text: "3.1–3.2 · Strata and sampling sufficiency (answers)"
+          - href: exercises/06-exercise-aggregation-and-multivariate-answers.qmd
+            text: "3.3–3.4 · Aggregation and multivariate analysis (answers)"
+          - text: "---"
+          - text: "Session 4"
+          - href: exercises/07-exercise-dashboard-and-cards-answers.qmd
+            text: "4.1–4.3 · Dashboard, species cards and the app (answers)"
+          - href: exercises/08-exercise-capstone-answers.qmd
+            text: "4.4 · Capstone report (answers)"
+      - href: cheatsheet.qmd
+        text: Cheat sheet
+      - text: Trainer notes
+        menu:
+          - href: trainer/00-before-the-course.qmd
+            text: "Before the course"
+          - href: trainer/01-session-notes.qmd
+            text: "Session 1 notes"
+          - href: trainer/02-session-notes.qmd
+            text: "Session 2 notes"
+          - href: trainer/03-session-notes.qmd
+            text: "Session 3 notes"
+          - href: trainer/04-session-notes.qmd
+            text: "Session 4 notes"
+          - href: trainer/05-faq-troubleshooting.qmd
+            text: "FAQ and troubleshooting"
+          - href: trainer/06-quiz-and-feedback.qmd
+            text: "Quiz and feedback"
+    right:
+      - href: 00-plan.qmd
+        text: Course plan
+      - icon: github
+        href: https://github.com/SostheneA/DietView
+        aria-label: DietView on GitHub
+  page-footer:
+    left: |
+      Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed
+      with the R package stomachr (Lindmark 2026). See [Data](/data.qmd).
+    right: "DietView course 2026"
+
+format:
+  html:
+    theme:
+      light: [cosmo, custom.scss]
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    lang: en
+
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true

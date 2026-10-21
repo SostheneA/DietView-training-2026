@@ -1,0 +1,206 @@
+---
+title: "Exercises 2.4–2.6: Sunbursts and digestion"
+subtitle: "Session 2"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")   # chunks run from the project root
+```
+
+::: {.callout-note}
+## How to use this page
+These exercises follow the slides [08 · Sunbursts](../slides/08-sunbursts.qmd)
+(2.4) and [09 · Digestion](../slides/09-digestion.qmd) (2.5–2.6). Time: about
+65 minutes. Copy each chunk into your own script or Quarto file, replace
+every `___` and run it. `___` is not valid R, which is why the exercise
+chunks are not run here (`#| eval: false`). The same exercises as a plain R
+script: `scripts/04-exercise-sunbursts-and-digestion.R`. Answers:
+[04-exercise-sunbursts-and-digestion-answers](04-exercise-sunbursts-and-digestion-answers.qmd).
+:::
+
+Objects ready to use (from `R/course-setup.R`): `prep`, `prep4` (the four
+main predators), `prep_cod`, `prep_whi`, `main4`, `subset_prep()`,
+`rank_share()`, and `out_dir`, a temporary folder: write every figure and
+HTML file there, never into the project.
+
+# Exercise 2.4 · Cod vs whiting sunbursts with one shared palette (~30 min)
+
+**Goal:** two figures a reader can compare by color.
+
+**Task**
+
+1. Build ONE palette with `dv_palette_tree()` from the pooled cod + whiting
+   tree. Which `base_rank` makes fish and crustaceans different hues?
+2. Draw both sunbursts with that palette. `dv_sunburst()` defaults to
+   `mode = "count"`: which mode do you want here?
+3. Check programmatically that a taxon present in both figures has the same
+   color in both (hint: `plotly::plotly_build(fig)$x$data[[1]]` holds `ids`
+   and `marker$colors`).
+4. Customise the plotly objects (font, margins, `uniformtext`, `config`) and
+   save both side by side in one HTML file in `out_dir`.
+
+```{r}
+#| label: ex-2-4
+#| eval: false
+tree_cod  <- dv_tree(prep_cod)
+tree_whi  <- dv_tree(prep_whi)
+prep_cw   <- subset_prep(prep, prep$data$predator_common %in% c("Atlantic cod", "Whiting"))
+tree_pool <- dv_tree(prep_cw)
+pal       <- dv_palette_tree(tree_pool, base_rank = ___)
+
+sb_cod <- dv_sunburst(tree_cod, mode = ___, colors = pal, title = "Atlantic cod")
+sb_whi <- ___
+sb_cod
+```
+
+```{r}
+#| label: ex-2-4b
+#| eval: false
+# 3. same colors?
+shared_ids <- intersect(tree_cod$id, tree_whi$id)
+col_of <- function(fig) {
+  b <- plotly::plotly_build(fig)$x$data[[1]]
+  stats::setNames(b$marker$colors, b$ids)
+}
+# TODO: compare col_of(sb_cod)[shared_ids] and col_of(sb_whi)[shared_ids]
+
+# 4. customise and save
+customise <- function(fig) {
+  fig <- plotly::layout(fig, ___)
+  plotly::config(fig, ___)
+}
+page <- htmltools::tagList(
+  htmltools::tags$h3("Cod and whiting: share of prey records, one palette"),
+  htmltools::div(style = "display:flex;flex-wrap:wrap;",
+                 htmltools::div(style = "width:50%;min-width:380px;", ___),
+                 htmltools::div(style = "width:50%;min-width:380px;", ___)))
+htmltools::save_html(page, file.path(out_dir, "cod_vs_whiting.html"),
+                     libdir = file.path(out_dir, "lib"))
+# browseURL(file.path(out_dir, "cod_vs_whiting.html"))
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+`base_rank` counts ranks from the top: 1 = kingdom, 2 = phylum, 3 = class.
+With the default, all chordates share one hue. Modes of `dv_sunburst()`:
+see `?dv_sunburst` (`"occurrence"` for the share of records, `"weight"`).
+For `plotly::layout()`: `font = list(family = "Arial", size = 11)`,
+`margin = list(t = 70, l = 10, r = 10, b = 10)`,
+`uniformtext = list(minsize = 9, mode = "hide")`; for `plotly::config()`:
+`displaylogo = FALSE`.
+:::
+
+# Exercise 2.5 · Digestion diagnostic by predator (~20 min)
+
+**Goal:** show how identification depth depends on digestion, per predator.
+
+**Task**
+
+1. `dv_digestion_diagnostic(..., by = "predator_common")` on the four main
+   predators (`prep4`).
+2. Order the digestion levels from fresh to digested, with "not recorded"
+   last (not alphabetically by accident).
+3. Per predator and stage: `n_records`, % to species, % to genus or finer,
+   % unresolved, and % of weight identified to species.
+4. One stacked bar chart per predator (finest rank by stage, with *n* under
+   each bar), saved to `out_dir`.
+5. Which predator's diagnostic tells you little, and why?
+
+```{r}
+#| label: ex-2-5
+#| eval: false
+dg <- dv_digestion_diagnostic(___, by = ___)
+head(dg)
+dg$digestion <- factor(dg$digestion, levels = ___)
+
+summ <- dg %>%
+  group_by(predator = by, digestion) %>%
+  summarise(n_records   = sum(n_records),
+            pct_species = ___,
+            pct_genus_or_finer = ___,
+            pct_unresolved = ___,
+            pct_weight_species = ___,
+            .groups = "drop")
+as.data.frame(summ)
+```
+
+```{r}
+#| label: ex-2-5b
+#| eval: false
+pdf(file.path(out_dir, "digestion_by_predator.pdf"), width = 10, height = 7)
+op <- par(mfrow = c(2, 2), mar = c(6, 4, 3, 1))
+for (p in main4) {
+  sub <- dg[dg$by == p, ]
+  sub$digestion <- droplevels(sub$digestion)
+  m <- xtabs(___ ~ finest_rank + digestion, data = sub)
+  n <- tapply(sub$n_records, sub$digestion, sum)
+  barplot(m, names.arg = paste0(colnames(m), "\nn=", n[colnames(m)]),
+          main = p, ylab = "% of records", las = 2, cex.names = 0.8)
+}
+par(op); dev.off()
+```
+
+::: {.callout-warning}
+## The digestion labels are inferred
+The labels of ICES codes 0/1/2 ("0 pristine", "1 affected", "2 skeletal
+remains") are inferred from the older ICES format. Say so whenever you show
+them (see [Data](../data.qmd#digestion-labels)).
+:::
+
+::: {.callout-note collapse="true"}
+## Hint
+`dg` has one row per predator (`by`), stage (`digestion`) and
+`finest_rank`, with `n_records`, `p_records` and `p_weight` (percentages
+within the stage). `sum(p_records[finest_rank == "Species"])` is the share
+named to species. The levels: `c("0 pristine", "1 affected", "2 skeletal remains", "not recorded")`.
+:::
+
+# Exercise 2.6 · Known-diet simulation: truth vs kept vs dropped (~15 min)
+
+**Goal:** see, where the truth is known, what dropping unidentified records
+does.
+
+**Task**
+
+1. Load DietView's simulated survey (`dietview_sim.csv` and
+   `dietview_sim_lineage.csv` in the package's `extdata`) and prepare it.
+   The true species of each record is in `true_species`; its true class can
+   be taken from `dietview_example_lineage.csv`.
+2. At class rank, pooled and per predator, make a table with: truth, kept
+   (DietView's share, unidentified kept), dropped (unidentified removed and
+   the rest rescaled to 100 %), and the bound [kept, kept + unidentified].
+3. Check programmatically that the truth always lies in the bound. Does
+   `dropped` lie in it? Which class does `dropped` under-represent?
+4. Which true class lost its identity most often?
+5. Why must the direction of the bias here not be quoted as a finding?
+
+```{r}
+#| label: ex-2-6
+#| eval: false
+f <- function(x) system.file("extdata", x, package = "DietView")
+sim      <- read.csv(f("dietview_sim.csv"), na.strings = c("NA", ""))
+sim_lin  <- read.csv(f("dietview_sim_lineage.csv"), na.strings = c("NA", ""))
+full_lin <- read.csv(f("dietview_example_lineage.csv"), na.strings = c("NA", ""))
+sim_spec <- dv_spec(predator = "predator_species_common_name", stomach = "stomach_id",
+                    prey_name = "verified_name", weight = "prey_weight",
+                    digestion = "digestion_level_id")
+sim_prep <- ___
+sim_prep$data$true_class <- ___
+
+compare_three <- function(d, ranks) {
+  # TODO
+  ___
+}
+compare_three(sim_prep$data, sim_prep$ranks)
+```
+
+::: {.callout-note collapse="true"}
+## Hint
+`true_class`: `full_lin$class[match(sim_prep$data$true_species, full_lin$verified_name)]`.
+In `compare_three()`: `dv_build_tree(d, ranks)` then
+`dv_rank_table(tree, "Class")`; the truth is
+`100 * prop.table(table(d$true_class))`; `dropped` is
+`100 * kept / sum(kept)` over the identified classes.
+:::

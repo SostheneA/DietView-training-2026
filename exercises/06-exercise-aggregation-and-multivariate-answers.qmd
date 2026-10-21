@@ -1,0 +1,259 @@
+---
+title: "Exercises 3.3–3.4: Aggregation and multivariate analysis (answers)"
+subtitle: "Session 3"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
+```
+
+Exercises: [06-exercise-aggregation-and-multivariate](06-exercise-aggregation-and-multivariate.qmd).
+Every chunk below is run when the site is rendered, so the numbers on this
+page are the ones your code should give (see also [Data](../data.qmd) for
+known issues). NMDS and PERMANOVA use `set.seed(2026)` and vegan
+`r packageVersion("vegan")`; other versions of vegan may give slightly
+different stress and F values.
+
+# Exercise 3.3 · Threshold sweep; choose and justify a threshold
+
+```{r}
+#| label: ans-3-3
+thr <- c(1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100)
+sw_pooled  <- dv_threshold_sweep(prep4, thresholds = thr)
+sw_cross   <- dv_threshold_sweep(prep4, thresholds = thr, min_predators = 2)
+sw_perpred <- dv_threshold_sweep(prep4, thresholds = thr, scope = "per_predator")
+sweep <- data.frame(threshold = thr,
+                    pooled = sw_pooled$n_categories,
+                    pooled_2pred = sw_cross$n_categories,
+                    per_predator = sw_perpred$n_categories,
+                    pct_coarser_pooled = sw_pooled$pct_coarser)
+
+# Where does the curve flatten? Categories lost per extra stomach of
+# threshold, between consecutive thresholds:
+sweep$lost_per_step <- c(NA, round(-diff(sweep$pooled) / diff(sweep$threshold), 2))
+sweep
+
+# Rule: the smallest threshold at which raising it further costs less than
+# one category per extra stomach, and which is at least 0.5% of the stomachs
+# (so each category carries some information)
+n_st4  <- n_distinct(prep4$data$stomach_id)
+chosen <- min(sweep$threshold[sweep$lost_per_step < 1 & sweep$threshold >= 0.005 * n_st4],
+              na.rm = TRUE)
+chosen
+```
+
+```{r}
+#| label: ans-3-3b
+agg <- dv_aggregate_threshold(prep4, threshold = chosen)
+attr(agg, "aggregation")
+settled <- table(agg$data$prey_rank, useNA = "ifany")
+settled
+
+# The guarantee: every category reaches `chosen` stomachs, except the
+# residual "other (below threshold)" group (prey that reach the threshold at
+# no rank, not even kingdom: it can be smaller)
+cat_st <- agg$data %>% filter(!is.na(prey_category)) %>%
+  group_by(prey_category) %>% summarise(stomachs = n_distinct(stomach_id), .groups = "drop")
+below <- cat_st[cat_st$stomachs < chosen, ]
+below
+stopifnot(all(cat_st$stomachs[cat_st$prey_category != "other (below threshold)"] >= chosen))
+head(arrange(cat_st, desc(stomachs)), 10)
+others <- grep("(other)", cat_st$prey_category, value = TRUE, fixed = TRUE)
+others
+```
+
+An "(other)" category holds the records of a taxon that reached the
+threshold only at that rank: e.g. "Decapoda (other)" is every decapod record
+not already in a decapod category of its own (such as *Crangon crangon*),
+including the records identified only to Decapoda.
+
+```{r}
+#| label: ans-3-3c
+justification <- sprintf(paste(
+  "We aggregated prey to categories found in at least %d of the %d stomachs of the four",
+  "main predators (pooled), which gives %d categories: below this threshold each",
+  "extra stomach of threshold merges more than one category, above it the number of",
+  "categories changes slowly. %.1f%% of records keep a category coarser than species,",
+  "and the result was checked against the per-predator and 2-predator variants (%d and %d categories)."),
+  chosen, n_st4, attr(agg, "aggregation")$n_categories,
+  sweep$pct_coarser_pooled[sweep$threshold == chosen],
+  sweep$per_predator[sweep$threshold == chosen], sweep$pooled_2pred[sweep$threshold == chosen])
+cat(strwrap(justification, 80), sep = "\n")
+```
+
+```{r}
+#| label: ans-3-3-numbers
+#| include: false
+row_of <- function(col, d = 0) paste(num(sweep[[col]], d), collapse = " | ")
+top_other <- arrange(cat_st[cat_st$prey_category %in% others, ], desc(stomachs))
+```
+
+::: {.callout-tip}
+## Expected result
+
+| Threshold | `r paste(sweep$threshold, collapse = " | ")` |
+|:--|`r paste(rep("--:", nrow(sweep)), collapse = "|")`|
+| pooled | `r row_of("pooled")` |
+| pooled, ≥ 2 predators | `r row_of("pooled_2pred")` |
+| per predator | `r row_of("per_predator")` |
+| % records coarser than species (pooled) | `r row_of("pct_coarser_pooled", 1)` |
+
+- Rule → **threshold `r chosen` stomachs, `r attr(agg, "aggregation")$n_categories`
+  categories**.
+- Settled ranks: `r paste(ifelse(is.na(names(settled)), "NA (unidentified)", names(settled)), num(as.numeric(settled)), collapse = ", ")` records.
+- All categories reach `r chosen` stomachs except "`r below$prey_category`"
+  (`r below$stomachs`), which the method allows. `r length(others)`
+  "(other)" categories, e.g. `r paste(top_other$prey_category[1:4], num(top_other$stomachs[1:4]), collapse = ", ")` stomachs.
+:::
+
+::: {.callout-important}
+## Common pitfall
+Do not pick the threshold by looking at the result you like. Write the rule
+first, in code, and keep the sweep table with the report: a reader must be
+able to see what a different threshold would have given.
+:::
+
+# Exercise 3.4 · Schoener overlap, NMDS and PERMANOVA with vegan
+
+**(1) Schoener's overlap**, cod vs whiting, on the aggregated categories.
+
+```{r}
+#| label: ans-3-4
+schoener <- function(m, a, b) {
+  p <- m[a, ] / sum(m[a, ]); q <- m[b, ] / sum(m[b, ])
+  1 - 0.5 * sum(abs(p - q))
+}
+overlap <- expand.grid(currency = c("occurrence", "weight"), include_na = c(TRUE, FALSE),
+                       stringsAsFactors = FALSE)
+overlap$schoener <- mapply(function(cur, na) {
+  m <- dv_matrix(agg, unit = "predator_common", currency = cur, include_na = na)
+  schoener(m, "Atlantic cod", "Whiting")
+}, overlap$currency, overlap$include_na)
+overlap$schoener <- round(overlap$schoener, 3)
+overlap
+
+# All pairs, records, without NA
+m_pred <- dv_matrix(agg, unit = "predator_common", currency = "occurrence", include_na = FALSE)
+pairs <- combn(rownames(m_pred), 2)
+all_pairs <- data.frame(a = pairs[1, ], b = pairs[2, ],
+  schoener = round(apply(pairs, 2, function(x) schoener(m_pred, x[1], x[2])), 3))
+all_pairs
+```
+
+Including the unidentified column inflates overlap: shared ignorance looks
+like a shared diet. Report the version without it, and say so. 0.6 is the
+conventional (and arbitrary) mark of "biologically significant" overlap.
+
+**(2) NMDS.** Single stomachs often hold one record, so stomach × prey
+matrices are mostly zeros and NMDS struggles. Pool stomachs by haul and
+predator (a common sampling unit), keeping units with at least 3 stomachs.
+
+```{r}
+#| label: ans-3-4b
+agg$data$unit <- paste(agg$data$haul_id, agg$data$predator_common, sep = " | ")
+units <- agg$data %>% group_by(unit, predator_common, region) %>%
+  summarise(stomachs = n_distinct(stomach_id), .groups = "drop") %>%
+  filter(stomachs >= 3, !is.na(region))
+m <- dv_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
+m <- m[rownames(m) %in% units$unit, ]
+m <- m[rowSums(m) > 0, colSums(m) > 0]
+meta <- units[match(rownames(m), units$unit), ]
+dim(m)
+table(meta$predator_common, meta$region)
+
+rel  <- vegan::decostand(m, method = "total")       # diet proportions per unit
+dist <- vegan::vegdist(rel, method = "bray")
+set.seed(2026)
+nmds <- vegan::metaMDS(dist, k = 2, trymax = 30, trace = 0, autotransform = FALSE)
+round(nmds$stress, 3)
+```
+
+```{r}
+#| label: ans-3-4c
+#| fig-width: 7
+#| fig-height: 6
+#| fig-alt: "NMDS ordination of haul-by-predator diets, colored by predator, with symbols by region."
+plot_nmds <- function() {
+  pc <- c("#1f77b4", "#ff7f0e", "#2ca02c", "#d62728")[match(meta$predator_common, main4)]
+  plot(vegan::scores(nmds), col = pc, pch = c(16, 17, 15)[factor(meta$region)],
+       xlab = "NMDS1", ylab = "NMDS2",
+       main = sprintf("Haul-level diets (Bray-Curtis), stress = %.2f", nmds$stress))
+  legend("topright", c(main4, levels(factor(meta$region))),
+         col = c("#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", rep("grey40", 3)),
+         pch = c(rep(16, 4), 16, 17, 15), bty = "n", cex = 0.8)
+}
+plot_nmds()                                          # on screen
+pdf(file.path(out_dir, "nmds_main4.pdf"), width = 7, height = 6)
+plot_nmds()                                          # and to a file
+invisible(dev.off())
+```
+
+**(3) PERMANOVA** by predator and region. Marginal tests (`by = "margin"`):
+the design is unbalanced (mackerel was sampled almost only in the North
+Sea), so sequential tests would depend on the order of the terms.
+
+```{r}
+#| label: ans-3-4d
+set.seed(2026)
+perm <- vegan::adonis2(dist ~ predator_common + region, data = meta,
+                       permutations = 999, by = "margin")
+perm
+
+# (4) PERMANOVA also reacts to differences in spread, not only in location
+set.seed(2026)
+disp <- vegan::betadisper(dist, meta$predator_common)
+disp_test <- vegan::permutest(disp, permutations = 999)
+disp_test
+disp_mean <- round(tapply(disp$distances, meta$predator_common, mean), 3)
+disp_mean
+```
+
+Reading: predators differ strongly (R² about 0.22), region adds a small but
+clear effect (R² about 0.02); dispersions also differ, so part of the
+predator effect is a difference in diet breadth, not only in diet
+composition. A stress of about 0.16 means the 2-D picture is usable as a
+guide, not as a precise map.
+
+```{r}
+#| label: ans-3-4-numbers
+#| include: false
+ov <- function(cur, na) num(overlap$schoener[overlap$currency == cur & overlap$include_na == na], 3)
+pr <- function(a, b) num(all_pairs$schoener[all_pairs$a == a & all_pairs$b == b], 3)
+pt <- as.data.frame(perm)
+dt <- as.data.frame(disp_test$tab)
+dm <- sort(disp_mean, decreasing = TRUE)
+```
+
+::: {.callout-tip}
+## Expected result
+- **Schoener overlap cod vs whiting**: records `r ov("occurrence", FALSE)`
+  without the unidentified column (`r ov("occurrence", TRUE)` with it);
+  weight `r ov("weight", FALSE)` (`r ov("weight", TRUE)`).
+- Other pairs (records, no `NA`): cod–mackerel
+  `r pr("Atlantic cod", "Atlantic mackerel")`, cod–plaice
+  `r pr("Atlantic cod", "European plaice")`, mackerel–plaice
+  `r pr("Atlantic mackerel", "European plaice")`, mackerel–whiting
+  `r pr("Atlantic mackerel", "Whiting")`, plaice–whiting
+  `r pr("European plaice", "Whiting")`.
+- NMDS: `r nrow(m)` haul × predator units (≥ 3 stomachs, region known) ×
+  `r ncol(m)` categories, Bray–Curtis on proportions, k = 2: **stress
+  `r num(nmds$stress, 3)`**.
+- **PERMANOVA (marginal)**: predator R² = `r num(pt["predator_common", "R2"], 3)`,
+  F = `r num(pt["predator_common", "F"], 1)`, p = `r pt["predator_common", "Pr(>F)"]`;
+  region R² = `r num(pt["region", "R2"], 3)`, F = `r num(pt["region", "F"], 1)`,
+  p = `r pt["region", "Pr(>F)"]`; residual R² = `r num(pt["Residual", "R2"], 3)`.
+- Dispersion differs between predators (betadisper F =
+  `r num(dt["Groups", "F"], 1)`, p = `r dt["Groups", "Pr(>F)"]`); mean distance
+  to centroid: `r paste(tolower(sub("^(Atlantic|European) ", "", names(dm))), num(dm, 3), collapse = ", ")`.
+:::
+
+::: {.callout-important}
+## Common pitfall
+A significant PERMANOVA term does not by itself mean "different diets":
+with unequal dispersions, part of the effect is a difference in spread.
+Always run `betadisper()` next to `adonis2()`, and use marginal tests on an
+unbalanced design.
+:::

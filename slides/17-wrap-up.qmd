@@ -1,0 +1,162 @@
+---
+title: "Wrap-up"
+subtitle: "DietView course · Session 4 · What to keep, where to get help"
+---
+
+## Session 4 in four lines
+
+1. `dv_build_html()` gives one self-contained file; choose strata, crossings and bands for the reader, and `dv_deploy()` it.
+2. Every photo on a shared page needs an author and a licence: CC0, CC BY, CC BY-SA by default; offline by default.
+3. Explore in `run_dietview()`, then confirm in code with %FO, record share and n.
+4. Your survey: declare your columns, freeze and date your lineage, script the pipeline from raw files to report.
+
+::: notes
+[2:20–2:21] Session 4 take-aways, then the whole course. Keep it short:
+people are tired after the capstone.
+:::
+
+## The whole course on one slide
+
+:::: {.columns}
+
+::: {.column width="25%"}
+**1 · From stomachs to a DietView object**
+
+[contract · spec · taxonomy · covariates · cleaning]{.small}
+:::
+
+::: {.column width="25%"}
+**2 · Counting the diet honestly**
+
+[explicit NA · currencies · %FO · sunbursts · digestion]{.small}
+:::
+
+::: {.column width="25%"}
+**3 · Comparing diets**
+
+[strata · sufficiency · aggregation · matrices]{.small}
+:::
+
+::: {.column width="25%"}
+**4 · Sharing and extending**
+
+[dashboard · cards · app · your own data]{.small}
+:::
+
+::::
+
+::: {.key}
+Keep unidentified material visible · count stomachs as well as records ·
+write every decision in code, with its count.
+:::
+
+::: notes
+[2:21–2:22] The four sessions follow the workflow on the cheat sheet: data
+in, count honestly, compare, share. The thread through all of them is the
+box at the bottom.
+:::
+
+## Five things to keep
+
+1. **One row per prey record**, and a spec that says which column is which.
+2. **Unidentified is data**: the white wedge stays, and every ring sums to 100%.
+3. **Name the currency** (records, numbers, weight, %FO) and the **rank** of every number.
+4. **n next to every share**: stomachs, not records; small cells flagged, not hidden.
+5. **Reproducible by default**: frozen lineage, rules in code, numbers in text generated from code.
+
+::: notes
+[2:22–2:23] If participants remember one slide, it should be this one. Ask
+which of the five they expect to be hardest to apply to their own data.
+:::
+
+## Where to get help
+
+::: {style="font-size: 0.72em;"}
+| | Where | For |
+|:--|:--|:--|
+| Documentation | <https://sosthenea.github.io/DietView/> | reference, vignettes, articles |
+| Issues | <https://github.com/SostheneA/DietView/issues> | bugs and requests, with a small reproducible example |
+| Cheat sheet | [cheatsheet](../cheatsheet.qmd) | the workflow and every function on two pages |
+| This course | exercises, answers and plain R scripts | everything stays online after today |
+:::
+
+::: notes
+[2:23–2:24] For an issue: the DietView version (`packageVersion("DietView")`),
+a few rows of data that show the problem, the code, and the message. The
+course site keeps the exercises, answers and scripts.
+:::
+
+## Cite the package and the data
+
+```{r}
+#| label: citation
+#| eval: false
+citation("DietView")
+```
+
+::: {.small}
+Akia SA (2026). DietView: An R package for interactive, hierarchical visualization of predator stomach-content data. R package version 0.1.0, <https://sosthenea.github.io/DietView/>.
+:::
+
+::: {.key}
+Cite the data too: ICES Stomach Content Database, ICES, Copenhagen; extract
+distributed with the R package stomachr (Lindmark 2026).
+:::
+
+::: notes
+[2:24–2:25] Run `citation("DietView")` in your own session: it gives the
+reference for the version you installed. In a methods section, cite the
+package version, the taxonomic authority and retrieval date of the lineage,
+and the data source.
+:::
+
+## Your feedback: five minutes, please
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Content**: which block was most useful? Which least?
+
+**Pace**: too fast, right, or too slow?
+:::
+
+::: {.column width="50%"}
+**Exercises**: which one would you change, and how?
+
+**Your data**: what stops you using DietView on your own survey?
+:::
+
+::::
+
+::: {.small}
+Write your answers on the form your trainer gives you. Anonymous, and read by the people who will run the next course.
+:::
+
+::: notes
+[2:25–2:28] Hand out or link the evaluation form now and give five quiet
+minutes. The quiz and the full form are in the trainer notes. Collect the
+capstone plans of people who brought their own data.
+:::
+
+## Data used in this course
+
+- **ICES stomach content data, 2020–2024**: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026). Terms and known issues: [Data](../data.qmd).
+- **Example and simulated data**: `dietview_example.csv` and the simulated survey with a known diet, distributed with the DietView package.
+- **Taxonomy**: frozen lineage from the World Register of Marine Species (WoRMS).
+
+::: notes
+[2:28–2:29] Attribution is part of using the data. Any figure you share from
+the ICES extract carries the line above.
+:::
+
+## Thank you {.center}
+
+After the course: run the capstone on your own data, and open an issue when something does not fit.
+
+<https://sosthenea.github.io/DietView/>
+
+::: notes
+[2:29–2:30] Thank participants. Remind them that the answers, expected
+results and the cheat sheet stay with them, and point once more to the
+documentation site and issues.
+:::

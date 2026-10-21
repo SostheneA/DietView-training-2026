@@ -1,0 +1,222 @@
+---
+title: "The self-contained dashboard"
+subtitle: "DietView course · Session 4 · Sharing and extending"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+## Session 4: sharing and extending
+
+:::: {.columns}
+
+::: {.column width="50%"}
+By the end of the session you can:
+
+1. build and deploy a self-contained dashboard
+2. add species cards with properly credited photos
+3. explore in the Shiny app, then check in code
+4. adapt DietView to another survey and make the pipeline reproducible
+:::
+
+::: {.column width="50%"}
+::: {.small}
+| Time | Block | Exercise |
+|:--|:--|:--|
+| 0:00–0:35 | The self-contained dashboard | 4.1 |
+| 0:35–1:05 | Species cards | 4.2 |
+| 1:05–1:15 | *Break* | |
+| 1:15–1:35 | The Shiny explorer | 4.3 |
+| 1:35–2:20 | Extending and reproducing | 4.4 |
+| 2:20–2:30 | Course wrap-up | |
+:::
+:::
+
+::::
+
+::: notes
+[0:00–0:02] Last session. We move from analysis to sharing: a dashboard a
+colleague can open without R, cards with correctly credited photos, the Shiny
+explorer, then the capstone. The break is earlier today, at 1:05. Block 1 is
+35 minutes: about 12 minutes of input with a live demo, then exercise 4.1.
+:::
+
+## A dashboard is one HTML file
+
+:::: {.columns}
+
+::: {.column width="62%"}
+![](images/s4_dashboard_home_crop.png){fig-alt="Dashboard home page: a title, a search box and a sort menu, then a Global card with 3,657 stomachs and one card per predator with stomach count, length range, a placeholder photo and its credit line." width="100%"}
+:::
+
+::: {.column width="38%"}
+- Home: one card per predator, plus **Global**; search and sort
+- Click a card: that predator's diet as **bands** of sunbursts
+- Data, figures and photos embedded: opens **offline**, no R needed
+:::
+
+::::
+
+::: notes
+[0:02–0:05] Open the dashboard live if you built it before the session
+(`main4.html` in `out_dir`). The home view has one card per predator plus a
+Global card, with a search box and sort. Cards show stomachs, the length range
+and, when available, a photo with its credit line. With
+`self_contained = TRUE` (needs pandoc) everything is in one file you can
+e-mail or put on a share.
+:::
+
+## `dv_build_html()`: the arguments that matter
+
+```{r}
+#| label: build-html
+#| eval: false
+dv_build_html(prep4,
+  output     = file.path(out_dir, "main4.html"),
+  strata     = c("region", "quarter"),            # one row of panels each
+  cross      = list(c("length_class", "region")), # length class within region
+  bands      = c("occurrence", "weight"),         # drop "count"
+  currency   = "records",
+  length_col = "length_cm",                       # length range on the cards
+  title      = "ICES stomach contents 2020-2024",
+  self_contained = rmarkdown::pandoc_available())
+```
+
+::: {.small}
+Four predators, two strata, one crossing, two bands: **13.7 MB**, about **40 s** to build.
+:::
+
+::: notes
+[0:05–0:08] `strata`: one row of panels per covariate. `cross`: pairs of
+covariates, inner within outer. `bands`: "count" (distinct prey items),
+"occurrence" (records, or individuals with `currency = "numbers"`) and
+"weight". Dropping "count" removes about a third of the file and the band
+says little about diet. `length_col` puts a length range on each card.
+:::
+
+## Choose the panels for your reader
+
+| Argument | Gives | Ask yourself |
+|:--|:--|:--|
+| `strata` | one row of sunbursts per covariate level | which comparisons will readers make? |
+| `cross` | for each level of the outer, a row of the inner | are the cells big enough? |
+| `bands` | records, weight, distinct items | which currency answers the question? |
+| `currency` | records or individuals (%N) | is there a count column you trust? |
+
+::: {.key}
+Every panel adds megabytes and something to misread. Show what the reader needs.
+:::
+
+::: notes
+[0:08–0:10] A dashboard is a publication: each panel invites a comparison.
+Crossing two covariates multiplies the panels and shrinks the cells; use
+the small-cell table from session 3 to decide. The default `strata` is every
+declared covariate, which is rarely what you want.
+:::
+
+## Inside a predator view
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/s4_dashboard_cod_crop.png){fig-alt="The Atlantic cod view of the dashboard: the aggregated sunburst of the records band." width="88%"}
+:::
+
+::: {.column width="50%"}
+- Total stomachs on top
+- Each band: an **Aggregated** sunburst, then one row per stratum, then crossed rows
+- White wedges: records not identified at that rank
+- Covariate NA levels are **omitted** from the rows
+:::
+
+::::
+
+::: notes
+[0:10–0:12] The cod view. Every ring accounts for all the material: white
+wedges are unidentified records, kept so shares sum to 100%. Covariate NA
+levels are left out of the strata rows: the 17 whiting records without a
+region appear only in "Aggregated", so the regional panels do not add up to
+it.
+:::
+
+## Empty panels are the sampling design
+
+```{r}
+#| label: quarters
+xtabs(~ predator_common + quarter, data = prep4$data)
+```
+
+::: {.key}
+Mackerel was sampled only in quarter 2; cod never in quarter 2. Check a table
+before you interpret a missing or a lonely panel.
+:::
+
+::: notes
+[0:12–0:13] Records by predator and quarter. An empty quarter panel in the
+dashboard is not a diet result. Plaice in quarter 1 rests on 301 records,
+whiting in quarter 4 on 121. Readers of a dashboard cannot see this unless
+you tell them: put it in the dashboard title or the accompanying text.
+:::
+
+## Deploying: `dv_deploy()`
+
+:::: {.columns}
+
+::: {.column width="60%"}
+```{r}
+#| label: deploy
+#| eval: false
+deployed <- dv_deploy(prep4,
+  file   = "index.html",
+  dir    = file.path(out_dir, "site"),
+  strata = "region",
+  bands  = "occurrence",
+  title  = "ICES four predators (records)",
+  self_contained = rmarkdown::pandoc_available())
+```
+:::
+
+::: {.column width="40%"}
+1. **Build**: `dv_deploy()` writes the file into a folder
+2. **Serve**: web server, intranet share, GitHub Pages
+3. **Share**: one URL, no R needed
+:::
+
+::::
+
+::: {.small}
+`dv_deploy()` = `dv_build_html()` into `dir`, creating it if needed, and returning the path. Name the file `index.html` and the folder URL opens it.
+:::
+
+::: notes
+[0:13–0:15] `dv_deploy()` passes everything to `dv_build_html()`. Keep a
+lighter version for the web: one stratum, one band. Check the data licence
+before publishing: the ICES extract can be shared with attribution, which the
+dashboard title or a note should carry. Launch 4.1.
+:::
+
+## Exercise 4.1 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~20 min): a dashboard for the four main predators
+
+1. `dv_build_html()`: strata region + quarter; length class crossed within region.
+2. Bands records and weight; `length_col`; time it; note the file size.
+3. Open it: which predator × quarter panels are empty, and why?
+4. Where do the 17 whiting records without a region go?
+5. `dv_deploy()` a lighter version as `index.html` in `file.path(out_dir, "site")`.
+
+- Exercise: [07-exercise-dashboard-and-cards](../exercises/07-exercise-dashboard-and-cards.qmd)
+- Plain R script: `scripts/07-exercise-dashboard-and-cards.R`
+:::
+
+::: notes
+[0:15–0:35] Expected: 13.7 MB, about 40 s. Records by quarter: cod Q1 1,218
+/ Q3 198 / Q4 888; mackerel Q2 only (1,593); plaice Q1 301 / Q3 1,586;
+whiting Q1 913 / Q3 571 / Q4 121. The 17 whiting records without a region
+appear only in "Aggregated". If pandoc is missing, `self_contained = FALSE`
+writes a file plus a folder of libraries: share both.
+:::

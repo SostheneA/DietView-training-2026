@@ -1,0 +1,287 @@
+---
+title: "Resolution-robust aggregation"
+subtitle: "DietView course · Session 3 · Merge rare prey upward, not away"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13) +
+            theme(legend.position = "bottom", panel.grid.minor = element_blank()))
+```
+
+## Why aggregate?
+
+:::: {.columns}
+
+::: {.column width="55%"}
+- The four predators carry `r length(unique(na.omit(prep4$data$prey_name)))` distinct prey names, at every rank from kingdom to species.
+- Most are rare: a matrix with hundreds of near-empty columns.
+- **Dropping** rare prey changes the diet; **lumping by hand** is not reproducible.
+:::
+
+::: {.column width="45%"}
+::: {.key}
+Merge rare prey **upward** to the deepest ancestor that is common enough, with
+a threshold you write down.
+:::
+
+::: {.small}
+Threshold-based aggregation in the spirit of taxonomic sufficiency
+(Bevilacqua et al. 2012; Pombo et al. 2013).
+:::
+:::
+
+::::
+
+::: notes
+[1:25–1:27] Block 3, 30 minutes: about 12 minutes of input, then exercise 3.3.
+The problem: a diet description should not depend on an arbitrary choice of
+reporting rank, and multivariate methods choke on hundreds of rare columns.
+Dropping rare prey throws away diet; lumping by eye cannot be repeated.
+`dv_aggregate_threshold()` merges upward by a rule.
+:::
+
+## How `dv_aggregate_threshold()` works
+
+1. **Count stomachs per subtree**, for every node of the prey tree.
+2. **Settle each record** at the deepest ancestor whose whole subtree occurs in at least `threshold` stomachs.
+3. **Check residuals**: a node keeps only the records that settled there and not deeper; a residual below the threshold moves up one more rank.
+4. **Label**: a residual whose node also keeps children becomes `"Decapoda (other)"`.
+
+::: {.small}
+Rank columns finer than the settled rank are set to NA, so trees and sunbursts show the merge. Nothing is dropped.
+:::
+
+::: notes
+[1:27–1:30] Walk through the four steps. The guarantee: every reported
+category occurs in at least `threshold` stomachs, except the records that
+were unidentified to begin with and the `other_label` group of prey that
+reach the threshold at no rank. The output is a normal prepared object: feed
+it to `dv_tree()`, `dv_sunburst()` or `dv_matrix()`.
+:::
+
+## Aggregate at 40 stomachs
+
+```{r}
+#| label: aggregate
+agg <- dv_aggregate_threshold(prep4, threshold = 40)
+str(attr(agg, "aggregation")[c("threshold", "scope", "n_categories")])
+sort(table(agg$data$prey_rank, useNA = "ifany"), decreasing = TRUE)
+```
+
+::: {.small}
+Two new columns: `prey_category` (the settled label) and `prey_rank` (the rank it settled at). NA = records unidentified at every rank.
+:::
+
+::: notes
+[1:30–1:31] 30 categories. Categories settle at many ranks: phylum and order
+take the most records, then class; species keep 733 records. The 1,457 NA
+records were unidentified before aggregation and stay so. Why 40? Hold that
+question; we choose it from a sweep in a few minutes.
+:::
+
+## What a merge looks like
+
+```{r}
+#| label: merges
+pairs <- unique(agg$data[, c("prey_name", "prey_category", "prey_rank")])
+pick <- pairs[pairs$prey_category %in% c("Ammodytidae", "Animalia (other)"), ]
+pick <- pick[order(pick$prey_category), ]; rownames(pick) <- NULL
+head(pick, 9)
+```
+
+::: {.small}
+Sandeel names become one family. Cephalopods (and other rare phyla) are too rare at every rank below kingdom, so they join `Animalia (other)`: merged, not lost, but coarse. Check where *your* prey of interest ends up.
+:::
+
+::: notes
+[1:31–1:33] The sandeel names (two species, a genus and *Hyperoplus*)
+collapse to Ammodytidae, found in 150 stomachs. Cephalopods are rarer: no
+node between them and the kingdom reaches 40 stomachs, so they settle in the
+residual "Animalia (other)". If a rare prey matters to your question, aggregate
+with a lower threshold or report it separately.
+:::
+
+## Three architectures, two arguments
+
+:::: {.columns}
+
+::: {.column width="33%"}
+**Pooled** (default)
+
+`scope = "pooled"`<br>`min_predators = 1`
+
+One set of categories for the whole dataset.
+:::
+
+::: {.column width="33%"}
+**Pooled, cross-predator**
+
+`scope = "pooled"`<br>`min_predators = 2`
+
+A category must span ≥ 2 predators. Good for comparing predators.
+:::
+
+::: {.column width="33%"}
+**Per predator**
+
+`scope = "per_predator"`
+
+Each predator its own tree; categories differ between predators.
+:::
+
+::::
+
+::: {.small}
+`other_label` names the residual group of prey that reach the threshold at no rank (default `"other (below threshold)"`).
+:::
+
+::: notes
+[1:33–1:35] Pooled counts stomachs across the whole dataset. Adding
+`min_predators = 2` keeps a category only if its subtree spans at least two
+predators. Per predator gives each predator its own tree, so the columns of a
+matrix differ between predators and comparisons get harder.
+:::
+
+## Sweep before you choose
+
+```{r}
+#| label: sweep
+thr <- c(1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100)
+sw <- dv_threshold_sweep(prep4, thresholds = thr)
+sweep <- data.frame(threshold = thr, pooled = sw$n_categories,
+  pooled_2pred = dv_threshold_sweep(prep4, thr, min_predators = 2)$n_categories,
+  per_predator = dv_threshold_sweep(prep4, thr, scope = "per_predator")$n_categories,
+  pct_coarser = sw$pct_coarser)
+sweep[sweep$threshold >= 10, ]     # all 13 rows in the exercise
+```
+
+::: {.small}
+`pct_coarser`: % of records whose category is coarser than species (unidentified included).
+:::
+
+::: notes
+[1:35–1:37] `dv_threshold_sweep()` runs the aggregation at many thresholds
+and counts categories. Three variants in one table. It takes about two
+seconds here. `pct_coarser` says how much resolution you give up: already 83%
+at threshold 1, because most records were never named to species.
+:::
+
+## Categories against threshold
+
+```{r}
+#| label: sweep-plot
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.1
+#| fig-alt: "Number of prey categories against aggregation threshold for three variants; the curves fall steeply up to about 30 stomachs and slowly after; a dashed line marks the chosen threshold of 40 stomachs with 30 categories."
+long <- rbind(data.frame(threshold = thr, variant = "pooled", n = sweep$pooled),
+  data.frame(threshold = thr, variant = "pooled, >= 2 predators", n = sweep$pooled_2pred),
+  data.frame(threshold = thr, variant = "per predator", n = sweep$per_predator))
+ggplot(long, aes(threshold, n, colour = variant)) +
+  geom_vline(xintercept = 40, colour = "#A8521A", linetype = "dashed") +
+  annotate("text", x = 43, y = 180, label = "40 stomachs -> 30 categories",
+           hjust = 0, colour = "#A8521A", fontface = "bold") +
+  geom_line(linewidth = 1) + geom_point(size = 2) +
+  scale_colour_manual(values = c("pooled" = "#0F5C66", "pooled, >= 2 predators" = "#7FB2B8",
+                                 "per predator" = "#5A6FA8"), name = NULL) +
+  labs(x = "Threshold (stomachs a category must reach)", y = "Prey categories")
+```
+
+::: notes
+[1:37–1:38] The number of categories falls fast at low thresholds and slowly
+after about 30–40 stomachs. The pooled and per-predator curves converge; the
+cross-predator curve starts at 83 because prey seen in one predator only are
+merged from the start.
+:::
+
+## Choose by a rule, not by eye
+
+```{r}
+#| label: rule
+n_st4 <- n_distinct(prep4$data$stomach_id)
+lost  <- c(NA, -diff(sweep$pooled) / diff(sweep$threshold))  # per extra stomach
+chosen <- min(sweep$threshold[lost < 1 & sweep$threshold >= 0.005 * n_st4],
+              na.rm = TRUE)
+chosen
+```
+
+Rule: the smallest threshold where one more stomach of threshold costs **fewer than one category**, and at least **0.5% of the stomachs** (`r ceiling(0.005 * n_st4)` of `r format(n_st4, big.mark = ",")`).
+
+::: {.key}
+Other rules are fine. What matters: written down, computed, and reported.
+:::
+
+::: notes
+[1:38–1:40] From 30 to 40 stomachs the pooled count drops from 33 to 30:
+0.3 categories per extra stomach, the first step below 1. 40 is also above
+0.5% of the stomachs. Ask the room for alternative rules: a fixed share of
+stomachs, the elbow of the curve, a value from the literature.
+:::
+
+## What the 30 categories look like
+
+```{r}
+#| label: categories
+cat_st <- agg$data %>% filter(!is.na(prey_category)) %>%
+  group_by(prey_category) %>%
+  summarise(stomachs = n_distinct(stomach_id), .groups = "drop") %>%
+  arrange(desc(stomachs))
+head(as.data.frame(cat_st), 6)
+as.data.frame(cat_st[cat_st$stomachs < chosen, ])   # the allowed exception
+sum(grepl("(other)", cat_st$prey_category, fixed = TRUE))
+```
+
+::: notes
+[1:40–1:41] Residual categories lead the list: Decapoda (other) in 658
+stomachs, Arthropoda (other) 587. Eleven "(other)" categories in all. Every
+category reaches 40 stomachs except "other (below threshold)" with 28: prey
+that reach 40 at no rank, which the method allows.
+:::
+
+## Justify it in two sentences, from code
+
+```{r}
+#| label: justification
+txt <- sprintf(paste(
+  "We aggregated prey to categories found in at least %d of the %d stomachs",
+  "(pooled), giving %d categories; above this threshold the number of categories",
+  "changes by less than one per extra stomach. %.1f%% of records keep a category",
+  "coarser than species (per-predator variant: %d categories)."),
+  chosen, n_st4, attr(agg, "aggregation")$n_categories,
+  sweep$pct_coarser[sweep$threshold == chosen],
+  sweep$per_predator[sweep$threshold == chosen])
+cat(strwrap(txt, 80), sep = "\n")
+```
+
+::: notes
+[1:41–1:42] Generated with `sprintf()`, the sentence cannot drift from the
+numbers when the data change. This goes straight into a methods section.
+Launch 3.3.
+:::
+
+## Exercise 3.3 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~13 min): sweep thresholds, choose one, justify it
+
+1. Sweep 13 thresholds: pooled, `min_predators = 2`, per predator, in one table.
+2. Categories lost per extra stomach; write a rule; apply it.
+3. `dv_aggregate_threshold()` at your threshold: settled ranks, "(other)" categories.
+4. Check that every category reaches the threshold. Which one may not?
+5. Justify the threshold in two sentences built with `sprintf()`.
+
+- Exercise: [06-exercise-aggregation-and-multivariate](../exercises/06-exercise-aggregation-and-multivariate.qmd)
+- Plain R script: `scripts/06-exercise-aggregation-and-multivariate.R`
+:::
+
+::: notes
+[1:42–1:55] Expected with our rule: 40 stomachs, 30 categories; per
+predator 29, cross-predator 30; 90.1% of records coarser than species.
+Settled ranks: phylum 1,437, order 1,408, class 1,319, species 733, family
+676, genus 273, kingdom 86, NA 1,457. Other defensible rules are fine if
+written down. Ask one person to read their sentence aloud at the end.
+:::

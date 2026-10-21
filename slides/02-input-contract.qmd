@@ -1,0 +1,241 @@
+---
+title: "The input contract"
+subtitle: "DietView course · Session 1 · One row = one prey record"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+fmt <- function(x) format(x, big.mark = ",")
+has_rec <- stomachs$stomach_id %in% prey$stomach_id
+n_flag  <- sum(stomachs$stomach_empty %in% 1)
+n_ph    <- sum(stomachs$stomach_empty %in% 1 & has_rec)
+per_st  <- table(prey$stomach_id)
+```
+
+## One row = one prey record {.smaller}
+
+:::: {.columns}
+
+::: {.column width="62%"}
+| Role | Needed | ICES column | Used for |
+|:--|:--|:--|:--|
+| `predator` | yes | `predator_common` | grouping, labels |
+| `stomach` | yes | `stomach_id` | unit of occurrence (%FO) |
+| `prey_id` | 1 of 2 | `prey_aphia_id` | WoRMS AphiaID (preferred) |
+| `prey_name` | 1 of 2 | `prey_name` | fallback key |
+| `weight` | no | `prey_weight_g` | %W |
+| `count` | no | `prey_count` | `currency = "numbers"` |
+| `digestion` | no | `digestion_label` | digestion diagnostic |
+| `covariates` | no | `region`, `quarter`… | strata |
+| `predator_latin` | no | `predator_latin` | species cards |
+:::
+
+::: {.column width="38%"}
+::: {.card .amber}
+[Records exist only for non-empty stomachs]{.ct}
+
+Vacuity (% empty) and the sampling frame come from the stomach table, not
+from DietView.
+:::
+
+::: {.card}
+[Column names stay yours]{.ct}
+
+No renaming: the spec maps roles to your names.
+:::
+:::
+
+::::
+
+::: notes
+[0:15–0:19] The contract: one prey taxon, or one unidentified item, in one
+stomach per row. Column names are free; you declare once in `dv_spec()` which
+column plays which role, and every later function reads the names from the
+spec. Only predator, stomach and a prey key are required. Stomach IDs must be
+unique across the whole table, not within a predator.
+:::
+
+## Stomachs vs records: four different counts
+
+::: {.grid4}
+::: {.card}
+[`r fmt(nrow(stomachs))`]{.num} stomachs examined (`ices_stomachs.csv`)
+:::
+::: {.card}
+[`r fmt(sum(has_rec))`]{.num} stomachs with ≥ 1 prey record
+:::
+::: {.card .amber}
+[`r fmt(n_flag)`]{.num} flagged empty; `r n_ph` of them still carry a placeholder row
+:::
+::: {.card}
+[`r fmt(sum(per_st == 1))`]{.num} stomachs (`r round(100 * mean(per_st == 1), 1)`%) hold a single record
+:::
+:::
+
+```{r}
+#| label: counts
+table(flagged_empty = stomachs$stomach_empty, has_records = has_rec,
+      useNA = "ifany")
+```
+
+::: notes
+[0:19–0:22] Make the denominators explicit. 8,886 stomachs were examined;
+4,610 have at least one prey record. 1,197 are flagged empty, but 379 of these
+(all Dutch) still carry one bare "Unidentified material" row: a placeholder,
+not prey. 3,451 stomachs have no record and no flag at all. And 42.8% of
+stomachs with records hold a single record, which matters for %FO versus
+record share in session 2.
+:::
+
+## Declare the roles once: `dv_spec()`
+
+:::: {.columns}
+
+::: {.column width="58%"}
+```{r}
+#| label: spec1
+spec1 <- dv_spec(
+  predator       = "predator_common",
+  predator_latin = "predator_latin",
+  stomach        = "stomach_id",
+  prey_id        = "prey_aphia_id",   # preferred key
+  prey_name      = "prey_name",       # fallback key
+  weight         = "prey_weight_g",
+  count          = "prey_count",
+  digestion      = "digestion_label",
+  covariates     = c("region", "quarter", "year"))
+```
+:::
+
+::: {.column width="42%"}
+- Default `ranks`: `r paste(spec1$ranks, collapse = " → ")`
+- `digestion_label` keeps **"not recorded"** visible
+- `count` is used only by `currency = "numbers"`
+- `length_cm`, `n_fish_pooled`, `stomach_empty`: no role; they feed
+  covariates and exclusions
+:::
+
+::::
+
+::: notes
+[0:22–0:26] This is the session-1 spec (`spec1`; the course setup builds the
+final `spec` with period and length class later). Two choices worth
+discussing: `prey_id` (AphiaID) is the preferred key and `prey_name` the
+fallback for rows without an AphiaID; and `digestion_label` rather than
+`digestion_stage`, so the 3,628 records with no stage stay visible as "not
+recorded" instead of disappearing as NA. `count` is declared but only used with
+`currency = "numbers"`.
+:::
+
+## `dv_validate()` reports, never repairs
+
+::: {.grid2}
+::: {.card .amber}
+[Stops (error)]{.ct}
+
+Missing declared column · no prey key column · negative weight · covariate
+absent (with `strict_covariates = TRUE`, the default)
+:::
+::: {.card}
+[Warns]{.ct}
+
+Keys that are not AphiaIDs · records with no key · non-numeric weights ·
+stomach IDs shared between predators
+:::
+:::
+
+```{r}
+#| label: validate
+#| message: true
+checked <- dv_validate(prey, spec1)
+str(attr(checked, "dv_report"))
+```
+
+::: notes
+[0:26–0:29] `dv_validate()` separates problems that make results impossible
+(errors) from problems that change what the figures mean (warnings). It never
+changes your data. The summary line is a message; the same numbers are in the
+`dv_report` attribute, which you can test in a script. Expected: 10,018
+records, 4,610 stomachs, 22 predators, 1,974 single-record stomachs, 1,001
+records without weight, 0 records without a key.
+:::
+
+## A warning can still break your numbers
+
+```{r}
+#| label: fail
+#| error: true
+broken <- prey[, names(prey) != "stomach_id"]
+dv_validate(broken, spec1)
+```
+
+::: {.key}
+Stomach IDs numbered 1, 2, 3… *within* each species only **warn**, yet they
+silently merge fish of different predators in stomach counts and %FO.
+:::
+
+::: notes
+[0:29–0:30] One error live. The point for exercise 1.2: an error stops you,
+which is safe; a warning lets you continue, which is where mistakes slip
+through. Shared stomach IDs are the classic case. Ask participants to predict
+"error or warning" for each case before running it. Then launch 1.1 and 1.2.
+:::
+
+## Exercises 1.1–1.2 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~25 min)
+
+**1.1 Build the ICES spec (10 min).** Map the ICES columns to DietView's roles
+without renaming anything; `digestion_stage` or `digestion_label`, and why?
+Validate once and keep the report.
+
+**1.2 Make `dv_validate()` fail on purpose (15 min).** Predict "error" or
+"warning", then run: no `stomach_id`; three negative weights; stomach IDs
+numbered within species; covariate `season` absent (then
+`strict_covariates = FALSE`); AphiaIDs -5 and 12.5.
+
+- Exercise: [01-exercise-input-and-taxonomy](../exercises/01-exercise-input-and-taxonomy.qmd)
+- Plain R script: `scripts/01-exercise-input-and-taxonomy.R`
+:::
+
+::: notes
+[0:30–0:45] 1.1, expected: 10,018 records, 4,610 stomachs, 22 predators; 1,974
+single-record stomachs (42.8%); 1,001 records without weight; 0 without a key
+(unidentified and non-food rows are keyed by `prey_name`). The
+`digestion_label` choice is the point to discuss.
+1.2, outcomes: (a) error "Missing required column(s): stomach_id"; (b) error
+"3 negative weight value(s)."; (c) passes with a warning: 1,025 stomach ids
+occur under more than one predator; (d) error, and with
+`strict_covariates = FALSE` a warning and the spec keeps only `region`; (e)
+warning: 2 prey_id values are not positive whole numbers. Why is (c) only a
+warning? DietView cannot know whether the IDs are wrong; it tells you, you
+decide.
+:::

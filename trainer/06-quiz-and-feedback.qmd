@@ -1,0 +1,159 @@
+---
+title: "Quiz and feedback"
+subtitle: "End-of-course quiz with answers, and the feedback form"
+---
+
+Both are used in the wrap-up block of session 4 (2:20–2:30; deck
+[17-wrap-up](../slides/17-wrap-up.qmd)). The function list and the glossary
+are on the [Before the course](00-before-the-course.qmd#function-list) page.
+
+## End-of-course quiz {#quiz}
+
+Ten questions, about 5 minutes. Use it on paper, as a poll, or as a
+take-home. Print the questions without the answers: the answers below are
+collapsed; open them in the debrief.
+
+**1.** One row of the DietView input table is: (a) a stomach; (b) a prey
+record in one stomach; (c) a prey species in a haul.
+
+::: {.callout-tip collapse="true"}
+## Answer 1
+(b). One prey taxon (or unidentified item) in one stomach.
+:::
+
+**2.** Your lab numbers stomachs 1, 2, 3… within each species. What does
+`dv_validate()` do, and what would break later?
+
+::: {.callout-tip collapse="true"}
+## Answer 2
+It passes with a warning ("stomach id(s) occur under more than one
+predator"); stomach counts would merge different fish, so %FO, aggregation
+thresholds and matrices would be wrong. Build a unique ID (exercise 1.2 c).
+:::
+
+**3.** True or false: in a DietView tree, each ring sums to 100 % only when
+unidentified records are removed.
+
+::: {.callout-tip collapse="true"}
+## Answer 3
+False. Each ring sums to 100 % because unidentified records are kept, as "NA"
+nodes.
+:::
+
+**4.** Cod, class rank: Malacostraca is 43.4 % of records but has a %FO of
+62.4 %. Give one reason why the two differ.
+
+::: {.callout-tip collapse="true"}
+## Answer 4
+%FO counts stomachs, record share counts records: malacostracans often come
+as several records per stomach (1.62 per stomach containing them), and the
+two denominators differ (all stomachs vs all records). Exercise 2.3.
+:::
+
+**5.** `dv_tree(prep, currency = "numbers")` warns that 461 records have no
+count. What happens to those records in that tree?
+
+::: {.callout-tip collapse="true"}
+## Answer 5
+They contribute 0 (they are mostly unidentified material), so the NA share
+shrinks in that view (cod: 18.4 % of records, 6.5 % of numbers; exercise 2.2).
+:::
+
+**6.** You compare cod and whiting sunbursts. Name two things you do so that
+the figures can be compared.
+
+::: {.callout-tip collapse="true"}
+## Answer 6
+One palette built from the pooled tree (e.g. `dv_palette_tree(base_rank =
+3)`), passed to both; the same `mode` (e.g. `"occurrence"`), named in the
+subtitle. Compare by colour, not angle. Exercise 2.4.
+:::
+
+**7.** In the course data, what share of records is "not recorded" for
+digestion in mackerel, roughly, and what does that mean for its digestion
+diagnostic?
+
+::: {.callout-tip collapse="true"}
+## Answer 7
+About three quarters (1,192 of 1,593 records): the diagnostic says little
+about the effect of digestion in mackerel. Exercise 2.5.
+:::
+
+**8.** Mackerel's accumulation curve at family rank is flat. Is its diet well
+sampled? Explain.
+
+::: {.callout-tip collapse="true"}
+## Answer 8
+No. Only 21.8 % of its records reach family; the curve is flat because
+identification stopped at coarse ranks. Exercise 3.2.
+:::
+
+**9.** What does `dv_aggregate_threshold(prep, threshold = 40)` guarantee,
+and which category is the exception?
+
+::: {.callout-tip collapse="true"}
+## Answer 9
+Every reported category is found in at least 40 stomachs; the exception is
+"other (below threshold)", the records that reach the threshold at no rank.
+Exercise 3.3.
+:::
+
+**10.** Why should the unidentified column usually be left out when
+computing Schoener's overlap between two predators?
+
+::: {.callout-tip collapse="true"}
+## Answer 10
+Shared ignorance looks like a shared diet: including it raised cod–whiting
+overlap from 0.626 to 0.645 (records). Exercise 3.4.
+:::
+
+## Feedback form {#feedback}
+
+Hand it out on paper (print this section) or copy it into an online form.
+Keep it anonymous. Collect the forms before people leave.
+
+**DietView course: feedback** (date: ________ ; trainer: ________)
+
+Rate each statement from 1 (strongly disagree) to 5 (strongly agree).
+
+| Statement | 1 | 2 | 3 | 4 | 5 |
+|:------------------------------------------------------|:-:|:-:|:-:|:-:|:-:|
+| The course met its stated objectives. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| The pace was right for me. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| The balance between explanation and exercises was right. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| The exercises were clear, with enough time to do them. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| The setup instructions before the course were sufficient. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| I can prepare my own data for DietView. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| I can explain the difference between record share and %FO. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| I can choose and justify an aggregation threshold. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| I can build and share a dashboard with credited photos. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| I will use DietView in my work. | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+Which session was most useful to you, and why? (1 / 2 / 3 / 4)
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+What should be cut, shortened or added?
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Was anything wrong or confusing in the materials (slides, exercises, answers,
+cheat sheet, website)? Please say where (page or deck name).
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Any other comments.
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Overall rating of the course (1–5): ____
+
+## After the course {#after}
+
+- Read the "least clear" sticky notes of each session and the forms together;
+  note what to change in the decks, exercise pages or these notes.
+- Report errors in the materials where they live: the page or deck in this
+  project (see `CONTRIBUTING.md`), the data issues to the ICES stomach data
+  contact ([The course data](00-before-the-course.qmd#course-data)), and
+  package problems on <https://github.com/SostheneA/DietView/issues>.
+- If you offered to read capstone reports by email, give a date.

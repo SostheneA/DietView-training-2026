@@ -1,0 +1,19 @@
+{
+  "hash": "ec579db6cd1fd014b3851171db3a3504",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Template deck\"\nsubtitle: \"DietView course · Session 0 · conventions for slides/NN-topic.qmd\"\n---\n\n\n\n## A code chunk and its output\n\nCode is shown by default (`echo: true` in `slides/_metadata.yml`).\n\n\n::: {.cell layout-align=\"center\"}\n\n```{.r .cell-code}\ntree_cod <- dv_tree(prep_cod)\nhead(rank_share(tree_cod, \"Class\")[, c(\"label\", \"pct_occ\", \"pct_w\")], 4)\n#>           label  pct_occ     pct_w\n#> 5  Malacostraca 43.35938 22.361624\n#> 10    Teleostei 27.08333 68.898369\n#> 7            NA 18.40278  4.311939\n#> 9    Polychaeta  6.25000  3.720842\n```\n:::\n\n\n::: notes\nSpeaker notes go in a `::: notes` block. Press `S` in the browser to open the\nspeaker view. Say where the numbers come from: `prep_cod` is built by\n`R/course-setup.R` from the cleaned data of exercise 1.6.\n:::\n\n## Two columns: text and a pre-rendered figure\n\n:::: {.columns}\n\n::: {.column width=\"40%\"}\n- Images live in `slides/images/` and are referenced **relative to the deck**:\n  `images/s2_cod_currencies.png`.\n- Regenerate them with `slides/make_figures.R`.\n\n::: {.key}\nRecords, numbers and weight tell different stories.\n:::\n:::\n\n::: {.column width=\"60%\"}\n![](images/s2_cod_currencies.png){fig-alt=\"Cod diet at class rank in three currencies\" width=\"100%\"}\n:::\n\n::::\n\n<p class=\"small\">Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).</p>\n\n## Exercise 2.2 {.exercise-slide}\n\n::: {.callout-note}\n## Your turn (~15 min)\n\nRecords vs numbers vs weight for cod: what changes and why?\n\n- Exercise: [03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.qmd)\n- Plain R script: `scripts/03-exercise-trees-and-fo.R`\n:::\n\n::: notes\nWalk around. Common mistake: comparing `pct_occ` of one rank with `pct_w` of\nanother.\n:::\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {
+      "include-after-body": [
+        "\n<script>\n  // htmlwidgets need to know to resize themselves when slides are shown/hidden.\n  // Fire the \"slideenter\" event (handled by htmlwidgets.js) when the current\n  // slide changes (different for each slide format).\n  (function () {\n    // dispatch for htmlwidgets\n    function fireSlideEnter() {\n      const event = window.document.createEvent(\"Event\");\n      event.initEvent(\"slideenter\", true, true);\n      window.document.dispatchEvent(event);\n    }\n\n    function fireSlideChanged(previousSlide, currentSlide) {\n      fireSlideEnter();\n\n      // dispatch for shiny\n      if (window.jQuery) {\n        if (previousSlide) {\n          window.jQuery(previousSlide).trigger(\"hidden\");\n        }\n        if (currentSlide) {\n          window.jQuery(currentSlide).trigger(\"shown\");\n        }\n      }\n    }\n\n    // hookup for slidy\n    if (window.w3c_slidy) {\n      window.w3c_slidy.add_observer(function (slide_num) {\n        // slide_num starts at position 1\n        fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);\n      });\n    }\n\n  })();\n</script>\n\n"
+      ]
+    },
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -1,0 +1,241 @@
+---
+title: "Stratified diets (covariates)"
+subtitle: "DietView course · Session 3 · Comparing diets"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+cod <- prep_cod$data
+```
+
+## Session 3: comparing diets
+
+:::: {.columns}
+
+::: {.column width="50%"}
+By the end of the session you can:
+
+1. stratify and cross diets by covariates, without over-reading small cells
+2. judge sampling sufficiency at a stated rank
+3. aggregate rare prey to a threshold you can justify
+4. export a matrix and run a first multivariate analysis
+:::
+
+::: {.column width="50%"}
+::: {.small}
+| Time | Block | Exercise |
+|:--|:--|:--|
+| 0:00–0:40 | Stratified diets | 3.1 |
+| 0:40–1:15 | How much is enough? | 3.2 |
+| 1:15–1:25 | *Break* | |
+| 1:25–1:55 | Resolution-robust aggregation | 3.3 |
+| 1:55–2:30 | Matrices and multivariate work | 3.4 |
+:::
+:::
+
+::::
+
+::: notes
+[0:00–0:02] Session 3 of 4. So far we described one diet at a time; today we
+compare. We work with the four main predators of the cleaned data (`prep4`,
+3,657 stomachs). Exercise 3.4 needs vegan: check it is installed before the
+break. Block 1 is 40 minutes: about 10 minutes of input, then exercise 3.1.
+:::
+
+## One tree per stratum
+
+There is no special stratification function: split the records, build one tree per cell.
+
+```{r}
+#| label: cells
+cells <- split(cod, list(cod$length_class, cod$region), drop = TRUE)
+trees <- lapply(cells, dv_build_tree, ranks = prep_cod$ranks,
+                weight_col = "prey_weight_g")
+length(trees)
+names(trees)[1:3]
+```
+
+- Same ranks in every cell; for figures, the same palette (`pal_all`).
+- `subset_prep(prep, keep)` gives a prepared object for `dv_tree()` and `dv_sunburst()`.
+
+::: notes
+[0:02–0:05] `prep_cod` comes from `R/course-setup.R`. `split()` on two
+covariates gives one data frame per length class × region cell; `dv_build_tree()`
+works directly on a data frame, which makes it easy to use inside `lapply()`.
+If you want a prepared object instead, `subset_prep()` keeps the spec, the
+ranks and the taxonomy source. Twelve cells: four length classes, three regions.
+:::
+
+## Count stomachs before you compare
+
+```{r}
+#| label: cell-stomachs
+cell_n <- cod %>%
+  group_by(length_class, region) %>%
+  summarise(stomachs = n_distinct(stomach_id), .groups = "drop")
+xtabs(stomachs ~ length_class + region, data = cell_n)
+```
+
+::: {.key}
+Choose a small-cell rule **before** looking at the diets (here: fewer than 30
+stomachs). Then report every cell, flag the small ones, and do not interpret
+differences there.
+:::
+
+::: notes
+[0:05–0:08] Count stomachs, not records: a stomach is the sampling unit.
+The North Sea cells are large. The smallest Baltic cod (25 stomachs) and all
+four Skagerrak-Kattegat cells (6 to 19) fall below a working rule of 30. The
+threshold is yours, but write it down before you look at the results.
+:::
+
+## Cod eat more fish as they grow
+
+:::: {.columns}
+
+::: {.column width="66%"}
+![](images/s3_cod_length_region.png){fig-alt="Line chart of the Teleostei share of cod prey records by length class in three regions, with 90% bootstrap intervals; the share rises with length everywhere, and the Skagerrak-Kattegat intervals are widest." width="100%"}
+:::
+
+::: {.column width="34%"}
+::: {.small}
+Teleostei, % of records
+
+| Length | Baltic | North Sea |
+|:--|--:|--:|
+| [0, 20) | 4.4 | 15.7 |
+| [20, 30) | 14.3 | 18.9 |
+| [30, 40) | 29.7 | 27.0 |
+| [40, 120) | 49.2 | 41.0 |
+:::
+
+::: {.small}
+In weight the shift is stronger: North Sea 20.1 → 74.4%, Baltic 10.2 → 80.4%.
+:::
+:::
+
+::::
+
+::: notes
+[0:08–0:10] The fish share of records rises with length in every region. In
+weight the shift is stronger: North Sea 20.1 to 74.4%, Baltic 10.2 to 80.4%.
+The numbers above the points are stomachs per cell; open circles are cells
+under 30 stomachs. Note how wide the Skagerrak-Kattegat intervals are.
+:::
+
+## Resample stomachs, not records
+
+```{r}
+#| label: boot
+boot_share <- function(d, taxon = "Teleostei", B = 500, seed = 1) {
+  set.seed(seed)
+  per_st <- d %>% group_by(stomach_id) %>%
+    summarise(n = n(), k = sum(class %in% taxon), .groups = "drop")
+  est <- replicate(B, { i <- sample.int(nrow(per_st), replace = TRUE)
+                        100 * sum(per_st$k[i]) / sum(per_st$n[i]) })
+  round(quantile(est, c(0.05, 0.95)), 1)
+}
+boot_share(cells[["[30, 40).Skagerrak-Kattegat"]])   # 18 stomachs
+boot_share(cells[["[30, 40).North Sea"]])            # 204 stomachs
+```
+
+::: {.small}
+Records in one stomach are not independent: resampling records would make the intervals too narrow.
+:::
+
+::: notes
+[0:10–0:12] The bootstrap draws whole stomachs with replacement and recomputes
+the share of records. Same length class, two regions: 11 to 37% with 18
+stomachs, a much narrower band with 204. A 20-point difference between two
+small cells means little. Seed 1 and 500 draws, as in the answers.
+:::
+
+## Covariate NA is not taxonomic NA
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Taxonomic NA**
+
+- record not identified at a rank
+- a white wedge inside every panel
+- part of the diet: always kept
+:::
+
+::: {.column width="50%"}
+**Covariate NA**
+
+- record with no stratum (e.g. no region)
+- leaves the strata, stays in the pooled tree
+- cod: `r sum(is.na(prep_cod$data$region))` records; whiting: `r sum(is.na(prep_whi$data$region))` records
+:::
+
+::::
+
+::: {.small}
+| | Pooled tree | Strata | Dashboard | Shiny app |
+|:--|:--|:--|:--|:--|
+| Covariate-NA records | included | excluded | NA strata omitted | an "NA" panel |
+:::
+
+::: notes
+[0:12–0:14] A taxonomic NA is diet we could not name; it stays in every
+panel. A covariate NA means we do not know which stratum a record belongs to:
+it disappears from the strata but stays in the pooled tree, so strata do not
+add up to the pooled diet. No cod record lacks a region; 17 whiting records
+from 2020 do. The dashboard omits NA strata; the Shiny app shows an NA panel.
+:::
+
+## Comparable panels: one palette
+
+```{r}
+#| label: sunburst-row
+#| eval: false
+ns <- cod[cod$region == "North Sea", ]
+figs <- lapply(sort(unique(ns$length_class)), function(lc) {
+  d <- ns[ns$length_class == lc, ]
+  dv_sunburst(dv_build_tree(d, prep_cod$ranks, weight_col = "prey_weight_g"),
+              mode = "occurrence", colors = pal_all,
+              title = paste("Cod", lc, "cm, North Sea"),
+              subtitle = paste(n_distinct(d$stomach_id), "stomachs"))
+})
+```
+
+::: {.key}
+Same colours for the same taxa in every panel, and the number of stomachs in
+every subtitle.
+:::
+
+::: notes
+[0:14–0:15] `pal_all` is built once from the four predators at order rank
+(`dv_palette_tree(..., base_rank = 3)`), so a taxon keeps its colour in every
+panel. Without it, each sunburst picks its own colours and readers compare
+colours, not taxa. Put n in the subtitle. Then launch 3.1.
+:::
+
+## Exercise 3.1 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~25 min): cod diet by length class × region
+
+1. How many cod and whiting records lack a region?
+2. Cross-tabulate **stomachs** by length class × region; choose a small-cell rule.
+3. Per cell: % records and % weight of Teleostei, % Malacostraca, % unidentified at class.
+4. 90% bootstrap interval of the fish share, resampling stomachs.
+5. The North Sea row as sunbursts with `pal_all`, saved to one HTML file in `out_dir`.
+6. Two sentences: what you would and would not claim.
+
+- Exercise: [05-exercise-strata-and-sufficiency](../exercises/05-exercise-strata-and-sufficiency.qmd)
+- Plain R script: `scripts/05-exercise-strata-and-sufficiency.R`
+:::
+
+::: notes
+[0:15–0:40] 25 minutes. Expected: the stomach table as on slide 4; small cells
+are Baltic [0, 20) and all four Skagerrak-Kattegat cells. Teleostei share of
+records: Baltic 4.4 → 14.3 → 29.7 → 49.2%; North Sea 15.7 → 18.9 → 27.0 → 41.0%.
+Widest 90% intervals: S-K [30, 40) 11.4–37.1, Baltic [30, 40) 18.4–40.3,
+S-K [40, 120) 31.6–52.6. Common mistake: counting records per cell instead of
+stomachs.
+:::

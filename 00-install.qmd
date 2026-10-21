@@ -1,0 +1,118 @@
+---
+title: "Setup"
+subtitle: "Install and check everything before session 1"
+---
+
+Please do this **before the first session** and tell the trainer if the check
+below ends with a TODO you cannot fix. No network is needed during the course.
+
+## 1. R and RStudio
+
+- R 4.1 or later: <https://cran.r-project.org/>.
+- RStudio (recommended; it bundles pandoc and Quarto) or another editor.
+
+## 2. DietView
+
+Install DietView (the corrected version of October 2026) from GitHub with pak:
+
+```r
+install.packages("pak")
+pak::pak("SostheneA/DietView")
+```
+
+or with remotes:
+
+```r
+install.packages("remotes")
+remotes::install_github("SostheneA/DietView")
+```
+
+This also installs the packages DietView needs (dplyr, plotly, htmltools,
+jsonlite, knitr).
+
+## 3. Other packages
+
+Required (the offline WoRMS rehearsal of exercise 1.4 uses testthat):
+
+```r
+install.packages("testthat")
+```
+
+Optional, needed by some exercises:
+
+```r
+install.packages(c("vegan",       # NMDS and PERMANOVA (exercise 3.4)
+                   "rmarkdown",   # self-contained dashboards, capstone report (4.1, 4.4)
+                   "shiny", "DT", # the Shiny explorer (4.3)
+                   "worrms",      # exercise 1.4 (offline rehearsal and online WoRMS)
+                   "withr",
+                   "here"))       # finds the project folder (R/course-setup.R has a fallback)
+```
+
+Install `worrms` even if you will stay offline: the rehearsal of exercise 1.4
+mocks its functions, which needs the package to be installed.
+
+Self-contained HTML (dashboards) also needs pandoc, which RStudio bundles.
+
+## 4. Quarto (optional)
+
+The exercises run in plain R. To render the course pages yourself (or
+`quarto preview` the site), install Quarto ≥ 1.4:
+<https://quarto.org/docs/get-started/>. RStudio ships with it.
+
+## 5. The course project
+
+Get the course folder `DietView-training-2026/` (clone the repository or
+unzip the archive the trainer sends) and open
+`DietView-training-2026.Rproj` in RStudio. Every path in the course is
+relative to this folder; the exercises start with
+
+```r
+source("R/course-setup.R")
+```
+
+## 6. Check your setup
+
+With the project open, run
+
+```r
+source("setup/check_setup.R")
+```
+
+or, from a terminal in the project folder,
+
+```sh
+Rscript setup/check_setup.R
+```
+
+It checks R and the packages (required and optional), that DietView is the
+corrected version (it must have `photo_source` in `dv_species_card_assets()`,
+and `dv_tree()` and `dv_palette_tree()`), reads the course data, runs a short
+offline smoke test, and ends with an OK / TODO list. It installs nothing and
+writes only to `tempdir()`.
+
+The script ([setup/check_setup.R](setup/check_setup.R)) is shown below for
+reference; it is not run on this page.
+
+```{r}
+#| label: check-setup
+#| eval: false
+#| file: setup/check_setup.R
+#| code-fold: true
+#| code-summary: "Show setup/check_setup.R"
+```
+
+## Offline and online steps
+
+No network is needed during the course. The online steps (WoRMS in exercise
+1.4, iNaturalist photos in 4.2) are optional and switched off by default
+(`ONLINE <- FALSE`; set `ONLINE <- TRUE` before `source("R/course-setup.R")`
+to switch them on).
+
+## Getting help
+
+- Installed vignettes: `vignette(package = "DietView")` (getting-started,
+  data-model, taxonomy-worms, digestion, known-diet, dashboard).
+- Articles (extending, covariates, tour, exploration, within-rank-na,
+  species-cards, shiny-app): <https://sosthenea.github.io/DietView/articles/>.
+- Issues: <https://github.com/SostheneA/DietView/issues>.

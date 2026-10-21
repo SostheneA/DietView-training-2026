@@ -1,0 +1,638 @@
+---
+title: "Before the course"
+subtitle: "How to use these notes, the course at a glance, preparation, the course data, functions and glossary"
+---
+
+## How to use these notes {#how-to-use}
+
+These notes are for the person who teaches the course. They assume you know
+R well (data frames, dplyr, R Markdown or Quarto, git) but not necessarily
+DietView in depth. Read this page a week before the course, render the
+answers pages once (or the whole site), then read the notes of each session
+the day before you teach it.
+
+Every number quoted in these notes comes from the original course's
+`EXPECTED_RESULTS.md` (`../DietView_training/exercises/`), which records what
+the solution scripts printed (DietView 0.1.0 corrected, R 4.3.3, vegan 2.6-4,
+run offline). The rendered answers pages of this project
+(`exercises/NN-exercise-topic-answers.qmd`) run the same code on the same
+data and are now the reference: where a number here and a rendered answers
+page disagree, the answers page wins (see `CONTRIBUTING.md`). Where the
+[course plan](../00-plan.qmd) and the data disagree, the data win.
+
+Conventions:
+
+- Paths are relative to the project folder, `DietView-training-2026/`. Every
+  R chunk of the site runs from that folder (`execute-dir: project`).
+- "Records" means rows of the prey table (one prey record in one stomach).
+  "Stomachs" means distinct `stomach_id` values. Keep the two words apart in
+  everything you say: half of the course rests on that distinction.
+- Times in run sheets are minutes from the start of the session (0:00 to
+  2:30).
+- Live-demo code in the session notes is shown, not run (`#| eval: false`):
+  you type it. It assumes `source("R/course-setup.R")` has been run in the
+  session, and uses only the objects that file creates (`prey`, `stomachs`,
+  `lineage`, `prep`, `prep4`, `prep_cod`, `pal_all`, `out_dir`, …).
+- Callouts: tips hold what to say, "important" boxes the common mistakes,
+  warnings the data caveats and what to cut if you run late.
+
+::: {.callout-tip}
+## Say it once at the start of each session, and mean it
+The unidentified prey are data. The course is about keeping them in view,
+not about making them disappear.
+:::
+
+## Course at a glance {#at-a-glance}
+
+### Audience and prerequisites
+
+The course is for advanced R users: fisheries and ecology analysts who work
+with stomach-content data, or will. They are at ease with data frames,
+functions, dplyr or base R, R Markdown or Quarto, and git. It does not teach
+R; it teaches DietView, the reasoning behind it, and good practice with
+stomach-content data, on a real ICES extract.
+
+Participants need:
+
+- R 4.1 or later, with DietView (corrected version of October 2026) and the
+  packages listed on the [Setup](../00-install.qmd) page;
+- a laptop on which they can install packages (or a pre-built environment);
+- the project folder `DietView-training-2026/`, cloned or unzipped, opened as
+  an RStudio project (`DietView-training-2026.Rproj`);
+- a working knowledge of what a stomach-content record is. No knowledge of
+  WoRMS, %FO or multivariate statistics is assumed beyond what an analyst
+  meets in a first diet study.
+
+Quarto is not needed to do the exercises: the plain R versions in `scripts/`
+work in any R session.
+
+Group size: 8 to 16 participants per trainer works well. Above 16, bring a
+second helper for the exercise blocks.
+
+### Learning objectives
+
+By the end of the course participants can:
+
+1. turn raw stomach tables into the DietView input contract, declare a spec,
+   validate the data and attach a taxonomy offline or from WoRMS, and audit it;
+2. code data-quality decisions (parasites, unit errors, placeholder rows,
+   non-food items, pooled samples) and report them with counts;
+3. compute within-rank importance in records, numbers and weight, explain the
+   explicit-NA rule, and tell record share from frequency of occurrence;
+4. draw comparable sunbursts and quantify how digestion limits identification;
+5. compare diets across strata, judge sampling sufficiency, aggregate rare
+   prey to a stated threshold and hand a matrix to vegan;
+6. build and share a self-contained dashboard with properly credited photos,
+   use the Shiny explorer, and adapt the pipeline to their own survey in a
+   reproducible report.
+
+### The four sessions
+
+Each session lasts 2 h 30 (150 minutes), including one 10-minute break.
+
+| Session | Theme | Slides | Exercises | Main functions |
+|:--|:------|:------|:------|:------|
+| 1 · [notes](01-session-notes.qmd) | From stomachs to a DietView object: the data contract, taxonomy, covariates, a data-quality clinic | `01`–`05` | 1.1–1.6: [01](../exercises/01-exercise-input-and-taxonomy.qmd), [02](../exercises/02-exercise-covariates-and-quality.qmd) | `dv_spec()`, `dv_validate()`, `dv_prepare()`, `dv_taxonomy_worms()`, `dv_taxonomy_report()`, `dv_add_period()`, `dv_size_bins()` |
+| 2 · [notes](02-session-notes.qmd) | Counting the diet honestly: the diet tree and its currencies, %FO, sunbursts, digestion, a known-diet simulation | `06`–`09` | 2.1–2.6: [03](../exercises/03-exercise-trees-and-fo.qmd), [04](../exercises/04-exercise-sunbursts-and-digestion.qmd) | `dv_tree()`, `dv_build_tree()`, `dv_rank_table()`, `dv_fo_table()`, `dv_sunburst()`, `dv_palette()`, `dv_palette_tree()`, `dv_digestion_diagnostic()` |
+| 3 · [notes](03-session-notes.qmd) | Comparing diets: strata, sampling sufficiency, threshold aggregation, matrices, NMDS and PERMANOVA | `10`–`13` | 3.1–3.4: [05](../exercises/05-exercise-strata-and-sufficiency.qmd), [06](../exercises/06-exercise-aggregation-and-multivariate.qmd) | `dv_summary()`, `dv_prey_accumulation()`, `dv_threshold_sweep()`, `dv_aggregate_threshold()`, `dv_matrix()` |
+| 4 · [notes](04-session-notes.qmd) | Sharing and extending: dashboard, species cards, the Shiny explorer, a capstone report | `14`–`17` | 4.1–4.4: [07](../exercises/07-exercise-dashboard-and-cards.qmd), [08](../exercises/08-exercise-capstone.qmd) | `dv_build_html()`, `dv_deploy()`, `dv_species_card_assets()`, `run_dietview()` |
+
+### Materials and where they live {#materials}
+
+Everything is one Quarto website, built from the project folder.
+
+| What | Where | Notes |
+|:------|:------|:--------|
+| Course plan (structure, timing, objectives) | `00-plan.qmd` ([page](../00-plan.qmd)) | The reference for every material. |
+| Home page and schedule | `index.qmd` ([page](../index.qmd)) | What participants see first. |
+| Participant README (quick start, layout, attribution) | `README.md` | Send it (or the site link) before the course. |
+| Setup instructions | `00-install.qmd` ([page](../00-install.qmd)) | Install steps and the setup check. |
+| Setup check | `setup/check_setup.R` | Participants run it before session 1. |
+| Course data | `data/ices_prey.csv`, `data/ices_stomachs.csv`, `data/ices_lineage.csv`; described on `data.qmd` ([page](../data.qmd)) | Built from `data/raw/`. |
+| Raw sources and terms | `data/raw/` | ICES/stomachr tables, `ICES_data_terms_Disclaimer.txt`, `stomachr_LICENSE.txt`, `worms_lookup_stomachr.csv`. |
+| Data build script | `data-raw/build_training_data.R` | Rebuilds `data/` from `data/raw/`. |
+| Shared setup | `R/course-setup.R` | Sourced by every deck, exercise and answers page: raw data, the cleaned data of exercise 1.6, `prep`, `prep4`, `prep_cod`, `prep_whi`, `pal_all`, `subset_prep()`, `rank_share()`, `out_dir`. |
+| Slides | `slides/01-why-dietview.qmd` … `slides/17-wrap-up.qmd` (reveal.js) | One deck per block: `01`–`05` session 1, `06`–`09` session 2, `10`–`13` session 3, `14`–`17` session 4. Pre-rendered figures in `slides/images/` (made by `slides/make_figures.R`). Speaker notes: press `S`. |
+| Exercises | `exercises/01-exercise-*.qmd` … `08-exercise-*.qmd` | Blanks `___` in `#| eval: false` chunks. |
+| Answers | `exercises/NN-exercise-*-answers.qmd` | Every chunk is run when the page renders: the rendered page is the reference for the numbers. |
+| Plain R versions | `scripts/NN-exercise-*.R`, `scripts/NN-exercise-*-answers.R` | Written by `make.R`; for participants who work without Quarto. |
+| Capstone template | `exercises/capstone-template.Rmd` | Exercise 4.4 (a resource, not a page). |
+| Expected numbers (original) | `../DietView_training/exercises/EXPECTED_RESULTS.md` | What the original solutions printed; the static numbers in the answers pages must match it. |
+| Cheat sheet | `cheatsheet/DietView_cheatsheet.pdf` (+ `.html` source, `render.sh`); `cheatsheet.qmd` ([page](../cheatsheet.qmd)) | Two A4 landscape pages; print one per participant. |
+| Trainer notes | `trainer/00-before-the-course.qmd` … `06-quiz-and-feedback.qmd` | These pages. Source: `../DietView_training/trainer_guide/`. |
+| Build | `make.R`, `_quarto.yml` | `Rscript make.R` renders the site into `_site/` and rewrites `scripts/`; `quarto preview` serves it live. |
+
+How the exercise pages work. Each page starts with a setup chunk that
+sources `R/course-setup.R` (in plain R, `source("R/course-setup.R")` from the
+project folder; the scripts in `scripts/` start with it). Session 1 pages
+work on the raw tables (`prey`, `stomachs`, `lineage`) and build their own
+spec and prepared object. From session 2 on, the pages use `prep`, `prep4`,
+`prep_cod`, `prep_whi` and `pal_all` directly: the setup file rebuilds the
+cleaned data of exercise 1.6 every time, so a participant who missed a
+session can still start the next one. Blanks are written `___`, which is not
+valid R, so a chunk runs only once its blanks are filled. Outputs (figures,
+HTML, reports) go to `out_dir`, a folder in `tempdir()`, never into the
+project.
+
+The answers pages run offline. Render one with
+`quarto render exercises/03-exercise-trees-and-fo-answers.qmd` (or
+`Rscript make.R exercises/03-exercise-trees-and-fo-answers.qmd`), or run its
+plain version, `Rscript scripts/03-exercise-trees-and-fo-answers.R`. Each
+answers page is meant to render in under about a minute.
+
+### Points in the materials to know about before you teach {#points-to-know}
+
+A few things in the materials do not match each other. None of them blocks
+the course, but you will be asked about them.
+
+- **The earlier plans' predator counts.** Earlier versions of the plan gave
+  cod as 2,409 records / 1,024 stomachs and "the" main predators as cod,
+  mackerel, plaice, whiting. The data give cod 2,421 records / 1,025 stomachs
+  (raw), and mackerel (2,423 records) is just ahead of cod by records. Use the
+  data's numbers ([Data](../data.qmd#known-issues) lists the differences).
+- **The "349-cm fish" is not one fish.** All 242 Belgian stomachs have
+  predator lengths in millimetres; the 349-cm whiting is just the largest. And
+  Danish predator weights are in kilograms. See [the course data](#course-data).
+- **The cheat sheet.** Its %FO example ("Cod, class rank: Malacostraca = 41 %
+  of records but 60 % FO") does not match the course's cleaned data (43.4 % of
+  records, 62.4 % FO; exercise 2.3). Its covariates box calls the 349-cm fish a
+  "cod"; it is a whiting. If someone asks, say the cheat sheet's figures only
+  illustrate the idea, and use the exercise numbers.
+- **Exercise timings.** The "~min" in the exercise headings add up to more
+  than the blocks allow (session 1: about 105 minutes of exercises in about
+  120 minutes of teaching). The run sheets in these notes say which parts are
+  core and which are stretch goals.
+- **Exercise 1.4 needs `worrms` installed even offline.** The offline rehearsal
+  mocks the `worrms` functions with `testthat::with_mocked_bindings()`, which
+  needs the `worrms` namespace and testthat 3.1.7 or later. So ask everyone to
+  install `worrms`, even though no WoRMS call is made.
+- **The package citation has placeholders.** `citation("DietView")` and
+  `CITATION.cff` carry a placeholder DOI (`10.5281/zenodo.XXXXXXX`) and ORCID.
+  Check whether a real DOI exists before you show the citation slide (deck
+  [17-wrap-up](../slides/17-wrap-up.qmd)).
+- **`prey` is raw, `clean` and `prep` are cleaned.** `R/course-setup.R` keeps
+  `prey` as shipped (unit errors included) and applies the 1.6 cleaning only
+  to `clean` and `prep`. A participant who computes a session 2 number on
+  `prey` gets the raw count. In session 1 demos, use new names (`spec1`,
+  `prep1`) so that the setup's `spec` and `prep` keep their meaning.
+- **The digestion labels are inferred** ([below](#digestion-labels)). Say so
+  every time.
+
+## Preparation {#preparation}
+
+### Four weeks to one week before
+
+- Run `setup/check_setup.R` on your own machine, then render the site
+  (`Rscript make.R`) or at least the eight answers pages. Compare the key
+  numbers with these notes. If `R/course-setup.R` or the data changed since
+  the last render, frozen pages do not notice: re-render the answers pages one
+  by one (a single-file render always executes), or delete `_freeze/` and
+  render the whole site.
+- Browse the site with `quarto preview` (or open `_site/index.html`) and
+  rehearse with the decks: `F` for full screen, `S` for speaker notes, `O` for
+  the slide overview.
+- Render `exercises/capstone-template.Rmd` once (it takes the predator and
+  the project folder as parameters; see [exercise 4.4](04-session-notes.qmd#ex-4-4)).
+- Check the ICES vocabulary for digestion codes 0/1/2 ([below](#digestion-labels))
+  and adjust the wording of deck [09-digestion](../slides/09-digestion.qmd) if
+  needed.
+- If you plan the optional online steps (WoRMS in 1.4, iNaturalist in 4.2),
+  test them from the training room's network, not from your office.
+- Prepare the zip of the project folder, or the repository link.
+- Print the [cheat sheet](../cheatsheet.qmd) (two A4 landscape pages, colour if
+  possible) and the [quiz](06-quiz-and-feedback.qmd).
+
+### Room and technical checklist
+
+| Item | Check |
+|:------|:--------|
+| Projector and screen | Your R font readable from the back row: 16–18 pt in the console and editor; zoom the browser to 125 % for dashboards. Check that the decks fit the projector (1280 × 720). |
+| Two screens or a split layout | Deck or script on one side, console and plots on the other. Rehearse the layout. |
+| Power | One socket per participant; extension leads. |
+| Wi-Fi | Needed only for installation fixes and the optional online steps. Note the network name and password on the board. |
+| Proxy or firewall | Check that `cran.r-project.org`, `github.com`, `api.github.com`, `marinespecies.org` (WoRMS) and `api.inaturalist.org` are reachable if you plan online steps. |
+| Offline copies | A USB stick with: the project folder (with a rendered `_site/`), DietView source tarball, binary packages for Windows and macOS for the current R version, and the R, RStudio and Quarto installers. |
+| Browser | A recent Chrome, Firefox or Edge on the trainer machine (dashboards are 5–14 MB HTML files). |
+| Whiteboard or flipchart | For the tree diagram (session 2) and the parking lot of questions. |
+| Sticky notes, two colours | "I'm stuck" / "I'm done" on laptops during exercises. |
+| Timer | Visible to you; use it for every exercise. |
+
+### Participant setup {#participant-setup}
+
+Ask participants to do this at least three working days before session 1, and
+to send you the output of the setup check. The participant version of these
+steps is the [Setup](../00-install.qmd) page.
+
+**1. R and an editor.** R 4.1 or later (4.3 or later recommended), RStudio or
+Positron. RStudio bundles pandoc, which self-contained HTML needs, and Quarto.
+
+**2. DietView from GitHub** (the corrected version of October 2026):
+
+```r
+install.packages("pak")
+pak::pak("SostheneA/DietView")
+```
+
+or, if pak is not allowed:
+
+```r
+install.packages("remotes")
+remotes::install_github("SostheneA/DietView")
+```
+
+This also installs dplyr, plotly, htmltools, jsonlite and knitr.
+
+**3. The other packages.** testthat is required (exercise 1.4). The others
+are optional for the course as a whole, but each one is needed by an exercise:
+
+```r
+install.packages("testthat")
+install.packages(c("vegan",        # NMDS and PERMANOVA (exercise 3.4)
+                   "rmarkdown",    # self-contained dashboards, capstone (4.1, 4.4)
+                   "shiny", "DT",  # the Shiny explorer (4.3)
+                   "worrms",       # WoRMS (1.4; also for the offline rehearsal)
+                   "withr"))
+```
+
+`here` is optional: `R/course-setup.R` uses it if it is installed, and finds
+the project folder by itself otherwise.
+
+**4. The setup check**, from the project folder:
+
+```sh
+Rscript setup/check_setup.R
+```
+
+or in R, with `DietView-training-2026.Rproj` open:
+`source("setup/check_setup.R")`. It checks R and the packages, that DietView
+is the corrected version (it must have `photo_source` in
+`dv_species_card_assets()`, and export `dv_tree()` and `dv_palette_tree()`),
+reads the course data (10,018 records, 8,886 stomachs, 461 taxa), runs an
+offline smoke test of about 10 seconds (prepare, tree, %FO, digestion,
+sunburst, small dashboard) and ends with an OK / TODO list. It installs
+nothing and writes only to `tempdir()`.
+
+#### When the setup check fails
+
+| The check says | Likely cause | Fix |
+|:------|:------|:--------|
+| `TODO R version` | R older than 4.1 | Install a current R. Packages must then be reinstalled. |
+| `TODO required package DietView` | Not installed, or installed into another library | `pak::pak("SostheneA/DietView")`; check `.libPaths()`. |
+| `TODO DietView has photo_source (corrected version)` | An old DietView (0.1.0 before the corrections, or a copy from elsewhere) | Reinstall from GitHub; restart R; check `packageVersion("DietView")` and that `"photo_source" %in% names(formals(DietView::dv_species_card_assets))`. |
+| `TODO course data found in data/` | Working directory is not the project folder | Open `DietView-training-2026.Rproj`, or `setwd()` to the project folder; the note prints the current `getwd()`. |
+| `ices_prey.csv read` not OK | A corrupted or re-saved CSV (e.g. opened and saved in Excel) | Re-copy the data from the zip or the repository. Never open the CSVs in Excel and save. |
+| `smoke test ... failed: ...` | Read the message: often a missing dependency (plotly, htmltools) or an old package | Update packages with `pak::pak(c("plotly", "htmltools"))`, restart R, re-run. |
+| `TODO optional package ...` | Not installed | Fine for the start; install before the session that needs it. |
+| `pandoc` not OK | No pandoc outside RStudio | Use RStudio, or install pandoc (Quarto ships one); the dashboard then falls back to a non-self-contained file with a `lib/` folder. |
+
+The [troubleshooting page](05-faq-troubleshooting.qmd#troubleshooting) covers
+installation problems in more detail (GitHub rate limits, compilers, proxies,
+renv).
+
+#### Offline fallback
+
+If a participant cannot install from GitHub on the day:
+
+1. Install from the source tarball on your USB stick:
+   `install.packages("DietView_0.1.0.tar.gz", repos = NULL, type = "source")`.
+   DietView has no compiled code, so no compiler is needed; its dependencies
+   must already be installed (install them from your local binary copies with
+   `install.packages(<file>, repos = NULL)`).
+2. If that fails too, pair the participant with a neighbour for the first
+   session and fix the setup during the break.
+3. As a last resort, a shared RStudio Server or Posit Cloud project with
+   everything installed. Prepare it in advance if your audience works on
+   locked-down laptops.
+
+No network is needed during the course. The online steps (WoRMS in 1.4,
+iNaturalist photos in 4.2) are optional and switched off by default:
+`ONLINE` is `FALSE` unless it is set to `TRUE` before
+`source("R/course-setup.R")`.
+
+### What to send participants a week before
+
+Send one short email with the project (zip or repository link), the README,
+and this text, adapted:
+
+> **DietView course: please prepare your laptop before [date]**
+>
+> 1. Install R 4.1 or later (4.3+ recommended) and RStudio.
+> 2. Install DietView: `install.packages("pak"); pak::pak("SostheneA/DietView")`.
+> 3. Install the other packages:
+>    `install.packages(c("testthat", "vegan", "rmarkdown", "shiny", "DT", "worrms", "withr"))`.
+> 4. Unzip (or clone) the course project, open `DietView-training-2026.Rproj`
+>    in RStudio, and run `source("setup/check_setup.R")`.
+> 5. Reply with the summary it prints (the lines after "Summary"), or a
+>    screenshot. If anything says TODO and you cannot fix it, tell me before
+>    [date minus 2 days].
+>
+> No network is needed during the course. If you have your own stomach-content
+> data, bring a small extract (a few hundred records, with permission to use
+> it): you can use it in the last session.
+>
+> Sessions: [dates, times, room]. Each lasts 2 h 30 with a 10-minute break.
+
+Track the replies in a simple table (name, OS, R version, check OK, notes).
+Chase the silent ones two days before.
+
+### Network needs
+
+| Step | Network | Service | If unavailable |
+|:------|:--|:------|:--------|
+| Installation | Yes | CRAN, GitHub | Offline fallback above. |
+| Exercise 1.4, `ONLINE <- TRUE` | Optional | WoRMS REST API (marinespecies.org), via `worrms` | The offline rehearsal (default) runs the same code with mocked calls. |
+| Exercise 4.2, online step | Optional | iNaturalist API, and Wikipedia / Wikimedia Commons if asked | Local placeholder photos (default). |
+| Rendering the site | No | — | Every page renders offline. |
+| Everything else | No | — | — |
+
+WoRMS and iNaturalist limit request rates. Twenty laptops querying WoRMS at
+the same minute from one IP address can be slowed down. If you run 1.4 online,
+keep the demo table small (8–10 names, as in the exercise) or run it once on
+your machine and show the result.
+
+## The course data {#course-data}
+
+The participant version of this section is the [Data](../data.qmd) page.
+
+### Provenance
+
+The main dataset is public ICES stomach content data for 2020–2024 (new ICES
+stomach format), North Sea, Skagerrak-Kattegat and Baltic Sea, mostly
+2022–2024, as shipped in the R package stomachr (Lindmark 2026, MIT,
+<https://github.com/maxlindmark/stomachr>). The raw tables and the WoRMS
+classification that stomachr built for those AphiaIDs are copied in
+`data/raw/`:
+
+| File | Content |
+|:------|:--------|
+| `File_information.csv` | One row per upload, with the reporting country. |
+| `HaulInformation.csv` | Hauls: survey, position, ICES rectangle, depth. |
+| `PredatorInformation.csv` | Predators (stomachs): species, length, weight, empty and regurgitated flags, number of fish pooled. |
+| `PreyInformation.csv` | Prey rows: AphiaID, digestion stage, count, weight, length, other items. |
+| `worms_lookup_stomachr.csv` | AphiaID → WoRMS name, rank and classification. |
+| `stomachr_LICENSE.txt` | The MIT licence file of stomachr (year 2026, Max Lindmark). |
+| `ICES_data_terms_Disclaimer.txt` | The ICES data terms and disclaimer that come with ICES downloads. |
+
+The course files, in `data/` (read by `R/course-setup.R` as `prey`,
+`stomachs` and `lineage`):
+
+- `ices_prey.csv`: 10,018 prey records (one row per prey record) from 4,610
+  stomachs of 22 predator species, with the stomach-level variables on each
+  row (`haul_id`, `country`, `survey`, `year`, `month`, `quarter`, `lat`,
+  `lon`, `ices_rectangle`, `depth_m`, `region`, `predator_aphia_id`,
+  `predator_latin`, `predator_common`, `n_fish_pooled`, `length_cm`,
+  `weight_g`, `stomach_empty`, `regurgitated`). Prey-level columns:
+  `stomach_id`, `prey_aphia_id`, `prey_name`, `item_type` (prey, unidentified,
+  non_food), `digestion_stage` (ICES code 0/1/2), `digestion_label`,
+  `prey_count`, `prey_weight_g`, `prey_length_cm`.
+- `ices_stomachs.csv`: the 8,886 stomachs examined, one row each, empty ones
+  included (23 predator species: twaite shad has only empty stomachs).
+- `ices_lineage.csv`: a frozen WoRMS lineage, kingdom to species, for the 461
+  prey taxa, keyed by `prey_aphia_id`.
+
+By stomachs (raw): mackerel 1,051, cod 1,025, whiting 979, plaice 935. By
+records: mackerel 2,423, cod 2,421, plaice 2,147, whiting 1,811. Then horse
+mackerel, hake, tub gurnard, turbot, thorny skate and others. The four main
+predators are `main4` in `R/course-setup.R`.
+
+Two small datasets ship with DietView and are used for demonstrations: the
+bundled example (`dietview_example.csv`, 24 invented records, 11 stomachs)
+and a simulated survey with a known diet (`dietview_sim.csv`,
+`dietview_sim_lineage.csv`; vignette "A known diet"), used in exercise 2.6.
+
+### Attribution
+
+This text must appear on slides and handouts that show the course data:
+
+> ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the
+> R package stomachr (Lindmark 2026).
+
+It is already in the deck footer, the site footer, the header of every plain
+R script in `scripts/` and in the capstone template. When a figure from the
+data leaves the room (a screenshot in a report, a dashboard on a server), the
+attribution goes with it.
+
+### Licence and terms of use
+
+- **ICES data policy.** The data come from the ICES Data Centre, and the ICES
+  terms of use apply (`data/raw/ICES_data_terms_Disclaimer.txt`; full policy
+  at the ICES data policy page given in the file). In short: correct
+  interpretation is the user's responsibility; users must not imply that ICES
+  endorses their results; data sources must be acknowledged; any restrictions
+  on use must be respected; and users should tell ICES about suspected
+  problems in the data. Note that the "Data acknowledgment" section of that
+  file is ICES's generic text and lists older references (the 2010 stomach
+  dataset, Cooperative Research Reports 164 and 219); for the course, use the
+  attribution above, and for a publication check the current ICES citation
+  for the stomach database.
+- **stomachr** is under the MIT licence (Lindmark 2026). The MIT licence
+  covers the package; it does not replace the ICES terms for the data.
+- **DietView** is under the MIT licence.
+
+The course data contain unit errors that ICES users are asked to report (see
+below). If you teach this course regularly, consider reporting them to the
+ICES stomach data contact given in the disclaimer file, and tell participants
+that you did: it is the good practice the course teaches.
+
+### How `data/` was built, and how to rebuild it
+
+`data-raw/build_training_data.R` reads `data/raw/` and writes the three CSVs.
+To rebuild, from the project folder:
+
+```sh
+Rscript data-raw/build_training_data.R
+```
+
+It needs only base R. What it does, in order:
+
+1. **Lineage.** From `worms_lookup_stomachr.csv`, the seven ranks DietView
+   uses. The kingdom is inferred from the phylum (Chlorophyta → Plantae,
+   Ochrophyta → Chromista, everything else Animalia). The species column is
+   filled only for names whose WoRMS rank is species or subspecies; a
+   subspecies is reported under its species. A name that is itself above
+   species (for example "Crustacea", a subphylum) keeps only the ranks WoRMS
+   gives it; finer ranks stay empty, which DietView later shows as
+   unidentified.
+2. **Stomachs.** One row per predator record, with country (from the upload),
+   survey, position, quarter (from the month), and a region: surveys BITS,
+   G1022 and G2829 → Baltic Sea; latitude above 57° N and longitude above
+   7.5° E → Skagerrak-Kattegat; otherwise North Sea. Common names come from a
+   fixed table in the script. Stomach IDs are `S` + the ICES predator record
+   ID, so they are unique across the table.
+3. **Prey.** A prey row with no AphiaID, weight, count, digestion stage or
+   "other items" text is how the ICES export gives an empty stomach a row; the
+   script drops it (same rule as `stomachr::join_stomach_data()`). Weights in
+   mg are converted to g and prey lengths in mm to cm (with the per-country
+   defaults the script states). Rows without an AphiaID become
+   `item_type = "non_food"` if their "other items" text mentions sand, stone,
+   plastic or wood (and not "organic"), and `"unidentified"` otherwise, with
+   `prey_name = "Unidentified material"`.
+4. **Digestion labels.** `digestion_label` maps codes 0/1/2 to "0 pristine",
+   "1 affected", "2 skeletal remains", and missing codes to "not recorded".
+5. The stomach-level variables are copied onto each prey row (long table).
+
+The script prints the counts it wrote. If you rebuild and the counts differ
+from 10,018 records / 8,886 stomachs / 461 taxa, the raw files have changed:
+re-render the answers pages (delete `_freeze/` first, or render them one by
+one) and update these notes before teaching.
+
+### The known issues, built in on purpose {#known-issues}
+
+The data are real, and they come with real problems. They are not cleaned
+before the course because finding, deciding and reporting is part of what the
+course teaches (exercise 1.6). Tell participants on day 1 that the problems
+are there on purpose, so nobody thinks the materials are broken.
+
+| Issue | What the data give | Where it is worked |
+|:------|:--------|:--|
+| Unidentified records | 1,932 records of "Unidentified material" (kept: they become the NA nodes) | 1.3, all of session 2 |
+| Non-food items | 67 records: sand 47, stone 14, plastic 5, wood 1; plastic in 5 stomachs | 1.6 |
+| Nematoda | 1,042 records (1,021 "Nematoda", 21 *Anisakis*), 827 of them in mackerel: mostly parasites, not prey | 1.6 |
+| Predator lengths in mm | All 242 Belgian stomachs (221 whiting, 21 grey gurnard): whiting 138–349 "cm", grey gurnard 68–283 | 1.5, 1.6 |
+| Predator weights in kg | Danish stomachs (2,463): Fulton's K about 0.0009 against 0.8–0.9 elsewhere | 1.6 |
+| Placeholder rows | Of the 1,197 stomachs flagged empty, 818 have no record and 379 (all NL) carry one bare "Unidentified material" row with no weight, count or digestion stage | 1.6 |
+| Pooled samples | 17 stomachs with `n_fish_pooled = 2` (13 hake, 4 plaice); only 7 have prey records (7 records) | 1.6 |
+| Missing digestion stage | 3,628 records "not recorded" | 1.1, 2.5 |
+| Stomachs without prey and without an empty flag | 3,451 stomachs in `ices_stomachs.csv` have no prey record and no empty flag | 1.6 (f) |
+| Gaps in the WoRMS classification | 27 lineage taxa have no class; 14 polychaete and lancelet taxa have no order | 1.3, 2.1 |
+
+The 379 Dutch placeholders survive the build because their raw "other items"
+text reads "unidentifiable organic matter and/or sand": it is not empty, and
+"organic" keeps it out of the non-food rule. That is worth telling
+participants: a reasonable build rule let them through, and only a cross-check
+with the stomach table catches them.
+
+`R/course-setup.R` applies the decisions of exercise 1.6 to build `clean`
+and `prep` (8,523 records, 4,215 stomachs, 22 predators); `prey` stays raw.
+
+### Caveat: the digestion labels for ICES codes 0/1/2 {#digestion-labels}
+
+The new ICES stomach format gives digestion as codes 0, 1 and 2 without
+labels. The labels in `digestion_label` ("0 pristine", "1 affected", "2
+skeletal remains") are **inferred** from the older ICES format ("Pristine",
+"Affected by digestion", "Skeletal remains"), whose category shares match
+codes 0/1/2 closely. They are not given in the new format itself.
+
+Before you teach:
+
+- look up the digestion-stage code list in the ICES vocabulary for the stomach
+  content data (ICES reference codes, the code list used by the stomach data
+  format) and check that 0, 1 and 2 mean what the labels say;
+- if they differ, change the slides (deck [09-digestion](../slides/09-digestion.qmd))
+  and tell participants which labels to use; the numbers in exercise 2.5 do
+  not change, only their names;
+- whenever you show the labels (sessions 2 and 4), say they are inferred.
+
+::: {.callout-warning}
+## Say it
+"These labels are our reading of the codes, from the older ICES format.
+Check them against the ICES vocabulary before you quote them in a report."
+:::
+
+## Function list and where each is taught {#function-list}
+
+All 24 exported functions, plus the print method.
+
+| Function | What it does | Session (exercise) |
+|:------|:--------|:----|
+| `dv_spec()` | Declares which column plays which role | 1 (1.1) |
+| `dv_validate()` | Checks the table against the spec; stops or warns; returns a report | 1 (1.1, 1.2) |
+| `dv_prepare()` | Validates and attaches the taxonomy (table, columns, worms, auto) | 1 (1.3, 1.4) |
+| `dv_taxonomy_worms()` | Resolves prey against WoRMS with a provenance log (called by `dv_prepare(taxonomy = "worms")`) | 1 (1.4) |
+| `dv_taxonomy_report()` | Lists the WoRMS matches that need review | 1 (1.4) |
+| `print()` method for `dietview_prep` | Shows records, stomachs, predators, ranks, covariates, source | 1 (block 4) |
+| `dv_add_period()` | Cuts years into periods | 1 (1.5), used in 3 |
+| `dv_size_bins()` | Cuts lengths into classes | 1 (1.5), used in 3 |
+| `dv_tree()` | Builds the diet tree from a prepared dataset (records or numbers) | 2 (2.1, 2.2) |
+| `dv_build_tree()` | Low-level tree builder on any data frame of records | 2 (2.6), 3 (3.1) |
+| `dv_rank_table()` | Within-rank importance for one rank | 2 (2.1–2.3) |
+| `dv_fo_table()` | Frequency of occurrence per rank, optionally by covariate | 2 (2.3), 4 (4.3) |
+| `dv_sunburst()` | Plotly sunburst (count, occurrence, weight) | 2 (2.4), 3 (3.1) |
+| `dv_palette()` | One colour per taxon label; NA white | 2 (block 3) |
+| `dv_palette_tree()` | One hue per node at a base rank, tints below | 2 (2.4), 3 |
+| `dv_digestion_diagnostic()` | Finest resolved rank by digestion level | 2 (2.5, 2.6) |
+| `dv_summary()` | Sample structure per predator; taxa at a stated rank | 3 (3.2) |
+| `dv_prey_accumulation()` | Prey accumulation curves | 3 (3.2) |
+| `dv_threshold_sweep()` | Number of categories across thresholds | 3 (3.3) |
+| `dv_aggregate_threshold()` | Merges rare prey upward to a stomach threshold | 3 (3.3, 3.4) |
+| `dv_matrix()` | Unit × category matrix for multivariate tools | 3 (3.4) |
+| `dv_build_html()` | Self-contained dashboard | 4 (4.1, 4.2) |
+| `dv_deploy()` | Writes the dashboard into a folder to serve | 4 (4.1) |
+| `dv_species_card_assets()` | Photo, description and credit for one predator card | 4 (4.2) |
+| `run_dietview()` | Shiny explorer | 4 (4.3) |
+
+The course helpers in `R/course-setup.R` are not DietView functions:
+`subset_prep()` (a prepared object restricted to some records) and
+`rank_share()` (one row per taxon at a rank, with the per-parent NA rows added
+up). Say so when participants ask where they come from.
+
+::: {.callout-important}
+## Labels versus columns
+Tree functions (`dv_rank_table()`, `rank_share()`) use rank labels
+("Class"); `dv_fo_table()`, `dv_summary()`, `dv_matrix()` and
+`dv_prey_accumulation()` use rank columns ("class").
+:::
+
+## Glossary {#glossary}
+
+AphiaID
+: The numeric identifier of a taxon in WoRMS. DietView's preferred prey key.
+
+Bound (for a share)
+: With unidentified records kept, a taxon's true share lies between its kept
+  share and its kept share plus the unidentified share at that rank.
+
+Currency
+: What a record contributes to the tree: 1 (records), its count (numbers,
+  %N) or its weight (%W).
+
+Explicit NA
+: The unidentified node placed just below a record's deepest identified rank,
+  one per parent, drawn as a white wedge.
+
+Finest resolved rank
+: The deepest rank at which a record has a name.
+
+Frozen lineage
+: A lineage table resolved once (e.g. from WoRMS), reviewed, saved with its
+  date, and used for every later run.
+
+%FO (frequency of occurrence)
+: Stomachs containing the taxon ÷ stomachs with records in the group. Not
+  additive.
+
+Lineage table
+: One row per prey key, one column per rank.
+
+Match type
+: How a prey was matched to WoRMS: id, id_synonym, id_unchecked, exact,
+  fuzzy, unresolved.
+
+Placeholder row
+: A record that stands for an empty stomach in an export, not for a prey (379
+  Dutch rows in the course data).
+
+Pooled sample
+: Several fish under one stomach ID.
+
+Prepared object (`dietview_prep`)
+: The output of `dv_prepare()`: data, spec, ranks, taxonomy source, taxonomy
+  log.
+
+Prey record
+: One row of the input table: one prey taxon (or unidentified item) in one
+  stomach.
+
+Record share (`pct_occ`)
+: Records of a taxon ÷ all records at that rank. Additive.
+
+Residual category
+: In threshold aggregation, the records that settled at a node and not
+  deeper; labelled `"<taxon> (other)"` when the node also has retained
+  descendants.
+
+Small cell
+: A stratum with fewer stomachs than a stated rule (30 in the course).
+
+Spec (`dietview_spec`)
+: The mapping of your columns to DietView's roles.

@@ -1,0 +1,24 @@
+# Defaults for every exercise and answers page in exercises/.
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-title: "Exercises"
+    number-sections: false
+    code-tools: true
+    code-copy: true
+    code-overflow: wrap
+    code-fold: false
+    df-print: default
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    comment: "#>"
+    fig.align: center
+    dev: ragg_png
+    dpi: 120

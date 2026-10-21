@@ -1,0 +1,333 @@
+---
+title: "The diet tree"
+subtitle: "DietView course · Session 2 · Counting the diet honestly"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+library(ggplot2)
+teal <- "#0F5C66"; amber <- "#A8521A"; ink <- "#1D2327"; muted <- "#55606A"
+theme_dv <- function(base = 13) {
+  theme_minimal(base_size = base) +
+    theme(text = element_text(colour = ink), axis.text = element_text(colour = muted),
+          panel.grid.minor = element_blank(), legend.position = "bottom",
+          plot.caption = element_text(colour = muted, hjust = 0, size = base - 4))
+}
+fmt <- function(x) format(x, big.mark = ",")
+tree_cod <- dv_tree(prep_cod)
+# tab(): a rounded kable (tree columns are 1-d arrays, which kable does not round)
+tab <- function(d, digits = 1, ...) {
+  d <- as.data.frame(lapply(d, function(v) if (is.numeric(v)) round(as.vector(v), digits) else v))
+  knitr::kable(d, row.names = FALSE, ...)
+}
+```
+
+## Session 2 at a glance {.smaller}
+
+:::: {.columns}
+
+::: {.column width="40%"}
+**Today you will learn to**
+
+1. compute within-rank importance in each currency and explain the
+   explicit-NA rule;
+2. tell record share from frequency of occurrence;
+3. draw comparable sunbursts;
+4. quantify identification loss with digestion.
+:::
+
+::: {.column width="60%"}
+| Time | Block | Exercises |
+|:--|:--|:--|
+| 0:00–0:40 | The diet tree: explicit NA, invariants, currencies | 2.1 · 2.2 |
+| 0:40–1:15 | Record share vs frequency of occurrence | 2.3 |
+| 1:15–1:25 | *Break* | |
+| 1:25–1:55 | Sunbursts: modes, colours, customising | 2.4 |
+| 1:55–2:30 | Digestion and a known diet | 2.5 · 2.6 |
+
+Data: the cleaned table of session 1, `r fmt(nrow(prep$data))` records in
+`r fmt(n_distinct(prep$data$stomach_id))` stomachs (`prep` in the course setup).
+:::
+
+::::
+
+::: notes
+[0:00–0:02] Session 2 of 4. Last time we built a clean prepared object: 8,523
+records in 4,215 stomachs. Today we count: what the numbers in a DietView tree
+mean, how they differ from %FO, how to draw them, and how digestion limits what
+we can say. `R/course-setup.R` rebuilds the session-1 cleaning, so anyone can
+start fresh. Block 1 is 40 minutes: about 15 minutes of input, then 2.1 and 2.2.
+:::
+
+## The explicit-NA rule
+
+:::: {.columns}
+
+::: {.column width="64%"}
+![](images/s2_na_tree.png){fig-alt="Schematic of phylum, class and order rings, each summing to 100 percent, with white NA nodes placed under the deepest identified rank." width="100%"}
+
+[Toy numbers: Arthropoda 60 = Malacostraca 50 + NA 10; Malacostraca 50 =
+Decapoda 30 + Amphipoda 20.]{.small}
+:::
+
+::: {.column width="36%"}
+- Each ring sums to **100 %**, NA included
+- Parent = **sum of its children**
+- One NA node **per parent**, placed last
+- Sunburst: white wedge, grey outline
+:::
+
+::::
+
+::: {.key}
+Same denominator at every rank: all records (or individuals) and all weight.
+:::
+
+::: notes
+[0:02–0:06] The core idea of DietView. A record identified to class
+Malacostraca still appears at order, family, genus and species, under an "NA"
+node placed just below its deepest identified rank. Nothing is dropped, so
+every rank has the same denominator. Hence the two invariants: each ring sums
+to 100%, and a parent equals the sum of its children. Toy numbers here, as on
+the cheat sheet.
+:::
+
+## `dv_tree()` builds the node table
+
+```{r}
+#| label: tree
+tree_cod <- dv_tree(prep_cod)            # records; weight from the spec
+tree_cod[tree_cod$rank == "Class",
+         c("label", "parent", "value_item", "value_occ", "pct_occ", "pct_w")] |>
+  head(5) |> tab()                       # tab(): rounded kable
+```
+
+[`id` / `parent`: the path "Animalia|Arthropoda|…" · `value_item`: distinct
+prey items below · `value_occ`: records (or individuals) · `pct_occ`, `pct_w`:
+shares within the rank.]{.small}
+
+::: notes
+[0:06–0:09] `dv_tree()` takes the prepared object and uses the spec's weight
+and count columns. `dv_build_tree(df, ranks, weight_col = ...)` does the same
+from a plain data frame and a rank vector, handy for subsets. Note the NA row
+here: it sits under its parent, Arthropoda, and holds the arthropod records not
+identified to class.
+:::
+
+## `dv_rank_table()`: one rank, sorted
+
+:::: {.columns}
+
+::: {.column width="55%"}
+```{r}
+#| label: rank-table
+dv_rank_table(tree_cod, "Class") |>
+  head(6) |>
+  tab(col.names = c("label", "items", "records",
+                    "% rec.", "weight", "% w."))
+```
+:::
+
+::: {.column width="45%"}
+::: {.card .amber}
+[Labels vs columns]{.ct}
+
+Tree functions take rank **labels** (`"Class"`).
+`dv_fo_table()`, `dv_summary()`, `dv_matrix()` take rank **columns**
+(`"class"`).
+:::
+
+::: {.card}
+[Several "NA" rows]{.ct}
+
+One per parent: arthropods not named to class are not the same as records
+named to nothing.
+:::
+:::
+
+::::
+
+::: notes
+[0:09–0:11] `dv_rank_table()` extracts one rank, sorted by record share, NA
+rows included, one per parent. The naming trap: "Class" for tree functions,
+"class" for functions that read `prep$data`. It is the most common error of
+the afternoon.
+:::
+
+## The invariants, checked in two lines
+
+```{r}
+#| label: invariants
+tapply(tree_cod$pct_occ, tree_cod$rank, sum)[c("Phylum", "Class", "Species")]
+
+arthro <- "Animalia|Arthropoda"
+c(parent   = tree_cod$value_occ[tree_cod$id == arthro],
+  children = sum(tree_cod$value_occ[tree_cod$parent == arthro]))
+```
+
+::: {.key}
+Trust the numbers because you checked them. Exercise 2.1 writes
+`check_tree()` for every rank, both currencies and `value_item`.
+:::
+
+::: notes
+[0:11–0:13] Each ring sums to 100; the Arthropoda node equals the sum of its
+children (named classes plus its NA). In 2.1 participants turn this into a
+function with `stopifnot()`: every record at every rank (records and weight),
+each ring sums to 100%, parent = sum of children for `value_occ`, `value_w`
+and `value_item`.
+:::
+
+## An NA node is not always "unidentified"
+
+```{r}
+#| label: na-children
+na_ids <- tree_cod$id[tree_cod$label == "NA"]
+tree_cod$id[tree_cod$parent %in% na_ids & tree_cod$label != "NA"]
+```
+
+- WoRMS gives **no order** to 14 polychaete and lancelet taxa (Arenicolidae,
+  Capitellidae…) and **no class** to Priapulida.
+- Those records are identified to family or species: the NA is a **gap in
+  the classification**, not an identification failure.
+
+::: notes
+[0:13–0:15] First subtlety in reading NA. A few NA nodes have named children.
+Those records are identified well; the lineage simply has no order (or class)
+for them. When you report "not identified at order", say that it includes these
+gaps, or move them with a lineage fix.
+:::
+
+## Sum the NA rows before you quote them
+
+```{r}
+#| label: rank-share
+cls <- rank_share(tree_cod, "Class")     # NA rows added up
+cls[, c("label", "value_occ", "pct_occ", "pct_w")] |>
+  head(5) |> tab()
+```
+
+::: {.key}
+`r sum(tree_cod$label == "NA" & tree_cod$rank == "Class")` "NA" nodes in the
+cod Class ring; summed, **`r round(cls$pct_occ[cls$label == "NA"], 1)` %** of
+cod records are not identified to class.
+:::
+
+::: notes
+[0:15–0:17] Second subtlety. "Not identified to class" mixes records named
+only to phylum (one NA per phylum) and records named to nothing (the NA under
+the NA kingdom). `rank_share()` is a three-line helper in the course setup
+that adds them up for a one-line-per-taxon summary.
+:::
+
+## Three currencies, three different diets
+
+```{r}
+#| label: currencies-fig
+#| echo: false
+#| fig-width: 10
+#| fig-height: 4.4
+#| fig-alt: "Grouped bars for cod at class rank: Malacostraca dominate records and numbers, Teleostei dominate weight; the not-identified share shrinks in numbers and weight."
+tree_cod_n <- suppressWarnings(dv_tree(prep_cod, currency = "numbers"))
+num <- rank_share(tree_cod_n, "Class")
+top <- c("Malacostraca", "Teleostei", "NA", "Polychaeta", "Ophiuroidea")
+cur <- rbind(
+  data.frame(class = top, currency = "% records", pct = cls$pct_occ[match(top, cls$label)]),
+  data.frame(class = top, currency = "% numbers", pct = num$pct_occ[match(top, num$label)]),
+  data.frame(class = top, currency = "% weight",  pct = cls$pct_w[match(top, cls$label)]))
+cur$class <- factor(sub("^NA$", "NA (not to class)", cur$class),
+                    levels = sub("^NA$", "NA (not to class)", top))
+cur$currency <- factor(cur$currency, levels = c("% records", "% numbers", "% weight"))
+ggplot(cur, aes(class, pct, fill = currency)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+  geom_text(aes(label = sprintf("%.1f", pct)), position = position_dodge(width = 0.8),
+            vjust = -0.35, size = 4, colour = ink) +
+  scale_fill_manual(values = c(teal, "#7FB2B8", amber), name = NULL) +
+  scale_y_continuous(limits = c(0, 76), expand = c(0, 0)) +
+  labs(x = NULL, y = "% within the Class rank",
+       caption = "Atlantic cod, cleaned data. Data: ICES Stomach Content Database (via stomachr).") +
+  theme_dv(14)
+```
+
+::: notes
+[0:17–0:20] Records count each record once; numbers use the count column;
+weight uses prey weight. For cod at class rank, Malacostraca are 43% of
+records and 55% of individuals but only 22% of weight; fish are 27% of records
+and 69% of weight. Neither is "the" diet: choose the currency for the question.
+:::
+
+## Numbers: read the warning
+
+```{r}
+#| label: numbers
+#| warning: true
+tree_cod_n <- dv_tree(prep_cod, currency = "numbers")
+```
+
+- Records without a count add **0** individuals: unidentified material usually
+  has no count, so the NA share shrinks (18.4 → 6.5 % at class).
+- `r sum(is.na(prep_cod$data$prey_weight_g))` cod records have no weight: same
+  effect on % weight.
+- Order rank: Gadiformes are 7.7 % of records but **48.9 % of weight**.
+
+::: notes
+[0:20–0:22] The warning is part of the result: in numbers, the unidentified
+share is not comparable with the record share. Then launch 2.1 and 2.2.
+:::
+
+## Exercises 2.1–2.2 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~20 min)
+
+**2.1 Verify the tree invariants on the cod tree.** Write `check_tree()`:
+every record at every rank (records and weight); `pct_occ` and `pct_w` sum to
+100 per rank; parent = sum of children for `value_occ`, `value_w`,
+`value_item`. Explain the NA nodes with a named child.
+
+**2.2 Records vs numbers vs weight for cod.** One table at Class, then Order:
+which taxa gain or lose between currencies, and why? What happens to the
+unidentified share in numbers?
+
+- Exercise: [03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.qmd)
+- Plain R script: `scripts/03-exercise-trees-and-fo.R`
+:::
+
+::: notes
+[0:22–0:40] 2.1: all four checks TRUE on cod's 2,304 records. NA nodes with a
+named child: Priapulida|NA|Priapulomorpha and Polychaeta|NA|Arenicolidae. Class
+ring: 7 NA nodes summing to 18.4%. Hand-computed class shares agree with
+`dv_rank_table()`. 2.2, Class (records / numbers / weight): Malacostraca 43.4 /
+55.0 / 22.4; Teleostei 27.1 / 25.9 / 68.9; NA 18.4 / 6.5 / 4.3; Polychaeta 6.2
+/ 4.9 / 3.7; Ophiuroidea 2.2 / 5.3 / 0.3. 461 cod records have no count, 95 no
+weight. Order: Decapoda 37.4 / 40.6 / 22.2; Gadiformes 7.7% of records, 48.9%
+of weight; Amphipoda 3.6 / 7.3 / 0.1. Common mistake: comparing `pct_occ` of
+one rank with `pct_w` of another.
+:::

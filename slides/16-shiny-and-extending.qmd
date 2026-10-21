@@ -1,0 +1,288 @@
+---
+title: "The Shiny explorer and extending DietView"
+subtitle: "DietView course · Session 4 · Explore fast, confirm slowly; then make it yours"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+prep_pla <- subset_prep(prep, prep$data$predator_common == "European plaice")
+```
+
+## `run_dietview()`: interactive exploration
+
+:::: {.columns}
+
+::: {.column width="66%"}
+![](images/s4_shiny_app.png){fig-alt="The DietView Shiny app: a sidebar with predator, size wedges by, facet by covariate, cross with a second covariate and importance table rank; on the right a sunburst of all predators and the start of the within-rank importance table." width="100%"}
+:::
+
+::: {.column width="34%"}
+```{r}
+#| label: run-app
+#| eval: false
+if (interactive()) {
+  run_dietview(prep4)
+}
+```
+
+- predator, or all pooled
+- wedges by records, weight or distinct items
+- facet by a covariate; cross with a second
+- importance table at a chosen rank
+:::
+
+::::
+
+::: notes
+[1:15–1:18] Block 3, 20 minutes: about 5 minutes of demo, then exercise 4.3.
+Run it live on `prep4` (needs shiny and DT). Show: choose plaice, facet by
+region, table at Class. The `interactive()` guard keeps scripts runnable
+with `Rscript`.
+:::
+
+## App or dashboard?
+
+| | Shiny app | Dashboard |
+|:--|:--|:--|
+| Needs | R and a running session | a browser |
+| For | you, while exploring | readers |
+| Panels | any covariate, any crossing, on the fly | fixed when you build it |
+| Covariate NA | shown as an "NA" panel | omitted from strata rows |
+| Table | within-rank importance at any rank | none |
+
+::: {.key}
+Use the app to **find** patterns, not to report them. Every pattern you want to
+report goes through code, with n.
+:::
+
+::: notes
+[1:18–1:19] The two tools look alike but serve different people. Note the NA
+difference: in the app, the 17 whiting records without a region get their
+own panel; in the dashboard they appear only in "Aggregated".
+:::
+
+## A pattern from the app, checked in code
+
+In the app: plaice, facet by region, table at Class. Brittle stars (Ophiuroidea) look more important outside the North Sea.
+
+```{r}
+#| label: fo-check
+fo_reg <- dv_fo_table(prep_pla, rank = "class", by = "region")
+fo3 <- fo_reg[fo_reg$taxon %in% c("Ophiuroidea", "Polychaeta", "Bivalvia"), ]
+round(xtabs(pct_fo ~ taxon + region, data = fo3), 1)   # % of stomachs
+unique(fo3[, c("region", "n_total")])                  # stomachs per region
+```
+
+::: notes
+[1:19–1:21] %FO: the share of stomachs with at least one record of the class.
+Ophiuroidea in 68.4% of Baltic stomachs, 29.3% North Sea, 68.7%
+Skagerrak-Kattegat. The pattern holds in %FO, but look at n: the Baltic
+column rests on 38 stomachs.
+:::
+
+## Same pattern in record share?
+
+```{r}
+#| label: share-check
+sapply(split(prep_pla$data, prep_pla$data$region), function(d) {
+  pr <- prep_pla; pr$data <- d
+  rs <- rank_share(dv_tree(pr), "Class")
+  round(rs$pct_occ[rs$label == "Ophiuroidea"], 1)
+})
+```
+
+::: {.key}
+It holds in %FO and in record share, but the Baltic column rests on **38
+stomachs**. Report n next to every share.
+:::
+
+::: notes
+[1:21–1:22] Two currencies agree, which makes the pattern more credible; the
+small Baltic sample makes it less so. This is the loop we want: app → one
+sentence → code with %FO, record share and n → verdict. Launch 4.3.
+:::
+
+## Exercise 4.3 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~13 min): the Shiny explorer
+
+1. Run the app on `prep4`; explore predator, currency, facet, cross, table rank.
+2. Write down **one** pattern worth checking.
+3. Check it in code: `dv_fo_table(by = )` next to the record share, with stomachs per level.
+4. Does it hold? Is it supported by enough stomachs?
+
+- Exercise: [07-exercise-dashboard-and-cards](../exercises/07-exercise-dashboard-and-cards.qmd)
+- Plain R script: `scripts/07-exercise-dashboard-and-cards.R` (run the app in an interactive session)
+:::
+
+::: notes
+[1:22–1:35] Any pattern is fine. The plaice / Ophiuroidea example is in the
+answers: %FO Baltic 68.4, North Sea 29.3, S-K 68.7; 38 / 426 / 262 stomachs.
+If the app does not start, check `shiny` and `DT` are installed.
+:::
+
+## Extending: your own columns
+
+```{r}
+#| label: own-spec
+#| eval: false
+mydata$stom <- paste(mydata$year, mydata$sp, mydata$stom_no, sep = "_")
+spec <- dv_spec(predator = "sp", stomach = "stom",
+                prey_id = "aphia", prey_name = "prey",
+                weight = "wt_g", digestion = "dig",
+                covariates = c("yr", "zone"))
+dv_validate(mydata, spec)
+```
+
+- Nothing is renamed: `dv_spec()` maps **your** column names to roles.
+- Stomach IDs must be unique **across the whole table**; if they restart each year, build one.
+- Give **both** a prey ID and a name: the name lets DietView check the ID.
+
+::: notes
+[1:35–1:38] Block 4, 45 minutes: about 10 minutes from the website article
+"Adapting DietView to your own survey", then the capstone. Stomach counts
+(%FO, thresholds, matrices) count distinct IDs, so two stomachs sharing an
+ID silently count as one. That is the most common error with new data.
+:::
+
+## Your own ranks
+
+```{r}
+#| label: own-ranks
+#| eval: false
+spec <- dv_spec(predator = "sp", stomach = "stom", prey_name = "prey",
+                ranks = c("phylum", "class", "order", "family", "genus"))
+```
+
+- Rank names are WoRMS rank names in lower case; intermediate ranks (`"subclass"`) work on the WoRMS path.
+- With a lineage table, every rank must be a column of it.
+- Fewer ranks: a simpler figure, but merged information (no species: species and genus records look alike).
+
+::: notes
+[1:38–1:39] Default: seven ranks, kingdom to species. A taxon with no entry
+at a requested rank shows an NA node with named children: inspect the NA
+rows of `dv_rank_table()` that have children before reporting an
+unidentified share at that rank.
+:::
+
+## Freshwater, terrestrial and mixed prey
+
+:::: {.columns}
+
+::: {.column width="33%"}
+**Marine**
+
+Resolve with WoRMS; read the log and `dv_taxonomy_report()`.
+:::
+
+::: {.column width="33%"}
+**Freshwater / terrestrial**
+
+Name matching is restricted to marine records: build the lineage from GBIF or the Catalogue of Life.
+:::
+
+::: {.column width="33%"}
+**Mixed**
+
+WoRMS for the marine part, the rest by hand; say which authority supplied which part.
+:::
+
+::::
+
+::: {.small}
+For non-marine prey use `taxonomy = "table"` with a lineage you built and checked.
+:::
+
+::: notes
+[1:39–1:41] WoRMS covers marine and many brackish and freshwater taxa, but a
+name without an AphiaID is looked up among marine records only, so a
+strictly freshwater or terrestrial prey is often unresolved. A lineage table
+from another authority solves it; cite each authority in the methods.
+:::
+
+## Freeze and date the lineage
+
+```{r}
+#| label: freeze
+#| eval: false
+prep <- dv_prepare(mydata, spec, taxonomy = "worms")   # once, online
+dv_taxonomy_report(prep)                               # fix what it lists
+lineage <- unique(prep$data[, c(spec$prey_name, prep$ranks)])
+write.csv(lineage, "lineage_2026-10-21.csv", row.names = FALSE)
+
+lineage <- read.csv("lineage_2026-10-21.csv", na.strings = c("NA", ""))
+prep <- dv_prepare(mydata, spec, taxonomy = "table", lineage = lineage)
+```
+
+::: {.key}
+WoRMS changes. Resolve once, freeze, date, archive with the data, and run
+every later step from the file: same result every time, no network.
+:::
+
+::: notes
+[1:41–1:42] This is what the course did with `data/ices_lineage.csv`. A prey
+missing from the lineage, or a key that appears twice, triggers a warning or
+an error instead of passing unnoticed.
+:::
+
+## A pipeline that rebuilds itself
+
+1. **Raw files**, never edited by hand
+2. **Cleaning in code**: evidence → decision → count (session 1)
+3. **Frozen, dated lineage**
+4. **Report**: Quarto or R Markdown, with parameters
+5. **Environment**: `renv::snapshot()`; optionally `targets` to cache slow steps
+
+```{r}
+#| label: render-capstone
+#| eval: false
+rmarkdown::render(course_path("exercises", "capstone-template.Rmd"),
+  params = list(predator = "Whiting", course_root = course_root),
+  output_dir = out_dir)
+```
+
+::: notes
+[1:42–1:44] The capstone template goes from raw CSVs to figures in one
+render, with the predator as a parameter. For whiting it gives one 5.3 MB
+HTML file. Add `citation("DietView")` and the data attribution to the report.
+:::
+
+## Exporting for other tools
+
+- `dv_matrix()`: units × categories for vegan, mvabund, compositional models
+- `dv_tree()` and `dv_rank_table()` return data frames: `write.csv()` them
+- `prey_category` / `prey_rank` after `dv_aggregate_threshold()`: one column to join on
+- the dashboard: one HTML file for readers without R
+
+::: {.small}
+Full guide: the website article [Adapting DietView to your own survey](https://sosthenea.github.io/DietView/articles/extending.html).
+:::
+
+::: notes
+[1:44–1:45] DietView stops at description and hand-off; analyses belong in
+the tools that do them. The article is on the documentation site, not an
+installed vignette. Launch the capstone.
+:::
+
+## Exercise 4.4: capstone {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~35 min): an end-to-end report
+
+1. Render the template once, as it is, for a predator of your choice.
+2. Work through its TODO notes: length classes, currency, threshold and its justification, regional comparison, methods paragraph.
+3. Or adapt it to your own data: replace the Data and Cleaning sections.
+4. List what you would add for reproducibility (renv, frozen dated lineage, `citation("DietView")`).
+
+- Exercise: [08-exercise-capstone](../exercises/08-exercise-capstone.qmd)
+- Template: `exercises/capstone-template.Rmd`
+:::
+
+::: notes
+[1:45–2:20] Walk around; this is where people bring their own data. Rendered
+for whiting the template gives one 5.3 MB HTML file. Stop at 2:20 for the
+wrap-up whatever the state: the template runs at home.
+:::

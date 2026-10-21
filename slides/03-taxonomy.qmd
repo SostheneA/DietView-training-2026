@@ -1,0 +1,323 @@
+---
+title: "Taxonomy: from names to a lineage"
+subtitle: "DietView course · Session 1 · Frozen lineage, WoRMS and provenance"
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        .reveal .grid2, .reveal .grid3, .reveal .grid4 { display: grid; gap: 0.5em; margin: 0.3em 0; }
+        .reveal .grid2 { grid-template-columns: repeat(2, 1fr); }
+        .reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+        .reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+        .reveal .card { background: #e9f2f3; border-top: 6px solid #0f5c66; padding: 0.4em 0.6em; font-size: 0.72em; }
+        .reveal .card.amber { background: #fbf1e8; border-top-color: #a8521a; }
+        .reveal .card .ct { display: block; font-size: 1.25em; font-weight: 700; color: #0f5c66; margin-bottom: 0.2em; }
+        .reveal .card.amber .ct { color: #a8521a; }
+        .reveal .card p { margin: 0.25em 0; }
+        .reveal .num { display: block; font-size: 1.9em; font-weight: 700; color: #0f5c66; line-height: 1.15; }
+        .reveal .card.amber .num { color: #a8521a; }
+        .reveal table { font-size: 0.8em; }
+        .reveal div.sourceCode pre code { white-space: pre-wrap; }
+        .reveal .column > .card { margin-bottom: 0.5em; }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+```{r}
+#| label: deck-helpers
+#| include: false
+fmt <- function(x) format(x, big.mark = ",")
+spec1 <- dv_spec(predator = "predator_common", predator_latin = "predator_latin",
+                 stomach = "stomach_id", prey_id = "prey_aphia_id", prey_name = "prey_name",
+                 weight = "prey_weight_g", count = "prey_count", digestion = "digestion_label",
+                 covariates = c("region", "quarter", "year"))
+finest_rank <- function(d, ranks) {
+  out <- rep("unresolved", nrow(d))
+  for (r in ranks) out[!is.na(d[[r]])] <- r      # finer ranks overwrite
+  factor(out, levels = c(ranks, "unresolved"))
+}
+
+# Offline rehearsal of exercise 1.4: the four worrms calls are answered from
+# the frozen lineage (same mock as the exercise; says nothing about WoRMS).
+few <- prey |>
+  filter(prey_name %in% c("Crangon crangon", "Ammodytes marinus", "Nephrops norvegicus",
+                          "Crustacea", "Sprattus sprattus")) |>
+  group_by(prey_name) |> slice(1) |> ungroup() |> as.data.frame()
+by_name <- few[1:2, ]; by_name$prey_aphia_id <- NA
+typo <- few[3, ]; typo$prey_aphia_id <- NA; typo$prey_name <- "Crangon crangonn"
+junk <- prey[prey$item_type == "unidentified", ][1, ]
+few <- rbind(few, by_name, typo, junk)
+few$stomach_id <- paste0("demo", seq_len(nrow(few)))
+spec_min <- dv_spec(predator = "predator_common", stomach = "stomach_id",
+                    prey_id = "prey_aphia_id", prey_name = "prey_name")
+ranks7 <- spec_min$ranks
+fake_record <- function(id, ...) {
+  i <- match(id, lineage$prey_aphia_id); if (is.na(i)) stop("unknown AphiaID")
+  data.frame(AphiaID = id, scientificname = lineage$scientific_name[i], status = "accepted",
+             valid_AphiaID = id, valid_name = lineage$scientific_name[i])
+}
+fake_classification <- function(id, ...) {
+  i <- match(id, lineage$prey_aphia_id); if (is.na(i)) stop("unknown AphiaID")
+  v <- unlist(lineage[i, ranks7]); keep <- !is.na(v)
+  data.frame(rank = tools::toTitleCase(ranks7[keep]), scientificname = v[keep])
+}
+fake_names <- function(name, ...) {
+  i <- match(tolower(name), tolower(lineage$scientific_name)); if (is.na(i)) stop("no match")
+  list(fake_record(lineage$prey_aphia_id[i]))
+}
+fake_taxamatch <- function(name, ...) {
+  d <- adist(tolower(name), tolower(lineage$scientific_name)); if (min(d) > 2) stop("no match")
+  list(fake_record(lineage$prey_aphia_id[which.min(d)]))
+}
+can_mock <- requireNamespace("worrms", quietly = TRUE) && requireNamespace("testthat", quietly = TRUE)
+if (can_mock) {
+  prep_w <- testthat::with_mocked_bindings(
+    suppressWarnings(dv_prepare(few, spec_min, taxonomy = "worms", cache_dir = NULL, verbose = FALSE)),
+    wm_record = fake_record, wm_classification = fake_classification,
+    wm_records_names = fake_names, wm_records_taxamatch = fake_taxamatch, .package = "worrms")
+}
+```
+
+## `dv_prepare()`: four ways to attach a taxonomy
+
+:::: {.columns}
+
+::: {.column width="55%"}
+| `taxonomy =` | Lineage comes from |
+|:--|:--|
+| `"table"` | your lineage data frame: key (`prey_id` or `prey_name`) + one column per rank |
+| `"columns"` | rank columns already in the data |
+| `"worms"` | WoRMS online via worrms; provenance log; cache |
+| `"auto"` (default) | columns if present, else lineage if given, else WoRMS |
+:::
+
+::: {.column width="45%"}
+```{r}
+#| label: prepare
+prep1 <- dv_prepare(prey, spec1,
+                    taxonomy = "table",
+                    lineage  = lineage,
+                    verbose  = FALSE)
+prep1$taxonomy_source
+```
+
+In the course: **`"table"`**, with the frozen lineage in
+`data/ices_lineage.csv`.
+:::
+
+::::
+
+::: notes
+[0:45–0:48] `dv_prepare()` joins a lineage to every record. "table" is what we
+use in the course: a frozen lineage data frame keyed by the spec's `prey_id`
+(or `prey_name`). "columns" uses rank columns already in your data. "worms"
+resolves online with worrms and logs provenance. "auto" picks the first that
+applies; in a script, say which one you mean. `prep1` is the raw table with the
+session-1 spec; the course setup builds the cleaned `prep` later.
+:::
+
+## Keys that are not in the lineage
+
+```{r}
+#| label: unresolved
+fr <- finest_rank(prep1$data, prep1$ranks)
+table(item_type = prep1$data$item_type, resolved = fr != "unresolved")
+```
+
+::: {.key}
+Duplicated keys in the lineage **stop**; keys absent from it **warn**. The
+`r fmt(sum(prey$item_type == "unidentified"))` unidentified and
+`r sum(prey$item_type == "non_food")` non-food rows have no AphiaID and a
+`prey_name` that is not a taxon: they stay unresolved at every rank, and
+become the "NA" nodes of session 2.
+:::
+
+::: notes
+[0:48–0:50] Exactly the unidentified and non-food rows are unresolved: every
+prey row with an AphiaID found its lineage. That is the check to do on your own
+data: unresolved should mean "not a taxon", never "a typo in the key".
+:::
+
+## Where identification stops
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{r}
+#| label: finest-table
+pct <- round(100 * prop.table(table(fr)), 1)
+knitr::kable(as.data.frame(pct),
+             col.names = c("finest rank", "% records"))
+```
+
+[Unresolved = the unidentified + non-food rows.]{.small}
+:::
+
+::: {.column width="50%"}
+```{r}
+#| label: coarse-names
+coarse <- fr %in% c("kingdom", "phylum", "class")
+top <- head(sort(table(prey$prey_name[coarse]),
+                 decreasing = TRUE), 6)
+knitr::kable(as.data.frame(top),
+             col.names = c("coarse name", "records"))
+```
+
+[Why does "Crustacea" stop at phylum? It is a subphylum: WoRMS gives no class.]{.small}
+:::
+
+::::
+
+::: notes
+[0:50–0:53] This is what exercise 1.3 reproduces. Expected: kingdom 0.0,
+phylum 25.1, class 13.6, order 10.7, family 10.3, genus 4.7, species 15.6,
+unresolved 20.0%. Coarse names with most records: Nematoda 1,021 at phylum,
+Crustacea 546, Polychaeta 444, Pisces 434, Ophiuroidea 400, Bivalvia 289.
+`finest_rank()` is a five-line helper written in the exercise.
+:::
+
+## WoRMS: every match is logged
+
+::: {.grid4}
+::: {.card}
+[1 · id]{.ct}
+the AphiaID
+:::
+::: {.card}
+[2 · id_synonym]{.ct}
+unaccepted ID → accepted
+:::
+::: {.card}
+[3 · exact]{.ct}
+the name, exactly
+:::
+::: {.card .amber}
+[4 · fuzzy]{.ct}
+TAXAMATCH (`fuzzy = TRUE`), else **unresolved**
+:::
+:::
+
+```{r}
+#| label: worms-call
+#| eval: false
+prep_w <- dv_prepare(few, spec_min, taxonomy = "worms",
+                     fuzzy = TRUE, cache_dir = NULL)   # course only
+```
+
+- Each row of `prep_w$taxonomy_log`: `match_type`, `name_check`,
+  `matched_name`, `homonym`, `n_candidates`, `lineage_ok`, `retrieved`
+- Cache in `cache_dir`, refreshed after `cache_max_age = 180` days
+
+::: notes
+[0:53–0:56] With `taxonomy = "worms"`, each prey key goes through a fixed
+matching order: the AphiaID, following unaccepted IDs to the accepted one, then
+the exact name, then fuzzy TAXAMATCH if `fuzzy = TRUE`, else unresolved. Each
+row of the log says how it matched, whether the name agrees, whether there are
+homonyms, and when it was retrieved. `cache_dir = NULL` keeps the course from
+touching your cache; keep a cache in real projects.
+:::
+
+## Reading the log
+
+```{r}
+#| label: worms-log
+#| eval: !expr can_mock
+log_w <- prep_w$taxonomy_log
+log_w[, c("prey_name", "match_type", "name_check", "lineage_ok")]
+dv_taxonomy_report(prep_w)[, c("prey_name", "match_type", "matched_name")]
+```
+
+[Offline rehearsal (as in exercise 1.4): the worrms calls are answered from
+the frozen lineage. The mechanics are real; it says nothing about WoRMS
+itself.]{.small}
+
+::: notes
+[0:56–0:58] Nine demo records: five by AphiaID, two by name only, one
+misspelt, one "Unidentified material". Result: id 5, exact 2, fuzzy 1,
+unresolved 1. `dv_taxonomy_report()` (default `which = "review"`) lists the
+rows that need a human eye: the fuzzy match and the unresolved row. Fix
+doubtful rows with a lineage table, not by hand in the data.
+:::
+
+## Freeze the lineage for an analysis
+
+::: {.grid4}
+::: {.card}
+[1 · Resolve]{.ct}
+`taxonomy = "worms"` once, with a cache
+:::
+::: {.card}
+[2 · Review]{.ct}
+`dv_taxonomy_report()`: fuzzy, unresolved, homonyms
+:::
+::: {.card}
+[3 · Freeze]{.ct}
+write the lineage CSV with its date and source
+:::
+::: {.card}
+[4 · Reuse]{.ct}
+`taxonomy = "table"` for every later run
+:::
+:::
+
+```{r}
+#| label: lineage
+c(taxa = nrow(lineage), no_class = sum(is.na(lineage$class)))
+table(lineage$kingdom)
+```
+
+::: notes
+[0:58–1:00] WoRMS changes: names are synonymised, classifications revised. For
+a reproducible analysis, resolve once, review the report, save the lineage as
+a CSV with its date and source, and from then on prepare with
+`taxonomy = "table"`. That is exactly what `data/ices_lineage.csv` is: 461
+taxa, three kingdoms, 27 taxa without a class (e.g. Priapulida). Then launch
+1.3, and 1.4 for those who want it.
+:::
+
+## Exercises 1.3–1.4 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~30 min)
+
+**1.3 Prepare with the frozen lineage (15 min).** `dv_prepare(taxonomy = "table")`;
+write `finest_rank()`; tabulate shares by rank; which records are resolved at
+no rank, and which names stop at kingdom, phylum or class?
+
+**1.4 WoRMS vs the frozen lineage (15 min, optional).** Build 8–10 demo
+records (name-only, misspelt, "Unidentified material"); read the
+`taxonomy_log` and `dv_taxonomy_report()`; compare ranks with the frozen
+lineage cell by cell. `ONLINE <- TRUE` for live WoRMS, else the offline
+rehearsal.
+
+- Exercise: [01-exercise-input-and-taxonomy](../exercises/01-exercise-input-and-taxonomy.qmd)
+- Plain R script: `scripts/01-exercise-input-and-taxonomy.R`
+:::
+
+::: notes
+[1:00–1:15] 1.3 expected: kingdom 0.0%, phylum 25.1%, class 13.6%, order
+10.7%, family 10.3%, genus 4.7%, species 15.6%, unresolved 20.0% = exactly the
+1,932 unidentified + 67 non-food rows (1,999). Lineage: 461 taxa, 27 without
+class. 1.4 offline: id 5, exact 2, fuzzy 1, unresolved 1; the report flags
+"Crangon crangonn" (fuzzy) and "Unidentified material"; 56 of 63 rank cells
+agree. Online results depend on WoRMS at the time of the run.
+:::
+
+## Break · 10 minutes
+
+::: {.key}
+Next: the prepared object and covariates (periods, length classes).
+:::
+
+If 1.3 is not finished, copy `finest_rank()` from the answers page so you are
+ready for the next block.
+
+::: notes
+[1:15–1:25] Break. Remind people that 1.4 is optional.
+:::

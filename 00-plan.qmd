@@ -1,0 +1,135 @@
+---
+title: "Course plan"
+subtitle: "Sessions, blocks, timings, exercises and function coverage"
+---
+
+This page is the single reference for every course material (slides,
+exercises, answers, trainer notes, cheat sheet). Keep them consistent with it.
+Where a number here and the rendered answers disagree, the answers (and the
+data) win; see [Data](data.qmd#known-issues).
+
+## Format
+
+- **Language:** English.
+- **Audience:** advanced R users (fisheries and ecology analysts, comfortable
+  with data frames, functions, dplyr or base R, R Markdown/Quarto, git). The
+  course does not teach R; it teaches DietView, the reasoning behind it, and
+  good practice with stomach-content data.
+- **Duration:** 4 half-days of 2 h 30 (150 min each, including one 10-min
+  break): 10 hours.
+- **Package version:** DietView as corrected in October 2026 (24 exported
+  functions; `photo_source` for species cards; `dv_tree()`;
+  `dv_palette_tree()`).
+- **Software:** R ≥ 4.1, DietView, dplyr, plotly, htmltools, jsonlite, knitr,
+  testthat; optional: worrms (WoRMS, and the offline rehearsal of 1.4),
+  shiny + DT (app), rmarkdown (self-contained HTML), vegan (session 3), withr.
+  Quarto ≥ 1.4 to render the course website (not needed to do the exercises).
+  See [Setup](00-install.qmd).
+
+## Data used in the course
+
+1. **ICES stomach content data, 2020–2024** (main dataset, `data/`): 10,018
+   prey records from 4,610 stomachs of 22 predator species; 8,886 stomachs
+   examined; a frozen WoRMS lineage for 461 prey taxa. Details, attribution,
+   terms and known issues: [Data](data.qmd).
+2. **DietView bundled example** (`dietview_example.csv`, 24 records,
+   11 stomachs): quick demos of mechanics where small numbers help.
+3. **DietView simulated survey with a known diet** (`dietview_sim.csv`,
+   `dietview_sim_lineage.csv`; vignette "A known diet"): the methodological
+   point about dropping unidentified prey (session 2).
+
+Every slide or handout that shows the ICES data carries the attribution:
+*ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the
+R package stomachr (Lindmark 2026).*
+
+## Session 1 · From stomachs to a DietView object
+
+Learning objectives: participants can (1) turn raw stomach tables into the
+DietView input contract, (2) declare a spec and validate data, (3) attach a
+taxonomy offline or from WoRMS and audit it, (4) build covariates.
+
+| Time | Block | Functions / content | Exercise |
+|:--|:------|:----|:------|
+| 0:00–0:15 | **Why DietView**: identification depth is uneven; dropping or lumping unidentified prey changes the diet. Tour of the course data. | — | — |
+| 0:15–0:45 | **The input contract**: one row per prey record; stomachs vs records; empty stomachs and placeholder rows; non-food items; the spec object. | `dv_spec()`, `dv_validate()` | 1.1 build the ICES spec; 1.2 make `dv_validate()` fail on purpose (missing column, negative weight, shared stomach IDs) and read its report |
+| 0:45–1:15 | **Taxonomy**: `taxonomy = "table"`, `"columns"`, `"worms"`, `"auto"`; provenance log, match types (id, id_synonym, exact, fuzzy/TAXAMATCH), homonyms, cache and `cache_max_age`; freezing the lineage. | `dv_prepare()`, `dv_taxonomy_worms()`, `dv_taxonomy_report()` | 1.3 prepare the ICES data with the frozen lineage; list what stays unresolved; 1.4 (online optional) resolve a handful of names with WoRMS and compare with the frozen lineage |
+| 1:15–1:25 | *Break* | | |
+| 1:25–2:00 | **The prepared object**: `print()`, `$data`, `$ranks`, `$spec`, `$taxonomy_source`, `$taxonomy_log`; covariates. | `print.dietview_prep`, `dv_add_period()`, `dv_size_bins()` | 1.5 add a period (2022 vs 2023–2024) and predator-specific length classes; check out-of-range lengths |
+| 2:00–2:30 | **Data-quality clinic** and wrap-up: parasites (Nematoda), the Belgian lengths in mm, the Danish weights in kg, pooled fish, placeholder rows, stomachs without prey; what goes in the methods section. | base R / dplyr on `prep$data` | 1.6 decide and code exclusions, re-prepare, report counts |
+
+## Session 2 · Counting the diet honestly
+
+Learning objectives: participants can (1) compute within-rank importance in
+each currency and explain the explicit-NA rule, (2) distinguish record share
+from frequency of occurrence, (3) draw comparable sunbursts, (4) quantify
+identification loss with digestion and its effect on diet estimates.
+
+| Time | Block | Functions / content | Exercise |
+|:--|:------|:----|:------|
+| 0:00–0:40 | **The diet tree**: every record reaches every rank (taxon or NA); each ring sums to 100 %; parent = sum of children; currencies: records, numbers (`count`), weight; `value_item`, `value_occ`, `pct_occ`, `value_w`, `pct_w`. | `dv_tree()`, `dv_build_tree()`, `dv_rank_table()` | 2.1 verify the invariants on the cod tree by hand; 2.2 records vs numbers vs weight for cod: what changes and why |
+| 0:40–1:15 | **Record share vs frequency of occurrence**: %FO counts stomachs, not records; when they diverge; per-rank %FO with and without NA. | `dv_fo_table()` | 2.3 %FO vs record share at class rank for cod and whiting; explain the largest gap |
+| 1:15–1:25 | *Break* | | |
+| 1:25–1:55 | **Sunbursts**: modes, colours stable across panels, white NA wedges; customising the plotly object; saving. | `dv_sunburst()`, `dv_palette()`, `dv_palette_tree()` | 2.4 cod vs whiting sunbursts with one shared palette; customise and save as HTML |
+| 1:55–2:30 | **Digestion**: finest resolved rank by digestion stage; what a known diet shows about dropping unidentified records. | `dv_digestion_diagnostic()`, simulated survey | 2.5 diagnostic by predator on ICES data; 2.6 known-diet simulation: truth vs kept vs dropped |
+
+## Session 3 · Comparing diets
+
+Learning objectives: participants can (1) stratify and cross diets by
+covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a
+reproducible resolution and justify the threshold, (4) export a matrix for
+multivariate analysis and run a first analysis.
+
+| Time | Block | Functions / content | Exercise |
+|:--|:------|:----|:------|
+| 0:00–0:40 | **Stratified diets**: one tree per stratum, crossing two covariates, unequal sample sizes, covariate NA vs taxonomic NA. | `dv_tree()` on subsets, `dv_sunburst()` | 3.1 cod diet by length class × region; small-cell warning |
+| 0:40–1:15 | **How much is enough?** Sample summary and prey-accumulation curves at a stated rank, by group. | `dv_summary()`, `dv_prey_accumulation()` | 3.2 accumulation curves for the four main predators at family rank; which ones are not saturated |
+| 1:15–1:25 | *Break* | | |
+| 1:25–1:55 | **Resolution-robust aggregation**: collapse rare prey upward, pooled vs per-predator, `min_predators`, residual "(other)" categories, choosing the threshold. | `dv_aggregate_threshold()`, `dv_threshold_sweep()` | 3.3 sweep thresholds, pick one, justify it in two sentences |
+| 1:55–2:30 | **Matrices for multivariate work**: stomach × category matrix; diet overlap; NMDS and PERMANOVA with vegan. | `dv_matrix()`, vegan | 3.4 Schoener overlap cod vs whiting; NMDS of the four predators; PERMANOVA by predator and region |
+
+## Session 4 · Sharing and extending
+
+Learning objectives: participants can (1) build and deploy a self-contained
+dashboard, (2) add species cards with properly credited photos, (3) use the
+Shiny explorer, (4) adapt DietView to another survey and make the pipeline
+reproducible.
+
+| Time | Block | Functions / content | Exercise |
+|:--|:------|:----|:------|
+| 0:00–0:35 | **The self-contained dashboard**: bands, strata, crossed rows, currency, length ranges; deployment. | `dv_build_html()`, `dv_deploy()` | 4.1 dashboard for the four main predators by region and quarter |
+| 0:35–1:05 | **Species cards**: local photos with credits, iNaturalist and Wikimedia sources, licences (CC0, CC BY, CC BY-SA by default), credit lines, `.json` credit files, offline default. | `dv_species_card_assets()` | 4.2 cards from local photos with author/licence; (online optional) iNaturalist with `licenses` |
+| 1:05–1:15 | *Break* | | |
+| 1:15–1:35 | **The Shiny explorer**. | `run_dietview()` | 4.3 explore the ICES data in the app; find one pattern worth checking in code |
+| 1:35–2:20 | **Extending and reproducing**: your own column names and ranks, freshwater/terrestrial prey, a lineage you check and freeze, a scripted pipeline (renv, targets or a Quarto report), exporting for other tools. | all; website article "Adapting DietView to your survey" | 4.4 capstone: end-to-end analysis of one predator (or participants' own data) as a Quarto/R Markdown report |
+| 2:20–2:30 | **Wrap-up**, evaluation, where to get help (issues, documentation site, citation). | `citation("DietView")` | — |
+
+## Materials per block
+
+| Session | Slides | Exercises (and answers) |
+|:--|:--|:--|
+| 1 | `01-why-dietview`, `02-input-contract`, `03-taxonomy`, `04-prepared-object`, `05-data-quality` | `01-exercise-input-and-taxonomy` (1.1–1.4), `02-exercise-covariates-and-quality` (1.5–1.6) |
+| 2 | `06-diet-tree`, `07-frequency-of-occurrence`, `08-sunbursts`, `09-digestion` | `03-exercise-trees-and-fo` (2.1–2.3), `04-exercise-sunbursts-and-digestion` (2.4–2.6) |
+| 3 | `10-covariates`, `11-sampling-sufficiency`, `12-aggregation`, `13-multivariate` | `05-exercise-strata-and-sufficiency` (3.1–3.2), `06-exercise-aggregation-and-multivariate` (3.3–3.4) |
+| 4 | `14-dashboard`, `15-species-cards`, `16-shiny-and-extending`, `17-wrap-up` | `07-exercise-dashboard-and-cards` (4.1–4.3), `08-exercise-capstone` (4.4) |
+
+Trainer notes: `trainer/00-before-the-course`, `01-session-notes` …
+`04-session-notes`, `05-faq-troubleshooting`, `06-quiz-and-feedback`.
+
+## Function coverage (all 24 exports)
+
+| Function | Session |
+|:--|:--|
+| `dv_spec`, `dv_validate` | 1 |
+| `dv_prepare`, `dv_taxonomy_worms`, `dv_taxonomy_report` | 1 |
+| `dv_add_period`, `dv_size_bins` | 1 (used again in 3) |
+| `dv_tree`, `dv_build_tree`, `dv_rank_table` | 2 |
+| `dv_fo_table` | 2 |
+| `dv_sunburst`, `dv_palette`, `dv_palette_tree` | 2 |
+| `dv_digestion_diagnostic` | 2 |
+| `dv_summary`, `dv_prey_accumulation` | 3 |
+| `dv_aggregate_threshold`, `dv_threshold_sweep`, `dv_matrix` | 3 |
+| `dv_build_html`, `dv_deploy` | 4 |
+| `dv_species_card_assets` | 4 |
+| `run_dietview` | 4 |
+
+(Plus the `print()` method for prepared objects, session 1.)

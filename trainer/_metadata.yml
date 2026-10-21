@@ -1,0 +1,15 @@
+# Defaults for every page in trainer/ (notes for the trainer, not for participants).
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    code-copy: true
+    include-before-body:
+      text: |
+        <div class="trainer-banner" role="note">Trainer notes — not for participants. Do not share this page with the group.</div>
+
+execute:
+  echo: true
+  warning: false
+  message: false

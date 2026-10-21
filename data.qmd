@@ -1,0 +1,224 @@
+---
+title: "The course data"
+subtitle: "ICES stomach content data 2020–2024: provenance, attribution, columns, known issues"
+---
+
+## Provenance
+
+The main course dataset is public **ICES stomach content data for 2020–2024**
+(new ICES stomach format), North Sea, Skagerrak-Kattegat and Baltic Sea,
+mostly 2022–2024, as shipped in the R package
+[stomachr](https://github.com/maxlindmark/stomachr) (Lindmark 2026, MIT
+licence). The raw tables, and the WoRMS classification that stomachr built for
+their AphiaIDs, are copied in `data/raw/`. The script
+`data-raw/build_training_data.R` reshapes them into the three course files in
+`data/` (see [How to rebuild](#how-to-rebuild)).
+
+| File in `data/raw/` | Content |
+|:--|:----|
+| `File_information.csv` | One row per upload, with the reporting country. |
+| `HaulInformation.csv` | Hauls: survey, position, ICES rectangle, depth. |
+| `PredatorInformation.csv` | Predators (stomachs): species, length, weight, empty and regurgitated flags, number of fish pooled. |
+| `PreyInformation.csv` | Prey rows: AphiaID, digestion stage, count, weight, length, other items. |
+| `worms_lookup_stomachr.csv` | AphiaID → WoRMS name, rank and classification. |
+| `stomachr_LICENSE.txt` | The MIT licence of stomachr (2026, Max Lindmark). |
+| `ICES_data_terms_Disclaimer.txt` | The ICES data terms and disclaimer that come with ICES downloads. |
+
+Two small datasets ship with DietView itself and are used for demonstrations:
+the bundled example (`dietview_example.csv`, 24 invented records, 11
+stomachs) and a simulated survey with a known diet (`dietview_sim.csv`,
+`dietview_sim_lineage.csv`; vignette "A known diet"), used in exercise 2.6.
+
+## Attribution
+
+This text must appear on every slide, handout or figure that shows the course
+data (it is already in the footer of every page and deck):
+
+::: {.attribution}
+ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the
+R package stomachr (Lindmark 2026).
+:::
+
+When a figure from the data leaves the room (a screenshot in a report, a
+dashboard on a server), the attribution goes with it.
+
+## Licence and terms of use
+
+- **ICES data policy.** The ICES terms of use apply
+  (`data/raw/ICES_data_terms_Disclaimer.txt`, and the ICES data policy page
+  given in that file). In short: correct interpretation is the user's
+  responsibility; users must not imply that ICES endorses their results; data
+  sources must be acknowledged; restrictions on use must be respected; users
+  should tell ICES about suspected problems in the data.
+- The "Data acknowledgment" section of that file is ICES's generic text and
+  lists older references (the 2010 stomach dataset, Cooperative Research
+  Reports 164 and 219). For the course, use the attribution above; for a
+  publication, check the current ICES citation for the stomach database.
+- **stomachr** is under the MIT licence; the licence covers the package, not
+  the data, for which the ICES terms apply. **DietView** is under the MIT
+  licence.
+
+## The files
+
+Download: [ices_prey.csv](data/ices_prey.csv) ·
+[ices_stomachs.csv](data/ices_stomachs.csv) ·
+[ices_lineage.csv](data/ices_lineage.csv). In R, use the course reader, which
+sets the NA conventions (empty cells and `"NA"` are missing):
+
+```r
+source("R/course-setup.R")   # defines read_course(), prey, stomachs, lineage, ...
+```
+
+```{r}
+#| label: data-sizes
+#| echo: false
+rd <- function(f) read.csv(file.path("data", f), na.strings = c("NA", ""),
+                           stringsAsFactors = FALSE)
+prey <- rd("ices_prey.csv"); stomachs <- rd("ices_stomachs.csv"); lineage <- rd("ices_lineage.csv")
+knitr::kable(data.frame(
+  file = c("ices_prey.csv", "ices_stomachs.csv", "ices_lineage.csv"),
+  rows = format(c(nrow(prey), nrow(stomachs), nrow(lineage)), big.mark = ","),
+  columns = c(ncol(prey), ncol(stomachs), ncol(lineage)),
+  content = c(sprintf("prey records from %s stomachs of %d predator species",
+                      format(length(unique(prey$stomach_id)), big.mark = ","),
+                      length(unique(prey$predator_common))),
+              sprintf("stomachs examined, empty ones included (%d predator species)",
+                      length(unique(stomachs$predator_common))),
+              "prey taxa, frozen WoRMS lineage")))
+```
+
+### `ices_prey.csv`: one row per prey record
+
+The DietView input table. Prey-level columns first, then the stomach-level
+columns copied onto each record (long table).
+
+| Column | Description |
+|:--|:----|
+| `stomach_id` | Stomach ID: `S` + the ICES predator record ID (unique across the table). |
+| `prey_aphia_id` | WoRMS AphiaID of the prey; empty for unidentified material and non-food items. Key to `ices_lineage.csv`. |
+| `prey_name` | Prey name as reported (WoRMS name), or `"Unidentified material"`, or the non-food item. |
+| `item_type` | `prey`, `unidentified` or `non_food` (sand, stone, plastic, wood). |
+| `digestion_stage` | ICES digestion code 0, 1, 2 (empty if not recorded). |
+| `digestion_label` | `"0 pristine"`, `"1 affected"`, `"2 skeletal remains"`, `"not recorded"` (labels inferred, see below). |
+| `prey_count` | Number of prey items in the record. |
+| `prey_weight_g` | Prey weight, g (mg converted). |
+| `prey_length_cm` | Prey length, cm (mm converted). |
+| `haul_id` | Haul ID: `H` + the ICES haul ID. |
+| `country` | Reporting country (BE, DE, DK, NL, NO, SE). |
+| `survey` | ICES survey code (e.g. IBTS, BITS, MEGS22, SSS). |
+| `year`, `month`, `quarter` | Date of the haul; quarter from the month. |
+| `lat`, `lon` | Haul position (decimal degrees; may be empty). |
+| `ices_rectangle` | ICES statistical rectangle. |
+| `depth_m` | Depth, m. |
+| `region` | North Sea, Skagerrak-Kattegat or Baltic Sea (from survey and position; empty for a few hauls). |
+| `predator_aphia_id`, `predator_latin`, `predator_common` | Predator species (AphiaID, scientific and common name). |
+| `n_fish_pooled` | Number of fish pooled in the stomach sample (empty = 1). |
+| `length_cm` | Predator length, "cm" (Belgian values are in mm: see known issues). |
+| `weight_g` | Predator weight, "g" (Danish values are in kg: see known issues). |
+| `stomach_empty` | 1 if the stomach was flagged empty. |
+| `regurgitated` | 1 if the stomach was flagged regurgitated. |
+
+### `ices_stomachs.csv`: one row per stomach examined
+
+Same stomach-level columns as above (`stomach_id`, `haul_id`, `country`,
+`survey`, `year`, `month`, `quarter`, `lat`, `lon`, `ices_rectangle`,
+`depth_m`, `region`, `predator_aphia_id`, `predator_latin`,
+`predator_common`, `n_fish_pooled`, `length_cm`, `weight_g`,
+`stomach_empty`, `regurgitated`), for all 8,886 stomachs, including the 1,197
+flagged empty and those without any prey record. 23 predator species: twaite
+shad has only empty stomachs.
+
+### `ices_lineage.csv`: frozen WoRMS lineage
+
+| Column | Description |
+|:--|:----|
+| `prey_aphia_id` | AphiaID (key, same name as in `ices_prey.csv`). |
+| `scientific_name` | WoRMS accepted name. |
+| `worms_rank` | WoRMS rank of the name (Species, Genus, Family, …). |
+| `kingdom`, `phylum`, `class`, `order`, `family`, `genus`, `species` | The seven ranks DietView uses; empty where WoRMS gives no value or the name is coarser. |
+
+The kingdom is inferred from the phylum (Chlorophyta → Plantae, Ochrophyta →
+Chromista, all others Animalia). `species` is filled only for names whose
+WoRMS rank is species or subspecies (a subspecies is reported under its
+species).
+
+## Main predators
+
+By stomachs (raw): Atlantic mackerel 1,051, Atlantic cod 1,025, Whiting 979,
+European plaice 935. By records: mackerel 2,423, cod 2,421, plaice 2,147,
+whiting 1,811. Then horse mackerel, hake, tub gurnard, turbot, thorny skate
+and others. These four are `main4` in `R/course-setup.R`.
+
+## Known issues {#known-issues}
+
+The data are real and come with real problems. They are **not** cleaned
+before the course, because finding, deciding and reporting is part of what
+the course teaches (exercise 1.6). They are there on purpose.
+
+| Issue | What the data give | Where it is worked |
+|:--|:------|:--|
+| Unidentified records | 1,932 records of "Unidentified material" (kept: they become the NA nodes) | 1.3, all of session 2 |
+| Non-food items | 67 records: sand 47, stone 14, plastic 5, wood 1; plastic in 5 stomachs | 1.6 |
+| Nematoda | 1,042 records (1,021 "Nematoda", 21 *Anisakis*), 827 of them in mackerel: mostly parasites, not prey | 1.6 |
+| Predator lengths in mm | All 242 Belgian stomachs (221 whiting, 21 grey gurnard): whiting 138–349 "cm" (hence a "349 cm" whiting), grey gurnard 68–283 | 1.5, 1.6 |
+| Predator weights in kg | Danish stomachs (2,463): Fulton's K about 0.0009 against 0.8–0.9 elsewhere | 1.6 |
+| Placeholder rows | Of the 1,197 stomachs flagged empty, 818 have no record and 379 (all NL) carry one bare "Unidentified material" row with no weight, count or digestion stage | 1.6 |
+| Pooled samples | 17 stomachs with `n_fish_pooled = 2` (13 hake, 4 plaice); only 7 have prey records (7 records) | 1.6 |
+| Missing digestion stage | 3,628 records "not recorded" | 1.1, 2.5 |
+| Stomachs without prey and without an empty flag | 3,451 stomachs in `ices_stomachs.csv` have no prey record and no empty flag | 1.6 |
+| Years outside the periods | 30 records from 2020–2021: `NA` in the period covariate of exercise 1.5 | 1.5 |
+| Gaps in the WoRMS classification | 27 lineage taxa have no class; 14 polychaete and lancelet taxa have no order | 1.3, 2.1 |
+
+The 379 Dutch placeholders survive the build because their raw "other items"
+text reads "unidentifiable organic matter and/or sand": it is not empty, and
+"organic" keeps it out of the non-food rule. Only a cross-check with the
+stomach table catches them.
+
+### The cleaning used from session 2 on
+
+`R/course-setup.R` applies the decisions of exercise 1.6 and stores the result
+in `clean` (and `prep`): Belgian lengths ÷ 10 and Danish predator weights ×
+1000 (fixes), then removal of Nematoda (1,042 records), placeholder rows in
+flagged-empty stomachs (379), non-food items (67) and pooled samples (7).
+**Result: 8,523 records, 4,215 stomachs, 22 predators.** The raw table stays
+available as `prey`.
+
+### Caveat: the digestion labels {#digestion-labels}
+
+The new ICES format gives digestion as codes 0, 1 and 2 without labels. The
+labels in `digestion_label` ("0 pristine", "1 affected", "2 skeletal
+remains") are **inferred** from the older ICES format ("Pristine", "Affected
+by digestion", "Skeletal remains"), whose category shares match codes 0/1/2
+closely. Say so whenever you show them, and check them against the ICES
+vocabulary before quoting them in a report.
+
+### Where earlier plans and the data differ
+
+| Earlier plans said | The data give |
+|:--|:--|
+| Atlantic cod 2,409 records / 1,024 stomachs | 2,421 records / 1,025 stomachs (raw); 2,304 / 991 after the cleaning |
+| "one predator length of 349 cm" | all 242 Belgian stomachs are in mm; the 349 cm whiting is the largest of them |
+| "~1,000 Nematoda records" | 1,042 |
+| 23 predator species | 22 in `ices_prey.csv`, 23 in `ices_stomachs.csv` |
+
+## How to rebuild {#how-to-rebuild}
+
+From the project folder:
+
+```sh
+Rscript data-raw/build_training_data.R
+```
+
+It needs only base R and, in order: builds the lineage (seven ranks) from
+`worms_lookup_stomachr.csv`; builds one row per stomach with country, survey,
+position, quarter and region (BITS, G1022, G2829 → Baltic Sea; latitude above
+57° N and longitude above 7.5° E → Skagerrak-Kattegat; otherwise North Sea);
+drops the rows the ICES export uses to give an empty stomach a prey row (same
+rule as `stomachr::join_stomach_data()`); converts mg to g and mm to cm for
+prey; classifies rows without an AphiaID as `non_food` (sand, stone, plastic,
+wood, not "organic") or `unidentified`; adds the digestion labels; copies the
+stomach variables onto each prey row.
+
+It prints the counts it wrote. If they differ from 10,018 records / 8,886
+stomachs / 461 taxa, the raw files have changed: re-render the answers and
+check the numbers quoted in the slides before teaching.

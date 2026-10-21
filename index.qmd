@@ -1,0 +1,160 @@
+---
+title: "DietView: a 10-hour course"
+subtitle: "Hierarchical views of predator diet from stomach-content records, with real ICES data"
+toc: true
+---
+
+Hands-on training in the R package
+[DietView](https://github.com/SostheneA/DietView), which builds hierarchical
+views of predator diet from stomach-content records and keeps the prey that
+could not be identified in view at every taxonomic rank.
+
+Slides, exercises, answers, the cheat sheet and the course data are all in
+this project. Everything runs offline.
+
+## What the course is
+
+Four half-days of 2 h 30 (150 min each, with a 10-minute break), ten hours in
+all. Each session alternates short talks (the slides) with exercises on a real
+extract of the ICES Stomach Content Database: 10,018 prey records from 4,610
+stomachs of 22 predator species, North Sea, Skagerrak-Kattegat and Baltic Sea,
+2020–2024. The data have real problems in them (parasites, unit errors,
+placeholder rows), on purpose: finding them and deciding what to do is part of
+the course.
+
+## Who it is for
+
+Advanced R users: fisheries and ecology analysts at ease with data frames,
+functions, dplyr or base R, R Markdown or Quarto, and git. The course does not
+teach R. It teaches DietView, the reasoning behind it, and good practice with
+stomach-content data. No prior DietView experience is needed.
+
+## Learning objectives
+
+By the end of the course, participants can:
+
+1. turn raw stomach tables into the DietView input contract, validate them and
+   attach a taxonomy (frozen lineage or WoRMS) they can audit;
+2. compute within-rank importance in records, numbers and weight, explain the
+   explicit-NA rule, and tell record share from frequency of occurrence;
+3. draw comparable sunbursts and quantify how digestion limits identification;
+4. compare diets across strata, judge sampling sufficiency, aggregate rare
+   prey to a defensible resolution and run a first multivariate analysis;
+5. share results as a self-contained dashboard with credited species cards,
+   explore them in the Shiny app, and adapt the pipeline to their own survey.
+
+## Schedule {#schedule}
+
+Times are from the start of each session. Exercises link to the statement;
+answers are rendered with their output. Full timings and the function
+coverage are in the [course plan](00-plan.qmd).
+
+### Session 1 · From stomachs to a DietView object
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:15 | Why DietView; tour of the course data | [01](slides/01-why-dietview.qmd) | — | — |
+| 0:15–0:45 | The input contract: `dv_spec()`, `dv_validate()` | [02](slides/02-input-contract.qmd) | [1.1–1.2](exercises/01-exercise-input-and-taxonomy.qmd) | [answers](exercises/01-exercise-input-and-taxonomy-answers.qmd) |
+| 0:45–1:15 | Taxonomy: frozen lineage, WoRMS, provenance | [03](slides/03-taxonomy.qmd) | [1.3–1.4](exercises/01-exercise-input-and-taxonomy.qmd) | [answers](exercises/01-exercise-input-and-taxonomy-answers.qmd) |
+| 1:15–1:25 | *Break* | | | |
+| 1:25–2:00 | The prepared object; covariates | [04](slides/04-prepared-object.qmd) | [1.5](exercises/02-exercise-covariates-and-quality.qmd) | [answers](exercises/02-exercise-covariates-and-quality-answers.qmd) |
+| 2:00–2:30 | Data-quality clinic and wrap-up | [05](slides/05-data-quality.qmd) | [1.6](exercises/02-exercise-covariates-and-quality.qmd) | [answers](exercises/02-exercise-covariates-and-quality-answers.qmd) |
+
+### Session 2 · Counting the diet honestly
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:40 | The diet tree and its currencies | [06](slides/06-diet-tree.qmd) | [2.1–2.2](exercises/03-exercise-trees-and-fo.qmd) | [answers](exercises/03-exercise-trees-and-fo-answers.qmd) |
+| 0:40–1:15 | Record share vs frequency of occurrence | [07](slides/07-frequency-of-occurrence.qmd) | [2.3](exercises/03-exercise-trees-and-fo.qmd) | [answers](exercises/03-exercise-trees-and-fo-answers.qmd) |
+| 1:15–1:25 | *Break* | | | |
+| 1:25–1:55 | Sunbursts and shared palettes | [08](slides/08-sunbursts.qmd) | [2.4](exercises/04-exercise-sunbursts-and-digestion.qmd) | [answers](exercises/04-exercise-sunbursts-and-digestion-answers.qmd) |
+| 1:55–2:30 | Digestion; a known diet | [09](slides/09-digestion.qmd) | [2.5–2.6](exercises/04-exercise-sunbursts-and-digestion.qmd) | [answers](exercises/04-exercise-sunbursts-and-digestion-answers.qmd) |
+
+### Session 3 · Comparing diets
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:40 | Stratified diets | [10](slides/10-covariates.qmd) | [3.1](exercises/05-exercise-strata-and-sufficiency.qmd) | [answers](exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
+| 0:40–1:15 | How much is enough? Sampling sufficiency | [11](slides/11-sampling-sufficiency.qmd) | [3.2](exercises/05-exercise-strata-and-sufficiency.qmd) | [answers](exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
+| 1:15–1:25 | *Break* | | | |
+| 1:25–1:55 | Resolution-robust aggregation | [12](slides/12-aggregation.qmd) | [3.3](exercises/06-exercise-aggregation-and-multivariate.qmd) | [answers](exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |
+| 1:55–2:30 | Matrices, overlap, NMDS, PERMANOVA | [13](slides/13-multivariate.qmd) | [3.4](exercises/06-exercise-aggregation-and-multivariate.qmd) | [answers](exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |
+
+### Session 4 · Sharing and extending
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:35 | The self-contained dashboard | [14](slides/14-dashboard.qmd) | [4.1](exercises/07-exercise-dashboard-and-cards.qmd) | [answers](exercises/07-exercise-dashboard-and-cards-answers.qmd) |
+| 0:35–1:05 | Species cards and photo credits | [15](slides/15-species-cards.qmd) | [4.2](exercises/07-exercise-dashboard-and-cards.qmd) | [answers](exercises/07-exercise-dashboard-and-cards-answers.qmd) |
+| 1:05–1:15 | *Break* | | | |
+| 1:15–1:35 | The Shiny explorer | [16](slides/16-shiny-and-extending.qmd) | [4.3](exercises/07-exercise-dashboard-and-cards.qmd) | [answers](exercises/07-exercise-dashboard-and-cards-answers.qmd) |
+| 1:35–2:20 | Extending and reproducing; capstone | [16](slides/16-shiny-and-extending.qmd) | [4.4](exercises/08-exercise-capstone.qmd) | [answers](exercises/08-exercise-capstone-answers.qmd) |
+| 2:20–2:30 | Wrap-up, evaluation, getting help | [17](slides/17-wrap-up.qmd) | — | — |
+
+## Materials
+
+- **[Setup](00-install.qmd)**: what to install and how to check it, before
+  session 1.
+- **[Data](data.qmd)**: provenance, attribution, columns, known issues.
+- **Slides** (menu above): one short Quarto/reveal.js deck per block. Press
+  `F` for full screen, `S` for the speaker view, `?` for all shortcuts.
+- **Exercises** and **Answers** (menus above): one page per pair of blocks.
+  Each exercise page is also available as a plain R script in `scripts/` for
+  those who prefer to work outside Quarto.
+- **[Cheat sheet](cheatsheet.qmd)**: two A4 pages, the 24 functions.
+- **[Course plan](00-plan.qmd)**: sessions, blocks, timings, function
+  coverage.
+
+## Using this project locally
+
+1. Get the folder (clone or unzip) and open `DietView-training-2026.Rproj`
+   in RStudio (or `cd` into the folder). Every path in the course is relative
+   to this folder.
+2. Install the packages and run the [setup check](00-install.qmd):
+   `source("setup/check_setup.R")`.
+3. Work through the exercises: open `exercises/NN-exercise-*.qmd` (or
+   `scripts/NN-exercise-*.R`). Each one starts with
+
+   ```r
+   source("R/course-setup.R")
+   ```
+
+   which reads the data, applies the cleaning of exercise 1.6 and builds the
+   prepared objects (`prep`, `prep4`, …), so any exercise can be run on its
+   own.
+4. To browse the course as a website, either preview it
+
+   ```sh
+   quarto preview
+   ```
+
+   or render everything and open `_site/index.html`:
+
+   ```r
+   source("make.R")                         # whole site + scripts/
+   ```
+
+   ```sh
+   Rscript make.R slides/06-diet-tree.qmd   # one file
+   ```
+
+Figures, dashboards and reports made during the exercises go to `out_dir`, a
+folder in `tempdir()`, never into the project.
+
+## Citation and data attribution
+
+To cite DietView, run `citation("DietView")` in R.
+
+The course data must be attributed on every slide, handout or figure that
+uses them:
+
+::: {.attribution}
+ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the
+R package stomachr (Lindmark 2026).
+:::
+
+The ICES data policy and terms of use apply; see [Data](data.qmd). stomachr
+and DietView are under the MIT licence.
+
+This project's layout follows the
+[sdmTMB DSAF 2026 workshop](https://github.com/sdmTMB/sdmTMB-DSAF-2026).

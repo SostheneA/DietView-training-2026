@@ -1,0 +1,30 @@
+# Defaults for every deck in slides/ (a deck's own YAML overrides these).
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    slide-number: true
+    footer: "DietView course · Data: ICES Stomach Content Database (via stomachr)"
+    code-overflow: wrap
+    code-line-numbers: false
+    preview-links: auto
+    chalkboard: false
+    embed-resources: false
+    hash-type: number
+    transition: none
+    center: false
+    menu: true
+    lang: en
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    fig.align: center
+    comment: "#>"
+    dev: ragg_png
+    dpi: 150

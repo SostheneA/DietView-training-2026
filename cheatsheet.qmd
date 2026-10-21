@@ -1,0 +1,22 @@
+---
+title: "Cheat sheet"
+subtitle: "DietView in two A4 pages: the 24 functions, the workflow, the pitfalls"
+toc: false
+---
+
+[Download the PDF](cheatsheet/DietView_cheatsheet.pdf){.btn .btn-primary}
+[Open the HTML version](cheatsheet/DietView_cheatsheet.html){.btn .btn-outline-primary}
+
+<object data="cheatsheet/DietView_cheatsheet.pdf" type="application/pdf"
+        width="100%" height="820px" aria-label="DietView cheat sheet (PDF)">
+  <p>Your browser cannot show the PDF here:
+  <a href="cheatsheet/DietView_cheatsheet.pdf">download it</a>.</p>
+</object>
+
+The source is `cheatsheet/DietView_cheatsheet.html`; `cheatsheet/render.sh`
+prints it to PDF with headless Chromium (A4 landscape, 2 pages).
+
+::: {.attribution}
+Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed
+with the R package stomachr (Lindmark 2026).
+:::

@@ -1,0 +1,46 @@
+---
+title: "Exercise template (answers)"
+subtitle: "Session 0 · conventions for exercises/NN-exercise-topic-answers.qmd"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+```
+
+Exercises: [00-template](00-template.qmd). Every chunk below is run when the
+site is rendered, so the numbers on this page are the ones your code should
+give (see also [Data](../data.qmd) for known issues).
+
+# Exercise 0.1 · Class shares of cod
+
+```{r}
+#| label: ans-0-1
+tree_cod <- dv_tree(prep_cod)
+cls <- rank_share(tree_cod, "Class")
+head(cls[, c("label", "pct_occ", "pct_w")], 4)
+```
+
+::: {.callout-tip}
+## Expected result
+Malacostraca dominates by records (`r round(cls$pct_occ[cls$label == "Malacostraca"], 1)` %),
+Teleostei by weight (`r round(cls$pct_w[cls$label == "Teleostei"], 1)` %).
+:::
+
+::: {.callout-important}
+## Common pitfall
+`dv_rank_table()` has one `NA` row per parent; `rank_share()` adds them up.
+:::
+
+# Exercise 0.2 · One more question
+
+```{r}
+#| label: ans-0-2
+length(unique(prep_cod$data$stomach_id))
+```
+
+::: {.callout-tip}
+## Expected result
+991 cod stomachs after the cleaning of exercise 1.6.
+:::

@@ -1,0 +1,49 @@
+/*-- scss:defaults --*/
+// Same colours as ../custom.scss (the DietView cheat sheet palette).
+$dv-teal:       #0f5c66;
+$dv-teal-tint:  #e9f2f3;
+$dv-amber:      #a8521a;
+$dv-amber-tint: #fbf1e8;
+$dv-ink:        #1d2327;
+$dv-muted:      #55606a;
+$dv-line:       #b9c4c8;
+$dv-code-bg:    #f3f5f6;
+
+$body-bg: #ffffff;
+$body-color: $dv-ink;
+$link-color: $dv-teal;
+$presentation-heading-color: $dv-teal;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 32px;
+$font-family-sans-serif: "Inter", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+$code-block-bg: $dv-code-bg;
+$code-color: $dv-amber;
+$code-block-font-size: 0.6em;
+$presentation-h1-font-size: 1.9em;
+$presentation-h2-font-size: 1.35em;
+
+/*-- scss:rules --*/
+.reveal .slide-number { color: $dv-muted; }
+.reveal .footer { color: $dv-muted; font-size: 0.45em; }
+.reveal .title-slide h1.title { color: $dv-teal; }
+.reveal .subtitle { color: $dv-amber; }
+
+// small grey text, e.g. sources under a figure
+.reveal .small { font-size: 0.6em; color: $dv-muted; }
+.reveal .muted { color: $dv-muted; }
+.reveal .accent { color: $dv-amber; font-weight: 600; }
+
+// exercise slide: use `## Exercise 1.1 {.exercise-slide}`
+.reveal .exercise-slide h2 { color: $dv-amber; }
+.reveal .exercise-slide { border-top: 8px solid $dv-amber; }
+
+// a teal "key message" box: ::: {.key} ... :::
+.reveal .key { background: $dv-teal-tint; border-left: 6px solid $dv-teal;
+  padding: 0.4em 0.8em; margin: 0.4em 0; }
+
+.reveal .callout { font-size: 0.8em; }
+.reveal img { max-height: 560px; }
+
+/* Plain ASCII operators in code: no ligatures, so `<-` and `!=` copy and read as typed. */
+code, pre, .sourceCode, .reveal pre code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

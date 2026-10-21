@@ -1,0 +1,295 @@
+---
+title: "FAQ and troubleshooting"
+subtitle: "Questions from advanced users, and fixes for what goes wrong on laptops"
+---
+
+## Frequently asked questions from advanced users {#faq}
+
+### Why within-rank shares rather than shares of identified prey? {#within-rank}
+
+Because the denominator must not change between rings. If you drop, at each
+rank, the records not identified to that rank, each ring has its own total and
+the rings stop agreeing: a class and its orders can hold different shares of
+"the diet" although nothing about the diet changed (website article "Reading
+the rings"). Keeping the unidentified records in the denominator makes every
+ring sum to 100 % of the same material, and it gives an honest bound: a
+taxon's true share lies between its kept share and its kept share plus the
+unidentified share (exercise 2.6, where the truth is known). If you need
+shares of identified prey for comparison with the literature, compute them
+from the same tree (identified rows ÷ their sum) and report the unidentified
+share next to them.
+
+### Record share, %FO, %N, %W: which one? {#measures}
+
+| Measure | Definition | In DietView | Additive? |
+|:------|:--------|:------|:---|
+| Record share | records of the taxon ÷ all records | `pct_occ` (currency "records") | yes |
+| %FO | stomachs containing the taxon ÷ stomachs with records | `dv_fo_table()$pct_fo` | no (sums > 100) |
+| %N | individuals of the taxon ÷ all individuals | `pct_occ` with `currency = "numbers"` | yes |
+| %W | weight of the taxon ÷ total weight | `pct_w` | yes |
+
+They answer different questions: how often a prey is encountered (%FO), how
+much of the sorted material it is (record share), how many individuals (%N,
+which needs counts and drops records without one), how much mass (%W, which
+favours big prey and counts records without weight as 0). Report at least two,
+always named. DietView does not compute composite indices (IRI, %PSIRI); you
+can compute them from `dv_fo_table()` and the tree if your field expects them.
+
+### What about pooled stomachs? {#pooled}
+
+A pooled sample (several fish in one stomach ID; `n_fish_pooled = 2` in the
+course data) is not one fish. It would count as one stomach in %FO and in
+aggregation thresholds, and it cannot be given one length class. DietView has
+no weighting by number of fish. Options: exclude pooled samples (the course
+does: 7 records, also in the `clean` data of `R/course-setup.R`), or analyse
+at a level where pooling is harmless (record or weight shares at haul level,
+with the haul as sampling unit in `dv_matrix()`). State which.
+
+### How do I cite DietView? {#cite}
+
+Run `citation("DietView")` (also in `CITATION.cff`). The current entry is a
+software manual (Akia 2026, R package version 0.1.0, with a placeholder DOI
+until a Zenodo DOI exists). Cite also: the data source (for the course data,
+the ICES attribution on the [Data](../data.qmd) page); WoRMS if you used it
+(WoRMS Editorial Board, doi:10.14284/170), with the `worrms` version and the
+retrieval date from the taxonomy log; the lineage file you froze, with its
+date; and any other packages central to your analysis (vegan).
+
+### How does DietView differ from Krona or metacoder? {#krona}
+
+Krona (interactive hierarchical pie charts, born in metagenomics) and
+metacoder (heat trees for taxonomic data in R) draw hierarchical abundance
+data well, and you can feed them DietView's tree (`id`, `parent`, values). They
+do not know about stomachs. DietView's job is the diet-specific bookkeeping
+around the figure: the input contract with unique stomach IDs, an explicit
+unidentified node per parent with rings that always sum to 100 %, %FO
+computed from stomachs, records/numbers/weight currencies, the digestion
+diagnostic, WoRMS matching with a provenance log, threshold aggregation,
+accumulation at a stated rank, matrices for vegan, and a dashboard across
+predators and strata.
+
+### Can I use FishBase or GBIF taxonomy instead of WoRMS? {#other-authorities}
+
+Yes, through a lineage table: one row per prey key (AphiaID or name, with the
+same column name as in your spec), one column per rank, empty where the
+authority gives nothing. Build it with the tool of your choice (e.g. rgbif,
+taxize, rfishbase), then `dv_prepare(taxonomy = "table", lineage = ...)`.
+DietView only queries WoRMS online. Take each part of the classification from
+one stated authority, say which in the methods, and do not mix authorities
+silently within one rank.
+
+### What about uncertainty and bootstrapping? {#bootstrap}
+
+DietView gives point estimates; it has no built-in bootstrap or confidence
+intervals. Resample **stomachs** (not records: records in one stomach are not
+independent) and recompute the share; exercise 3.1
+([answers](../exercises/05-exercise-strata-and-sufficiency-answers.qmd))
+shows a ten-line version (`boot_share()`, B = 500, 90 % intervals). For
+accumulation curves, `dv_prey_accumulation()` gives the sd over random
+orderings. For multivariate tests, use vegan's permutation tests. The
+unidentified share is a different kind of uncertainty (what the share could
+be), shown by the bound in exercise 2.6; it is not reduced by more stomachs.
+
+### Can I use it with freshwater prey? {#freshwater}
+
+Yes. The data model does not care where prey live. The WoRMS path is the
+limit: name matching is restricted to marine records, so freshwater or
+terrestrial prey named without an AphiaID will often be unresolved. Build a
+lineage table from GBIF or the Catalogue of Life and use `taxonomy = "table"`;
+for mixed lists, resolve the marine part with WoRMS, append the rest from the
+other authority, and say so.
+
+### How do the photo licences work? {#licences}
+
+Card photos are for predators only. Offline (default), DietView uses only
+your local files, with the credit you give in `species_info` or a `.json`
+file. Online, iNaturalist photos are used only if their licence is in
+`licenses` (default CC0, CC BY, CC BY-SA: they allow redistribution with
+attribution, CC BY-SA under the same licence); "all rights reserved" is never
+used; Wikimedia Commons files only with a known licence; Wikipedia thumbnails
+hosted outside Commons never. Every photo carries author, licence, source and
+URL, shown under the photo and kept in a `.json` file next to downloads. Add
+`"cc-by-nc"` only if every use of the dashboard is non-commercial. Photos are
+embedded in the HTML, so the licence travels with the file: keep the credit
+lines.
+
+### Why is "NA at order" not always "unidentified"? {#na-gaps}
+
+Because WoRMS sometimes has no taxon at a rank: 14 polychaete and lancelet
+taxa have no order, and Priapulida has no class. Those records are identified
+to family or species; the NA at order is a gap in the classification. Look for
+NA rows with named children in `dv_rank_table()` before reporting an
+unidentified share at that rank (exercise 2.1).
+
+### Why does `dv_summary()` give no vacuity? {#vacuity}
+
+Empty stomachs have no records, so DietView never sees them. Compute vacuity
+from your stomach table (`data/ices_stomachs.csv` in the course, `stomachs`
+in `R/course-setup.R`), and mind stomachs with no record and no empty flag
+(3,451 in the course data).
+
+### Does a covariate NA lose records? {#covariate-na}
+
+Only from the strata of that covariate. The record stays in the pooled tree.
+The dashboard omits NA strata; the app shows an "NA" panel.
+
+### Is the default sunburst mode the diet? {#sunburst-mode}
+
+No: `dv_sunburst()` defaults to `mode = "count"`, the number of distinct prey
+items. Use `"occurrence"` or `"weight"` for a diet figure and say which.
+
+### Where do `subset_prep()` and `rank_share()` come from? {#helpers}
+
+From the course, not from DietView: `R/course-setup.R` defines them, with
+`prep`, `prep4`, `prep_cod`, `prep_whi` and `pal_all`. Participants who reuse
+the exercises on their own data can copy the two helpers (a few lines each)
+into their own scripts.
+
+## Troubleshooting {#troubleshooting}
+
+### Installation {#installation}
+
+| Symptom | Fix |
+|:------|:--------|
+| `pak::pak("SostheneA/DietView")` fails with an HTTP 403 or rate-limit message | GitHub limits anonymous API calls. Set a personal access token (`usethis::create_github_token()`, then `gitcreds::gitcreds_set()`), or install from the tarball. |
+| Behind a proxy: timeouts from CRAN or GitHub | Set `HTTPS_PROXY` / `HTTP_PROXY` in `~/.Renviron`; on Windows try `options(download.file.method = "wininet")`. Or install from the USB copies. |
+| "package ‘xyz’ is not available for this version of R" | R too old for current binaries. Update R (≥ 4.3 recommended). |
+| A dependency tries to compile and fails | DietView itself has no compiled code; its dependencies should come as binaries on Windows and macOS. Make sure you install binaries (`type = "binary"`), or install Rtools (Windows) / Xcode command-line tools (macOS). |
+| After installing, the old version still loads | Restart R. Check `packageVersion("DietView")`, `find.package("DietView")` and `.libPaths()`; remove the copy in the other library. |
+| `check_setup.R` says the version is old although you just installed | Two libraries (user and site) or an renv library. See below. |
+
+The setup check's own messages are explained in
+[Before the course](00-before-the-course.qmd#participant-setup).
+
+### The course project and `R/course-setup.R` {#course-setup}
+
+| Symptom | Fix |
+|:------|:--------|
+| "Cannot find the course project folder (DietView-training-2026/)" | The working directory is outside the project. Open `DietView-training-2026.Rproj`, or `setwd()` to the project folder, then `source("R/course-setup.R")`. |
+| "cannot open file 'R/course-setup.R'" | Same cause: the plain scripts in `scripts/` and the exercise pages expect the project folder as working directory. |
+| A session 2–4 number differs from the notes | Usually an object was overwritten (`spec`, `prep` or `clean` given another meaning, e.g. in session 1 or in 2.6). Source `R/course-setup.R` again, or restart R. Also check that the number is computed on `prep`, not on the raw `prey`. |
+| Online steps do nothing | `ONLINE` is `FALSE` by default. Set `ONLINE <- TRUE` before `source("R/course-setup.R")`. |
+| A figure or HTML file "disappeared" | It is in `out_dir`, a folder in `tempdir()`, removed when R closes. Copy what you want to keep. |
+
+### Rendering the site (Quarto) {#quarto}
+
+Participants never need this: the exercise pages can be read on the rendered
+site and run chunk by chunk in RStudio, or replaced by the scripts in
+`scripts/`. For the trainer:
+
+- Render one file with `quarto render exercises/03-exercise-trees-and-fo-answers.qmd`
+  (or `Rscript make.R <file>`), the whole site with `Rscript make.R`, a live
+  preview with `quarto preview`.
+- Render from a shell where the packages are found (`R_LIBS` if they live in
+  a non-default library) and with a UTF-8 locale.
+- A page shows old numbers after `R/course-setup.R` or the data changed: the
+  site uses `freeze: auto`, which does not notice. Re-render the page alone
+  (single-file renders always execute) or delete `_freeze/` and render the
+  site.
+- Every chunk runs from the project folder (`execute-dir: project`), so the
+  same `source("R/course-setup.R")` works in every folder. Do not add
+  `setwd()` or `../` paths.
+
+### renv {#renv}
+
+- The course does not need renv. If participants use it in the course
+  project, install DietView inside the project with
+  `renv::install("SostheneA/DietView")` and record it with `renv::snapshot()`.
+- The **package source** of DietView has its own `.Rprofile` that activates
+  renv. If someone opens the package source folder (not the course project)
+  as a project, renv bootstraps and isolates the library: packages installed
+  elsewhere "disappear". Open `DietView-training-2026.Rproj` instead, or run
+  `renv::deactivate()` in the package folder.
+- "renv is out of sync" warnings: `renv::status()` explains;
+  `renv::restore()` brings the library to the lockfile.
+- Slow first install with renv: it builds a cache. Let it run, or point
+  `RENV_PATHS_CACHE` to a shared cache prepared in advance.
+
+### worrms and WoRMS: timeouts and cache {#worms}
+
+- **Timeouts or "no network".** Failed lookups are not cached; the affected
+  prey are flagged `lineage_ok = FALSE`, reported by a warning and by
+  `dv_taxonomy_report()`, and retried on the next run. Run again later; for
+  the course, use the frozen lineage.
+- **Slow lookups.** One request per distinct prey (record, classification,
+  name). A few hundred prey take minutes. Run once, then freeze the lineage.
+  `DietView.timeout` applies to photo downloads only, not to WoRMS.
+- **Cache location.** `tools::R_user_dir("DietView", "cache")`, file
+  `worms_lineage.rds`. Entries older than `cache_max_age` days (default 180)
+  are fetched again; `cache_max_age = Inf` trusts the cache forever;
+  `cache_dir = NULL` disables it (as in the course). To reset, delete the file.
+- **Cache from DietView 0.1.0.** Undated entries are fetched again once;
+  empty lineages cached after failures are discarded.
+- **Exact name lookups all fail.** An old DietView passed an argument current
+  `worrms` (0.4.x) does not have; the corrected version fixes it. Check the
+  version.
+- **Offline rehearsal (1.4) fails.** It needs `worrms` installed and testthat
+  ≥ 3.1.7, even without a network.
+
+### Encoding and locale {#encoding}
+
+- Read CSVs with `na.strings = c("NA", "")` (as `read_course()` in
+  `R/course-setup.R` does), and add `fileEncoding = "UTF-8"` if accented
+  names come out garbled (author names, some place names).
+- R before 4.2 on Windows does not use UTF-8 by default. Update R, or set
+  `fileEncoding = "UTF-8"` when reading and writing.
+- A CSV opened and saved in Excel may change the encoding, the separator
+  (`;` in some locales), the decimal mark and the AphiaIDs (scientific
+  notation). Never round-trip the course data through Excel; re-copy them
+  from the zip or the repository.
+- Dates and sorting differ by locale; the course does not rely on either.
+
+### plotly and htmlwidgets {#plotly}
+
+| Symptom | Fix |
+|:------|:--------|
+| A sunburst does not show in the RStudio Viewer | Update RStudio; or open it in the browser (`print(fig)` with the Viewer's "show in new window", or `htmlwidgets::saveWidget()` to a file in `out_dir`, then `browseURL()`). |
+| Blank figure in a saved HTML file | The JavaScript folder (`lib/` or `*_files/`) did not travel with the file. Save self-contained (`htmlwidgets::saveWidget(fig, file, selfcontained = TRUE)`, needs pandoc) or keep the folder. |
+| `saveWidget` error about pandoc | Use RStudio (bundled pandoc) or install pandoc; check `rmarkdown::pandoc_available()`. |
+| Labels unreadable in small wedges | `plotly::layout(fig, uniformtext = list(minsize = 9, mode = "hide"))`, as in exercise 2.4. |
+| Colours differ between panels | Build the palette once from the pooled tree and pass it to every panel (`pal_all` from the setup, or your own). |
+
+### Shiny {#shiny}
+
+- "Install 'shiny' to run the app": `install.packages(c("shiny", "DT"))`.
+- The app needs an interactive session. From `Rscript` or inside a rendered
+  document, `run_dietview()` starts the server and blocks the run (the course
+  pages wrap the call in `if (interactive())`).
+- The console is blocked while the app runs: stop it (Esc, or the stop
+  button) before typing code.
+- The browser does not open: copy the `http://127.0.0.1:port` address from
+  the console; or pass `launch.browser = TRUE` (it goes to `shiny::runApp()`).
+- Corporate laptops sometimes block local ports: try another port
+  (`run_dietview(prep, port = 8888)`), or use the dashboard instead.
+
+### Windows paths {#windows}
+
+- Build paths with `file.path()` or `course_path()` (from
+  `R/course-setup.R`); never paste backslashes (`"C:\Users\..."` is an error
+  in R; use `/` or `\\`).
+- OneDrive-synced folders: file locks and long paths cause random failures
+  when rendering. Put the project outside OneDrive (e.g.
+  `C:/courses/DietView-training-2026`).
+- User names with accents or spaces in `tempdir()` (and so in `out_dir`) can
+  break pandoc on old setups. Set `TMPDIR` (or `TMP` / `TEMP`) in
+  `~/.Renviron` to a plain path such as `C:/Rtemp`.
+- `dv_build_html()` normalises the output folder itself (a Windows issue with
+  relative paths is fixed in the corrected version). If a render still fails
+  with "directory does not exist", pass an absolute `output` path.
+- `rmarkdown::render()` changes the working directory to the `.Rmd` folder:
+  pass absolute paths (`course_root`, `out_dir`), as in
+  [exercise 4.4](04-session-notes.qmd#ex-4-4).
+
+### Large dashboards {#large-dashboards}
+
+- The four-predator dashboard of exercise 4.1 is 13.7 MB and takes about 40 s.
+  Size grows with predators × bands × (1 + strata levels + crossed cells).
+- To make it lighter: fewer bands (`bands = "occurrence"`), fewer strata,
+  no crossed rows, aggregate first (`dv_aggregate_threshold()` makes smaller
+  trees), or one dashboard per predator.
+- `self_contained = FALSE` writes a smaller HTML plus a folder of JavaScript
+  that must be shipped with it (fine on a web server, not for email).
+- Embedded photos add their size: resize them to a few hundred pixels wide
+  before use.
+- If a browser struggles, use Chrome or Firefox on a recent machine, and
+  close other tabs.

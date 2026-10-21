@@ -1,0 +1,49 @@
+---
+title: "Exercise template"
+subtitle: "Session 0 · conventions for exercises/NN-exercise-topic.qmd"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")   # chunks run from the project root
+```
+
+::: {.callout-note}
+## How to use this page
+Copy each chunk into your own script or Quarto file, replace every `___` and
+run it. `___` is not valid R, which is why the exercise chunks are not run
+here (`#| eval: false`). Each exercise file also exists as a plain R script in
+`scripts/` (created by `make.R`). Answers:
+[00-template-answers](00-template-answers.qmd).
+:::
+
+Objects ready to use (from `R/course-setup.R`): `prep`, `prep4`, `prep_cod`,
+`prep_whi`, `clean`, `pal_all`, `subset_prep()`, `rank_share()`, `out_dir`.
+
+# Exercise 0.1 · Class shares of cod (~10 min)
+
+**Goal:** read a rank table.
+
+**Task**
+
+1. Build the cod tree with `dv_tree()`.
+2. Show the share of records and weight per class with `rank_share()`.
+3. Which class dominates by records? By weight?
+
+```{r}
+#| label: ex-0-1
+#| eval: false
+tree_cod <- dv_tree(___)
+rank_share(tree_cod, ___)
+```
+
+# Exercise 0.2 · One more question (~5 min)
+
+How many cod stomachs are in `prep_cod`?
+
+```{r}
+#| label: ex-0-2
+#| eval: false
+length(unique(___))
+```
