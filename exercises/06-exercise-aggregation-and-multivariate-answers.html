@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercises 3.3–3.4: Aggregation and multivariate analysis (answers) – DietView course 2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3c1e391ffa092a03fc80c4b173e2d85c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6b6b77baf5a2b839b6f427c92caeed34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">DietView course 2026</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#schedule"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../00-install.html"> 
+<span class="menu-text">Setup</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../data.html"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-slides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Slides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-slides">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../slides/01-why-dietview.html">
+ <span class="dropdown-text">01 · Why DietView</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/02-input-contract.html">
+ <span class="dropdown-text">02 · The input contract</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/03-taxonomy.html">
+ <span class="dropdown-text">03 · Taxonomy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/04-prepared-object.html">
+ <span class="dropdown-text">04 · The prepared object</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/05-data-quality.html">
+ <span class="dropdown-text">05 · Data-quality clinic</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../slides/06-diet-tree.html">
+ <span class="dropdown-text">06 · The diet tree</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/07-frequency-of-occurrence.html">
+ <span class="dropdown-text">07 · Record share vs frequency of occurrence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/08-sunbursts.html">
+ <span class="dropdown-text">08 · Sunbursts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/09-digestion.html">
+ <span class="dropdown-text">09 · Digestion</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../slides/10-covariates.html">
+ <span class="dropdown-text">10 · Stratified diets (covariates)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/11-sampling-sufficiency.html">
+ <span class="dropdown-text">11 · How much is enough? Sampling sufficiency</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/12-aggregation.html">
+ <span class="dropdown-text">12 · Resolution-robust aggregation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/13-multivariate.html">
+ <span class="dropdown-text">13 · Matrices and multivariate analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../slides/14-dashboard.html">
+ <span class="dropdown-text">14 · The self-contained dashboard</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/15-species-cards.html">
+ <span class="dropdown-text">15 · Species cards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/16-shiny-and-extending.html">
+ <span class="dropdown-text">16 · The Shiny explorer and extending DietView</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/17-wrap-up.html">
+ <span class="dropdown-text">17 · Wrap-up</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercises" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Exercises</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercises">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/01-exercise-input-and-taxonomy.html">
+ <span class="dropdown-text">1.1–1.4 · Input contract and taxonomy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/02-exercise-covariates-and-quality.html">
+ <span class="dropdown-text">1.5–1.6 · Covariates and data quality</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/03-exercise-trees-and-fo.html">
+ <span class="dropdown-text">2.1–2.3 · Diet trees and frequency of occurrence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/04-exercise-sunbursts-and-digestion.html">
+ <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
+ <span class="dropdown-text">3.3–3.4 · Aggregation and multivariate analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/07-exercise-dashboard-and-cards.html">
+ <span class="dropdown-text">4.1–4.3 · Dashboard, species cards and the app</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/08-exercise-capstone.html">
+ <span class="dropdown-text">4.4 · Capstone report</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-answers" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Answers</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-answers">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/01-exercise-input-and-taxonomy-answers.html">
+ <span class="dropdown-text">1.1–1.4 · Input contract and taxonomy (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/02-exercise-covariates-and-quality-answers.html">
+ <span class="dropdown-text">1.5–1.6 · Covariates and data quality (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/03-exercise-trees-and-fo-answers.html">
+ <span class="dropdown-text">2.1–2.3 · Diet trees and frequency of occurrence (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">
+ <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency-answers.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate-answers.html">
+ <span class="dropdown-text">3.3–3.4 · Aggregation and multivariate analysis (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/07-exercise-dashboard-and-cards-answers.html">
+ <span class="dropdown-text">4.1–4.3 · Dashboard, species cards and the app (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/08-exercise-capstone-answers.html">
+ <span class="dropdown-text">4.4 · Capstone report (answers)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../cheatsheet.html"> 
+<span class="menu-text">Cheat sheet</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-trainer-notes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Trainer notes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-trainer-notes">    
+        <li>
+    <a class="dropdown-item" href="../trainer/00-before-the-course.html">
+ <span class="dropdown-text">Before the course</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/01-session-notes.html">
+ <span class="dropdown-text">Session 1 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/02-session-notes.html">
+ <span class="dropdown-text">Session 2 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/03-session-notes.html">
+ <span class="dropdown-text">Session 3 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/04-session-notes.html">
+ <span class="dropdown-text">Session 4 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/05-faq-troubleshooting.html">
+ <span class="dropdown-text">FAQ and troubleshooting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/06-quiz-and-feedback.html">
+ <span class="dropdown-text">Quiz and feedback</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../00-plan.html"> 
+<span class="menu-text">Course plan</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/SostheneA/DietView"> <i class="bi bi-github" role="img" aria-label="DietView on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Exercises</h2>
+   
+  <ul class="collapse">
+  <li><a href="#exercise-3.3-threshold-sweep-choose-and-justify-a-threshold" id="toc-exercise-3.3-threshold-sweep-choose-and-justify-a-threshold" class="nav-link active" data-scroll-target="#exercise-3.3-threshold-sweep-choose-and-justify-a-threshold">Exercise 3.3 · Threshold sweep; choose and justify a threshold</a></li>
+  <li><a href="#exercise-3.4-schoener-overlap-nmds-and-permanova-with-vegan" id="toc-exercise-3.4-schoener-overlap-nmds-and-permanova-with-vegan" class="nav-link" data-scroll-target="#exercise-3.4-schoener-overlap-nmds-and-permanova-with-vegan">Exercise 3.4 · Schoener overlap, NMDS and PERMANOVA with vegan</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Exercises 3.3–3.4: Aggregation and multivariate analysis (answers)</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Session 3</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Exercises: <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06-exercise-aggregation-and-multivariate</a>. Every chunk below is run when the site is rendered, so the numbers on this page are the ones your code should give (see also <a href="../data.html">Data</a> for known issues). NMDS and PERMANOVA use <code>set.seed(2026)</code> and vegan 2.6.4; other versions of vegan may give slightly different stress and F values.</p>
+<section id="exercise-3.3-threshold-sweep-choose-and-justify-a-threshold" class="level1">
+<h1>Exercise 3.3 · Threshold sweep; choose and justify a threshold</h1>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>thr <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sw_pooled  <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sw_cross   <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">min_predators =</span> <span class="dv">2</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sw_perpred <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">threshold =</span> thr,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled =</span> sw_pooled<span class="sc">$</span>n_categories,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled_2pred =</span> sw_cross<span class="sc">$</span>n_categories,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                    <span class="at">per_predator =</span> sw_perpred<span class="sc">$</span>n_categories,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pct_coarser_pooled =</span> sw_pooled<span class="sc">$</span>pct_coarser)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Where does the curve flatten? Categories lost per extra stomach of</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># threshold, between consecutive thresholds:</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sweep<span class="sc">$</span>lost_per_step <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="fu">round</span>(<span class="sc">-</span><span class="fu">diff</span>(sweep<span class="sc">$</span>pooled) <span class="sc">/</span> <span class="fu">diff</span>(sweep<span class="sc">$</span>threshold), <span class="dv">2</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>sweep</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    threshold pooled pooled_2pred per_predator pct_coarser_pooled lost_per_step</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1    211           83          211              83.00            NA</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2    148           83          144              83.58         63.00</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3    122           81          118              83.95         26.00</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          5    100           73           90              84.75         11.00</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5         10     71           57           69              85.56          5.80</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6         15     60           51           56              86.51          2.20</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7         20     52           45           46              86.94          1.60</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8         25     46           40           41              89.21          1.20</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9         30     33           32           30              90.08          2.60</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10        40     30           30           29              90.08          0.30</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11        50     26           26           28              92.08          0.40</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12        75     23           23           21              94.83          0.12</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13       100     19           19           14              96.32          0.16</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Rule: the smallest threshold at which raising it further costs less than</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># one category per extra stomach, and which is at least 0.5% of the stomachs</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># (so each category carries some information)</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>n_st4  <span class="ot">&lt;-</span> <span class="fu">n_distinct</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>stomach_id)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">min</span>(sweep<span class="sc">$</span>threshold[sweep<span class="sc">$</span>lost_per_step <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">&amp;</span> sweep<span class="sc">$</span>threshold <span class="sc">&gt;=</span> <span class="fl">0.005</span> <span class="sc">*</span> n_st4],</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>              <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>chosen</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 40</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_threshold</span>(prep4, <span class="at">threshold =</span> chosen)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $threshold</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 40</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $scope</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "pooled"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $min_predators</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $other_label</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "other (below threshold)"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $n_categories</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 30</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>settled <span class="ot">&lt;-</span> <span class="fu">table</span>(agg<span class="sc">$</span>data<span class="sc">$</span>prey_rank, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>settled</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   class  family   genus kingdom   order  phylum species    &lt;NA&gt; </span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    1319     676     273      86    1408    1437     733    1457</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"># The guarantee: every category reaches `chosen` stomachs, except the</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"># residual "other (below threshold)" group (prey that reach the threshold at</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># no rank, not even kingdom: it can be smaller)</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>cat_st <span class="ot">&lt;-</span> agg<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(prey_category)) <span class="sc">%&gt;%</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(prey_category) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>below <span class="ot">&lt;-</span> cat_st[cat_st<span class="sc">$</span>stomachs <span class="sc">&lt;</span> chosen, ]</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>below</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 2</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   prey_category           stomachs</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                      &lt;int&gt;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 other (below threshold)       28</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(cat_st<span class="sc">$</span>stomachs[cat_st<span class="sc">$</span>prey_category <span class="sc">!=</span> <span class="st">"other (below threshold)"</span>] <span class="sc">&gt;=</span> chosen))</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">arrange</span>(cat_st, <span class="fu">desc</span>(stomachs)), <span class="dv">10</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    prey_category      stomachs</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;                 &lt;int&gt;</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1 Decapoda (other)        658</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2 Arthropoda (other)      587</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  3 Chordata (other)        571</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  4 Polychaeta (other)      410</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  5 Ophiuroidea             380</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  6 Bivalvia                304</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  7 Amphipoda               214</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  8 Crangon crangon         181</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  9 Ammodytidae             150</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10 Gobiidae (other)        120</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>others <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"(other)"</span>, cat_st<span class="sc">$</span>prey_category, <span class="at">value =</span> <span class="cn">TRUE</span>, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>others</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] "Animalia (other)"      "Arthropoda (other)"    "Chordata (other)"     </span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [4] "Decapoda (other)"      "Echinodermata (other)" "Gadidae (other)"      </span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [7] "Gobiidae (other)"      "Mysida (other)"        "Phyllodocida (other)" </span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [10] "Polybiidae (other)"    "Polychaeta (other)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>An “(other)” category holds the records of a taxon that reached the threshold only at that rank: e.g.&nbsp;“Decapoda (other)” is every decapod record not already in a decapod category of its own (such as <em>Crangon crangon</em>), including the records identified only to Decapoda.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>justification <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="fu">paste</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"We aggregated prey to categories found in at least %d of the %d stomachs of the four"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"main predators (pooled), which gives %d categories: below this threshold each"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"extra stomach of threshold merges more than one category, above it the number of"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"categories changes slowly. %.1f%% of records keep a category coarser than species,"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"and the result was checked against the per-predator and 2-predator variants (%d and %d categories)."</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  chosen, n_st4, <span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)<span class="sc">$</span>n_categories,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  sweep<span class="sc">$</span>pct_coarser_pooled[sweep<span class="sc">$</span>threshold <span class="sc">==</span> chosen],</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  sweep<span class="sc">$</span>per_predator[sweep<span class="sc">$</span>threshold <span class="sc">==</span> chosen], sweep<span class="sc">$</span>pooled_2pred[sweep<span class="sc">$</span>threshold <span class="sc">==</span> chosen])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">strwrap</span>(justification, <span class="dv">80</span>), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; We aggregated prey to categories found in at least 40 of the 3657 stomachs of</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; the four main predators (pooled), which gives 30 categories: below this</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; threshold each extra stomach of threshold merges more than one category, above</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; it the number of categories changes slowly. 90.1% of records keep a category</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; coarser than species, and the result was checked against the per-predator and</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2-predator variants (29 and 30 categories).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Threshold</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">15</th>
+<th style="text-align: right;">20</th>
+<th style="text-align: right;">25</th>
+<th style="text-align: right;">30</th>
+<th style="text-align: right;">40</th>
+<th style="text-align: right;">50</th>
+<th style="text-align: right;">75</th>
+<th style="text-align: right;">100</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pooled</td>
+<td style="text-align: right;">211</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pooled, ≥ 2 predators</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">per predator</td>
+<td style="text-align: right;">211</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">% records coarser than species (pooled)</td>
+<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">83.6</td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">84.8</td>
+<td style="text-align: right;">85.6</td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">86.9</td>
+<td style="text-align: right;">89.2</td>
+<td style="text-align: right;">90.1</td>
+<td style="text-align: right;">90.1</td>
+<td style="text-align: right;">92.1</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">96.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Rule → <strong>threshold 40 stomachs, 30 categories</strong>.</li>
+<li>Settled ranks: class 1,319, family 676, genus 273, kingdom 86, order 1,408, phylum 1,437, species 733, NA (unidentified) 1,457 records.</li>
+<li>All categories reach 40 stomachs except “other (below threshold)” (28), which the method allows. 11 “(other)” categories, e.g.&nbsp;Decapoda (other) 658, Arthropoda (other) 587, Chordata (other) 571, Polychaeta (other) 410 stomachs.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common pitfall
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not pick the threshold by looking at the result you like. Write the rule first, in code, and keep the sweep table with the report: a reader must be able to see what a different threshold would have given.</p>
+</div>
+</div>
+</section>
+<section id="exercise-3.4-schoener-overlap-nmds-and-permanova-with-vegan" class="level1">
+<h1>Exercise 3.4 · Schoener overlap, NMDS and PERMANOVA with vegan</h1>
+<p><strong>(1) Schoener’s overlap</strong>, cod vs whiting, on the aggregated categories.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>schoener <span class="ot">&lt;-</span> <span class="cf">function</span>(m, a, b) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> m[a, ] <span class="sc">/</span> <span class="fu">sum</span>(m[a, ]); q <span class="ot">&lt;-</span> m[b, ] <span class="sc">/</span> <span class="fu">sum</span>(m[b, ])</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">sum</span>(<span class="fu">abs</span>(p <span class="sc">-</span> q))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>overlap <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">currency =</span> <span class="fu">c</span>(<span class="st">"occurrence"</span>, <span class="st">"weight"</span>), <span class="at">include_na =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                       <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>overlap<span class="sc">$</span>schoener <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="cf">function</span>(cur, na) {</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> cur, <span class="at">include_na =</span> na)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">schoener</span>(m, <span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>}, overlap<span class="sc">$</span>currency, overlap<span class="sc">$</span>include_na)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>overlap<span class="sc">$</span>schoener <span class="ot">&lt;-</span> <span class="fu">round</span>(overlap<span class="sc">$</span>schoener, <span class="dv">3</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>overlap</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     currency include_na schoener</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 occurrence       TRUE    0.645</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     weight       TRUE    0.428</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 occurrence      FALSE    0.626</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     weight      FALSE    0.424</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co"># All pairs, records, without NA</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="fu">rownames</span>(m_pred), <span class="dv">2</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>all_pairs <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">a =</span> pairs[<span class="dv">1</span>, ], <span class="at">b =</span> pairs[<span class="dv">2</span>, ],</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">schoener =</span> <span class="fu">round</span>(<span class="fu">apply</span>(pairs, <span class="dv">2</span>, <span class="cf">function</span>(x) <span class="fu">schoener</span>(m_pred, x[<span class="dv">1</span>], x[<span class="dv">2</span>])), <span class="dv">3</span>))</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>all_pairs</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   a                 b schoener</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1      Atlantic cod Atlantic mackerel    0.194</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2      Atlantic cod   European plaice    0.236</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3      Atlantic cod           Whiting    0.626</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Atlantic mackerel   European plaice    0.023</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Atlantic mackerel           Whiting    0.460</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6   European plaice           Whiting    0.183</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Including the unidentified column inflates overlap: shared ignorance looks like a shared diet. Report the version without it, and say so. 0.6 is the conventional (and arbitrary) mark of “biologically significant” overlap.</p>
+<p><strong>(2) NMDS.</strong> Single stomachs often hold one record, so stomach × prey matrices are mostly zeros and NMDS struggles. Pool stomachs by haul and predator (a common sampling unit), keeping units with at least 3 stomachs.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>agg<span class="sc">$</span>data<span class="sc">$</span>unit <span class="ot">&lt;-</span> <span class="fu">paste</span>(agg<span class="sc">$</span>data<span class="sc">$</span>haul_id, agg<span class="sc">$</span>data<span class="sc">$</span>predator_common, <span class="at">sep =</span> <span class="st">" | "</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>units <span class="ot">&lt;-</span> agg<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(unit, predator_common, region) <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(stomachs <span class="sc">&gt;=</span> <span class="dv">3</span>, <span class="sc">!</span><span class="fu">is.na</span>(region))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> m[<span class="fu">rownames</span>(m) <span class="sc">%in%</span> units<span class="sc">$</span>unit, ]</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> m[<span class="fu">rowSums</span>(m) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">colSums</span>(m) <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>meta <span class="ot">&lt;-</span> units[<span class="fu">match</span>(<span class="fu">rownames</span>(m), units<span class="sc">$</span>unit), ]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(m)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 386  30</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(meta<span class="sc">$</span>predator_common, meta<span class="sc">$</span>region)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                    </span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                     Baltic Sea North Sea Skagerrak-Kattegat</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Atlantic cod              23        82                  5</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Atlantic mackerel          0        16                  1</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   European plaice            8        66                 39</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Whiting                   29       104                 13</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>rel  <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">decostand</span>(m, <span class="at">method =</span> <span class="st">"total"</span>)       <span class="co"># diet proportions per unit</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(rel, <span class="at">method =</span> <span class="st">"bray"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>nmds <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">metaMDS</span>(dist, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">trymax =</span> <span class="dv">30</span>, <span class="at">trace =</span> <span class="dv">0</span>, <span class="at">autotransform =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(nmds<span class="sc">$</span>stress, <span class="dv">3</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.164</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plot_nmds <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#1f77b4"</span>, <span class="st">"#ff7f0e"</span>, <span class="st">"#2ca02c"</span>, <span class="st">"#d62728"</span>)[<span class="fu">match</span>(meta<span class="sc">$</span>predator_common, main4)]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(vegan<span class="sc">::</span><span class="fu">scores</span>(nmds), <span class="at">col =</span> pc, <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">15</span>)[<span class="fu">factor</span>(meta<span class="sc">$</span>region)],</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"NMDS1"</span>, <span class="at">ylab =</span> <span class="st">"NMDS2"</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">sprintf</span>(<span class="st">"Haul-level diets (Bray-Curtis), stress = %.2f"</span>, nmds<span class="sc">$</span>stress))</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="fu">c</span>(main4, <span class="fu">levels</span>(<span class="fu">factor</span>(meta<span class="sc">$</span>region))),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#1f77b4"</span>, <span class="st">"#ff7f0e"</span>, <span class="st">"#2ca02c"</span>, <span class="st">"#d62728"</span>, <span class="fu">rep</span>(<span class="st">"grey40"</span>, <span class="dv">3</span>)),</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">pch =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">16</span>, <span class="dv">4</span>), <span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">15</span>), <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_nmds</span>()                                          <span class="co"># on screen</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="06-exercise-aggregation-and-multivariate-answers_files/figure-html/ans-3-4c-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="NMDS ordination of haul-by-predator diets, colored by predator, with symbols by region." width="840"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pdf</span>(<span class="fu">file.path</span>(out_dir, <span class="st">"nmds_main4.pdf"</span>), <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">6</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_nmds</span>()                                          <span class="co"># and to a file</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">dev.off</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>(3) PERMANOVA</strong> by predator and region. Marginal tests (<code>by = "margin"</code>): the design is unbalanced (mackerel was sampled almost only in the North Sea), so sequential tests would depend on the order of the terms.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>perm <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">adonis2</span>(dist <span class="sc">~</span> predator_common <span class="sc">+</span> region, <span class="at">data =</span> meta,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">permutations =</span> <span class="dv">999</span>, <span class="at">by =</span> <span class="st">"margin"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>perm</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Permutation test for adonis under reduced model</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Marginal effects of terms</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Permutation: free</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of permutations: 999</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vegan::adonis2(formula = dist ~ predator_common + region, data = meta, permutations = 999, by = "margin")</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  Df SumOfSqs      R2       F Pr(&gt;F)    </span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; predator_common   3   30.573 0.22387 39.1374  0.001 ***</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; region            2    2.872 0.02103  5.5141  0.001 ***</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Residual        380   98.947 0.72454                   </span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Total           385  136.566 1.00000                   </span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) PERMANOVA also reacts to differences in spread, not only in location</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>disp <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">betadisper</span>(dist, meta<span class="sc">$</span>predator_common)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>disp_test <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">permutest</span>(disp, <span class="at">permutations =</span> <span class="dv">999</span>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>disp_test</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Permutation test for homogeneity of multivariate dispersions</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Permutation: free</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Number of permutations: 999</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Response: Distances</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            Df Sum Sq  Mean Sq      F N.Perm Pr(&gt;F)    </span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Groups      3 0.3558 0.118611 6.5992    999  0.001 ***</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Residuals 382 6.8659 0.017973                         </span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>disp_mean <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">tapply</span>(disp<span class="sc">$</span>distances, meta<span class="sc">$</span>predator_common, mean), <span class="dv">3</span>)</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>disp_mean</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      Atlantic cod Atlantic mackerel   European plaice           Whiting </span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             0.511             0.486             0.451             0.523</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Reading: predators differ strongly (R² about 0.22), region adds a small but clear effect (R² about 0.02); dispersions also differ, so part of the predator effect is a difference in diet breadth, not only in diet composition. A stress of about 0.16 means the 2-D picture is usable as a guide, not as a precise map.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Schoener overlap cod vs whiting</strong>: records 0.626 without the unidentified column (0.645 with it); weight 0.424 (0.428).</li>
+<li>Other pairs (records, no <code>NA</code>): cod–mackerel 0.194, cod–plaice 0.236, mackerel–plaice 0.023, mackerel–whiting 0.460, plaice–whiting 0.183.</li>
+<li>NMDS: 386 haul × predator units (≥ 3 stomachs, region known) × 30 categories, Bray–Curtis on proportions, k = 2: <strong>stress 0.164</strong>.</li>
+<li><strong>PERMANOVA (marginal)</strong>: predator R² = 0.224, F = 39.1, p = 0.001; region R² = 0.021, F = 5.5, p = 0.001; residual R² = 0.725.</li>
+<li>Dispersion differs between predators (betadisper F = 6.6, p = 0.001); mean distance to centroid: whiting 0.523, cod 0.511, mackerel 0.486, plaice 0.451.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common pitfall
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A significant PERMANOVA term does not by itself mean “different diets”: with unequal dispersions, part of the effect is a difference in spread. Always run <code>betadisper()</code> next to <code>adonis2()</code>, and use marginal tests on an unbalanced design.</p>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Exercises 3.3–3.4: Aggregation and multivariate analysis (answers)"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Session 3"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/course-setup.R"</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>num <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">digits =</span> <span class="dv">0</span>) <span class="fu">formatC</span>(x, <span class="at">format =</span> <span class="st">"f"</span>, <span class="at">digits =</span> digits, <span class="at">big.mark =</span> <span class="st">","</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>Exercises: <span class="co">[</span><span class="ot">06-exercise-aggregation-and-multivariate</span><span class="co">](06-exercise-aggregation-and-multivariate.qmd)</span>.</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>Every chunk below is run when the site is rendered, so the numbers on this</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>page are the ones your code should give (see also <span class="co">[</span><span class="ot">Data</span><span class="co">](../data.qmd)</span> for</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>known issues). NMDS and PERMANOVA use <span class="in">`set.seed(2026)`</span> and vegan</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="in">`r packageVersion("vegan")`</span>; other versions of vegan may give slightly</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>different stress and F values.</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 3.3 · Threshold sweep; choose and justify a threshold</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-3</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>thr <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>sw_pooled  <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>sw_cross   <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">min_predators =</span> <span class="dv">2</span>)</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>sw_perpred <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">threshold =</span> thr,</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled =</span> sw_pooled<span class="sc">$</span>n_categories,</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled_2pred =</span> sw_cross<span class="sc">$</span>n_categories,</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>                    <span class="at">per_predator =</span> sw_perpred<span class="sc">$</span>n_categories,</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pct_coarser_pooled =</span> sw_pooled<span class="sc">$</span>pct_coarser)</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Where does the curve flatten? Categories lost per extra stomach of</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="co"># threshold, between consecutive thresholds:</span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>sweep<span class="sc">$</span>lost_per_step <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="fu">round</span>(<span class="sc">-</span><span class="fu">diff</span>(sweep<span class="sc">$</span>pooled) <span class="sc">/</span> <span class="fu">diff</span>(sweep<span class="sc">$</span>threshold), <span class="dv">2</span>))</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>sweep</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Rule: the smallest threshold at which raising it further costs less than</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="co"># one category per extra stomach, and which is at least 0.5% of the stomachs</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a><span class="co"># (so each category carries some information)</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>n_st4  <span class="ot">&lt;-</span> <span class="fu">n_distinct</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>stomach_id)</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">min</span>(sweep<span class="sc">$</span>threshold[sweep<span class="sc">$</span>lost_per_step <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">&amp;</span> sweep<span class="sc">$</span>threshold <span class="sc">&gt;=</span> <span class="fl">0.005</span> <span class="sc">*</span> n_st4],</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>              <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>chosen</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-3b</span></span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_threshold</span>(prep4, <span class="at">threshold =</span> chosen)</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>settled <span class="ot">&lt;-</span> <span class="fu">table</span>(agg<span class="sc">$</span>data<span class="sc">$</span>prey_rank, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>settled</span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a><span class="co"># The guarantee: every category reaches `chosen` stomachs, except the</span></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a><span class="co"># residual "other (below threshold)" group (prey that reach the threshold at</span></span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a><span class="co"># no rank, not even kingdom: it can be smaller)</span></span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>cat_st <span class="ot">&lt;-</span> agg<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(prey_category)) <span class="sc">%&gt;%</span></span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(prey_category) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>below <span class="ot">&lt;-</span> cat_st[cat_st<span class="sc">$</span>stomachs <span class="sc">&lt;</span> chosen, ]</span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>below</span>
+<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(cat_st<span class="sc">$</span>stomachs[cat_st<span class="sc">$</span>prey_category <span class="sc">!=</span> <span class="st">"other (below threshold)"</span>] <span class="sc">&gt;=</span> chosen))</span>
+<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">arrange</span>(cat_st, <span class="fu">desc</span>(stomachs)), <span class="dv">10</span>)</span>
+<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a>others <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"(other)"</span>, cat_st<span class="sc">$</span>prey_category, <span class="at">value =</span> <span class="cn">TRUE</span>, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a>others</span>
+<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a>An "(other)" category holds the records of a taxon that reached the</span>
+<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>threshold only at that rank: e.g. "Decapoda (other)" is every decapod record</span>
+<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>not already in a decapod category of its own (such as *Crangon crangon*),</span>
+<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a>including the records identified only to Decapoda.</span>
+<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-3c</span></span>
+<span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a>justification <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="fu">paste</span>(</span>
+<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a>  <span class="st">"We aggregated prey to categories found in at least %d of the %d stomachs of the four"</span>,</span>
+<span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a>  <span class="st">"main predators (pooled), which gives %d categories: below this threshold each"</span>,</span>
+<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a>  <span class="st">"extra stomach of threshold merges more than one category, above it the number of"</span>,</span>
+<span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a>  <span class="st">"categories changes slowly. %.1f%% of records keep a category coarser than species,"</span>,</span>
+<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a>  <span class="st">"and the result was checked against the per-predator and 2-predator variants (%d and %d categories)."</span>),</span>
+<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>  chosen, n_st4, <span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)<span class="sc">$</span>n_categories,</span>
+<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>  sweep<span class="sc">$</span>pct_coarser_pooled[sweep<span class="sc">$</span>threshold <span class="sc">==</span> chosen],</span>
+<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a>  sweep<span class="sc">$</span>per_predator[sweep<span class="sc">$</span>threshold <span class="sc">==</span> chosen], sweep<span class="sc">$</span>pooled_2pred[sweep<span class="sc">$</span>threshold <span class="sc">==</span> chosen])</span>
+<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">strwrap</span>(justification, <span class="dv">80</span>), <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-3-numbers</span></span>
+<span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a>row_of <span class="ot">&lt;-</span> <span class="cf">function</span>(col, <span class="at">d =</span> <span class="dv">0</span>) <span class="fu">paste</span>(<span class="fu">num</span>(sweep[[col]], d), <span class="at">collapse =</span> <span class="st">" | "</span>)</span>
+<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a>top_other <span class="ot">&lt;-</span> <span class="fu">arrange</span>(cat_st[cat_st<span class="sc">$</span>prey_category <span class="sc">%in%</span> others, ], <span class="fu">desc</span>(stomachs))</span>
+<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
+<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Threshold <span class="pp">|</span> <span class="in">`r paste(sweep$threshold, collapse = " | ")`</span> <span class="pp">|</span></span>
+<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span><span class="in">`r paste(rep("--:", nrow(sweep)), collapse = "|")`</span><span class="pp">|</span></span>
+<span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> pooled <span class="pp">|</span> <span class="in">`r row_of("pooled")`</span> <span class="pp">|</span></span>
+<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> pooled, ≥ 2 predators <span class="pp">|</span> <span class="in">`r row_of("pooled_2pred")`</span> <span class="pp">|</span></span>
+<span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> per predator <span class="pp">|</span> <span class="in">`r row_of("per_predator")`</span> <span class="pp">|</span></span>
+<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> % records coarser than species (pooled) <span class="pp">|</span> <span class="in">`r row_of("pct_coarser_pooled", 1)`</span> <span class="pp">|</span></span>
+<span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Rule → **threshold <span class="in">`r chosen`</span> stomachs, <span class="in">`r attr(agg, "aggregation")$n_categories`</span></span>
+<span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a>  categories**.</span>
+<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Settled ranks: <span class="in">`r paste(ifelse(is.na(names(settled)), "NA (unidentified)", names(settled)), num(as.numeric(settled)), collapse = ", ")`</span> records.</span>
+<span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All categories reach <span class="in">`r chosen`</span> stomachs except "<span class="in">`r below$prey_category`</span>"</span>
+<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>  (<span class="in">`r below$stomachs`</span>), which the method allows. <span class="in">`r length(others)`</span></span>
+<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a>  "(other)" categories, e.g. <span class="in">`r paste(top_other$prey_category[1:4], num(top_other$stomachs[1:4]), collapse = ", ")`</span> stomachs.</span>
+<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfall</span></span>
+<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a>Do not pick the threshold by looking at the result you like. Write the rule</span>
+<span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a>first, in code, and keep the sweep table with the report: a reader must be</span>
+<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>able to see what a different threshold would have given.</span>
+<span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 3.4 · Schoener overlap, NMDS and PERMANOVA with vegan</span></span>
+<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>**(1) Schoener's overlap**, cod vs whiting, on the aggregated categories.</span>
+<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-4</span></span>
+<span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a>schoener <span class="ot">&lt;-</span> <span class="cf">function</span>(m, a, b) {</span>
+<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> m[a, ] <span class="sc">/</span> <span class="fu">sum</span>(m[a, ]); q <span class="ot">&lt;-</span> m[b, ] <span class="sc">/</span> <span class="fu">sum</span>(m[b, ])</span>
+<span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">sum</span>(<span class="fu">abs</span>(p <span class="sc">-</span> q))</span>
+<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a>overlap <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">currency =</span> <span class="fu">c</span>(<span class="st">"occurrence"</span>, <span class="st">"weight"</span>), <span class="at">include_na =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>),</span>
+<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a>                       <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a>overlap<span class="sc">$</span>schoener <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="cf">function</span>(cur, na) {</span>
+<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> cur, <span class="at">include_na =</span> na)</span>
+<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">schoener</span>(m, <span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>)</span>
+<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a>}, overlap<span class="sc">$</span>currency, overlap<span class="sc">$</span>include_na)</span>
+<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a>overlap<span class="sc">$</span>schoener <span class="ot">&lt;-</span> <span class="fu">round</span>(overlap<span class="sc">$</span>schoener, <span class="dv">3</span>)</span>
+<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>overlap</span>
+<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a><span class="co"># All pairs, records, without NA</span></span>
+<span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="fu">rownames</span>(m_pred), <span class="dv">2</span>)</span>
+<span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a>all_pairs <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">a =</span> pairs[<span class="dv">1</span>, ], <span class="at">b =</span> pairs[<span class="dv">2</span>, ],</span>
+<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a>  <span class="at">schoener =</span> <span class="fu">round</span>(<span class="fu">apply</span>(pairs, <span class="dv">2</span>, <span class="cf">function</span>(x) <span class="fu">schoener</span>(m_pred, x[<span class="dv">1</span>], x[<span class="dv">2</span>])), <span class="dv">3</span>))</span>
+<span id="cb9-155"><a href="#cb9-155" aria-hidden="true" tabindex="-1"></a>all_pairs</span>
+<span id="cb9-156"><a href="#cb9-156" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-157"><a href="#cb9-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a>Including the unidentified column inflates overlap: shared ignorance looks</span>
+<span id="cb9-159"><a href="#cb9-159" aria-hidden="true" tabindex="-1"></a>like a shared diet. Report the version without it, and say so. 0.6 is the</span>
+<span id="cb9-160"><a href="#cb9-160" aria-hidden="true" tabindex="-1"></a>conventional (and arbitrary) mark of "biologically significant" overlap.</span>
+<span id="cb9-161"><a href="#cb9-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a>**(2) NMDS.** Single stomachs often hold one record, so stomach × prey</span>
+<span id="cb9-163"><a href="#cb9-163" aria-hidden="true" tabindex="-1"></a>matrices are mostly zeros and NMDS struggles. Pool stomachs by haul and</span>
+<span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a>predator (a common sampling unit), keeping units with at least 3 stomachs.</span>
+<span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-168"><a href="#cb9-168" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-169"><a href="#cb9-169" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-4b</span></span>
+<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a>agg<span class="sc">$</span>data<span class="sc">$</span>unit <span class="ot">&lt;-</span> <span class="fu">paste</span>(agg<span class="sc">$</span>data<span class="sc">$</span>haul_id, agg<span class="sc">$</span>data<span class="sc">$</span>predator_common, <span class="at">sep =</span> <span class="st">" | "</span>)</span>
+<span id="cb9-171"><a href="#cb9-171" aria-hidden="true" tabindex="-1"></a>units <span class="ot">&lt;-</span> agg<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(unit, predator_common, region) <span class="sc">%&gt;%</span></span>
+<span id="cb9-172"><a href="#cb9-172" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb9-173"><a href="#cb9-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(stomachs <span class="sc">&gt;=</span> <span class="dv">3</span>, <span class="sc">!</span><span class="fu">is.na</span>(region))</span>
+<span id="cb9-174"><a href="#cb9-174" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-175"><a href="#cb9-175" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> m[<span class="fu">rownames</span>(m) <span class="sc">%in%</span> units<span class="sc">$</span>unit, ]</span>
+<span id="cb9-176"><a href="#cb9-176" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> m[<span class="fu">rowSums</span>(m) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">colSums</span>(m) <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb9-177"><a href="#cb9-177" aria-hidden="true" tabindex="-1"></a>meta <span class="ot">&lt;-</span> units[<span class="fu">match</span>(<span class="fu">rownames</span>(m), units<span class="sc">$</span>unit), ]</span>
+<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(m)</span>
+<span id="cb9-179"><a href="#cb9-179" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(meta<span class="sc">$</span>predator_common, meta<span class="sc">$</span>region)</span>
+<span id="cb9-180"><a href="#cb9-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a>rel  <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">decostand</span>(m, <span class="at">method =</span> <span class="st">"total"</span>)       <span class="co"># diet proportions per unit</span></span>
+<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(rel, <span class="at">method =</span> <span class="st">"bray"</span>)</span>
+<span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a>nmds <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">metaMDS</span>(dist, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">trymax =</span> <span class="dv">30</span>, <span class="at">trace =</span> <span class="dv">0</span>, <span class="at">autotransform =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(nmds<span class="sc">$</span>stress, <span class="dv">3</span>)</span>
+<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-4c</span></span>
+<span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 7</span></span>
+<span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
+<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "NMDS ordination of haul-by-predator diets, colored by predator, with symbols by region."</span></span>
+<span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a>plot_nmds <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a>  pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#1f77b4"</span>, <span class="st">"#ff7f0e"</span>, <span class="st">"#2ca02c"</span>, <span class="st">"#d62728"</span>)[<span class="fu">match</span>(meta<span class="sc">$</span>predator_common, main4)]</span>
+<span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(vegan<span class="sc">::</span><span class="fu">scores</span>(nmds), <span class="at">col =</span> pc, <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">15</span>)[<span class="fu">factor</span>(meta<span class="sc">$</span>region)],</span>
+<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"NMDS1"</span>, <span class="at">ylab =</span> <span class="st">"NMDS2"</span>,</span>
+<span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">sprintf</span>(<span class="st">"Haul-level diets (Bray-Curtis), stress = %.2f"</span>, nmds<span class="sc">$</span>stress))</span>
+<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="fu">c</span>(main4, <span class="fu">levels</span>(<span class="fu">factor</span>(meta<span class="sc">$</span>region))),</span>
+<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a>         <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#1f77b4"</span>, <span class="st">"#ff7f0e"</span>, <span class="st">"#2ca02c"</span>, <span class="st">"#d62728"</span>, <span class="fu">rep</span>(<span class="st">"grey40"</span>, <span class="dv">3</span>)),</span>
+<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>         <span class="at">pch =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">16</span>, <span class="dv">4</span>), <span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">15</span>), <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span>
+<span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_nmds</span>()                                          <span class="co"># on screen</span></span>
+<span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a><span class="fu">pdf</span>(<span class="fu">file.path</span>(out_dir, <span class="st">"nmds_main4.pdf"</span>), <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">6</span>)</span>
+<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_nmds</span>()                                          <span class="co"># and to a file</span></span>
+<span id="cb9-207"><a href="#cb9-207" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">dev.off</span>())</span>
+<span id="cb9-208"><a href="#cb9-208" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-209"><a href="#cb9-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a>**(3) PERMANOVA** by predator and region. Marginal tests (<span class="in">`by = "margin"`</span>):</span>
+<span id="cb9-211"><a href="#cb9-211" aria-hidden="true" tabindex="-1"></a>the design is unbalanced (mackerel was sampled almost only in the North</span>
+<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a>Sea), so sequential tests would depend on the order of the terms.</span>
+<span id="cb9-213"><a href="#cb9-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-4d</span></span>
+<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a>perm <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">adonis2</span>(dist <span class="sc">~</span> predator_common <span class="sc">+</span> region, <span class="at">data =</span> meta,</span>
+<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a>                       <span class="at">permutations =</span> <span class="dv">999</span>, <span class="at">by =</span> <span class="st">"margin"</span>)</span>
+<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a>perm</span>
+<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) PERMANOVA also reacts to differences in spread, not only in location</span></span>
+<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a>disp <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">betadisper</span>(dist, meta<span class="sc">$</span>predator_common)</span>
+<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a>disp_test <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">permutest</span>(disp, <span class="at">permutations =</span> <span class="dv">999</span>)</span>
+<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a>disp_test</span>
+<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a>disp_mean <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">tapply</span>(disp<span class="sc">$</span>distances, meta<span class="sc">$</span>predator_common, mean), <span class="dv">3</span>)</span>
+<span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a>disp_mean</span>
+<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a>Reading: predators differ strongly (R² about 0.22), region adds a small but</span>
+<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a>clear effect (R² about 0.02); dispersions also differ, so part of the</span>
+<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a>predator effect is a difference in diet breadth, not only in diet</span>
+<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a>composition. A stress of about 0.16 means the 2-D picture is usable as a</span>
+<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a>guide, not as a precise map.</span>
+<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-4-numbers</span></span>
+<span id="cb9-242"><a href="#cb9-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb9-243"><a href="#cb9-243" aria-hidden="true" tabindex="-1"></a>ov <span class="ot">&lt;-</span> <span class="cf">function</span>(cur, na) <span class="fu">num</span>(overlap<span class="sc">$</span>schoener[overlap<span class="sc">$</span>currency <span class="sc">==</span> cur <span class="sc">&amp;</span> overlap<span class="sc">$</span>include_na <span class="sc">==</span> na], <span class="dv">3</span>)</span>
+<span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a>pr <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) <span class="fu">num</span>(all_pairs<span class="sc">$</span>schoener[all_pairs<span class="sc">$</span>a <span class="sc">==</span> a <span class="sc">&amp;</span> all_pairs<span class="sc">$</span>b <span class="sc">==</span> b], <span class="dv">3</span>)</span>
+<span id="cb9-245"><a href="#cb9-245" aria-hidden="true" tabindex="-1"></a>pt <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(perm)</span>
+<span id="cb9-246"><a href="#cb9-246" aria-hidden="true" tabindex="-1"></a>dt <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(disp_test<span class="sc">$</span>tab)</span>
+<span id="cb9-247"><a href="#cb9-247" aria-hidden="true" tabindex="-1"></a>dm <span class="ot">&lt;-</span> <span class="fu">sort</span>(disp_mean, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-249"><a href="#cb9-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-250"><a href="#cb9-250" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb9-251"><a href="#cb9-251" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
+<span id="cb9-252"><a href="#cb9-252" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Schoener overlap cod vs whiting**: records <span class="in">`r ov("occurrence", FALSE)`</span></span>
+<span id="cb9-253"><a href="#cb9-253" aria-hidden="true" tabindex="-1"></a>  without the unidentified column (<span class="in">`r ov("occurrence", TRUE)`</span> with it);</span>
+<span id="cb9-254"><a href="#cb9-254" aria-hidden="true" tabindex="-1"></a>  weight <span class="in">`r ov("weight", FALSE)`</span> (<span class="in">`r ov("weight", TRUE)`</span>).</span>
+<span id="cb9-255"><a href="#cb9-255" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Other pairs (records, no <span class="in">`NA`</span>): cod–mackerel</span>
+<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r pr("Atlantic cod", "Atlantic mackerel")`</span>, cod–plaice</span>
+<span id="cb9-257"><a href="#cb9-257" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r pr("Atlantic cod", "European plaice")`</span>, mackerel–plaice</span>
+<span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r pr("Atlantic mackerel", "European plaice")`</span>, mackerel–whiting</span>
+<span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r pr("Atlantic mackerel", "Whiting")`</span>, plaice–whiting</span>
+<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r pr("European plaice", "Whiting")`</span>.</span>
+<span id="cb9-261"><a href="#cb9-261" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NMDS: <span class="in">`r nrow(m)`</span> haul × predator units (≥ 3 stomachs, region known) ×</span>
+<span id="cb9-262"><a href="#cb9-262" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r ncol(m)`</span> categories, Bray–Curtis on proportions, k = 2: **stress</span>
+<span id="cb9-263"><a href="#cb9-263" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(nmds$stress, 3)`</span>**.</span>
+<span id="cb9-264"><a href="#cb9-264" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PERMANOVA (marginal)**: predator R² = <span class="in">`r num(pt["predator_common", "R2"], 3)`</span>,</span>
+<span id="cb9-265"><a href="#cb9-265" aria-hidden="true" tabindex="-1"></a>  F = <span class="in">`r num(pt["predator_common", "F"], 1)`</span>, p = <span class="in">`r pt["predator_common", "Pr(&gt;F)"]`</span>;</span>
+<span id="cb9-266"><a href="#cb9-266" aria-hidden="true" tabindex="-1"></a>  region R² = <span class="in">`r num(pt["region", "R2"], 3)`</span>, F = <span class="in">`r num(pt["region", "F"], 1)`</span>,</span>
+<span id="cb9-267"><a href="#cb9-267" aria-hidden="true" tabindex="-1"></a>  p = <span class="in">`r pt["region", "Pr(&gt;F)"]`</span>; residual R² = <span class="in">`r num(pt["Residual", "R2"], 3)`</span>.</span>
+<span id="cb9-268"><a href="#cb9-268" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dispersion differs between predators (betadisper F =</span>
+<span id="cb9-269"><a href="#cb9-269" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(dt["Groups", "F"], 1)`</span>, p = <span class="in">`r dt["Groups", "Pr(&gt;F)"]`</span>); mean distance</span>
+<span id="cb9-270"><a href="#cb9-270" aria-hidden="true" tabindex="-1"></a>  to centroid: <span class="in">`r paste(tolower(sub("^(Atlantic|European) ", "", names(dm))), num(dm, 3), collapse = ", ")`</span>.</span>
+<span id="cb9-271"><a href="#cb9-271" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb9-272"><a href="#cb9-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-273"><a href="#cb9-273" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb9-274"><a href="#cb9-274" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfall</span></span>
+<span id="cb9-275"><a href="#cb9-275" aria-hidden="true" tabindex="-1"></a>A significant PERMANOVA term does not by itself mean "different diets":</span>
+<span id="cb9-276"><a href="#cb9-276" aria-hidden="true" tabindex="-1"></a>with unequal dispersions, part of the effect is a difference in spread.</span>
+<span id="cb9-277"><a href="#cb9-277" aria-hidden="true" tabindex="-1"></a>Always run <span class="in">`betadisper()`</span> next to <span class="in">`adonis2()`</span>, and use marginal tests on an</span>
+<span id="cb9-278"><a href="#cb9-278" aria-hidden="true" tabindex="-1"></a>unbalanced design.</span>
+<span id="cb9-279"><a href="#cb9-279" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026). See <a href="../data.html">Data</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>DietView course 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

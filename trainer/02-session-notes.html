@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Session 2 notes – DietView course 2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3c1e391ffa092a03fc80c4b173e2d85c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6b6b77baf5a2b839b6f427c92caeed34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">DietView course 2026</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#schedule"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../00-install.html"> 
+<span class="menu-text">Setup</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../data.html"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-slides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Slides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-slides">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../slides/01-why-dietview.html">
+ <span class="dropdown-text">01 · Why DietView</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/02-input-contract.html">
+ <span class="dropdown-text">02 · The input contract</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/03-taxonomy.html">
+ <span class="dropdown-text">03 · Taxonomy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/04-prepared-object.html">
+ <span class="dropdown-text">04 · The prepared object</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/05-data-quality.html">
+ <span class="dropdown-text">05 · Data-quality clinic</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../slides/06-diet-tree.html">
+ <span class="dropdown-text">06 · The diet tree</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/07-frequency-of-occurrence.html">
+ <span class="dropdown-text">07 · Record share vs frequency of occurrence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/08-sunbursts.html">
+ <span class="dropdown-text">08 · Sunbursts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/09-digestion.html">
+ <span class="dropdown-text">09 · Digestion</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../slides/10-covariates.html">
+ <span class="dropdown-text">10 · Stratified diets (covariates)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/11-sampling-sufficiency.html">
+ <span class="dropdown-text">11 · How much is enough? Sampling sufficiency</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/12-aggregation.html">
+ <span class="dropdown-text">12 · Resolution-robust aggregation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/13-multivariate.html">
+ <span class="dropdown-text">13 · Matrices and multivariate analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../slides/14-dashboard.html">
+ <span class="dropdown-text">14 · The self-contained dashboard</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/15-species-cards.html">
+ <span class="dropdown-text">15 · Species cards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/16-shiny-and-extending.html">
+ <span class="dropdown-text">16 · The Shiny explorer and extending DietView</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/17-wrap-up.html">
+ <span class="dropdown-text">17 · Wrap-up</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercises" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Exercises</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercises">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/01-exercise-input-and-taxonomy.html">
+ <span class="dropdown-text">1.1–1.4 · Input contract and taxonomy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/02-exercise-covariates-and-quality.html">
+ <span class="dropdown-text">1.5–1.6 · Covariates and data quality</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/03-exercise-trees-and-fo.html">
+ <span class="dropdown-text">2.1–2.3 · Diet trees and frequency of occurrence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/04-exercise-sunbursts-and-digestion.html">
+ <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
+ <span class="dropdown-text">3.3–3.4 · Aggregation and multivariate analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/07-exercise-dashboard-and-cards.html">
+ <span class="dropdown-text">4.1–4.3 · Dashboard, species cards and the app</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/08-exercise-capstone.html">
+ <span class="dropdown-text">4.4 · Capstone report</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-answers" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Answers</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-answers">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/01-exercise-input-and-taxonomy-answers.html">
+ <span class="dropdown-text">1.1–1.4 · Input contract and taxonomy (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/02-exercise-covariates-and-quality-answers.html">
+ <span class="dropdown-text">1.5–1.6 · Covariates and data quality (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/03-exercise-trees-and-fo-answers.html">
+ <span class="dropdown-text">2.1–2.3 · Diet trees and frequency of occurrence (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">
+ <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency-answers.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate-answers.html">
+ <span class="dropdown-text">3.3–3.4 · Aggregation and multivariate analysis (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/07-exercise-dashboard-and-cards-answers.html">
+ <span class="dropdown-text">4.1–4.3 · Dashboard, species cards and the app (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/08-exercise-capstone-answers.html">
+ <span class="dropdown-text">4.4 · Capstone report (answers)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../cheatsheet.html"> 
+<span class="menu-text">Cheat sheet</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-trainer-notes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Trainer notes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-trainer-notes">    
+        <li>
+    <a class="dropdown-item" href="../trainer/00-before-the-course.html">
+ <span class="dropdown-text">Before the course</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/01-session-notes.html">
+ <span class="dropdown-text">Session 1 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/02-session-notes.html">
+ <span class="dropdown-text">Session 2 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/03-session-notes.html">
+ <span class="dropdown-text">Session 3 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/04-session-notes.html">
+ <span class="dropdown-text">Session 4 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/05-faq-troubleshooting.html">
+ <span class="dropdown-text">FAQ and troubleshooting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/06-quiz-and-feedback.html">
+ <span class="dropdown-text">Quiz and feedback</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../00-plan.html"> 
+<span class="menu-text">Course plan</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/SostheneA/DietView"> <i class="bi bi-github" role="img" aria-label="DietView on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  <li><a href="#run-sheet" id="toc-run-sheet" class="nav-link" data-scroll-target="#run-sheet">Run sheet</a></li>
+  <li><a href="#before-the-session" id="toc-before-the-session" class="nav-link" data-scroll-target="#before-the-session">Before the session</a></li>
+  <li><a href="#block-1" id="toc-block-1" class="nav-link" data-scroll-target="#block-1">Block 1 (0:00–0:40): The diet tree and its currencies</a></li>
+  <li><a href="#block-2" id="toc-block-2" class="nav-link" data-scroll-target="#block-2">Block 2 (0:40–1:15): Record share versus frequency of occurrence</a></li>
+  <li><a href="#break-115125" id="toc-break-115125" class="nav-link" data-scroll-target="#break-115125">Break (1:15–1:25)</a></li>
+  <li><a href="#block-3" id="toc-block-3" class="nav-link" data-scroll-target="#block-3">Block 3 (1:25–1:55): Sunbursts</a></li>
+  <li><a href="#block-4" id="toc-block-4" class="nav-link" data-scroll-target="#block-4">Block 4 (1:55–2:30): Digestion and the known diet</a></li>
+  <li><a href="#if-you-run-late" id="toc-if-you-run-late" class="nav-link" data-scroll-target="#if-you-run-late">If you run late</a></li>
+  <li><a href="#end-of-session" id="toc-end-of-session" class="nav-link" data-scroll-target="#end-of-session">End of session</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<div class="trainer-banner" role="note">Trainer notes — not for participants. Do not share this page with the group.</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Session 2 notes</h1>
+<p class="subtitle lead">Counting the diet honestly</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="learning-objectives" class="level2">
+<h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<p>Participants can (1) compute within-rank importance in each currency and explain the explicit-NA rule, (2) distinguish record share from frequency of occurrence, (3) draw comparable sunbursts, and (4) quantify identification loss with digestion and its effect on diet estimates.</p>
+<p>Materials: decks <a href="../slides/06-diet-tree.html">06-diet-tree</a>, <a href="../slides/07-frequency-of-occurrence.html">07-frequency-of-occurrence</a>, <a href="../slides/08-sunbursts.html">08-sunbursts</a>, <a href="../slides/09-digestion.html">09-digestion</a>; exercises <a href="../exercises/03-exercise-trees-and-fo.html">03-exercise-trees-and-fo</a> (2.1–2.3, <a href="../exercises/03-exercise-trees-and-fo-answers.html">answers</a>) and <a href="../exercises/04-exercise-sunbursts-and-digestion.html">04-exercise-sunbursts-and-digestion</a> (2.4–2.6, <a href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">answers</a>). Plain R versions: <code>scripts/03-exercise-trees-and-fo.R</code>, <code>scripts/04-exercise-sunbursts-and-digestion.R</code>.</p>
+</section>
+<section id="run-sheet" class="level2">
+<h2 class="anchored" data-anchor-id="run-sheet">Run sheet</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Time</th>
+<th style="text-align: left;">Block</th>
+<th style="text-align: left;">What happens</th>
+<th style="text-align: left;">Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0:00–0:05</td>
+<td style="text-align: left;">Recap</td>
+<td style="text-align: left;">The sticky notes from session 1; the setup chunk sources <code>R/course-setup.R</code>.</td>
+<td style="text-align: left;"><a href="../slides/06-diet-tree.html">06-diet-tree</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0:05–0:13</td>
+<td style="text-align: left;">The diet tree</td>
+<td style="text-align: left;">Explicit NA, invariants, currencies. Demo.</td>
+<td style="text-align: left;"><a href="../slides/06-diet-tree.html">06-diet-tree</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0:13–0:27</td>
+<td style="text-align: left;">Exercise 2.1</td>
+<td style="text-align: left;">Invariants on the cod tree: (1)–(3) core, (4)–(5) stretch.</td>
+<td style="text-align: left;"><a href="../exercises/03-exercise-trees-and-fo.html">exercise 03</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0:27–0:37</td>
+<td style="text-align: left;">Exercise 2.2</td>
+<td style="text-align: left;">Records vs numbers vs weight for cod.</td>
+<td style="text-align: left;"><a href="../exercises/03-exercise-trees-and-fo.html">exercise 03</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0:37–0:40</td>
+<td style="text-align: left;">Debrief</td>
+<td style="text-align: left;">What each currency rewards.</td>
+<td style="text-align: left;"><a href="../exercises/03-exercise-trees-and-fo-answers.html">answers 03</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0:40–0:47</td>
+<td style="text-align: left;">Record share vs %FO</td>
+<td style="text-align: left;">Definitions; when they diverge. Demo.</td>
+<td style="text-align: left;"><a href="../slides/07-frequency-of-occurrence.html">07-frequency-of-occurrence</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0:47–1:09</td>
+<td style="text-align: left;">Exercise 2.3</td>
+<td style="text-align: left;">%FO vs record share, cod and whiting.</td>
+<td style="text-align: left;"><a href="../exercises/03-exercise-trees-and-fo.html">exercise 03</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1:09–1:15</td>
+<td style="text-align: left;">Debrief</td>
+<td style="text-align: left;">The largest gaps and why.</td>
+<td style="text-align: left;"><a href="../exercises/03-exercise-trees-and-fo-answers.html">answers 03</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1:15–1:25</td>
+<td style="text-align: left;"><strong>Break</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1:25–1:31</td>
+<td style="text-align: left;">Sunbursts</td>
+<td style="text-align: left;">Modes, palettes, white NA wedges. Demo.</td>
+<td style="text-align: left;"><a href="../slides/08-sunbursts.html">08-sunbursts</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1:31–1:51</td>
+<td style="text-align: left;">Exercise 2.4</td>
+<td style="text-align: left;">Cod vs whiting with one palette; save as HTML.</td>
+<td style="text-align: left;"><a href="../exercises/04-exercise-sunbursts-and-digestion.html">exercise 04</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1:51–1:55</td>
+<td style="text-align: left;">Debrief</td>
+<td style="text-align: left;">Comparing panels by colour, not angle.</td>
+<td style="text-align: left;"><a href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">answers 04</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1:55–2:00</td>
+<td style="text-align: left;">Digestion</td>
+<td style="text-align: left;">Finest rank by digestion stage; the known diet.</td>
+<td style="text-align: left;"><a href="../slides/09-digestion.html">09-digestion</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2:00–2:13</td>
+<td style="text-align: left;">Exercise 2.5</td>
+<td style="text-align: left;">Diagnostic by predator.</td>
+<td style="text-align: left;"><a href="../exercises/04-exercise-sunbursts-and-digestion.html">exercise 04</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2:13–2:25</td>
+<td style="text-align: left;">Exercise 2.6</td>
+<td style="text-align: left;">Known diet: truth vs kept vs dropped.</td>
+<td style="text-align: left;"><a href="../exercises/04-exercise-sunbursts-and-digestion.html">exercise 04</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2:25–2:30</td>
+<td style="text-align: left;">Debrief and close</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><a href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">answers 04</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="before-the-session" class="level2">
+<h2 class="anchored" data-anchor-id="before-the-session">Before the session</h2>
+<p>Start a fresh R session in the project and source the shared setup. It rebuilds the cleaned data of exercise 1.6 and creates every object today’s demos use: <code>prep</code>, <code>prep4</code>, <code>prep_cod</code>, <code>prep_whi</code>, <code>pal_all</code>, <code>rank_share()</code> and <code>out_dir</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/course-setup.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Participants do the same: the setup chunk of exercise pages 03 and 04 sources the file, and the plain scripts start with <code>source("R/course-setup.R")</code>. A participant who missed session 1 starts from here with nothing to catch up.</p>
+</section>
+<section id="block-1" class="level2">
+<h2 class="anchored" data-anchor-id="block-1">Block 1 (0:00–0:40): The diet tree and its currencies</h2>
+<p>Deck: <a href="../slides/06-diet-tree.html">06-diet-tree</a>. Exercises 2.1–2.2: <a href="../exercises/03-exercise-trees-and-fo.html">03-exercise-trees-and-fo</a>.</p>
+<p><strong>Key messages</strong></p>
+<ul>
+<li>Every record reaches every rank, under a taxon or under the “NA” node just below its deepest identified rank. Nothing is dropped, so every rank has the same denominator.</li>
+<li>Invariants: each ring (rank) sums to 100 %, NA included; a parent equals the sum of its children. Draw the three-ring diagram from the cheat sheet on the board (Arthropoda 60 = Malacostraca 50 + NA 10).</li>
+<li>Tree columns: <code>id</code> (path “Animalia|Arthropoda|…”), <code>parent</code>, <code>label</code>, <code>rank</code> (a label such as “Class”), <code>value_item</code> (distinct prey items under the node), <code>value_occ</code> (records, or individuals with the numbers currency), <code>pct_occ</code>, <code>value_w</code>, <code>pct_w</code>.</li>
+<li>One “NA” node per parent: records named only to Arthropoda and records named to nothing are different things, and the tree keeps them apart. To get one line per taxon at a rank, add the NA rows up (the course helper <code>rank_share()</code> in <code>R/course-setup.R</code>).</li>
+<li>Currencies: records (default: each record counts 1), numbers (<code>dv_tree(prep, currency = "numbers")</code>: each record counts its <code>count</code>; records without a count add 0, with a warning), weight (<code>pct_w</code>; records without a weight add 0 g).</li>
+<li>Tree functions take rank <strong>labels</strong> (“Class”); <code>dv_fo_table()</code>, <code>dv_summary()</code>, <code>dv_matrix()</code> and <code>dv_prey_accumulation()</code> take rank <strong>columns</strong> (“class”). Expect this mistake ten times today.</li>
+</ul>
+<p><strong>Live demo</strong> (5 minutes, after the setup):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tree_cod <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_cod)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tree_cod[, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"rank"</span>, <span class="st">"value_occ"</span>, <span class="st">"pct_occ"</span>, <span class="st">"pct_w"</span>)])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(tree_cod<span class="sc">$</span>pct_occ, tree_cod<span class="sc">$</span>rank, sum)          <span class="co"># 100 at every rank</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_rank_table</span>(tree_cod, <span class="st">"Class"</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, ]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>tree_n <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_cod, <span class="at">currency =</span> <span class="st">"numbers"</span>)      <span class="co"># read the warning</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="ex-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="ex-2-1">Exercise 2.1 · Verify the invariants on the cod tree (14 min)</h3>
+<p><a href="../exercises/03-exercise-trees-and-fo.html">Exercise</a> · <a href="../exercises/03-exercise-trees-and-fo-answers.html">answers</a></p>
+<p><strong>Goal.</strong> Trust the numbers because you checked them.</p>
+<p><strong>How to introduce it.</strong> “Write <code>check_tree()</code> returning four TRUE/FALSE values, and <code>stopifnot()</code> on it. Then the two puzzles: is every child of an NA node NA? And how many NA rows does the Class ring have?”</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common mistakes and how to unblock
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Comparing floating-point sums with <code>==</code>: use <code>isTRUE(all.equal(...))</code> for weights and percentages.</li>
+<li>Summing the weight with <code>NA</code>s: <code>sum(..., na.rm = TRUE)</code> (the tree counts missing weights as 0).</li>
+<li>For (3), <code>aggregate(cbind(value_occ, value_w, value_item) ~ parent, data = tree[tree$parent != "", ], FUN = sum)</code>, then match to the parents’ ids.</li>
+<li>For (5), merging by-hand class shares with <code>dv_rank_table()</code> without first adding up the NA rows: the row counts differ.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>All four checks TRUE: every record at every rank (records and weight), each ring sums to 100 %, parent = sum of children (records, weight, items).</li>
+<li>NA nodes with a named child exist. In cod, the ids <code>Priapulida|NA|Priapulomorpha</code> and <code>Polychaeta|NA|Arenicolidae</code> (shown here without their leading kingdom). WoRMS gives no order to 14 polychaete and lancelet taxa (e.g.&nbsp;Arenicolidae, Capitellidae) and no class to Priapulida: an NA there is a gap in the classification, not an identification failure.</li>
+<li>The Class ring has 7 NA nodes (one per parent); summed, 18.4 % of cod records are unidentified at class. Hand-computed class shares agree with <code>dv_rank_table()</code>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Debrief questions</strong></p>
+<ul>
+<li>So is “NA at order” always “unidentified at order”? What would you check before reporting it? (The NA rows that have named children.)</li>
+<li>Why is it useful that a parent equals the sum of its children? (Rings nest; a sunburst can be read at any depth.)</li>
+</ul>
+</section>
+<section id="ex-2-2" class="level3">
+<h3 class="anchored" data-anchor-id="ex-2-2">Exercise 2.2 · Records vs numbers vs weight (10 min)</h3>
+<p><a href="../exercises/03-exercise-trees-and-fo.html">Exercise</a> · <a href="../exercises/03-exercise-trees-and-fo-answers.html">answers</a></p>
+<p><strong>Goal.</strong> See what each currency rewards.</p>
+<p><strong>How to introduce it.</strong> “Build the numbers tree, read its warning, then one table at Class and one at Order with the three currencies side by side.”</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common mistakes and how to unblock
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Treating the numbers warning as an error. It says which records count 0; read it, keep going.</li>
+<li>Merging by <code>label</code> without <code>all = TRUE</code>: taxa absent in one currency disappear.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cod, Class:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Class</th>
+<th style="text-align: right;">% records</th>
+<th style="text-align: right;">% numbers</th>
+<th style="text-align: right;">% weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Malacostraca</td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">55.0</td>
+<td style="text-align: right;">22.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Teleostei</td>
+<td style="text-align: right;">27.1</td>
+<td style="text-align: right;">25.9</td>
+<td style="text-align: right;">68.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA (not identified to class)</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">4.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Polychaeta</td>
+<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">3.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ophiuroidea</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Numbers warning: 461 cod records have no count (they count 0). 95 cod records have no weight.</li>
+<li>Order rank: Decapoda 37.4 / 40.6 / 22.2; Gadiformes 7.7 % of records but 48.9 % of weight; Amphipoda 3.6 % records, 7.3 % numbers, 0.1 % weight.</li>
+</ul>
+</div>
+</div>
+<p><strong>Debrief questions</strong></p>
+<ul>
+<li>Why does the NA share shrink in numbers (18.4 → 6.5)? (Unidentified material usually has no count; it adds 0.)</li>
+<li>Fish are 27 % of records but 69 % of weight. Which number answers “what does cod eat?” and which answers “where does cod’s energy come from”?</li>
+</ul>
+</section>
+</section>
+<section id="block-2" class="level2">
+<h2 class="anchored" data-anchor-id="block-2">Block 2 (0:40–1:15): Record share versus frequency of occurrence</h2>
+<p>Deck: <a href="../slides/07-frequency-of-occurrence.html">07-frequency-of-occurrence</a>. Exercise 2.3: <a href="../exercises/03-exercise-trees-and-fo.html">03-exercise-trees-and-fo</a>.</p>
+<p><strong>Key messages</strong></p>
+<ul>
+<li>Record share (<code>pct_occ</code>): records of the taxon ÷ all records at that rank. Additive: it sums to 100 % and can be drawn as a sunburst.</li>
+<li>%FO (<code>dv_fo_table()$pct_fo</code>): stomachs containing the taxon ÷ stomachs in the group (stomachs with records). Not additive: it is recomputed at each rank and sums to more than 100 %.</li>
+<li>They agree only when no stomach holds two records of the taxon, which rarely holds at coarse ranks.</li>
+<li><code>pct_fo / pct_occ</code> = (records per stomach, all stomachs) ÷ (records per stomach, among stomachs containing the taxon).</li>
+<li><code>include_na = FALSE</code> drops the NA row; the taxon rows do not change (the denominator is still all stomachs).</li>
+<li>%FO counts stomachs: this is where unique stomach IDs (exercise 1.2 c) matter.</li>
+</ul>
+<p><strong>Live demo</strong> (4 minutes; <code>tree_cod</code> from the block 1 demo):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fo <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(fo<span class="sc">$</span>pct_fo)                                  <span class="co"># above 100</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rank_share</span>(tree_cod, <span class="st">"Class"</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="fu">c</span>(<span class="st">"label"</span>, <span class="st">"pct_occ"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="ex-2-3" class="level3">
+<h3 class="anchored" data-anchor-id="ex-2-3">Exercise 2.3 · %FO vs record share, cod and whiting (22 min)</h3>
+<p><a href="../exercises/03-exercise-trees-and-fo.html">Exercise</a> · <a href="../exercises/03-exercise-trees-and-fo-answers.html">answers</a></p>
+<p><strong>Goal.</strong> Never confuse %FO (share of stomachs) with the share of records.</p>
+<p><strong>How to introduce it.</strong> “One function, <code>fo_vs_share()</code>, applied to cod and to whiting (<code>prep_cod</code>, <code>prep_whi</code>). Sort by the absolute gap. Explain the largest gap in each predator, then prove the ratio formula on cod.”</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common mistakes and how to unblock
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>dv_fo_table(prep, rank = "Class")</code>: error “rank(s) not found”. It takes the column name, <code>"class"</code>; <code>rank_share()</code> takes the label, <code>"Class"</code>.</li>
+<li>Merging %FO (one NA row) with the raw <code>dv_rank_table()</code> (seven NA rows): use <code>rank_share()</code>, which adds them up.</li>
+<li>Computing records per stomach over all stomachs instead of stomachs containing the taxon.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Cod (991 stomachs): largest gap <strong>Malacostraca, %FO 62.4 vs 43.4 % of records (gap 19.0)</strong>; NA 32.6 vs 18.4; Polychaeta 13.7 vs 6.2; Teleostei 33.5 vs 27.1.</li>
+<li>Whiting (892 stomachs): largest gap <strong>NA (unidentified at class), %FO 65.3 vs 44.0 % (gap 21.2)</strong>; Malacostraca 41.0 vs 33.4; Teleostei 22.5 vs 15.5.</li>
+<li>Sum of %FO over classes: cod 153.2, whiting 141.4.</li>
+<li>Ratio: cod has 2.32 records per stomach. Malacostraca: 1.62 records per stomach containing it → ratio 1.44. Polychaeta: 1.06 → ratio 2.2.</li>
+<li><code>include_na = FALSE</code> leaves the taxon rows unchanged (TRUE).</li>
+</ul>
+</div>
+</div>
+<p><strong>Debrief questions</strong></p>
+<ul>
+<li>In whiting, 65 % of stomachs contain something not identified to class. What does that do to any class-level comparison between cod and whiting?</li>
+<li>A colleague reports “%FO of Malacostraca = 62 %, so crustaceans are 62 % of the diet”. What do you answer?</li>
+<li>Which would you report in a paper: %FO, record share, or both? (Both, named; they answer different questions.)</li>
+</ul>
+</section>
+</section>
+<section id="break-115125" class="level2">
+<h2 class="anchored" data-anchor-id="break-115125">Break (1:15–1:25)</h2>
+<p>“After the break: pictures. Have <code>tree_cod</code> ready; if exercise 2.3 is not finished, the <a href="../exercises/03-exercise-trees-and-fo-answers.html">answers page</a> has it.” Check that plotly figures display on every laptop: open one sunburst on each screen during the break if you can (the <a href="../trainer/05-faq-troubleshooting.html#plotly">troubleshooting page</a> lists the fixes).</p>
+</section>
+<section id="block-3" class="level2">
+<h2 class="anchored" data-anchor-id="block-3">Block 3 (1:25–1:55): Sunbursts</h2>
+<p>Deck: <a href="../slides/08-sunbursts.html">08-sunbursts</a>. Exercise 2.4: <a href="../exercises/04-exercise-sunbursts-and-digestion.html">04-exercise-sunbursts-and-digestion</a>.</p>
+<p><strong>Key messages</strong></p>
+<ul>
+<li><code>dv_sunburst(x, mode = ...)</code>: <code>"count"</code> (distinct prey items, <strong>the default</strong>), <code>"occurrence"</code> (prey records) or <code>"weight"</code>. For a diet figure you almost always want <code>"occurrence"</code> or <code>"weight"</code>, and you say which in the subtitle.</li>
+<li>Wedges are sized from leaf values (<code>branchvalues = "remainder"</code>), so a parent equals the sum of its children. Unidentified wedges are white with a thin grey outline; hover says “Not identified at this rank”.</li>
+<li>Colours: <code>dv_palette(labels)</code> gives one colour per taxon name (20 colours, reused after 20; NA always white). <code>dv_palette_tree(tree, base_rank = 2)</code> gives one hue per node at <code>base_rank</code> (2 = phylum) and lighter tints below, keyed by node id. Build it from the <strong>pooled</strong> tree, then pass it to every panel: colours then mean the same thing in every figure. The setup’s <code>pal_all</code> is such a palette, built from the four main predators.</li>
+<li>Compare panels by colour, not by angle: angles depend on what else is in the panel.</li>
+<li>The result is an ordinary plotly object: <code>plotly::layout()</code>, <code>plotly::config()</code>, <code>htmlwidgets::saveWidget()</code> all work.</li>
+</ul>
+<p><strong>Live demo</strong> (4 minutes):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">dv_palette_tree</span>(tree_cod, <span class="at">base_rank =</span> <span class="dv">3</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_sunburst</span>(tree_cod, <span class="at">mode =</span> <span class="st">"occurrence"</span>, <span class="at">colors =</span> pal,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"Atlantic cod"</span>, <span class="at">subtitle =</span> <span class="st">"share of prey records"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_sunburst</span>(tree_cod, <span class="at">title =</span> <span class="st">"Same tree, default mode"</span>)    <span class="co"># mode = "count"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="ex-2-4" class="level3">
+<h3 class="anchored" data-anchor-id="ex-2-4">Exercise 2.4 · Cod vs whiting with one shared palette (20 min)</h3>
+<p><a href="../exercises/04-exercise-sunbursts-and-digestion.html">Exercise</a> · <a href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">answers</a></p>
+<p><strong>Goal.</strong> Two figures a reader can compare by colour.</p>
+<p><strong>How to introduce it.</strong> “One palette from the pooled cod + whiting tree; which <code>base_rank</code> gives fish and crustaceans different hues? Then two sunbursts, a programmatic check that shared taxa have the same colour, and one HTML file with both side by side, written to <code>out_dir</code>.”</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common mistakes and how to unblock
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Leaving <code>mode</code> at its default (<code>"count"</code>): the figure shows distinct prey items, not the diet. Use <code>"occurrence"</code>.</li>
+<li>Building the palette from each predator’s own tree: colours then differ between panels.</li>
+<li><code>base_rank = 2</code> (phylum): Teleostei and every other chordate share a hue. Use 3 (class).</li>
+<li>Saving with <code>htmltools::save_html()</code> without <code>libdir</code>: the JavaScript lands in a <code>lib/</code> folder next to the file; the file does not work without it. For one self-contained file per figure, use <code>htmlwidgets::saveWidget(fig, file, selfcontained = TRUE)</code> (needs pandoc).</li>
+<li>Saving into the project folder: write to <code>file.path(out_dir, ...)</code>.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>dv_palette_tree(pooled cod + whiting tree, base_rank = 3)</code>; 221 node ids are shared by the two trees and get identical colours in both figures (the check with <code>plotly::plotly_build(fig)$x$data[[1]]</code> passes). The HTML file is written in <code>out_dir</code>.</p>
+</div>
+</div>
+<p><strong>Debrief questions</strong></p>
+<ul>
+<li>Where in the two figures is the white area largest, and does it change how you read the coloured wedges?</li>
+<li>Would you put these figures in a paper, or the table of exercise 2.3? Both?</li>
+</ul>
+</section>
+</section>
+<section id="block-4" class="level2">
+<h2 class="anchored" data-anchor-id="block-4">Block 4 (1:55–2:30): Digestion and the known diet</h2>
+<p>Deck: <a href="../slides/09-digestion.html">09-digestion</a>. Exercises 2.5–2.6: <a href="../exercises/04-exercise-sunbursts-and-digestion.html">04-exercise-sunbursts-and-digestion</a>.</p>
+<p><strong>Key messages</strong></p>
+<ul>
+<li><code>dv_digestion_diagnostic(prep, by = )</code>: for each digestion level, the share of records (and of weight) whose finest resolved rank is kingdom … species, or unresolved. It needs <code>digestion</code> in the spec (the setup’s <code>spec</code> maps it to <code>digestion_label</code>).</li>
+<li>As digestion advances, records shift to coarse ranks. That is the mechanism behind the bias: prey that digest fast are under-identified.</li>
+<li>The labels of ICES codes 0/1/2 are inferred. Say it.</li>
+<li>In a real survey you never know the truth. DietView’s simulated survey (vignette “A known diet”) has a known diet, so you can see what dropping the unidentified records does: it rescales the identified ones to 100 % and hides the bias. Keeping them gives a bound: each class’s true share lies in [kept, kept + unidentified].</li>
+<li>The direction of the bias in the simulation is an input of the simulation, not a finding.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The digestion labels are inferred
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“0 pristine”, “1 affected” and “2 skeletal remains” are our reading of the ICES codes, from the older format. Check them before the session (<a href="../trainer/00-before-the-course.html#digestion-labels">Before the course</a>) and say so whenever they are on screen.</p>
+</div>
+</div>
+<p><strong>Live demo</strong> (3 minutes):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>dg <span class="ot">&lt;-</span> <span class="fu">dv_digestion_diagnostic</span>(prep_cod)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dg)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>(p_records <span class="sc">~</span> finest_rank <span class="sc">+</span> digestion, <span class="at">data =</span> dg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="ex-2-5" class="level3">
+<h3 class="anchored" data-anchor-id="ex-2-5">Exercise 2.5 · Digestion diagnostic by predator (13 min)</h3>
+<p><a href="../exercises/04-exercise-sunbursts-and-digestion.html">Exercise</a> · <a href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">answers</a></p>
+<p><strong>Goal.</strong> Show how identification depth depends on digestion, per predator.</p>
+<p><strong>How to introduce it.</strong> “Diagnostic by predator on the four main predators (<code>prep4</code>); order the stages from fresh to digested with ‘not recorded’ last; one summary row per predator and stage; one stacked bar per predator. Which predator’s diagnostic tells you little?” Remind: labels inferred.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common mistakes and how to unblock
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Typos in the factor levels (the labels contain spaces): every value becomes <code>NA</code>. Copy them from <code>unique(dg$digestion)</code>.</li>
+<li>Here alphabetical order happens to be right (digits sort before letters). A scale such as “fresh / partly digested / digested” would not be: always set the levels explicitly.</li>
+<li>Summing <code>p_records</code> across predators: they are percentages within each predator × stage.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Records; labels of codes 0/1/2 inferred.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predator</th>
+<th style="text-align: left;">Stage</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">% species</th>
+<th style="text-align: right;">% unresolved</th>
+<th style="text-align: right;">% weight to species</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cod</td>
+<td style="text-align: left;">0 pristine</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">68.6</td>
+<td style="text-align: right;">11.9</td>
+<td style="text-align: right;">93.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cod</td>
+<td style="text-align: left;">1 affected</td>
+<td style="text-align: right;">1,237</td>
+<td style="text-align: right;">50.9</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">82.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cod</td>
+<td style="text-align: left;">2 skeletal remains</td>
+<td style="text-align: right;">393</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">36.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cod</td>
+<td style="text-align: left;">not recorded</td>
+<td style="text-align: right;">515</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">28.7</td>
+<td style="text-align: right;">40.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Whiting</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: right;">284</td>
+<td style="text-align: right;">26.8</td>
+<td style="text-align: right;">13.4</td>
+<td style="text-align: right;">55.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Whiting</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">26.4</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">54.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Whiting</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">483</td>
+<td style="text-align: right;">9.5</td>
+<td style="text-align: right;">10.8</td>
+<td style="text-align: right;">14.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Whiting</td>
+<td style="text-align: left;">not recorded</td>
+<td style="text-align: right;">182</td>
+<td style="text-align: right;">9.3</td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">33.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plaice</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">33.3</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">30.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plaice</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">644</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plaice</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">1,002</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">17.4</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plaice</td>
+<td style="text-align: left;">not recorded</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">34.9</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mackerel</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">3.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mackerel</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">18.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mackerel</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mackerel</td>
+<td style="text-align: left;">not recorded</td>
+<td style="text-align: right;">1,192</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">68.5</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+</tbody>
+</table>
+<p>Raw digestion labels (all 10,018 records of <code>prey</code>): 0 pristine 670, 1 affected 3,504, 2 skeletal remains 2,216, not recorded 3,628.</p>
+<p>Reading: for cod the species share falls from 69 % (stage 0) to 51 % and 15 %; the species share of weight falls with it. Plaice has 3 records at stage 0, so that bar means nothing, and plaice prey are rarely named to species at any stage. Mackerel tells least: three quarters of its records have no stage, and almost nothing is named to species.</p>
+</div>
+</div>
+<p><strong>Debrief questions</strong></p>
+<ul>
+<li>Why can “% unresolved” be higher at stage 0 than at stage 1 for cod (11.9 vs 0.0)? (Look at who records what: unidentified material, by country and survey. The diagnostic describes the data, it does not explain them.)</li>
+<li>What would you write in a methods section about digestion for mackerel?</li>
+</ul>
+</section>
+<section id="ex-2-6" class="level3">
+<h3 class="anchored" data-anchor-id="ex-2-6">Exercise 2.6 · Known diet: truth vs kept vs dropped (12 min)</h3>
+<p><a href="../exercises/04-exercise-sunbursts-and-digestion.html">Exercise</a> · <a href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">answers</a></p>
+<p><strong>Goal.</strong> See, where the truth is known, what dropping unidentified records does.</p>
+<p><strong>How to introduce it.</strong> “The simulated survey that ships with DietView: two predators, 150 stomachs each, six prey species, identification degraded with digestion, faster for copepods than for malacostracans than for fish. The true species of each record is in <code>true_species</code>. Build truth, kept, dropped and the bound at class rank, pooled and per predator.”</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Common mistakes and how to unblock
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Taking the true class from <code>dietview_sim_lineage.csv</code>: the true species are looked up in <code>dietview_example_lineage.csv</code> (<code>verified_name</code> → <code>class</code>).</li>
+<li>Forgetting <code>dv_build_tree()</code> needs the ranks: <code>dv_build_tree(d, sim_prep$ranks)</code>.</li>
+<li>“Dropped” computed as kept ÷ 100: it is kept ÷ (sum of identified shares) ×
+<ol start="100" type="1">
+<li></li>
+</ol></li>
+<li>Naming the simulated prepared object <code>prep</code>: it overwrites the ICES <code>prep</code> of the setup. Use <code>sim_prep</code>.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Class, pooled:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Class</th>
+<th style="text-align: right;">Truth</th>
+<th style="text-align: right;">Kept</th>
+<th style="text-align: right;">Dropped</th>
+<th style="text-align: left;">Bound [kept, kept + unid]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Copepoda</td>
+<td style="text-align: right;">21.9</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">18.6</td>
+<td style="text-align: left;">17.1–25.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Malacostraca</td>
+<td style="text-align: right;">48.7</td>
+<td style="text-align: right;">45.8</td>
+<td style="text-align: right;">49.9</td>
+<td style="text-align: left;">45.8–54.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Teleostei</td>
+<td style="text-align: right;">29.4</td>
+<td style="text-align: right;">28.9</td>
+<td style="text-align: right;">31.5</td>
+<td style="text-align: left;">28.9–37.2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>8.3 % of records are unidentified at class; the truth lies in the bound for every class, pooled and per predator.</li>
+<li>Dropping: copepods −3.3 points, fish +2.0 (alewife: copepods −4.5).</li>
+<li>Share of records not identified at class, by true class: Copepoda 22 %, Malacostraca 6 %, Teleostei 2 %.</li>
+<li>Simulated digestion: species share 62.1 % (score 1) → 46.9 → 17.7 → 4.3 → 0 % (score 5); unresolved 26.8 % at score 5.</li>
+</ul>
+</div>
+</div>
+<p><strong>Debrief questions</strong></p>
+<ul>
+<li>“Dropped” looks more precise than “kept + bound”. Is it more accurate?</li>
+<li>Why must the direction of the bias here not be quoted as a finding? (It was put into the simulation.)</li>
+<li>In the ICES data, which prey would you expect to be under-identified, and how would you check? (Exercise 2.5.)</li>
+</ul>
+</section>
+</section>
+<section id="if-you-run-late" class="level2">
+<h2 class="anchored" data-anchor-id="if-you-run-late">If you run late</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Timing risks and what to cut
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>The sunburst block overruns when plotly does not display (see <a href="../trainer/05-faq-troubleshooting.html#plotly">troubleshooting</a>). Fix it in the break, not during the exercise.</li>
+<li>Cut first: 2.1 (4)–(5) (show them in the debrief), then 2.4 step 4 (saving to HTML; show it), then 2.5 step 4 (the bar chart).</li>
+<li>Keep 2.3 and 2.6: they carry the two ideas of the day.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="end-of-session" class="level2">
+<h2 class="anchored" data-anchor-id="end-of-session">End of session</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Say
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“Three currencies, two kinds of percentage, and one rule: the unidentified share stays in the denominator. Next time we compare predators and strata, and ask whether we sampled enough.”</p>
+</div>
+</div>
+<p>Collect the “least clear” sticky notes.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026). See <a href="../data.html">Data</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>DietView course 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

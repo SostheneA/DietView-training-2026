@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DietView cheat sheet</title>
+<!--
+  DietView participant cheat sheet (2 pages, A4 landscape).
+  Editable source. Render to PDF with:  ./render.sh   (headless Chromium)
+  Fonts: Inter (text) and JetBrains Mono (code), with system fallbacks.
+-->
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --ink: #1d2327;
+    --muted: #55606a;
+    --teal: #0f5c66;      /* accent 1: structure, headers */
+    --teal-tint: #e9f2f3;
+    --amber: #a8521a;     /* accent 2: warnings, rules */
+    --amber-tint: #fbf1e8;
+    --line: #b9c4c8;
+    --code-bg: #f3f5f6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: "Inter", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 6.9pt; line-height: 1.25;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  code, .mono, pre {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 0.9em;
+    font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  }
+  .step .fns, .sig, .formula { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  .page {
+    width: 297mm; height: 210mm; padding: 6.5mm 7mm 5mm 7mm;
+    position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* ---------- header ---------- */
+  header.top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-bottom: 1.6pt solid var(--teal); padding-bottom: 1.3mm; margin-bottom: 2mm;
+  }
+  header.top h1 {
+    margin: 0; font-size: 18pt; letter-spacing: -0.3pt; color: var(--teal); font-weight: 800;
+    line-height: 1;
+  }
+  header.top h1 span { color: var(--ink); font-weight: 400; font-size: 11pt; letter-spacing: 0; margin-left: 2.5mm; }
+  header.top .meta { text-align: right; color: var(--muted); font-size: 7pt; line-height: 1.35; }
+  header.top .meta b { color: var(--ink); }
+
+  /* ---------- flow ---------- */
+  .flow { display: flex; align-items: stretch; gap: 0; margin-bottom: 2mm; }
+  .step {
+    flex: 1 1 0; border: 0.8pt solid var(--teal); border-radius: 1.6mm;
+    padding: 1mm 1.3mm 1.1mm; background: #fff; min-width: 0;
+  }
+  .step .n {
+    display: inline-block; background: var(--teal); color: #fff; font-weight: 700;
+    border-radius: 50%; width: 3.6mm; height: 3.6mm; line-height: 3.6mm; text-align: center;
+    font-size: 6.4pt; margin-right: 0.8mm; vertical-align: 0.2mm;
+  }
+  .step h3 { margin: 0 0 0.5mm; font-size: 7.3pt; white-space: nowrap; color: var(--teal); font-weight: 700; }
+  .step .fns { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 6pt; font-weight: 600; line-height: 1.3; margin-bottom: 0.4mm; }
+  .step p { margin: 0; font-size: 6.2pt; color: var(--muted); line-height: 1.2; }
+  .step.alt { border-style: dashed; }
+  .arrow {
+    flex: 0 0 3.2mm; display: flex; align-items: center; justify-content: center;
+    color: var(--teal); font-size: 10pt; font-weight: 700;
+  }
+
+  /* ---------- columns and boxes ---------- */
+  .cols { display: grid; gap: 2.6mm; flex: 1 1 auto; min-height: 0; }
+  .p1 .cols { grid-template-columns: 1.06fr 1fr 1.04fr; }
+  .p1 { font-size: 7.05pt; }
+  .step.w { flex-grow: 1.3; }
+  .p2 .cols { grid-template-columns: repeat(4, 1fr); }
+  .p2 { font-size: 6.75pt; line-height: 1.2; }
+  .p2 .fn { padding: 0.7mm 0 0.75mm; }
+  .p2 .sig { line-height: 1.27; }
+  .p2 .sig { font-size: 6pt; }
+  .col { display: flex; flex-direction: column; gap: 1.8mm; min-width: 0; }
+  .box { border: 0.8pt solid var(--line); border-radius: 1.4mm; overflow: hidden; }
+  .box > h2 {
+    margin: 0; background: var(--teal); color: #fff; font-size: 7.8pt; font-weight: 700;
+    padding: 0.75mm 2mm; letter-spacing: 0.1pt; display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .box > h2 .tag { font-weight: 500; font-size: 6.4pt; opacity: 0.9; }
+  .box .in { padding: 1.2mm 1.8mm 1.3mm; }
+  h2 code { background: none !important; color: #fff; padding: 0; }
+  .box.rule { border: 1.1pt solid var(--amber); }
+  .box.rule > h2 { background: var(--amber); }
+  p { margin: 0 0 1mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 1mm; padding-left: 3.2mm; }
+  ul:last-child { margin-bottom: 0; }
+  li { margin: 0 0 0.35mm; }
+  h4 { margin: 1.3mm 0 0.6mm; font-size: 7.2pt; color: var(--teal); font-weight: 700; }
+  h4:first-child { margin-top: 0; }
+  b, strong { font-weight: 700; }
+  .muted { color: var(--muted); }
+  .warn { color: var(--amber); font-weight: 700; }
+
+  pre {
+    margin: 0.6mm 0 1mm; background: var(--code-bg); border-left: 1.4pt solid var(--teal);
+    padding: 0.9mm 1.3mm; white-space: pre; font-size: 5.95pt; line-height: 1.28; overflow: hidden;
+  }
+  pre .c { color: #6b757d; font-style: italic; }
+  pre b { color: var(--teal); }
+  code { background: var(--code-bg); padding: 0 0.5mm; border-radius: 0.5mm; }
+  pre code { background: none; padding: 0; }
+
+  table { border-collapse: collapse; width: 100%; margin: 0.4mm 0 1mm; }
+  th, td { text-align: left; vertical-align: top; padding: 0.3mm 0.9mm; border-bottom: 0.5pt solid #d6dde0; }
+  th { font-size: 6.4pt; text-transform: uppercase; letter-spacing: 0.3pt; color: var(--muted); font-weight: 700; border-bottom: 0.8pt solid var(--teal); }
+  td:first-child { white-space: nowrap; }
+  td code { background: none; padding: 0; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .req { font-weight: 700; color: var(--amber); }
+
+  .callout {
+    background: var(--amber-tint); border-left: 1.6pt solid var(--amber); padding: 1mm 1.6mm;
+    margin: 1mm 0; border-radius: 0 0.8mm 0.8mm 0;
+  }
+  .note { background: var(--teal-tint); border-left: 1.6pt solid var(--teal); padding: 1mm 1.6mm; margin: 1mm 0; border-radius: 0 0.8mm 0.8mm 0; }
+
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; margin: 0.6mm 0 1mm; }
+  .vs > div { border: 0.7pt solid var(--line); border-radius: 1mm; padding: 1mm 1.4mm; }
+  .vs h5 { margin: 0 0 0.5mm; font-size: 7pt; }
+  .formula { font-family: "JetBrains Mono", monospace; font-size: 6.2pt; display: block; margin: 0.4mm 0; }
+
+  /* ---------- page 2 function entries ---------- */
+  .fn { padding: 1mm 0 1.05mm; border-bottom: 0.5pt dotted #c3ccd0; }
+  .fn:first-child { padding-top: 0; }
+  .fn:last-child { border-bottom: none; padding-bottom: 0; }
+  .sig {
+    display: block; font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 6.15pt;
+    line-height: 1.33; color: #2b3438; margin-bottom: 0.45mm;
+  }
+  .sig b { color: var(--teal); font-weight: 800; font-size: 6.9pt; }
+  .fn p { margin: 0; }
+  .fn .ret { color: var(--muted); }
+  .fn .ret::before { content: "\2192\00a0"; color: var(--teal); font-weight: 700; }
+
+  footer {
+    margin-top: auto; border-top: 0.8pt solid var(--line); padding-top: 1mm;
+    display: flex; justify-content: space-between; gap: 4mm; font-size: 6.2pt; color: var(--muted);
+  }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ======================================================= PAGE 1 ======================================================= -->
+<section class="page p1">
+  <header class="top">
+    <h1>DietView <span>From stomach-content records to hierarchical diets &middot; 1/2: workflow and data model</span></h1>
+    <div class="meta"><b>Cheat sheet</b> for the 10-hour DietView course<br>R &ge; 4.1 &middot; <code>library(DietView)</code> &middot; 24 exported functions</div>
+  </header>
+
+  <div class="flow">
+    <div class="step">
+      <h3><span class="n">1</span>Raw tables</h3>
+      <div class="fns">read.csv()</div>
+      <p>Prey + stomach tables; <code>na.strings = c("NA", "")</code>; code your exclusions.</p>
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step">
+      <h3><span class="n">2</span>Input contract</h3>
+      <div class="fns">1 row = 1 prey record</div>
+      <p>One prey taxon in one stomach; stomach IDs unique table-wide.</p>
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step">
+      <h3><span class="n">3</span>Declare &amp; check</h3>
+      <div class="fns">dv_spec()<br>dv_validate()</div>
+      <p>Map columns to roles; stop or warn.</p>
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step w">
+      <h3><span class="n">4</span>Taxonomy</h3>
+      <div class="fns">dv_prepare()<br>dv_taxonomy_worms()<br>dv_taxonomy_report()</div>
+      <p>table | columns | worms | auto</p>
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step">
+      <h3><span class="n">5</span>Covariates</h3>
+      <div class="fns">dv_add_period()<br>dv_size_bins()</div>
+      <p>Periods; length classes.</p>
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step">
+      <h3><span class="n">6</span>Trees</h3>
+      <div class="fns">dv_tree()<br>dv_build_tree()<br>dv_rank_table()<br>dv_fo_table()</div>
+      <p>Shares at every rank; %FO.</p>
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step">
+      <h3><span class="n">7</span>Figures</h3>
+      <div class="fns">dv_sunburst()<br>dv_palette()<br>dv_palette_tree()<br>dv_digestion_<br>&nbsp;diagnostic()</div>
+      
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step w">
+      <h3><span class="n">8</span>Explore &amp; aggregate</h3>
+      <div class="fns">dv_summary()<br>dv_prey_accumulation()<br>dv_aggregate_threshold()<br>dv_threshold_sweep()<br>dv_matrix()</div>
+    </div>
+    <div class="arrow">&#9656;</div>
+    <div class="step">
+      <h3><span class="n">9</span>Outputs</h3>
+      <div class="fns">dv_build_html()<br>dv_deploy()<br>dv_species_card_<br>&nbsp;assets()<br>run_dietview()</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- ------------- column 1 ------------- -->
+    <div class="col">
+      <div class="box">
+        <h2><span>The input contract</span> <span class="tag">steps 1&ndash;3</span></h2>
+        <div class="in">
+          <p><b>One row = one prey record</b>: one prey taxon (or unidentified item) in one stomach. Column names are free: declare once in <code>dv_spec()</code> which column plays which role; every later function reads names from the spec.</p>
+          <table>
+            <tr><th>Role</th><th>Need</th><th>Purpose</th></tr>
+            <tr><td><code>predator</code></td><td class="req">yes</td><td>predator of each record; grouping and label</td></tr>
+            <tr><td><code>stomach</code></td><td class="req">yes</td><td>unit of occurrence; <b>unique table-wide</b></td></tr>
+            <tr><td><code>prey_id</code></td><td class="req">1 of 2</td><td>WoRMS AphiaID (preferred key)</td></tr>
+            <tr><td><code>prey_name</code></td><td class="req">1 of 2</td><td>Latin name (used when no AphiaID)</td></tr>
+            <tr><td><code>weight</code></td><td>no</td><td>weight share %W</td></tr>
+            <tr><td><code>count</code></td><td>no</td><td>individuals, used only by <code>currency = "numbers"</code></td></tr>
+            <tr><td><code>digestion</code></td><td>no</td><td>enables <code>dv_digestion_diagnostic()</code></td></tr>
+            <tr><td><code>covariates</code></td><td>no</td><td>columns to stratify / compare diets by</td></tr>
+            <tr><td><code>ranks</code></td><td>no</td><td>coarse &rarr; fine; default kingdom &hellip; species (7)</td></tr>
+            <tr><td><code>predator_latin</code></td><td>no</td><td>Latin name for species-card photos</td></tr>
+          </table>
+<pre><span class="c"># course data (ICES 2020-2024)</span>
+prey <- read.csv("data/ices_prey.csv", na.strings = c("NA", ""))
+spec <- <b>dv_spec</b>(predator = "predator_common",
+  predator_latin = "predator_latin", stomach = "stomach_id",
+  prey_id = "prey_aphia_id", prey_name = "prey_name",
+  weight = "prey_weight_g", count = "prey_count",
+  digestion = "digestion_label",
+  covariates = c("region", "quarter", "period", "length_class"))
+<b>dv_validate</b>(prey, spec)   <span class="c"># reports; never repairs</span></pre>
+          <ul>
+            <li><b>Stops</b> on: missing declared column, no prey key column, negative weight, missing covariate (<code>strict_covariates = TRUE</code>).</li>
+            <li><b>Warns</b> on: keys that are not AphiaIDs, records with no key, non-numeric weights, stomach IDs shared between predators.</li>
+          </ul>
+          <div class="callout"><b>Stomachs vs records.</b> Records exist only for <b>non-empty stomachs</b>: vacuity (% empty) and the sampling frame come from the stomach table (<code>ices_stomachs.csv</code>), not from DietView.</div>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Data-quality clinic (course data)</span> <span class="tag">before step 4</span></h2>
+        <div class="in">
+          <table>
+            <tr><td>1,932 unidentified records</td><td><b>keep</b>: they become the <code>"NA"</code> nodes</td></tr>
+            <tr><td>67 non-food items</td><td><code>item_type == "non_food"</code> (sand, plastic&hellip;): exclude, report</td></tr>
+            <tr><td>~1,040 Nematoda records</td><td>mostly parasites, not prey: decide, then report</td></tr>
+            <tr><td>3,628 without digestion</td><td>label <code>"not recorded"</code>; codes 0/1/2 labels are inferred</td></tr>
+            <tr><td>length 349 cm</td><td>unit error: Belgian lengths in mm (whiting, grey gurnard)</td></tr>
+            <tr><td><code>n_fish_pooled = 2</code></td><td>pooled stomachs: one ID, two fish</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------- column 2 ------------- -->
+    <div class="col">
+      <div class="box">
+        <h2><span>Taxonomy: <code>dv_prepare()</code></span> <span class="tag">step 4</span></h2>
+        <div class="in">
+          <table>
+            <tr><th><code>taxonomy =</code></th><th>Lineage comes from&hellip;</th></tr>
+            <tr><td><code>"table"</code></td><td>your <code>lineage</code> data.frame: key column named as the spec&rsquo;s <code>prey_id</code> or <code>prey_name</code> + one column per rank. Duplicated keys stop; absent keys warn (records fully unidentified).</td></tr>
+            <tr><td><code>"columns"</code></td><td>rank columns already in <code>data</code></td></tr>
+            <tr><td><code>"worms"</code></td><td>WoRMS online via <b>worrms</b>; per-prey provenance log; cached in <code>cache_dir</code>, refreshed after <code>cache_max_age = 180</code> days</td></tr>
+            <tr><td><code>"auto"</code> <span class="muted">(default)</span></td><td>columns if present, else <code>lineage</code> if given, else WoRMS</td></tr>
+          </table>
+<pre>lin  <- read.csv("data/ices_lineage.csv")  <span class="c"># frozen WoRMS</span>
+prep <- <b>dv_prepare</b>(prey, spec, taxonomy = "table",
+                   lineage = lin)
+prep  <span class="c"># print(): records, stomachs, ranks, source</span></pre>
+          <h4>WoRMS matching order (<code>match_type</code>)</h4>
+          <p><code>id</code> &rarr; <code>id_synonym</code> (unaccepted AphiaID followed to accepted) / <code>id_unchecked</code> &rarr; <code>exact</code> name &rarr; <code>fuzzy</code> (TAXAMATCH, if <code>fuzzy = TRUE</code>) &rarr; <code>unresolved</code> (all ranks <code>NA</code>). Also logged: <code>name_check</code>, <code>homonym</code>, <code>lineage_ok</code>, <code>n_candidates</code>, <code>retrieved</code>.</p>
+          <p><code>dv_taxonomy_report(prep, which = "review")</code> lists every doubtful row; correct via a lineage table.</p>
+          <h4>The <code>dietview_prep</code> object</h4>
+          <p><code>$data</code> (records + rank columns, real <code>NA</code>) &middot; <code>$spec</code> &middot; <code>$ranks</code> &middot; <code>$taxonomy_source</code> (path actually used) &middot; <code>$taxonomy_log</code> (WoRMS only, else <code>NULL</code>)</p>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Covariates</span> <span class="tag">step 5</span></h2>
+        <div class="in">
+<pre>prey$period <- <b>dv_add_period</b>(prey$year,
+                 breaks = c(2020, 2022, 2024))
+<span class="c">#  -> "2020-2022", "2023-2024"</span>
+prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
+                 breaks = c(0, 20, 30, 40, 60, 150))
+<span class="c">#  -> "[0, 20)", "[20, 30)", ... ; right = TRUE: "(a, b]"</span></pre>
+          <ul>
+            <li>Values outside <code>breaks</code> become <code>NA</code> (e.g. a 349-cm &ldquo;whiting&rdquo;, really 34.9 cm). Use different <code>breaks</code> per predator.</li>
+            <li>Covariates named in <code>dv_spec()</code> must exist when validating. Add them to the raw table first, or to <code>prep$data</code> and then append the name to <code>prep$spec$covariates</code>.</li>
+            <li><b>Covariate <code>NA</code> &ne; taxonomic <code>NA</code></b>: the dashboard omits <code>NA</code> strata; the Shiny app shows an &ldquo;NA&rdquo; panel.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ------------- column 3 ------------- -->
+    <div class="col">
+      <div class="box rule">
+        <h2><span>The explicit-NA rule and tree invariants</span> <span class="tag">step 6</span></h2>
+        <div class="in">
+          <p><b>Every record reaches every rank</b>, under a taxon or under the unidentified node <code>"NA"</code> placed just below its deepest identified rank. Nothing is dropped, so every rank has the <b>same denominator</b>: all records (or individuals) and all weight.</p>
+          <svg viewBox="0 0 300 78" width="100%" style="display:block;margin:0.8mm 0 1mm" font-family="Inter, Liberation Sans, sans-serif" font-size="7.4">
+            <defs>
+              <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="4" stroke="#9aa5aa" stroke-width="0.8"/>
+              </pattern>
+            </defs>
+            <!-- rank labels -->
+            <text x="0" y="15" fill="#55606a" font-weight="700">Phylum</text>
+            <text x="0" y="37" fill="#55606a" font-weight="700">Class</text>
+            <text x="0" y="59" fill="#55606a" font-weight="700">Order</text>
+            <!-- phylum row: 60 / 30 / 10 of 230px starting at 40 -->
+            <rect x="40" y="4" width="138" height="17" fill="#0f5c66" stroke="#333" stroke-width="0.6"/>
+            <text x="109" y="15.5" fill="#fff" text-anchor="middle" font-weight="700">Arthropoda 60 %</text>
+            <rect x="178" y="4" width="69" height="17" fill="#6f9aa0" stroke="#333" stroke-width="0.6"/>
+            <text x="212.5" y="15.5" fill="#fff" text-anchor="middle" font-weight="700">Chordata 30 %</text>
+            <rect x="247" y="4" width="23" height="17" fill="url(#hatch)" stroke="#333" stroke-width="0.6"/>
+            <text x="258.5" y="15.5" text-anchor="middle" font-weight="700">NA 10</text>
+            <!-- class row -->
+            <rect x="40" y="26" width="115" height="17" fill="#3f8189" stroke="#333" stroke-width="0.6"/>
+            <text x="97.5" y="37.5" fill="#fff" text-anchor="middle">Malacostraca 50</text>
+            <rect x="155" y="26" width="23" height="17" fill="url(#hatch)" stroke="#333" stroke-width="0.6"/>
+            <text x="166.5" y="37.5" text-anchor="middle">NA 10</text>
+            <rect x="178" y="26" width="69" height="17" fill="#9dbcc0" stroke="#333" stroke-width="0.6"/>
+            <text x="212.5" y="37.5" text-anchor="middle">Teleostei 30</text>
+            <rect x="247" y="26" width="23" height="17" fill="url(#hatch)" stroke="#333" stroke-width="0.6"/>
+            <text x="258.5" y="37.5" text-anchor="middle">NA 10</text>
+            <!-- order row -->
+            <rect x="40" y="48" width="69" height="17" fill="#79a3a9" stroke="#333" stroke-width="0.6"/>
+            <text x="74.5" y="59.5" text-anchor="middle">Decapoda 30</text>
+            <rect x="109" y="48" width="46" height="17" fill="#b9d0d3" stroke="#333" stroke-width="0.6"/>
+            <text x="132" y="59.5" text-anchor="middle">Amphip. 20</text>
+            <rect x="155" y="48" width="23" height="17" fill="url(#hatch)" stroke="#333" stroke-width="0.6"/>
+            <text x="166.5" y="59.5" text-anchor="middle">NA 10</text>
+            <rect x="178" y="48" width="69" height="17" fill="#cfe0e2" stroke="#333" stroke-width="0.6"/>
+            <text x="212.5" y="59.5" text-anchor="middle">Gadiformes 30</text>
+            <rect x="247" y="48" width="23" height="17" fill="url(#hatch)" stroke="#333" stroke-width="0.6"/>
+            <text x="258.5" y="59.5" text-anchor="middle">NA 10</text>
+            <!-- totals -->
+            <text x="274" y="15.5" font-weight="700">=100</text>
+            <text x="274" y="37.5" font-weight="700">=100</text>
+            <text x="274" y="59.5" font-weight="700">=100</text>
+            <text x="40" y="75" fill="#a8521a" font-weight="700">Arthropoda 60 = Malacostraca 50 + NA 10;  50 = 30 + 20</text>
+          </svg>
+          <ol style="margin:0 0 1mm;padding-left:3.6mm">
+            <li><b>Each ring (rank) sums to 100 %</b>, the <code>"NA"</code> nodes included.</li>
+            <li><b>Parent = sum of its children</b> (values are aggregated at the finest rank and rolled up).</li>
+          </ol>
+          <p class="muted">One <code>"NA"</code> node per parent, placed last. Sunburst: white wedge, gray outline, &ldquo;Not identified at this rank&rdquo;.</p>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Tree columns (<code>dv_tree()</code>, <code>dv_build_tree()</code>)</span></h2>
+        <div class="in">
+          <table>
+            <tr><td><code>id</code>, <code>parent</code></td><td>path <code>"Animalia|Arthropoda|…"</code>; parent&rsquo;s id</td></tr>
+            <tr><td><code>label</code>, <code>rank</code></td><td>taxon or <code>"NA"</code>; rank label (<code>"Class"</code>)</td></tr>
+            <tr><td><code>value_item</code></td><td>distinct prey items (terminal lineages) under the node</td></tr>
+            <tr><td><code>value_occ</code></td><td>prey records (or summed individuals with <code>currency = "numbers"</code>)</td></tr>
+            <tr><td><code>pct_occ</code></td><td>record share (or %N) within the rank</td></tr>
+            <tr><td><code>value_w</code>, <code>pct_w</code></td><td>summed weight; weight share %W within the rank</td></tr>
+          </table>
+          <p>Attribute <code>currency</code>: <code>"records"</code> (default: each record counts 1) or <code>"numbers"</code> (records without a count add 0, with a warning).</p>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Record share vs frequency of occurrence</span></h2>
+        <div class="in">
+          <div class="vs">
+            <div><h5>Record share &mdash; <code>pct_occ</code></h5>
+              records of the taxon &divide; all records at that rank. <b>Additive</b>: drawn as a sunburst.</div>
+            <div><h5>%FO &mdash; <code>dv_fo_table()$pct_fo</code></h5>
+              stomachs containing the taxon &divide; non-empty stomachs. <b>Not additive</b>: recomputed at each rank.</div>
+          </div>
+          <p>Equal only if no stomach holds two records of the taxon. Cleaned course data, cod, class rank: Malacostraca = <b>43.4 % of records</b> but <b>62.4 % FO</b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><b>DietView 0.1.0</b>, corrected version of October 2026 &middot; cheat sheet October 2026 &middot; MIT licence &middot; <span class="mono">https://sosthenea.github.io/DietView/</span></span>
+    <span>Course data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).</span>
+  </footer>
+</section>
+
+<!-- ======================================================= PAGE 2 ======================================================= -->
+<section class="page p2">
+  <header class="top">
+    <h1>DietView <span>2/2: function reference &middot; all 24 exports</span></h1>
+    <div class="meta">Signatures and defaults as in the package source &middot; <code>prep</code> = a <code>dietview_prep</code> from <code>dv_prepare()</code><br><code>tree</code> = a <code>dietview_tree</code> &middot; <code>…</code> = arguments elided here, see <code>?function</code></div>
+  </header>
+
+  <div class="cols">
+    <!-- ---------------- col A ---------------- -->
+    <div class="col">
+      <div class="box">
+        <h2><span>Declare &amp; validate</span> <span class="tag">session 1</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_spec</b>(predator, stomach, prey_name = NULL, prey_id = NULL, weight = NULL, count = NULL, digestion = NULL, covariates = character(0), ranks = c("kingdom", "phylum", "class", "order", "family", "genus", "species"), predator_latin = NULL)</span>
+            <p>Map your columns to DietView roles. Needs <code>prey_name</code> or <code>prey_id</code>.</p><p class="ret">a <code>dietview_spec</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_validate</b>(data, spec, strict_covariates = TRUE, quiet = FALSE)</span>
+            <p>Check the table against the spec; stop or warn, never repair. <code>strict_covariates = FALSE</code> drops missing covariates with a warning.</p><p class="ret"><code>data</code> invisibly + attributes <code>dv_spec</code>, <code>dv_report</code></p></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Taxonomy</span> <span class="tag">session 1</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_prepare</b>(data, spec, taxonomy = c("auto", "columns", "worms", "table"), lineage = NULL, fuzzy = TRUE, cache_dir = tools::R_user_dir("DietView", "cache"), cache_max_age = 180, strict_covariates = TRUE, verbose = TRUE)</span>
+            <p>Validate, then attach the lineage for <code>spec$ranks</code>. Unresolved ranks stay <code>NA</code>, never dropped.</p><p class="ret"><code>dietview_prep</code>: <code>data, spec, ranks, taxonomy_source, taxonomy_log</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_taxonomy_worms</b>(keys, ranks = c("kingdom", …, "species"), cache_dir = tools::R_user_dir("DietView", "cache"), fuzzy = TRUE, marine_only = TRUE, cache_max_age = 180, verbose = TRUE)</span>
+            <p>Resolve a key table (<code>prey_id</code>, <code>prey_name</code>) against WoRMS: id, exact, fuzzy. Needs <b>worrms</b> + internet; <code>cache_max_age = Inf</code> trusts the cache.</p><p class="ret"><code>keys</code> + ranks, <code>match_type</code>, <code>name_check</code>, <code>homonym</code>, <code>lineage_ok</code>, &hellip;</p></div>
+          <div class="fn"><span class="sig"><b>dv_taxonomy_report</b>(prep, which = c("review", "fuzzy", "unresolved", "all"), file = NULL)</span>
+            <p>Doubtful matches to review (WoRMS-prepared objects only); <code>file</code> writes a CSV.</p><p class="ret">data.frame sorted by records affected</p></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Covariates</span> <span class="tag">sessions 1, 3</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_add_period</b>(year, breaks, labels = NULL)</span>
+            <p>Cut years into periods; <code>breaks = c(2003, 2007, 2020)</code> &rarr; <code>"2003-2007"</code>, <code>"2008-2020"</code>.</p><p class="ret">factor (outside breaks &rarr; <code>NA</code>)</p></div>
+          <div class="fn"><span class="sig"><b>dv_size_bins</b>(length, breaks, right = FALSE, labels = NULL)</span>
+            <p>Length classes with interval labels <code>[a, b)</code>, or <code>(a, b]</code> with <code>right = TRUE</code>.</p><p class="ret">factor</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------------- col B ---------------- -->
+    <div class="col">
+      <div class="box">
+        <h2><span>Diet trees &amp; tables</span> <span class="tag">session 2</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_tree</b>(prep, currency = c("records", "numbers"))</span>
+            <p>Tree from a prepared dataset using the spec&rsquo;s columns; same numbers as dashboard and app.</p><p class="ret"><code>dietview_tree</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_build_tree</b>(df, ranks, weight_col = NULL, count_col = NULL, rank_labels = NULL)</span>
+            <p>Low-level builder on any data.frame of records (e.g. a subset or <code>agg$data</code>). <code>count_col = NULL</code>: each record counts 1.</p><p class="ret"><code>id, label, parent, rank, value_item, value_occ, value_w, pct_occ, pct_w</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_rank_table</b>(tree, rank)</span>
+            <p>Within-rank importance for one rank; <code>rank</code> is the label, e.g. <code>"Class"</code>.</p><p class="ret"><code>label, value_item, value_occ, pct_occ, value_w, pct_w</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_fo_table</b>(prep, rank = NULL, by = NULL, include_na = TRUE)</span>
+            <p>Classical %FO per rank (stomachs containing the taxon / non-empty stomachs in the group); <code>rank = NULL</code> stacks all ranks. Here <code>rank</code> is the column name, e.g. <code>"class"</code>.</p><p class="ret"><code>[by,] rank, taxon, n_stomachs, n_total, pct_fo</code></p></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Figures</span> <span class="tag">session 2</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_sunburst</b>(x, mode = c("count", "occurrence", "weight"), ranks = NULL, weight_col = NULL, count_col = NULL, colors = NULL, rotation = 90, title = "", subtitle = "")</span>
+            <p>Plotly sunburst of a tree (or of raw records + <code>ranks</code>). <code>"count"</code> = distinct prey items (<b>the default</b>), <code>"occurrence"</code> = prey records, <code>"weight"</code> = weight. Compare panels by color, not angle.</p><p class="ret">plotly object (save with <code>htmlwidgets::saveWidget()</code>)</p></div>
+          <div class="fn"><span class="sig"><b>dv_palette</b>(labels, palette = .DV_D3)</span>
+            <p>One color per taxon label (d3 category-20, cycles after 20); <code>"NA"</code> always white.</p><p class="ret">named vector label &rarr; hex</p></div>
+          <div class="fn"><span class="sig"><b>dv_palette_tree</b>(tree, base_rank = 2L, palette = .DV_D3[c(TRUE, FALSE)])</span>
+            <p>One hue per node at <code>base_rank</code> (2 = phylum), lighter tints below. Build it from the <b>pooled</b> tree to keep colors stable across panels.</p><p class="ret">named vector node id &rarr; hex, for <code>colors =</code></p></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Digestion</span> <span class="tag">session 2</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_digestion_diagnostic</b>(prep, by = NULL)</span>
+            <p>Share of records and weight by finest resolved rank, per digestion level. Needs <code>digestion</code> in the spec.</p><p class="ret"><code>digestion, [by,] finest_rank, n_records, p_records, weight, p_weight</code></p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------------- col C ---------------- -->
+    <div class="col">
+      <div class="box">
+        <h2><span>Explore &amp; sample sufficiency</span> <span class="tag">session 3</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_summary</b>(prep, by = NULL, rank = NULL)</span>
+            <p>Per predator (&times; <code>by</code>): sample structure. Give <code>rank</code> to count taxa at one rank; the default (finest label) mixes ranks and inflates richness. No vacuity index.</p><p class="ret"><code>n_stomachs, n_records, n_taxa, records_per_stomach[, total_weight]</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_prey_accumulation</b>(prep, by = NULL, rank = NULL, permutations = 100, seed = NULL)</span>
+            <p>Richness vs stomachs examined, over random orderings; plateau = sufficient sampling. <code>seed</code> leaves your random stream untouched.</p><p class="ret"><code>[by,] n_stomachs, mean_richness, sd_richness</code></p></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Aggregation &amp; matrices</span> <span class="tag">session 3</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_aggregate_threshold</b>(prep, threshold, scope = c("pooled", "per_predator"), min_predators = 1L, other_label = NULL)</span>
+            <p>Merge prey seen in &lt; <code>threshold</code> stomachs upward until every category reaches it. Residuals: <code>"&lt;taxon&gt; (other)"</code>; default <code>other_label</code> <code>"other (below threshold)"</code>. <code>min_predators = 2</code>: cross-predator variant.</p><p class="ret"><code>dietview_prep</code>, pruned ranks + <code>prey_category</code>, <code>prey_rank</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_threshold_sweep</b>(prep, thresholds, scope = c("pooled", "per_predator"), min_predators = 1L)</span>
+            <p>Run the aggregation over many thresholds to choose and justify one.</p><p class="ret"><code>threshold, n_categories, pct_coarser</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_matrix</b>(prep, category = NULL, unit = NULL, rank = NULL, currency = c("weight", "occurrence", "fo"), include_na = TRUE)</span>
+            <p>Unit &times; prey-category matrix for vegan &amp; co. Unit = stomach by default; category = <code>prey_category</code> if present, else finest label; or a stated <code>rank</code>. <code>"fo"</code> = presence/absence.</p><p class="ret">numeric matrix</p></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Pitfalls</span></h2>
+        <div class="in">
+          <ul>
+            <li>Tree ranks are <b>labels</b> (<code>"Class"</code>); <code>dv_fo_table</code>, <code>dv_summary</code>, <code>dv_matrix</code> and <code>dv_prey_accumulation</code> take <b>columns</b> (<code>"class"</code>).</li>
+            <li><code>currency = "numbers"</code>: records without a count (often unidentified material) add 0.</li>
+            <li>Subset a <code>prep</code> via <code>$data</code>; keep <code>$spec</code>, <code>$ranks</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box">
+        <h2><span>Getting help</span></h2>
+        <div class="in">
+          <p><code>?dv_tree</code> &middot; <code>help(package = "DietView")</code> &middot; <code>citation("DietView")</code><br>
+          <code>vignette(package = "DietView")</code>: getting-started, data-model, taxonomy-worms, digestion, known-diet, dashboard<br>
+          <span class="mono">https://sosthenea.github.io/DietView/</span><br>
+          GitHub issues: <span class="mono">github.com/SostheneA/DietView/issues</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------------- col D ---------------- -->
+    <div class="col">
+      <div class="box">
+        <h2><span>Share: dashboard, cards, app</span> <span class="tag">session 4</span></h2>
+        <div class="in">
+          <div class="fn"><span class="sig"><b>dv_build_html</b>(prep, output, strata = prep$spec$covariates, cross = list(), bands = c("count", "occurrence", "weight"), currency = c("records", "numbers"), length_col = NULL, species_info = list(), image_dir = file.path(tempdir(), …), photo_source = "none", licenses = …, use_wiki = NULL, title = "DietView", self_contained = TRUE)</span>
+            <p>Self-contained dashboard: predator cards, one tab per predator, bands of sunbursts per stratum; e.g. <code>cross = list(c("length_class", "period"))</code>. <code>output</code> required; by default no network access.</p><p class="ret">output path, invisibly</p></div>
+          <div class="fn"><span class="sig"><b>dv_deploy</b>(prep, file = "dietview_dashboard.html", dir = ".", ...)</span>
+            <p>Write the dashboard into <code>dir</code> (created if needed); <code>...</code> go to <code>dv_build_html()</code>.</p><p class="ret">path, invisibly</p></div>
+          <div class="fn"><span class="sig"><b>dv_species_card_assets</b>(predator, latin = NA, info = NULL, image_dir = file.path(tempdir(), "dietview-images"), photo_source = "none", licenses = c("cc0", "cc-by", "cc-by-sa"), use_wiki = NULL)</span>
+            <p>Photo, description and credit for one predator card: <code>info$photo</code>, then a file in <code>image_dir</code>, then <code>photo_source</code> <code>"inaturalist"</code> / <code>"wikipedia"</code> in the order given. Only <code>licenses</code> accepted (never &ldquo;all rights reserved&rdquo;); credit kept in a <code>.json</code> beside each image. <code>use_wiki</code>: deprecated.</p><p class="ret"><code>uri, path, desc, desc_credit, credit, author, license, source, url</code></p></div>
+          <div class="fn"><span class="sig"><b>run_dietview</b>(prep, currency = c("records", "numbers"), ...)</span>
+            <p>Shiny explorer: predator or &ldquo;(all predators)&rdquo;, wedge sizing, facet &times; cross covariates, importance table. Needs <b>shiny</b>, <b>DT</b>.</p></div>
+        </div>
+      </div>
+      <div class="box rule">
+        <h2><span>Good practice</span></h2>
+        <div class="in">
+          <ul>
+            <li><b>Freeze the lineage</b>: resolve with WoRMS once, review, save as CSV, re-prepare with <code>taxonomy = "table"</code>; report date and <code>worrms</code> version.</li>
+            <li><b>Report what was excluded</b> (non-food, parasites, bad lengths, pooled fish), with counts.</li>
+            <li><b>State the rank</b> of any accumulation curve, richness or matrix.</li>
+            <li><b>Credit every photo</b>: author + license on each card; keep the <code>.json</code> files.</li>
+            <li>Keep unidentified records; name each figure&rsquo;s currency (records, %N, %W, %FO).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><b>DietView 0.1.0</b>, corrected version of October 2026 &middot; cheat sheet October 2026 &middot; MIT licence</span>
+    <span>Course data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).</span>
+  </footer>
+</section>
+
+</body>
+</html>

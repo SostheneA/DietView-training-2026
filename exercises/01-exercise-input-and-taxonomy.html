@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercises 1.1–1.4: Input contract and taxonomy – DietView course 2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3c1e391ffa092a03fc80c4b173e2d85c.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6b6b77baf5a2b839b6f427c92caeed34.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">DietView course 2026</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#schedule"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../00-install.html"> 
+<span class="menu-text">Setup</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../data.html"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-slides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Slides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-slides">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../slides/01-why-dietview.html">
+ <span class="dropdown-text">01 · Why DietView</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/02-input-contract.html">
+ <span class="dropdown-text">02 · The input contract</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/03-taxonomy.html">
+ <span class="dropdown-text">03 · Taxonomy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/04-prepared-object.html">
+ <span class="dropdown-text">04 · The prepared object</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/05-data-quality.html">
+ <span class="dropdown-text">05 · Data-quality clinic</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../slides/06-diet-tree.html">
+ <span class="dropdown-text">06 · The diet tree</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/07-frequency-of-occurrence.html">
+ <span class="dropdown-text">07 · Record share vs frequency of occurrence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/08-sunbursts.html">
+ <span class="dropdown-text">08 · Sunbursts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/09-digestion.html">
+ <span class="dropdown-text">09 · Digestion</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../slides/10-covariates.html">
+ <span class="dropdown-text">10 · Stratified diets (covariates)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/11-sampling-sufficiency.html">
+ <span class="dropdown-text">11 · How much is enough? Sampling sufficiency</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/12-aggregation.html">
+ <span class="dropdown-text">12 · Resolution-robust aggregation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/13-multivariate.html">
+ <span class="dropdown-text">13 · Matrices and multivariate analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../slides/14-dashboard.html">
+ <span class="dropdown-text">14 · The self-contained dashboard</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/15-species-cards.html">
+ <span class="dropdown-text">15 · Species cards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/16-shiny-and-extending.html">
+ <span class="dropdown-text">16 · The Shiny explorer and extending DietView</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../slides/17-wrap-up.html">
+ <span class="dropdown-text">17 · Wrap-up</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercises" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Exercises</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercises">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/01-exercise-input-and-taxonomy.html">
+ <span class="dropdown-text">1.1–1.4 · Input contract and taxonomy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/02-exercise-covariates-and-quality.html">
+ <span class="dropdown-text">1.5–1.6 · Covariates and data quality</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/03-exercise-trees-and-fo.html">
+ <span class="dropdown-text">2.1–2.3 · Diet trees and frequency of occurrence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/04-exercise-sunbursts-and-digestion.html">
+ <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
+ <span class="dropdown-text">3.3–3.4 · Aggregation and multivariate analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/07-exercise-dashboard-and-cards.html">
+ <span class="dropdown-text">4.1–4.3 · Dashboard, species cards and the app</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/08-exercise-capstone.html">
+ <span class="dropdown-text">4.4 · Capstone report</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-answers" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Answers</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-answers">    
+        <li class="dropdown-header">Session 1</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/01-exercise-input-and-taxonomy-answers.html">
+ <span class="dropdown-text">1.1–1.4 · Input contract and taxonomy (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/02-exercise-covariates-and-quality-answers.html">
+ <span class="dropdown-text">1.5–1.6 · Covariates and data quality (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 2</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/03-exercise-trees-and-fo-answers.html">
+ <span class="dropdown-text">2.1–2.3 · Diet trees and frequency of occurrence (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">
+ <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 3</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency-answers.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate-answers.html">
+ <span class="dropdown-text">3.3–3.4 · Aggregation and multivariate analysis (answers)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Session 4</li>
+        <li>
+    <a class="dropdown-item" href="../exercises/07-exercise-dashboard-and-cards-answers.html">
+ <span class="dropdown-text">4.1–4.3 · Dashboard, species cards and the app (answers)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/08-exercise-capstone-answers.html">
+ <span class="dropdown-text">4.4 · Capstone report (answers)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../cheatsheet.html"> 
+<span class="menu-text">Cheat sheet</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-trainer-notes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Trainer notes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-trainer-notes">    
+        <li>
+    <a class="dropdown-item" href="../trainer/00-before-the-course.html">
+ <span class="dropdown-text">Before the course</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/01-session-notes.html">
+ <span class="dropdown-text">Session 1 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/02-session-notes.html">
+ <span class="dropdown-text">Session 2 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/03-session-notes.html">
+ <span class="dropdown-text">Session 3 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/04-session-notes.html">
+ <span class="dropdown-text">Session 4 notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/05-faq-troubleshooting.html">
+ <span class="dropdown-text">FAQ and troubleshooting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/06-quiz-and-feedback.html">
+ <span class="dropdown-text">Quiz and feedback</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../00-plan.html"> 
+<span class="menu-text">Course plan</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/SostheneA/DietView"> <i class="bi bi-github" role="img" aria-label="DietView on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Exercises</h2>
+   
+  <ul class="collapse">
+  <li><a href="#exercise-1.1-build-the-ices-spec-10-min" id="toc-exercise-1.1-build-the-ices-spec-10-min" class="nav-link active" data-scroll-target="#exercise-1.1-build-the-ices-spec-10-min">Exercise 1.1 · Build the ICES spec (~10 min)</a></li>
+  <li><a href="#exercise-1.2-make-dv_validate-fail-on-purpose-and-read-its-report-15-min" id="toc-exercise-1.2-make-dv_validate-fail-on-purpose-and-read-its-report-15-min" class="nav-link" data-scroll-target="#exercise-1.2-make-dv_validate-fail-on-purpose-and-read-its-report-15-min">Exercise 1.2 · Make <code>dv_validate()</code> fail on purpose and read its report (~15 min)</a></li>
+  <li><a href="#exercise-1.3-prepare-with-the-frozen-lineage-what-stays-unresolved-15-min" id="toc-exercise-1.3-prepare-with-the-frozen-lineage-what-stays-unresolved-15-min" class="nav-link" data-scroll-target="#exercise-1.3-prepare-with-the-frozen-lineage-what-stays-unresolved-15-min">Exercise 1.3 · Prepare with the frozen lineage; what stays unresolved? (~15 min)</a></li>
+  <li><a href="#exercise-1.4-online-optional-worms-versus-the-frozen-lineage-15-min" id="toc-exercise-1.4-online-optional-worms-versus-the-frozen-lineage-15-min" class="nav-link" data-scroll-target="#exercise-1.4-online-optional-worms-versus-the-frozen-lineage-15-min">Exercise 1.4 · (online, optional) WoRMS versus the frozen lineage (~15 min)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Exercises 1.1–1.4: Input contract and taxonomy</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Session 1</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this page
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These exercises follow the slides <a href="../slides/02-input-contract.html">02 · The input contract</a> (1.1–1.2) and <a href="../slides/03-taxonomy.html">03 · Taxonomy</a> (1.3–1.4). Time: about 55 minutes. Copy each chunk into your own script or Quarto file, replace every <code>___</code> and run it. <code>___</code> is not valid R, which is why the exercise chunks are not run here (<code>#| eval: false</code>). The same exercises as a plain R script: <code>scripts/01-exercise-input-and-taxonomy.R</code>. Answers: <a href="../exercises/01-exercise-input-and-taxonomy-answers.html">01-exercise-input-and-taxonomy-answers</a>.</p>
+</div>
+</div>
+<p>Start every script with <code>source("R/course-setup.R")</code> (from the project folder: open <code>DietView-training-2026.Rproj</code> first). Session 1 is about the raw data, so use only these objects from the setup:</p>
+<ul>
+<li><code>prey</code>: <code>data/ices_prey.csv</code> as shipped, one row per prey record (unit errors included);</li>
+<li><code>stomachs</code>: <code>data/ices_stomachs.csv</code>, one row per stomach examined, empty ones included;</li>
+<li><code>lineage</code>: <code>data/ices_lineage.csv</code>, the frozen WoRMS lineage (key <code>prey_aphia_id</code>);</li>
+<li><code>main4</code>: the four main predators.</li>
+</ul>
+<p>The setup also creates <code>spec</code> and <code>prep</code> for sessions 2–4 (built on the <em>cleaned</em> data). Do not overwrite them: in this session the objects you build get their own names (<code>spec11</code>, <code>prep13</code>, …).</p>
+<p><strong>Warm-up (2 min).</strong> How many prey records, stomachs with records and stomachs examined are there? Why do the last two numbers differ?</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(___)                          <span class="co"># prey records</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(prey<span class="sc">$</span>___)               <span class="co"># stomachs with at least one record</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(___)                          <span class="co"># stomachs examined</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="exercise-1.1-build-the-ices-spec-10-min" class="level1">
+<h1>Exercise 1.1 · Build the ICES spec (~10 min)</h1>
+<p><strong>Goal:</strong> map the ICES columns to DietView’s roles, without renaming anything.</p>
+<p><strong>Task</strong></p>
+<ol type="1">
+<li>Look at <code>names(prey)</code>. Decide which column plays each role: predator, predator_latin, stomach, prey_id, prey_name, weight, count, digestion.</li>
+<li><code>digestion_stage</code> (0/1/2, <code>NA</code>) or <code>digestion_label</code> (“0 pristine”, …, “not recorded”)? Pick one and write down why in one comment line.</li>
+<li>Declare <code>region</code>, <code>quarter</code> and <code>year</code> as covariates.</li>
+<li>Validate the real data once and keep the report (attribute <code>"dv_report"</code>). How many stomachs hold a single record? How many records lack a weight?</li>
+<li>Which columns of <code>prey</code> have no role in the spec, and what will you use them for?</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(prey)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>spec11 <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">predator       =</span> ___,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">predator_latin =</span> ___,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">stomach        =</span> ___,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">prey_id        =</span> ___,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">prey_name      =</span> ___,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight         =</span> ___,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">count          =</span> ___,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">digestion      =</span> ___,      <span class="co"># why this one? ...</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates     =</span> ___</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>checked <span class="ot">&lt;-</span> <span class="fu">dv_validate</span>(prey, spec11)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>report  <span class="ot">&lt;-</span> <span class="fu">attr</span>(checked, ___)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(report)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Every argument of <code>dv_spec()</code> takes a column name as a character string, and <code>covariates</code> takes a character vector. <code>?dv_spec</code> lists the roles. Count how many records have <code>digestion_stage</code> missing before you choose.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-1.2-make-dv_validate-fail-on-purpose-and-read-its-report-15-min" class="level1">
+<h1>Exercise 1.2 · Make <code>dv_validate()</code> fail on purpose and read its report (~15 min)</h1>
+<p><strong>Goal:</strong> know which problems stop DietView (errors), which only change what the figures mean (warnings), and where the counts are.</p>
+<p><strong>Task.</strong> Build broken copies of <code>prey</code> and run <code>dv_validate()</code> on each. Before you run each one, write down “error” or “warning”.</p>
+<ol type="a">
+<li><p>A declared column is missing.</p></li>
+<li><p>A negative weight.</p></li>
+<li><p>Stomach IDs shared between predators: imitate a lab that numbers fish 1, 2, 3… within each species. Why is this only a warning, and what would it break later (think %FO in session 2)?</p></li>
+<li><p>A declared covariate absent from the data, then the same with <code>strict_covariates = FALSE</code>: what happens to the spec?</p></li>
+<li><p>An AphiaID that is not a positive whole number.</p></li>
+</ol>
+<p>The helper below captures errors and warnings instead of stopping. It has no blanks: run it as it is.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>try_validate <span class="ot">&lt;-</span> <span class="cf">function</span>(data, spec) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  msgs <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">withCallingHandlers</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tryCatch</span>({ <span class="fu">dv_validate</span>(data, spec, <span class="at">quiet =</span> <span class="cn">TRUE</span>); <span class="st">"passed"</span> },</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">paste</span>(<span class="st">"ERROR:"</span>, <span class="fu">conditionMessage</span>(e))),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">warning =</span> <span class="cf">function</span>(w) { msgs <span class="ot">&lt;&lt;-</span> <span class="fu">c</span>(msgs, <span class="fu">paste</span>(<span class="st">"WARNING:"</span>, <span class="fu">conditionMessage</span>(w)))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">invokeRestart</span>(<span class="st">"muffleWarning"</span>) })</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(res, msgs)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) a declared column is missing</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>bad_a <span class="ot">&lt;-</span> ___</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_a, spec11)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) </span><span class="al">TODO</span><span class="co">: make three non-missing weights negative</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>bad_b <span class="ot">&lt;-</span> prey</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_b, spec11)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># (c) stomach IDs numbered within each predator</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>bad_c <span class="ot">&lt;-</span> ___</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_c, spec11)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># (d) a covariate that is not in the data</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>spec_d <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator_common"</span>, <span class="at">stomach =</span> <span class="st">"stomach_id"</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                  <span class="at">prey_id =</span> <span class="st">"prey_aphia_id"</span>, <span class="at">prey_name =</span> <span class="st">"prey_name"</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                  <span class="at">covariates =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"season"</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(prey, spec_d)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>chk_d <span class="ot">&lt;-</span> ___      <span class="co"># strict_covariates = FALSE</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(chk_d, <span class="st">"dv_spec"</span>)<span class="sc">$</span>covariates</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co"># (e) </span><span class="al">TODO</span><span class="co">: two AphiaIDs that are not positive whole numbers</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>bad_e <span class="ot">&lt;-</span> prey</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_e, spec11)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><code>prey[, setdiff(names(prey), "stomach_id")]</code>. (c) <code>group_by(predator_common)</code>, then <code>mutate(stomach_id = paste0("fish_", as.integer(factor(stomach_id))))</code>.</li>
+<li><code>dv_validate()</code> has a <code>strict_covariates</code> argument; wrap it in <code>suppressWarnings()</code> once you have seen the warning. (e) Replace two non-missing AphiaIDs by <code>-5</code> and <code>12.5</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-1.3-prepare-with-the-frozen-lineage-what-stays-unresolved-15-min" class="level1">
+<h1>Exercise 1.3 · Prepare with the frozen lineage; what stays unresolved? (~15 min)</h1>
+<p><strong>Goal:</strong> attach the taxonomy offline and see where identification stops.</p>
+<p><strong>Task</strong></p>
+<ol type="1">
+<li><code>dv_prepare()</code> with <code>taxonomy = "table"</code> and the frozen lineage. Which key does it join on, and what happens to the rows without an AphiaID?</li>
+<li>For each record, find its finest resolved rank (the deepest rank with a name). Tabulate the shares. What share is resolved to species?</li>
+<li>Which records are resolved at no rank at all? Tabulate them by <code>item_type</code> and <code>prey_name</code>.</li>
+<li>Which prey names stop at kingdom, phylum or class, with how many records? Why does “Crustacea” stop at phylum?</li>
+<li>Look at the lineage rows with no class. Anything surprising?</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>prep13 <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(prey, spec11, <span class="at">taxonomy =</span> ___, <span class="at">lineage =</span> ___, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>prep13</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>finest_rank <span class="ot">&lt;-</span> <span class="cf">function</span>(d, ranks) {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: return a factor with levels c(ranks, "Unresolved")</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>prep13<span class="sc">$</span>data<span class="sc">$</span>finest <span class="ot">&lt;-</span> <span class="fu">finest_rank</span>(prep13<span class="sc">$</span>data, prep13<span class="sc">$</span>ranks)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(prep13<span class="sc">$</span>data<span class="sc">$</span>finest)), <span class="dv">1</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. records resolved at no rank</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>unres <span class="ot">&lt;-</span> prep13<span class="sc">$</span>data[prep13<span class="sc">$</span>data<span class="sc">$</span>finest <span class="sc">==</span> ___, ]</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(unres<span class="sc">$</span>___)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. coarse names</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>prep13<span class="sc">$</span>data <span class="sc">%&gt;%</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(finest <span class="sc">%in%</span> <span class="fu">c</span>(___)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(prey_name, finest, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. lineage rows without a class</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>lineage[<span class="fu">is.na</span>(lineage<span class="sc">$</span>___), <span class="fu">c</span>(<span class="st">"scientific_name"</span>, <span class="st">"worms_rank"</span>, <span class="st">"phylum"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>prep13$ranks</code> holds the rank columns from coarse to fine (<code>"kingdom"</code> … <code>"species"</code>). Start from <code>rep("Unresolved", nrow(d))</code> and loop over the ranks: for each rank, overwrite the records that have a name there. Finer ranks come later in the loop, so they win.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-1.4-online-optional-worms-versus-the-frozen-lineage-15-min" class="level1">
+<h1>Exercise 1.4 · (online, optional) WoRMS versus the frozen lineage (~15 min)</h1>
+<p><strong>Goal:</strong> see the provenance log (match types, name checks, review report) and compare a live WoRMS lookup with the frozen lineage.</p>
+<p>The setup sets <code>ONLINE &lt;- FALSE</code>. With a network and the <code>worrms</code> package, set <code>ONLINE &lt;- TRUE</code> (before sourcing the setup, or now). Without one, the offline rehearsal below replaces the <code>worrms</code> calls by look-ups in the frozen lineage: the log and the report work the same way, but say nothing about WoRMS itself.</p>
+<p><strong>Task</strong></p>
+<ol type="1">
+<li>Build a small table <code>few</code> of 8–10 records: some prey with an AphiaID, some with the name only (set <code>prey_aphia_id</code> to <code>NA</code>), one misspelt name, and one “Unidentified material” row. Give each its own <code>stomach_id</code>.</li>
+<li>Prepare it with <code>taxonomy = "worms"</code> (<code>cache_dir = NULL</code> during the course).</li>
+<li>Read <code>prep_w$taxonomy_log</code>: <code>match_type</code>, <code>name_check</code>, <code>matched_name</code>, <code>lineage_ok</code>. Then <code>dv_taxonomy_report(prep_w)</code>: what is flagged and why?</li>
+<li>Compare the ranks with the frozen lineage, cell by cell. Online, explain any difference (WoRMS edits since the lineage was frozen?).</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>few <span class="ot">&lt;-</span> ___</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>few<span class="sc">$</span>stomach_id <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"demo"</span>, <span class="fu">seq_len</span>(<span class="fu">nrow</span>(few)))   <span class="co"># one stomach each</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>spec_min <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator_common"</span>, <span class="at">stomach =</span> <span class="st">"stomach_id"</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">prey_id =</span> <span class="st">"prey_aphia_id"</span>, <span class="at">prey_name =</span> <span class="st">"prey_name"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Online (needs the network; never run when the site is built):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (ONLINE) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>, <span class="at">cache_dir =</span> <span class="cn">NULL</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Offline rehearsal: the four <code>worrms</code> functions DietView calls, answered from the frozen lineage. Read them: they show what DietView expects back. This chunk has no blanks; it runs once <code>few</code> exists.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>ONLINE) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  ranks7 <span class="ot">&lt;-</span> spec_min<span class="sc">$</span>ranks</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  fake_record <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">AphiaID =</span> id, <span class="at">scientificname =</span> lineage<span class="sc">$</span>scientific_name[i],</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>               <span class="at">status =</span> <span class="st">"accepted"</span>, <span class="at">valid_AphiaID =</span> id,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>               <span class="at">valid_name =</span> lineage<span class="sc">$</span>scientific_name[i])</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  fake_classification <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">unlist</span>(lineage[i, ranks7]); keep <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(v)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">rank =</span> tools<span class="sc">::</span><span class="fu">toTitleCase</span>(ranks7[keep]), <span class="at">scientificname =</span> v[keep])</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  fake_names <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[i]))</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  fake_taxamatch <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {     <span class="co"># crude stand-in for TAXAMATCH</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fu">adist</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">min</span>(d) <span class="sc">&gt;</span> <span class="dv">2</span>) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[<span class="fu">which.min</span>(d)]))</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> testthat<span class="sc">::</span><span class="fu">with_mocked_bindings</span>(</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressWarnings</span>(<span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>,</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>                                <span class="at">cache_dir =</span> <span class="cn">NULL</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)),</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_record =</span> fake_record, <span class="at">wm_classification =</span> fake_classification,</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_records_names =</span> fake_names, <span class="at">wm_records_taxamatch =</span> fake_taxamatch,</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">.package =</span> <span class="st">"worrms"</span>)</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>prep_w</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. the provenance log and the review report</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>log_w <span class="ot">&lt;-</span> prep_w<span class="sc">$</span>taxonomy_log</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>log_w[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"prey_id"</span>, <span class="st">"match_type"</span>, <span class="st">"name_check"</span>, <span class="st">"matched_name"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"lineage_ok"</span>)]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_taxonomy_report</span>(___)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. compare with the frozen lineage, rank by rank</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>frozen <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id, lineage<span class="sc">$</span>prey_aphia_id), prep_w<span class="sc">$</span>ranks]</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: fill the rows without an AphiaID by matching on the name, then count</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># the cells that agree</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>___</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <code>few</code>: filter <code>prey</code> on a few names (e.g.&nbsp;“Crangon crangon”, “Ammodytes marinus”, “Nephrops norvegicus”, “Crustacea”, “Sprattus sprattus”), keep one row per name (<code>group_by(prey_name) %&gt;% slice(1)</code>), then <code>rbind()</code> copies with <code>prey_aphia_id &lt;- NA</code>, one copy renamed “Crangon crangonn”, and one row of <code>prey[prey$item_type == "unidentified", ]</code>. To compare, two cells agree if they are <code>identical()</code> or both <code>NA</code>.</p>
+</div>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Exercises 1.1–1.4: Input contract and taxonomy"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Session 1"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/course-setup.R"</span>)   <span class="co"># chunks run from the project root</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to use this page</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>These exercises follow the slides</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">02 · The input contract</span><span class="co">](../slides/02-input-contract.qmd)</span> (1.1–1.2) and</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">03 · Taxonomy</span><span class="co">](../slides/03-taxonomy.qmd)</span> (1.3–1.4). Time: about 55 minutes.</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>Copy each chunk into your own script or Quarto file, replace every <span class="in">`___`</span> and</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>run it. <span class="in">`___`</span> is not valid R, which is why the exercise chunks are not run</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>here (<span class="in">`#| eval: false`</span>). The same exercises as a plain R script:</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="in">`scripts/01-exercise-input-and-taxonomy.R`</span>. Answers:</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">01-exercise-input-and-taxonomy-answers</span><span class="co">](01-exercise-input-and-taxonomy-answers.qmd)</span>.</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>Start every script with <span class="in">`source("R/course-setup.R")`</span> (from the project</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>folder: open <span class="in">`DietView-training-2026.Rproj`</span> first). Session 1 is about the</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>raw data, so use only these objects from the setup:</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`prey`</span>: <span class="in">`data/ices_prey.csv`</span> as shipped, one row per prey record (unit</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  errors included);</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`stomachs`</span>: <span class="in">`data/ices_stomachs.csv`</span>, one row per stomach examined, empty</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>  ones included;</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`lineage`</span>: <span class="in">`data/ices_lineage.csv`</span>, the frozen WoRMS lineage (key</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>  <span class="in">`prey_aphia_id`</span>);</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`main4`</span>: the four main predators.</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>The setup also creates <span class="in">`spec`</span> and <span class="in">`prep`</span> for sessions 2–4 (built on the</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>*cleaned* data). Do not overwrite them: in this session the objects you build</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>get their own names (<span class="in">`spec11`</span>, <span class="in">`prep13`</span>, …).</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>**Warm-up (2 min).** How many prey records, stomachs with records and</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>stomachs examined are there? Why do the last two numbers differ?</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-0</span></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(___)                          <span class="co"># prey records</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(prey<span class="sc">$</span>___)               <span class="co"># stomachs with at least one record</span></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(___)                          <span class="co"># stomachs examined</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 1.1 · Build the ICES spec (~10 min)</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>**Goal:** map the ICES columns to DietView's roles, without renaming</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>anything.</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Look at <span class="in">`names(prey)`</span>. Decide which column plays each role: predator,</span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>   predator_latin, stomach, prey_id, prey_name, weight, count, digestion.</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span><span class="in">`digestion_stage`</span> (0/1/2, <span class="in">`NA`</span>) or <span class="in">`digestion_label`</span> ("0 pristine", …,</span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>   "not recorded")? Pick one and write down why in one comment line.</span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Declare <span class="in">`region`</span>, <span class="in">`quarter`</span> and <span class="in">`year`</span> as covariates.</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Validate the real data once and keep the report (attribute</span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>   <span class="in">`"dv_report"`</span>). How many stomachs hold a single record? How many records</span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>   lack a weight?</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Which columns of <span class="in">`prey`</span> have no role in the spec, and what will you use</span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>   them for?</span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-1</span></span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(prey)</span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a>spec11 <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(</span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a>  <span class="at">predator       =</span> ___,</span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a>  <span class="at">predator_latin =</span> ___,</span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a>  <span class="at">stomach        =</span> ___,</span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a>  <span class="at">prey_id        =</span> ___,</span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>  <span class="at">prey_name      =</span> ___,</span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight         =</span> ___,</span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a>  <span class="at">count          =</span> ___,</span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a>  <span class="at">digestion      =</span> ___,      <span class="co"># why this one? ...</span></span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates     =</span> ___</span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a>checked <span class="ot">&lt;-</span> <span class="fu">dv_validate</span>(prey, spec11)</span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a>report  <span class="ot">&lt;-</span> <span class="fu">attr</span>(checked, ___)</span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(report)</span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a>Every argument of <span class="in">`dv_spec()`</span> takes a column name as a character string, and</span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a><span class="in">`covariates`</span> takes a character vector. <span class="in">`?dv_spec`</span> lists the roles. Count how</span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a>many records have <span class="in">`digestion_stage`</span> missing before you choose.</span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 1.2 · Make `dv_validate()` fail on purpose and read its report (~15 min)</span></span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a>**Goal:** know which problems stop DietView (errors), which only change what</span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>the figures mean (warnings), and where the counts are.</span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>**Task.** Build broken copies of <span class="in">`prey`</span> and run <span class="in">`dv_validate()`</span> on each.</span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a>Before you run each one, write down "error" or "warning".</span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a>(a) A declared column is missing.</span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a>(b) A negative weight.</span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a>(c) Stomach IDs shared between predators: imitate a lab that numbers fish 1,</span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>    2, 3… within each species. Why is this only a warning, and what would it</span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>    break later (think %FO in session 2)?</span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a>(d) A declared covariate absent from the data, then the same with</span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a>    <span class="in">`strict_covariates = FALSE`</span>: what happens to the spec?</span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a>(e) An AphiaID that is not a positive whole number.</span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a>The helper below captures errors and warnings instead of stopping. It has no</span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a>blanks: run it as it is.</span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-130"><a href="#cb10-130" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-2-helper</span></span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a>try_validate <span class="ot">&lt;-</span> <span class="cf">function</span>(data, spec) {</span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a>  msgs <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">withCallingHandlers</span>(</span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tryCatch</span>({ <span class="fu">dv_validate</span>(data, spec, <span class="at">quiet =</span> <span class="cn">TRUE</span>); <span class="st">"passed"</span> },</span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a>             <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">paste</span>(<span class="st">"ERROR:"</span>, <span class="fu">conditionMessage</span>(e))),</span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a>    <span class="at">warning =</span> <span class="cf">function</span>(w) { msgs <span class="ot">&lt;&lt;-</span> <span class="fu">c</span>(msgs, <span class="fu">paste</span>(<span class="st">"WARNING:"</span>, <span class="fu">conditionMessage</span>(w)))</span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">invokeRestart</span>(<span class="st">"muffleWarning"</span>) })</span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(res, msgs)</span>
+<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-2</span></span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) a declared column is missing</span></span>
+<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a>bad_a <span class="ot">&lt;-</span> ___</span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_a, spec11)</span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) </span><span class="al">TODO</span><span class="co">: make three non-missing weights negative</span></span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a>bad_b <span class="ot">&lt;-</span> prey</span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_b, spec11)</span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a><span class="co"># (c) stomach IDs numbered within each predator</span></span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a>bad_c <span class="ot">&lt;-</span> ___</span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_c, spec11)</span>
+<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a><span class="co"># (d) a covariate that is not in the data</span></span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a>spec_d <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator_common"</span>, <span class="at">stomach =</span> <span class="st">"stomach_id"</span>,</span>
+<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a>                  <span class="at">prey_id =</span> <span class="st">"prey_aphia_id"</span>, <span class="at">prey_name =</span> <span class="st">"prey_name"</span>,</span>
+<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a>                  <span class="at">covariates =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"season"</span>))</span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(prey, spec_d)</span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a>chk_d <span class="ot">&lt;-</span> ___      <span class="co"># strict_covariates = FALSE</span></span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(chk_d, <span class="st">"dv_spec"</span>)<span class="sc">$</span>covariates</span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a><span class="co"># (e) </span><span class="al">TODO</span><span class="co">: two AphiaIDs that are not positive whole numbers</span></span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a>bad_e <span class="ot">&lt;-</span> prey</span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a><span class="fu">try_validate</span>(bad_e, spec11)</span>
+<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-174"><a href="#cb10-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a>(a) <span class="in">`prey[, setdiff(names(prey), "stomach_id")]`</span>. (c) <span class="in">`group_by(predator_common)`</span>,</span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a>then <span class="in">`mutate(stomach_id = paste0("fish_", as.integer(factor(stomach_id))))`</span>.</span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a>(d) <span class="in">`dv_validate()`</span> has a <span class="in">`strict_covariates`</span> argument; wrap it in</span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a><span class="in">`suppressWarnings()`</span> once you have seen the warning. (e) Replace two</span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a>non-missing AphiaIDs by <span class="in">`-5`</span> and <span class="in">`12.5`</span>.</span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 1.3 · Prepare with the frozen lineage; what stays unresolved? (~15 min)</span></span>
+<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a>**Goal:** attach the taxonomy offline and see where identification stops.</span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`dv_prepare()`</span> with <span class="in">`taxonomy = "table"`</span> and the frozen lineage. Which key</span>
+<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a>   does it join on, and what happens to the rows without an AphiaID?</span>
+<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>For each record, find its finest resolved rank (the deepest rank with a</span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a>   name). Tabulate the shares. What share is resolved to species?</span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Which records are resolved at no rank at all? Tabulate them by</span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a>   <span class="in">`item_type`</span> and <span class="in">`prey_name`</span>.</span>
+<span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Which prey names stop at kingdom, phylum or class, with how many records?</span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a>   Why does "Crustacea" stop at phylum?</span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Look at the lineage rows with no class. Anything surprising?</span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-3</span></span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a>prep13 <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(prey, spec11, <span class="at">taxonomy =</span> ___, <span class="at">lineage =</span> ___, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb10-206"><a href="#cb10-206" aria-hidden="true" tabindex="-1"></a>prep13</span>
+<span id="cb10-207"><a href="#cb10-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-208"><a href="#cb10-208" aria-hidden="true" tabindex="-1"></a>finest_rank <span class="ot">&lt;-</span> <span class="cf">function</span>(d, ranks) {</span>
+<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: return a factor with levels c(ranks, "Unresolved")</span></span>
+<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a>prep13<span class="sc">$</span>data<span class="sc">$</span>finest <span class="ot">&lt;-</span> <span class="fu">finest_rank</span>(prep13<span class="sc">$</span>data, prep13<span class="sc">$</span>ranks)</span>
+<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(prep13<span class="sc">$</span>data<span class="sc">$</span>finest)), <span class="dv">1</span>)</span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. records resolved at no rank</span></span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a>unres <span class="ot">&lt;-</span> prep13<span class="sc">$</span>data[prep13<span class="sc">$</span>data<span class="sc">$</span>finest <span class="sc">==</span> ___, ]</span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(unres<span class="sc">$</span>___)</span>
+<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-219"><a href="#cb10-219" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. coarse names</span></span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a>prep13<span class="sc">$</span>data <span class="sc">%&gt;%</span></span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(finest <span class="sc">%in%</span> <span class="fu">c</span>(___)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(prey_name, finest, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. lineage rows without a class</span></span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a>lineage[<span class="fu">is.na</span>(lineage<span class="sc">$</span>___), <span class="fu">c</span>(<span class="st">"scientific_name"</span>, <span class="st">"worms_rank"</span>, <span class="st">"phylum"</span>)]</span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a><span class="in">`prep13$ranks`</span> holds the rank columns from coarse to fine (<span class="in">`"kingdom"`</span> …</span>
+<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a><span class="in">`"species"`</span>). Start from <span class="in">`rep("Unresolved", nrow(d))`</span> and loop over the</span>
+<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a>ranks: for each rank, overwrite the records that have a name there. Finer</span>
+<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a>ranks come later in the loop, so they win.</span>
+<span id="cb10-234"><a href="#cb10-234" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-235"><a href="#cb10-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 1.4 · (online, optional) WoRMS versus the frozen lineage (~15 min)</span></span>
+<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a>**Goal:** see the provenance log (match types, name checks, review report)</span>
+<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a>and compare a live WoRMS lookup with the frozen lineage.</span>
+<span id="cb10-240"><a href="#cb10-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-241"><a href="#cb10-241" aria-hidden="true" tabindex="-1"></a>The setup sets <span class="in">`ONLINE &lt;- FALSE`</span>. With a network and the <span class="in">`worrms`</span> package,</span>
+<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a>set <span class="in">`ONLINE &lt;- TRUE`</span> (before sourcing the setup, or now). Without one, the</span>
+<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a>offline rehearsal below replaces the <span class="in">`worrms`</span> calls by look-ups in the frozen</span>
+<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a>lineage: the log and the report work the same way, but say nothing about</span>
+<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a>WoRMS itself.</span>
+<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-247"><a href="#cb10-247" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb10-248"><a href="#cb10-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Build a small table <span class="in">`few`</span> of 8–10 records: some prey with an AphiaID,</span>
+<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a>   some with the name only (set <span class="in">`prey_aphia_id`</span> to <span class="in">`NA`</span>), one misspelt name,</span>
+<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a>   and one "Unidentified material" row. Give each its own <span class="in">`stomach_id`</span>.</span>
+<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Prepare it with <span class="in">`taxonomy = "worms"`</span> (<span class="in">`cache_dir = NULL`</span> during the</span>
+<span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a>   course).</span>
+<span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Read <span class="in">`prep_w$taxonomy_log`</span>: <span class="in">`match_type`</span>, <span class="in">`name_check`</span>, <span class="in">`matched_name`</span>,</span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a>   <span class="in">`lineage_ok`</span>. Then <span class="in">`dv_taxonomy_report(prep_w)`</span>: what is flagged and why?</span>
+<span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Compare the ranks with the frozen lineage, cell by cell. Online, explain</span>
+<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a>   any difference (WoRMS edits since the lineage was frozen?).</span>
+<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-4</span></span>
+<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a>few <span class="ot">&lt;-</span> ___</span>
+<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>few<span class="sc">$</span>stomach_id <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"demo"</span>, <span class="fu">seq_len</span>(<span class="fu">nrow</span>(few)))   <span class="co"># one stomach each</span></span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>spec_min <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator_common"</span>, <span class="at">stomach =</span> <span class="st">"stomach_id"</span>,</span>
+<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a>                    <span class="at">prey_id =</span> <span class="st">"prey_aphia_id"</span>, <span class="at">prey_name =</span> <span class="st">"prey_name"</span>)</span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a>Online (needs the network; never run when the site is built):</span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-274"><a href="#cb10-274" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-275"><a href="#cb10-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-4-online</span></span>
+<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (ONLINE) {</span>
+<span id="cb10-278"><a href="#cb10-278" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>, <span class="at">cache_dir =</span> <span class="cn">NULL</span>)</span>
+<span id="cb10-279"><a href="#cb10-279" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-280"><a href="#cb10-280" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-281"><a href="#cb10-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-282"><a href="#cb10-282" aria-hidden="true" tabindex="-1"></a>Offline rehearsal: the four <span class="in">`worrms`</span> functions DietView calls, answered from</span>
+<span id="cb10-283"><a href="#cb10-283" aria-hidden="true" tabindex="-1"></a>the frozen lineage. Read them: they show what DietView expects back. This</span>
+<span id="cb10-284"><a href="#cb10-284" aria-hidden="true" tabindex="-1"></a>chunk has no blanks; it runs once <span class="in">`few`</span> exists.</span>
+<span id="cb10-285"><a href="#cb10-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-288"><a href="#cb10-288" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-289"><a href="#cb10-289" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-4-offline</span></span>
+<span id="cb10-290"><a href="#cb10-290" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-291"><a href="#cb10-291" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>ONLINE) {</span>
+<span id="cb10-292"><a href="#cb10-292" aria-hidden="true" tabindex="-1"></a>  ranks7 <span class="ot">&lt;-</span> spec_min<span class="sc">$</span>ranks</span>
+<span id="cb10-293"><a href="#cb10-293" aria-hidden="true" tabindex="-1"></a>  fake_record <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb10-294"><a href="#cb10-294" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
+<span id="cb10-295"><a href="#cb10-295" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">AphiaID =</span> id, <span class="at">scientificname =</span> lineage<span class="sc">$</span>scientific_name[i],</span>
+<span id="cb10-296"><a href="#cb10-296" aria-hidden="true" tabindex="-1"></a>               <span class="at">status =</span> <span class="st">"accepted"</span>, <span class="at">valid_AphiaID =</span> id,</span>
+<span id="cb10-297"><a href="#cb10-297" aria-hidden="true" tabindex="-1"></a>               <span class="at">valid_name =</span> lineage<span class="sc">$</span>scientific_name[i])</span>
+<span id="cb10-298"><a href="#cb10-298" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-299"><a href="#cb10-299" aria-hidden="true" tabindex="-1"></a>  fake_classification <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb10-300"><a href="#cb10-300" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
+<span id="cb10-301"><a href="#cb10-301" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">unlist</span>(lineage[i, ranks7]); keep <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(v)</span>
+<span id="cb10-302"><a href="#cb10-302" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">rank =</span> tools<span class="sc">::</span><span class="fu">toTitleCase</span>(ranks7[keep]), <span class="at">scientificname =</span> v[keep])</span>
+<span id="cb10-303"><a href="#cb10-303" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-304"><a href="#cb10-304" aria-hidden="true" tabindex="-1"></a>  fake_names <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {</span>
+<span id="cb10-305"><a href="#cb10-305" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
+<span id="cb10-306"><a href="#cb10-306" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
+<span id="cb10-307"><a href="#cb10-307" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[i]))</span>
+<span id="cb10-308"><a href="#cb10-308" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-309"><a href="#cb10-309" aria-hidden="true" tabindex="-1"></a>  fake_taxamatch <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {     <span class="co"># crude stand-in for TAXAMATCH</span></span>
+<span id="cb10-310"><a href="#cb10-310" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fu">adist</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
+<span id="cb10-311"><a href="#cb10-311" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">min</span>(d) <span class="sc">&gt;</span> <span class="dv">2</span>) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
+<span id="cb10-312"><a href="#cb10-312" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[<span class="fu">which.min</span>(d)]))</span>
+<span id="cb10-313"><a href="#cb10-313" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-314"><a href="#cb10-314" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> testthat<span class="sc">::</span><span class="fu">with_mocked_bindings</span>(</span>
+<span id="cb10-315"><a href="#cb10-315" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressWarnings</span>(<span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>,</span>
+<span id="cb10-316"><a href="#cb10-316" aria-hidden="true" tabindex="-1"></a>                                <span class="at">cache_dir =</span> <span class="cn">NULL</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)),</span>
+<span id="cb10-317"><a href="#cb10-317" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_record =</span> fake_record, <span class="at">wm_classification =</span> fake_classification,</span>
+<span id="cb10-318"><a href="#cb10-318" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_records_names =</span> fake_names, <span class="at">wm_records_taxamatch =</span> fake_taxamatch,</span>
+<span id="cb10-319"><a href="#cb10-319" aria-hidden="true" tabindex="-1"></a>    <span class="at">.package =</span> <span class="st">"worrms"</span>)</span>
+<span id="cb10-320"><a href="#cb10-320" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-321"><a href="#cb10-321" aria-hidden="true" tabindex="-1"></a>prep_w</span>
+<span id="cb10-322"><a href="#cb10-322" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-323"><a href="#cb10-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-326"><a href="#cb10-326" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-327"><a href="#cb10-327" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-1-4b</span></span>
+<span id="cb10-328"><a href="#cb10-328" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-329"><a href="#cb10-329" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. the provenance log and the review report</span></span>
+<span id="cb10-330"><a href="#cb10-330" aria-hidden="true" tabindex="-1"></a>log_w <span class="ot">&lt;-</span> prep_w<span class="sc">$</span>taxonomy_log</span>
+<span id="cb10-331"><a href="#cb10-331" aria-hidden="true" tabindex="-1"></a>log_w[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"prey_id"</span>, <span class="st">"match_type"</span>, <span class="st">"name_check"</span>, <span class="st">"matched_name"</span>,</span>
+<span id="cb10-332"><a href="#cb10-332" aria-hidden="true" tabindex="-1"></a>          <span class="st">"lineage_ok"</span>)]</span>
+<span id="cb10-333"><a href="#cb10-333" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_taxonomy_report</span>(___)</span>
+<span id="cb10-334"><a href="#cb10-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-335"><a href="#cb10-335" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. compare with the frozen lineage, rank by rank</span></span>
+<span id="cb10-336"><a href="#cb10-336" aria-hidden="true" tabindex="-1"></a>frozen <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id, lineage<span class="sc">$</span>prey_aphia_id), prep_w<span class="sc">$</span>ranks]</span>
+<span id="cb10-337"><a href="#cb10-337" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: fill the rows without an AphiaID by matching on the name, then count</span></span>
+<span id="cb10-338"><a href="#cb10-338" aria-hidden="true" tabindex="-1"></a><span class="co"># the cells that agree</span></span>
+<span id="cb10-339"><a href="#cb10-339" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb10-340"><a href="#cb10-340" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-341"><a href="#cb10-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-342"><a href="#cb10-342" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb10-343"><a href="#cb10-343" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb10-344"><a href="#cb10-344" aria-hidden="true" tabindex="-1"></a>For <span class="in">`few`</span>: filter <span class="in">`prey`</span> on a few names (e.g. "Crangon crangon",</span>
+<span id="cb10-345"><a href="#cb10-345" aria-hidden="true" tabindex="-1"></a>"Ammodytes marinus", "Nephrops norvegicus", "Crustacea", "Sprattus</span>
+<span id="cb10-346"><a href="#cb10-346" aria-hidden="true" tabindex="-1"></a>sprattus"), keep one row per name (<span class="in">`group_by(prey_name) %&gt;% slice(1)`</span>), then</span>
+<span id="cb10-347"><a href="#cb10-347" aria-hidden="true" tabindex="-1"></a><span class="in">`rbind()`</span> copies with <span class="in">`prey_aphia_id &lt;- NA`</span>, one copy renamed "Crangon</span>
+<span id="cb10-348"><a href="#cb10-348" aria-hidden="true" tabindex="-1"></a>crangonn", and one row of <span class="in">`prey[prey$item_type == "unidentified", ]`</span>. To</span>
+<span id="cb10-349"><a href="#cb10-349" aria-hidden="true" tabindex="-1"></a>compare, two cells agree if they are <span class="in">`identical()`</span> or both <span class="in">`NA`</span>.</span>
+<span id="cb10-350"><a href="#cb10-350" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026). See <a href="../data.html">Data</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>DietView course 2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

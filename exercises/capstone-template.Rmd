@@ -1,0 +1,177 @@
+---
+title: "Diet of `r params$predator` (ICES stomach data, 2020-2024)"
+author: "Your name"
+date: "`r format(Sys.Date())`"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+params:
+  predator: "Atlantic cod"
+  course_root: ".."
+---
+
+<!--
+DietView course, exercise 4.4 (capstone).
+
+This template runs as it is: knit it to check that your setup works, then
+work through the TODO notes. Change the predator in the YAML header or when
+rendering, e.g.
+
+  root <- normalizePath(".")      # the course folder; evaluate it first
+  rmarkdown::render("exercises/capstone-template.Rmd",
+                    params = list(predator = "Whiting", course_root = root),
+                    output_dir = tempdir())
+
+`course_root` is the course folder (DietView-training-2026/). R Markdown runs the
+code from the folder that holds this file (exercises/), hence the default "..".
+To use your own data instead, replace the "Data" and "Cleaning" sections and
+keep the rest.
+-->
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 7, fig.height = 4.5, comment = "#>")
+suppressPackageStartupMessages({
+  library(DietView)
+  library(dplyr)
+})
+data_dir <- file.path(params$course_root, "data")
+stopifnot(file.exists(file.path(data_dir, "ices_prey.csv")))
+read_course <- function(f) read.csv(file.path(data_dir, f),
+                                    na.strings = c("NA", ""), stringsAsFactors = FALSE)
+```
+
+## Data
+
+```{r data}
+prey     <- read_course("ices_prey.csv")
+stomachs <- read_course("ices_stomachs.csv")
+lineage  <- read_course("ices_lineage.csv")
+```
+
+Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with
+the R package stomachr (Lindmark 2026). Taxonomy: a frozen WoRMS lineage of
+`r nrow(lineage)` taxa (`data/ices_lineage.csv`).
+
+## Cleaning
+
+The decisions of exercise 1.6, applied in code. *TODO: state each decision
+and its count in the methods paragraph below; add any decision specific to
+your predator.*
+
+```{r clean}
+prey$length_cm[prey$country %in% "BE"] <- prey$length_cm[prey$country %in% "BE"] / 10
+prey$weight_g[prey$country %in% "DK"]  <- prey$weight_g[prey$country %in% "DK"] * 1000   # kg -> g
+phylum_of <- lineage$phylum[match(prey$prey_aphia_id, lineage$prey_aphia_id)]
+steps <- list(
+  "Nematoda (parasites)"            = phylum_of %in% "Nematoda",
+  "placeholder rows (flagged empty)" = prey$stomach_id %in%
+                                         stomachs$stomach_id[stomachs$stomach_empty %in% 1],
+  "non-food items"                  = prey$item_type == "non_food",
+  "pooled samples"                  = prey$n_fish_pooled %in% 2)
+is_pred <- prey$predator_common == params$predator
+removed <- sapply(steps, function(x) sum(x & is_pred))
+drop <- Reduce(`|`, steps)
+d <- prey[is_pred & !drop, ]
+d$period <- dv_add_period(d$year, breaks = c(2021.5, 2022, 2024),
+                          labels = c("2022", "2023-2024"))
+# TODO: choose length classes for your predator from its length distribution
+br <- unique(c(0, round(quantile(d$length_cm, c(0.25, 0.5, 0.75), na.rm = TRUE)),
+               ceiling(max(d$length_cm, na.rm = TRUE)) + 1))
+d$length_class <- as.character(dv_size_bins(d$length_cm, breaks = br))
+removed
+```
+
+## Preparation
+
+```{r prepare}
+spec <- dv_spec(predator = "predator_common", predator_latin = "predator_latin",
+                stomach = "stomach_id", prey_id = "prey_aphia_id", prey_name = "prey_name",
+                weight = "prey_weight_g", count = "prey_count",
+                digestion = "digestion_label",
+                covariates = c("region", "quarter", "period", "length_class"))
+prep <- dv_prepare(d, spec, taxonomy = "table", lineage = lineage, verbose = FALSE)
+prep
+n_st_examined <- sum(stomachs$predator_common == params$predator)
+```
+
+`r n_distinct(prep$data$stomach_id)` stomachs with prey
+(`r nrow(prep$data)` prey records) out of `r n_st_examined` stomachs examined.
+
+## Diet at class rank
+
+```{r class}
+tree <- dv_tree(prep)
+cls  <- dv_rank_table(tree, "Class")
+cls_sum <- aggregate(cbind(pct_occ, pct_w) ~ label, data = cls, FUN = sum)
+fo  <- dv_fo_table(prep, rank = "class")
+tab <- merge(cls_sum, fo[, c("taxon", "pct_fo")], by.x = "label", by.y = "taxon")
+tab[, -1] <- round(tab[, -1], 1)
+knitr::kable(tab[order(-tab$pct_occ), ], row.names = FALSE,
+             col.names = c("Class", "% records", "% weight", "%FO"))
+```
+
+The `NA` row is the share of records not identified to class. *TODO: two
+sentences on what the three currencies say, and which one you report.*
+
+```{r sunburst, fig.height = 6}
+dv_sunburst(tree, mode = "occurrence", colors = dv_palette_tree(tree, base_rank = 3),
+            title = params$predator, subtitle = "share of prey records")
+```
+
+## Identification and digestion
+
+```{r digestion}
+dg <- dv_digestion_diagnostic(prep)
+dg$digestion <- factor(dg$digestion,
+                       levels = c("0 pristine", "1 affected", "2 skeletal remains", "not recorded"))
+m <- xtabs(p_records ~ finest_rank + digestion, data = dg)
+barplot(m, col = grDevices::hcl.colors(nrow(m), "Blues"), legend.text = TRUE,
+        args.legend = list(x = "topright", cex = 0.6, bg = "white"),
+        ylab = "% of records", main = "Finest resolved rank by digestion stage")
+```
+
+The labels of ICES digestion codes 0/1/2 are inferred from the older ICES
+format; check them against the ICES vocabulary before quoting them.
+
+## Sampling sufficiency
+
+```{r accumulation}
+acc <- dv_prey_accumulation(prep, rank = "family", permutations = 30, seed = 1)
+plot(acc$n_stomachs, acc$mean_richness, type = "l", lwd = 2,
+     xlab = "Stomachs examined", ylab = "Families", main = "Prey accumulation (family)")
+```
+
+## Aggregated categories
+
+```{r threshold}
+sw <- dv_threshold_sweep(prep, thresholds = c(2, 5, 10, 20, 30))
+sw
+thr <- 10    # TODO: choose from the sweep and justify in two sentences
+agg <- dv_aggregate_threshold(prep, threshold = thr)
+head(sort(table(agg$data$prey_category), decreasing = TRUE), 10)
+```
+
+## By region
+
+```{r region}
+fo_reg <- dv_fo_table(prep, rank = "class", by = "region")
+knitr::kable(head(fo_reg[order(fo_reg$region, -fo_reg$pct_fo), ], 15), row.names = FALSE)
+```
+
+*TODO: which differences are supported by enough stomachs (`n_total`)?*
+
+## Methods paragraph
+
+*TODO: replace with your own text, using the counts above.* Stomachs of
+`r params$predator` were analysed with DietView `r packageVersion("DietView")`
+(R `r getRversion()`). We removed `r sum(removed)` records
+(`r paste(names(removed), removed, sep = ": ", collapse = "; ")`).
+Taxonomy was joined from a frozen WoRMS lineage. Shares are given as
+percentages of prey records, of weight and as frequency of occurrence, with
+the unidentified share reported at each rank.
+
+```{r session, echo = FALSE}
+sessionInfo()$otherPkgs$DietView$Version
+```
