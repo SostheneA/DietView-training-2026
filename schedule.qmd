@@ -52,8 +52,8 @@ coverage are in the [course plan](00-plan.qmd).
 
 | Time | Block | Slides | Exercises | Answers |
 |:--|:----|:--|:--|:--|
-| 0:00–0:40 | Stratified diets | [10](slides/10-covariates.qmd) | [3.1](exercises/05-exercise-strata-and-sufficiency.qmd) | [answers](exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
-| 0:40–1:15 | How much is enough? Sampling sufficiency | [11](slides/11-sampling-sufficiency.qmd) | [3.2](exercises/05-exercise-strata-and-sufficiency.qmd) | [answers](exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
+| 0:00–0:40 | Stratified diets | [10](slides/10-covariates.qmd) | [3.1](exercises/05-exercise-strata-and-depth.qmd) | [answers](exercises/05-exercise-strata-and-depth-answers.qmd) |
+| 0:40–1:15 | What can you compare? Identification depth | [11](slides/11-identification-depth.qmd) | [3.2](exercises/05-exercise-strata-and-depth.qmd) | [answers](exercises/05-exercise-strata-and-depth-answers.qmd) |
 | 1:15–1:25 | *Break* | | | |
 | 1:25–1:55 | Resolution-robust aggregation | [12](slides/12-aggregation.qmd) | [3.3](exercises/06-exercise-aggregation-and-multivariate.qmd) | [answers](exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |
 | 1:55–2:30 | Matrices, overlap, NMDS, PERMANOVA | [13](slides/13-multivariate.qmd) | [3.4](exercises/06-exercise-aggregation-and-multivariate.qmd) | [answers](exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |

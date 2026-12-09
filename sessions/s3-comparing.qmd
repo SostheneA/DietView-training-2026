@@ -2,13 +2,13 @@
 title: "Session 3 · Comparing diets"
 subtitle: "2 h 30, with a 10-minute break"
 image: "../slides/images/s3_nmds.png"
-description: "strata, sampling sufficiency, aggregation, multivariate analysis"
+description: "strata, identification depth, aggregation, multivariate analysis"
 toc: true
 toc-depth: 2
 ---
 
 ::: {.question}
-**By the end of this session:** participants can (1) stratify and cross diets by covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.
+**By the end of this session:** participants can (1) stratify and cross diets by covariates, (2) say at which rank diets can be compared, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.
 :::
 
 Trainer notes for this session: [Session 3 notes](../trainer/03-session-notes.qmd) (not for participants).
@@ -22,19 +22,19 @@ Trainer notes for this session: [Session 3 notes](../trainer/03-session-notes.qm
 ```
 
 ::: {.block-links}
-<a href='../slides/10-covariates.html' target='_blank'>View slides in full screen</a> <a href='../exercises/05-exercise-strata-and-sufficiency.html'>Exercise 3.1</a> <a href='../exercises/05-exercise-strata-and-sufficiency-answers.html'>Answers</a>
+<a href='../slides/10-covariates.html' target='_blank'>View slides in full screen</a> <a href='../exercises/05-exercise-strata-and-depth.html'>Exercise 3.1</a> <a href='../exercises/05-exercise-strata-and-depth-answers.html'>Answers</a>
 :::
 
-## How much is enough? Sampling sufficiency
+## What can you compare? Identification depth
 
 <span class='block-time'>0:40–1:15</span>
 
 ```{=html}
-<iframe class="slide-deck" src="../slides/11-sampling-sufficiency.html" loading="lazy" title="Slides: How much is enough? Sampling sufficiency"></iframe>
+<iframe class="slide-deck" src="../slides/11-identification-depth.html" loading="lazy" title="Slides: What can you compare? Identification depth"></iframe>
 ```
 
 ::: {.block-links}
-<a href='../slides/11-sampling-sufficiency.html' target='_blank'>View slides in full screen</a> <a href='../exercises/05-exercise-strata-and-sufficiency.html'>Exercise 3.2</a> <a href='../exercises/05-exercise-strata-and-sufficiency-answers.html'>Answers</a>
+<a href='../slides/11-identification-depth.html' target='_blank'>View slides in full screen</a> <a href='../exercises/05-exercise-strata-and-depth.html'>Exercise 3.2</a> <a href='../exercises/05-exercise-strata-and-depth-answers.html'>Answers</a>
 :::
 
 ## Break {.unnumbered}
