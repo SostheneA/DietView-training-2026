@@ -231,14 +231,14 @@
 <p><strong>Additive:</strong> sums to 100 % per rank. What a sunburst draws.</p>
 </div>
 <div class="card amber">
-<p><span class="ct">%FO · <code>dv_fo_table()$pct_fo</code></span></p>
+<p><span class="ct">%FO · <code>dv_foodweb()$pct_fo</code></span></p>
 <p>stomachs containing the taxon ÷ stomachs</p>
 <p><strong>Not additive:</strong> sums above 100 %. Recomputed at each rank.</p>
 </div>
 </div>
 <p>They are equal only if every stomach holds exactly one record, and no stomach holds two records of the same taxon.</p>
 <aside class="notes">
-<p>[0:40–0:43] Block 2, 35 minutes: about 10 minutes of input, then exercise 2.3 (25 min). The record share, <code>pct_occ</code>, is records of the taxon divided by all records at that rank; it is additive and that is what a sunburst draws. %FO, from <code>dv_fo_table()</code>, is stomachs containing the taxon divided by stomachs; it is not additive and is recomputed at each rank.</p>
+<p>[0:40–0:43] Block 2, 35 minutes: about 10 minutes of input, then exercise 2.3 (25 min). The record share, <code>pct_occ</code>, is records of the taxon divided by all records at that rank; it is additive and that is what a sunburst draws. %FO, from <code>dv_foodweb()</code>, is stomachs containing the taxon divided by stomachs; it is not additive and is recomputed at each rank.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -252,72 +252,80 @@
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2><code>dv_fo_table()</code></h2>
+<h2><code>dv_foodweb()</code>: %FO next to three shares</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>fo <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>)     <span class="co"># rank COLUMN name</span></span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo, <span class="dv">6</span>) <span class="sc">|&gt;</span> <span class="fu">tab</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>fo <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>)      <span class="co"># rank COLUMN name</span></span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo[, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"n_stomachs"</span>, <span class="st">"n_total"</span>, <span class="st">"pct_fo"</span>,</span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>            <span class="st">"pct_records"</span>, <span class="st">"pct_weight"</span>)], <span class="dv">6</span>) <span class="sc">|&gt;</span> <span class="fu">tab</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">rank</th>
 <th style="text-align: left;">taxon</th>
 <th style="text-align: right;">n_stomachs</th>
 <th style="text-align: right;">n_total</th>
 <th style="text-align: right;">pct_fo</th>
+<th style="text-align: right;">pct_records</th>
+<th style="text-align: right;">pct_weight</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">class</td>
-<td style="text-align: left;">Malacostraca</td>
-<td style="text-align: right;">618</td>
-<td style="text-align: right;">991</td>
-<td style="text-align: right;">62.4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">class</td>
 <td style="text-align: left;">Teleostei</td>
 <td style="text-align: right;">332</td>
 <td style="text-align: right;">991</td>
 <td style="text-align: right;">33.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">class</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: right;">323</td>
-<td style="text-align: right;">991</td>
-<td style="text-align: right;">32.6</td>
+<td style="text-align: right;">27.1</td>
+<td style="text-align: right;">68.9</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">class</td>
+<td style="text-align: left;">Malacostraca</td>
+<td style="text-align: right;">618</td>
+<td style="text-align: right;">991</td>
+<td style="text-align: right;">62.4</td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">22.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">322</td>
+<td style="text-align: right;">991</td>
+<td style="text-align: right;">32.5</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">4.3</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Polychaeta</td>
 <td style="text-align: right;">136</td>
 <td style="text-align: right;">991</td>
 <td style="text-align: right;">13.7</td>
+<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">3.7</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">class</td>
 <td style="text-align: left;">Ophiuroidea</td>
 <td style="text-align: right;">49</td>
 <td style="text-align: right;">991</td>
 <td style="text-align: right;">4.9</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">0.3</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">class</td>
-<td style="text-align: left;">Bivalvia</td>
-<td style="text-align: right;">28</td>
+<td style="text-align: left;">Cephalopoda</td>
+<td style="text-align: right;">10</td>
 <td style="text-align: right;">991</td>
-<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.2</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(fo<span class="sc">$</span>pct_fo)</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 153.17</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 153.1786</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
-<p>[0:43–0:45] <code>rank = "class"</code>, lower case: <code>dv_fo_table()</code> reads <code>prep$data</code> directly, so it takes the rank column name. <code>n_total</code> is 991 cod stomachs. The NA row is the stomachs that contain at least one record not identified to class. Summed over classes, %FO is 153.2: a stomach holds several classes.</p>
+<p>[0:43–0:45] <code>rank = "class"</code>, lower case: <code>dv_foodweb()</code> reads <code>prep$data</code> directly, so it takes the rank column name. One call gives %FO and the additive shares side by side (<code>pct_records</code>, <code>pct_number</code>, <code>pct_weight</code>), per predator, so the comparison of this block is one table. <code>n_total</code> is 991 cod stomachs. The NA row is the stomachs that contain at least one record not identified to class. Summed over classes, %FO is 153.2: a stomach holds several classes.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -372,9 +380,9 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">NA</td>
-<td style="text-align: right;">32.6</td>
+<td style="text-align: right;">32.5</td>
 <td style="text-align: right;">18.4</td>
-<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">14.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Polychaeta</td>
@@ -449,7 +457,7 @@
 </div></div>
 <p><span class="small">%FO counts <strong>stomachs</strong>; the record share counts <strong>records</strong> (2,304 cod, 1,605 whiting).</span></p>
 <aside class="notes">
-<p>[0:48–0:50] Same numbers as the figure, sorted by the size of the gap. This merge of <code>dv_fo_table()</code> and <code>rank_share()</code> is step 1 of exercise 2.3; the code is in the answers.</p>
+<p>[0:48–0:50] Same numbers as the figure, sorted by the size of the gap. This merge of <code>dv_foodweb()</code> and <code>rank_share()</code> is step 1 of exercise 2.3; the code is in the answers.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -517,9 +525,9 @@
 <section class="slide level2">
 <h2><code>include_na = FALSE</code> hides a row, not a bias</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>with_na <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>)</span>
-<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>no_na   <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(with_na[with_na<span class="sc">$</span>taxon <span class="sc">!=</span> <span class="st">"NA"</span>, ], no_na, <span class="at">check.attributes =</span> <span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>with_na <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>)</span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>no_na   <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(with_na<span class="sc">$</span>pct_fo[<span class="fu">match</span>(no_na<span class="sc">$</span>taxon, with_na<span class="sc">$</span>taxon)], no_na<span class="sc">$</span>pct_fo)</span>
 <span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="key">
@@ -552,7 +560,7 @@
 <div class="callout-content">
 <p><strong>%FO vs record share at class rank, for cod and whiting.</strong></p>
 <ol type="1">
-<li><code>dv_fo_table(rank = "class")</code> next to the record share.</li>
+<li><code>dv_foodweb(rank = "class")</code> next to the record share.</li>
 <li>Add records per stomach containing the taxon; sort by the gap.</li>
 <li>Which class has the largest gap, and why?</li>
 <li>Show the ratio identity numerically.</li>

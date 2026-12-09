@@ -443,30 +443,31 @@
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Deploying: <code>dv_deploy()</code></h2>
+<h2>Deploying: one folder, one <code>index.html</code></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">dv_deploy</span>(prep4,</span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">file   =</span> <span class="st">"index.html"</span>,</span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">dir    =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>),</span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">strata =</span> <span class="st">"region"</span>,</span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">bands  =</span> <span class="st">"occurrence"</span>,</span>
-<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"ICES four predators (records)"</span>,</span>
-<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>site_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>)</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(site_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">file.path</span>(site_dir, <span class="st">"index.html"</span>)</span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> deployed,</span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">strata =</span> <span class="st">"region"</span>,</span>
+<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">bands  =</span> <span class="st">"occurrence"</span>,</span>
+<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"ICES four predators (records)"</span>,</span>
+<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:40%;">
 <ol type="1">
-<li><strong>Build</strong>: <code>dv_deploy()</code> writes the file into a folder</li>
+<li><strong>Build</strong>: <code>dv_build_html()</code> writes <code>index.html</code> into a folder</li>
 <li><strong>Serve</strong>: web server, intranet share, GitHub Pages</li>
 <li><strong>Share</strong>: one URL, no R needed</li>
 </ol>
 </div></div>
 <div class="small">
-<p><code>dv_deploy()</code> = <code>dv_build_html()</code> into <code>dir</code>, creating it if needed, and returning the path. Name the file <code>index.html</code> and the folder URL opens it.</p>
+<p>A self-contained file needs nothing next to it. Name it <code>index.html</code> and the folder URL opens it.</p>
 </div>
 <aside class="notes">
-<p>[0:13–0:15] <code>dv_deploy()</code> passes everything to <code>dv_build_html()</code>. Keep a lighter version for the web: one stratum, one band. Check the data licence before publishing: the ICES extract can be shared with attribution, which the dashboard title or a note should carry. Launch 4.1.</p>
+<p>[0:13–0:15] Deploying is just writing the file where a web server can see it. Keep a lighter version for the web: one stratum, one band. Two arguments help readers: <code>min_stomachs</code> hides panels resting on too few stomachs, and <code>na_strata = "show"</code> gives covariate <code>NA</code> records their own panel. Check the data licence before publishing: the ICES extract can be shared with attribution, which the dashboard title or a note should carry. Launch 4.1.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -495,7 +496,7 @@
 <li>Bands records and weight; <code>length_col</code>; time it; note the file size.</li>
 <li>Open it: which predator × quarter panels are empty, and why?</li>
 <li>Where do the 17 whiting records without a region go?</li>
-<li><code>dv_deploy()</code> a lighter version as <code>index.html</code> in <code>file.path(out_dir, "site")</code>.</li>
+<li>Write a lighter version as <code>index.html</code> in <code>file.path(out_dir, "site")</code>.</li>
 </ol>
 <ul>
 <li>Exercise: <a href="../exercises/07-exercise-dashboard-and-cards.html">07-exercise-dashboard-and-cards</a></li>

@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -170,8 +171,8 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -314,7 +315,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>It passes with a warning (“stomach id(s) occur under more than one predator”); stomach counts would merge different fish, so %FO, aggregation thresholds and matrices would be wrong. Build a unique ID (exercise 1.2 c).</p>
+<p>It stops with an error (“stomach id(s) occur under more than one predator”) whose message gives the fix; otherwise stomach counts would merge different fish, so %FO, aggregation thresholds and matrices would be wrong. Build a unique ID (exercise 1.2 c).</p>
 </div>
 </div>
 </div>
@@ -382,7 +383,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>One palette built from the pooled tree (e.g.&nbsp;<code>dv_palette_tree(base_rank = 3)</code>), passed to both; the same <code>mode</code> (e.g.&nbsp;<code>"occurrence"</code>), named in the subtitle. Compare by colour, not angle. Exercise 2.4.</p>
+<p>One palette built from the labels of the pooled tree (<code>dv_palette(unique(dv_tree(pooled)$label))</code>), passed to both; the same <code>mode</code> (e.g.&nbsp;<code>"occurrence"</code>), named in the subtitle. Compare by colour, not angle. Exercise 2.4.</p>
 </div>
 </div>
 </div>
@@ -403,7 +404,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p><strong>8.</strong> Mackerel’s accumulation curve at family rank is flat. Is its diet well sampled? Explain.</p>
+<p><strong>8.</strong> At species rank, the overlap of mackerel and whiting is about 0.5. Can you report that they share half their diet? Explain.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -416,7 +417,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>No.&nbsp;Only 21.8 % of its records reach family; the curve is flat because identification stopped at coarse ranks. Exercise 3.2.</p>
+<p>No.&nbsp;The index is computed on the identified part of each diet only, and only about 6 % of the mackerel diet (by weight) is identified to species (<code>attr(dv_overlap(prep4, rank = "species"), "coverage")</code>). Report overlaps at a rank both diets mostly reach, with the coverage. Exercise 3.2.</p>
 </div>
 </div>
 </div>

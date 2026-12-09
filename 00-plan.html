@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -170,8 +171,8 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="./exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./exercises/06-exercise-aggregation-and-multivariate.html">
@@ -257,7 +258,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#session-3-comparing-diets" id="toc-session-3-comparing-diets" class="nav-link" data-scroll-target="#session-3-comparing-diets">Session 3 · Comparing diets</a></li>
   <li><a href="#session-4-sharing-and-extending" id="toc-session-4-sharing-and-extending" class="nav-link" data-scroll-target="#session-4-sharing-and-extending">Session 4 · Sharing and extending</a></li>
   <li><a href="#materials-per-block" id="toc-materials-per-block" class="nav-link" data-scroll-target="#materials-per-block">Materials per block</a></li>
-  <li><a href="#function-coverage-all-24-exports" id="toc-function-coverage-all-24-exports" class="nav-link" data-scroll-target="#function-coverage-all-24-exports">Function coverage (all 24 exports)</a></li>
+  <li><a href="#function-coverage-all-23-exports" id="toc-function-coverage-all-23-exports" class="nav-link" data-scroll-target="#function-coverage-all-23-exports">Function coverage (all 23 exports)</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/00-plan.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -291,7 +292,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Language:</strong> English.</li>
 <li><strong>Audience:</strong> advanced R users (fisheries and ecology analysts, comfortable with data frames, functions, dplyr or base R, R Markdown/Quarto, git). The course does not teach R; it teaches DietView, the reasoning behind it, and good practice with stomach-content data.</li>
 <li><strong>Duration:</strong> 4 half-days of 2 h 30 (150 min each, including one 10-min break): 10 hours.</li>
-<li><strong>Package version:</strong> DietView as corrected in October 2026 (24 exported functions; <code>photo_source</code> for species cards; <code>dv_tree()</code>; <code>dv_palette_tree()</code>).</li>
+<li><strong>Package version:</strong> DietView 0.1.0 or later (23 exported functions; predator-prey tables with <code>dv_foodweb()</code>, <code>dv_overlap()</code>, <code>dv_size_diet()</code>; identification depth with <code>dv_resolution()</code>).</li>
 <li><strong>Software:</strong> R ≥ 4.1, DietView, dplyr, plotly, htmltools, jsonlite, knitr, testthat; optional: worrms (WoRMS, and the offline rehearsal of 1.4), shiny + DT (app), rmarkdown (self-contained HTML), vegan (session 3), withr. Quarto ≥ 1.4 to render the course website (not needed to do the exercises). See <a href="./00-install.html">Setup</a>.</li>
 </ul>
 </section>
@@ -337,8 +338,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">0:45–1:15</td>
-<td style="text-align: left;"><strong>Taxonomy</strong>: <code>taxonomy = "table"</code>, <code>"columns"</code>, <code>"worms"</code>, <code>"auto"</code>; provenance log, match types (id, id_synonym, exact, fuzzy/TAXAMATCH), homonyms, cache and <code>cache_max_age</code>; freezing the lineage.</td>
-<td style="text-align: left;"><code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code></td>
+<td style="text-align: left;"><strong>Taxonomy</strong>: <code>taxonomy = "table"</code>, <code>"columns"</code>, <code>"worms"</code>, <code>"auto"</code>; provenance log, match types (id, id_synonym, exact, fuzzy/TAXAMATCH), homonyms, cache and <code>cache_max_age</code>; freezing and checking the lineage.</td>
+<td style="text-align: left;"><code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code>, <code>dv_lineage_check()</code>, <code>dv_cache_clear()</code></td>
 <td style="text-align: left;">1.3 prepare the ICES data with the frozen lineage; list what stays unresolved; 1.4 (online optional) resolve a handful of names with WoRMS and compare with the frozen lineage</td>
 </tr>
 <tr class="even">
@@ -350,7 +351,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">1:25–2:00</td>
 <td style="text-align: left;"><strong>The prepared object</strong>: <code>print()</code>, <code>$data</code>, <code>$ranks</code>, <code>$spec</code>, <code>$taxonomy_source</code>, <code>$taxonomy_log</code>; covariates.</td>
-<td style="text-align: left;"><code>print.dietview_prep</code>, <code>dv_add_period()</code>, <code>dv_size_bins()</code></td>
+<td style="text-align: left;"><code>print.dietview_prep</code>, base <code>cut()</code></td>
 <td style="text-align: left;">1.5 add a period (2022 vs 2023–2024) and predator-specific length classes; check out-of-range lengths</td>
 </tr>
 <tr class="even">
@@ -390,7 +391,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">0:40–1:15</td>
 <td style="text-align: left;"><strong>Record share vs frequency of occurrence</strong>: %FO counts stomachs, not records; when they diverge; per-rank %FO with and without NA.</td>
-<td style="text-align: left;"><code>dv_fo_table()</code></td>
+<td style="text-align: left;"><code>dv_foodweb()</code></td>
 <td style="text-align: left;">2.3 %FO vs record share at class rank for cod and whiting; explain the largest gap</td>
 </tr>
 <tr class="odd">
@@ -402,7 +403,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">1:25–1:55</td>
 <td style="text-align: left;"><strong>Sunbursts</strong>: modes, colours stable across panels, white NA wedges; customising the plotly object; saving.</td>
-<td style="text-align: left;"><code>dv_sunburst()</code>, <code>dv_palette()</code>, <code>dv_palette_tree()</code></td>
+<td style="text-align: left;"><code>dv_sunburst()</code>, <code>dv_palette()</code></td>
 <td style="text-align: left;">2.4 cod vs whiting sunbursts with one shared palette; customise and save as HTML</td>
 </tr>
 <tr class="odd">
@@ -416,7 +417,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="session-3-comparing-diets" class="level2">
 <h2 class="anchored" data-anchor-id="session-3-comparing-diets">Session 3 · Comparing diets</h2>
-<p>Learning objectives: participants can (1) stratify and cross diets by covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.</p>
+<p>Learning objectives: participants can (1) stratify and cross diets by covariates, (2) judge what the identification depth allows them to compare, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 13%">
@@ -435,15 +436,15 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">0:00–0:40</td>
-<td style="text-align: left;"><strong>Stratified diets</strong>: one tree per stratum, crossing two covariates, unequal sample sizes, covariate NA vs taxonomic NA.</td>
-<td style="text-align: left;"><code>dv_tree()</code> on subsets, <code>dv_sunburst()</code></td>
+<td style="text-align: left;"><strong>Stratified diets</strong>: one tree per stratum, crossing two covariates, unequal sample sizes, covariate NA vs taxonomic NA; diet by length.</td>
+<td style="text-align: left;"><code>dv_tree()</code> on subsets, <code>dv_sunburst()</code>, <code>dv_size_diet()</code></td>
 <td style="text-align: left;">3.1 cod diet by length class × region; small-cell warning</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">0:40–1:15</td>
-<td style="text-align: left;"><strong>How much is enough?</strong> Sample summary and prey-accumulation curves at a stated rank, by group.</td>
-<td style="text-align: left;"><code>dv_summary()</code>, <code>dv_prey_accumulation()</code></td>
-<td style="text-align: left;">3.2 accumulation curves for the four main predators at family rank; which ones are not saturated</td>
+<td style="text-align: left;"><strong>What can you compare? Identification depth</strong>: richness at a stated rank, how deep each diet is identified (records and weight), overlap read next to the share of each diet behind it.</td>
+<td style="text-align: left;"><code>dv_summary()</code>, <code>dv_resolution()</code>, <code>dv_overlap()</code></td>
+<td style="text-align: left;">3.2 identification depth of the four main predators; overlap and coverage at class, family and species; a rule for which overlaps to report</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1:15–1:25</td>
@@ -454,13 +455,13 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">1:25–1:55</td>
 <td style="text-align: left;"><strong>Resolution-robust aggregation</strong>: collapse rare prey upward, pooled vs per-predator, <code>min_predators</code>, residual “(other)” categories, choosing the threshold.</td>
-<td style="text-align: left;"><code>dv_aggregate_threshold()</code>, <code>dv_threshold_sweep()</code></td>
+<td style="text-align: left;"><code>dv_aggregate_threshold()</code>, <code>threshold_sweep()</code></td>
 <td style="text-align: left;">3.3 sweep thresholds, pick one, justify it in two sentences</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1:55–2:30</td>
 <td style="text-align: left;"><strong>Matrices for multivariate work</strong>: stomach × category matrix; diet overlap; NMDS and PERMANOVA with vegan.</td>
-<td style="text-align: left;"><code>dv_matrix()</code>, vegan</td>
+<td style="text-align: left;"><code>dv_matrix()</code>, <code>dv_foodweb(format = "matrix")</code>, vegan</td>
 <td style="text-align: left;">3.4 Schoener overlap cod vs whiting; NMDS of the four predators; PERMANOVA by predator and region</td>
 </tr>
 </tbody>
@@ -487,8 +488,8 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">0:00–0:35</td>
-<td style="text-align: left;"><strong>The self-contained dashboard</strong>: bands, strata, crossed rows, currency, length ranges; deployment.</td>
-<td style="text-align: left;"><code>dv_build_html()</code>, <code>dv_deploy()</code></td>
+<td style="text-align: left;"><strong>The self-contained dashboard</strong>: bands, strata, crossed rows, currency, length ranges, <code>min_stomachs</code>, <code>na_strata</code>; deployment as <code>index.html</code>.</td>
+<td style="text-align: left;"><code>dv_build_html()</code></td>
 <td style="text-align: left;">4.1 dashboard for the four main predators by region and quarter</td>
 </tr>
 <tr class="even">
@@ -552,8 +553,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
-<td style="text-align: left;"><code>10-covariates</code>, <code>11-sampling-sufficiency</code>, <code>12-aggregation</code>, <code>13-multivariate</code></td>
-<td style="text-align: left;"><code>05-exercise-strata-and-sufficiency</code> (3.1–3.2), <code>06-exercise-aggregation-and-multivariate</code> (3.3–3.4)</td>
+<td style="text-align: left;"><code>10-covariates</code>, <code>11-identification-depth</code>, <code>12-aggregation</code>, <code>13-multivariate</code></td>
+<td style="text-align: left;"><code>05-exercise-strata-and-depth</code> (3.1–3.2), <code>06-exercise-aggregation-and-multivariate</code> (3.3–3.4)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4</td>
@@ -564,8 +565,8 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Trainer notes: <code>trainer/00-before-the-course</code>, <code>01-session-notes</code> … <code>04-session-notes</code>, <code>05-faq-troubleshooting</code>, <code>06-quiz-and-feedback</code>.</p>
 </section>
-<section id="function-coverage-all-24-exports" class="level2">
-<h2 class="anchored" data-anchor-id="function-coverage-all-24-exports">Function coverage (all 24 exports)</h2>
+<section id="function-coverage-all-23-exports" class="level2">
+<h2 class="anchored" data-anchor-id="function-coverage-all-23-exports">Function coverage (all 23 exports)</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -583,19 +584,19 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">1</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_add_period</code>, <code>dv_size_bins</code></td>
-<td style="text-align: left;">1 (used again in 3)</td>
+<td style="text-align: left;"><code>dv_lineage_check</code>, <code>dv_cache_clear</code></td>
+<td style="text-align: left;">1 (again in 4)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>dv_tree</code>, <code>dv_build_tree</code>, <code>dv_rank_table</code></td>
 <td style="text-align: left;">2</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_fo_table</code></td>
-<td style="text-align: left;">2</td>
+<td style="text-align: left;"><code>dv_foodweb</code></td>
+<td style="text-align: left;">2 (again in 3 and 4)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_sunburst</code>, <code>dv_palette</code>, <code>dv_palette_tree</code></td>
+<td style="text-align: left;"><code>dv_sunburst</code>, <code>dv_palette</code></td>
 <td style="text-align: left;">2</td>
 </tr>
 <tr class="odd">
@@ -603,27 +604,32 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_summary</code>, <code>dv_prey_accumulation</code></td>
+<td style="text-align: left;"><code>dv_size_diet</code></td>
 <td style="text-align: left;">3</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_aggregate_threshold</code>, <code>dv_threshold_sweep</code>, <code>dv_matrix</code></td>
+<td style="text-align: left;"><code>dv_summary</code>, <code>dv_resolution</code>, <code>dv_overlap</code></td>
 <td style="text-align: left;">3</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_build_html</code>, <code>dv_deploy</code></td>
-<td style="text-align: left;">4</td>
+<td style="text-align: left;"><code>dv_aggregate_threshold</code>, <code>dv_matrix</code></td>
+<td style="text-align: left;">3</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><code>dv_build_html</code></td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><code>dv_species_card_assets</code></td>
 <td style="text-align: left;">4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>run_dietview</code></td>
 <td style="text-align: left;">4</td>
 </tr>
 </tbody>
 </table>
+<p>Two course helpers live in <code>R/course-setup.R</code>, not in the package: <code>length_bins()</code> (length classes with <code>cut()</code>) and <code>threshold_sweep()</code> (categories across thresholds of <code>dv_aggregate_threshold()</code>).</p>
 <p>(Plus the <code>print()</code> method for prepared objects, session 1.)</p>
 
 

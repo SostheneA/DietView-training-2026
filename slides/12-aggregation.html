@@ -365,28 +365,28 @@
 <h2>Sweep before you choose</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>thr <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>)</span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>sw <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>sw <span class="ot">&lt;-</span> <span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">threshold =</span> thr, <span class="at">pooled =</span> sw<span class="sc">$</span>n_categories,</span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">pooled_2pred =</span> <span class="fu">dv_threshold_sweep</span>(prep4, thr, <span class="at">min_predators =</span> <span class="dv">2</span>)<span class="sc">$</span>n_categories,</span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">per_predator =</span> <span class="fu">dv_threshold_sweep</span>(prep4, thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)<span class="sc">$</span>n_categories,</span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">pooled_2pred =</span> <span class="fu">threshold_sweep</span>(prep4, thr, <span class="at">min_predators =</span> <span class="dv">2</span>)<span class="sc">$</span>n_categories,</span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">per_predator =</span> <span class="fu">threshold_sweep</span>(prep4, thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)<span class="sc">$</span>n_categories,</span>
 <span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">pct_coarser =</span> sw<span class="sc">$</span>pct_coarser)</span>
 <span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>sweep[sweep<span class="sc">$</span>threshold <span class="sc">&gt;=</span> <span class="dv">10</span>, ]     <span class="co"># all 13 rows in the exercise</span></span>
 <span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    threshold pooled pooled_2pred per_predator pct_coarser</span></span>
-<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5         10     71           57           69       85.56</span></span>
-<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6         15     60           51           56       86.51</span></span>
-<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7         20     52           45           46       86.94</span></span>
-<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8         25     46           40           41       89.21</span></span>
-<span id="cb3-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9         30     33           32           30       90.08</span></span>
-<span id="cb3-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10        40     30           30           29       90.08</span></span>
-<span id="cb3-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11        50     26           26           28       92.08</span></span>
-<span id="cb3-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12        75     23           23           21       94.83</span></span>
-<span id="cb3-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13       100     19           19           14       96.32</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5         10     72           57           75       85.56</span></span>
+<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6         15     60           51           61       86.51</span></span>
+<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7         20     52           45           52       86.94</span></span>
+<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8         25     46           40           48       89.21</span></span>
+<span id="cb3-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9         30     33           32           36       90.08</span></span>
+<span id="cb3-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10        40     30           30           32       90.08</span></span>
+<span id="cb3-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11        50     26           26           31       92.08</span></span>
+<span id="cb3-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12        75     23           23           23       94.83</span></span>
+<span id="cb3-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13       100     19           19           18       96.32</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="small">
 <p><code>pct_coarser</code>: % of records whose category is coarser than species (unidentified included).</p>
 </div>
 <aside class="notes">
-<p>[1:35–1:37] <code>dv_threshold_sweep()</code> runs the aggregation at many thresholds and counts categories. Three variants in one table. It takes about two seconds here. <code>pct_coarser</code> says how much resolution you give up: already 83% at threshold 1, because most records were never named to species.</p>
+<p>[1:35–1:37] <code>threshold_sweep()</code>, a ten-line helper in <code>R/course-setup.R</code>, runs <code>dv_aggregate_threshold()</code> at many thresholds and counts categories. Three variants in one table. It takes about two seconds here. <code>pct_coarser</code> says how much resolution you give up: already 83% at threshold 1, because most records were never named to species.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -403,7 +403,7 @@
 <h2>Categories against threshold</h2>
 
 <img data-src="12-aggregation_files/figure-revealjs/sweep-plot-1.png" class="quarto-figure quarto-figure-center r-stretch" alt="Number of prey categories against aggregation threshold for three variants; the curves fall steeply up to about 30 stomachs and slowly after; a dashed line marks the chosen threshold of 40 stomachs with 30 categories." width="1350"><aside class="notes">
-<p>[1:37–1:38] The number of categories falls fast at low thresholds and slowly after about 30–40 stomachs. The pooled and per-predator curves converge; the cross-predator curve starts at 83 because prey seen in one predator only are merged from the start.</p>
+<p>[1:37–1:38] The number of categories falls fast at low thresholds and slowly after about 30–40 stomachs. The pooled and per-predator curves converge; the cross-predator curve starts at 84 because prey seen in one predator only are merged from the start.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -494,7 +494,7 @@
 <span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; We aggregated prey to categories found in at least 40 of the 3657 stomachs</span></span>
 <span id="cb6-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (pooled), giving 30 categories; above this threshold the number of categories</span></span>
 <span id="cb6-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; changes by less than one per extra stomach. 90.1% of records keep a category</span></span>
-<span id="cb6-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; coarser than species (per-predator variant: 29 categories).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; coarser than species (per-predator variant: 32 categories).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p>[1:41–1:42] Generated with <code>sprintf()</code>, the sentence cannot drift from the numbers when the data change. This goes straight into a methods section. Launch 3.3.</p>
@@ -536,7 +536,7 @@
 </div>
 </div>
 <aside class="notes">
-<p>[1:42–1:55] Expected with our rule: 40 stomachs, 30 categories; per predator 29, cross-predator 30; 90.1% of records coarser than species. Settled ranks: phylum 1,437, order 1,408, class 1,319, species 733, family 676, genus 273, kingdom 86, NA 1,457. Other defensible rules are fine if written down. Ask one person to read their sentence aloud at the end.</p>
+<p>[1:42–1:55] Expected with our rule: 40 stomachs, 30 categories; per predator 32, cross-predator 30; 90.1% of records coarser than species. Settled ranks: phylum 1,437, order 1,408, class 1,319, species 733, family 676, genus 273, kingdom 86, NA 1,457. Other defensible rules are fine if written down. Ask one person to read their sentence aloud at the end.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

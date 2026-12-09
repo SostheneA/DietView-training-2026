@@ -27,8 +27,8 @@ source("R/course-setup.R")   # chunks run from the project root
 #   rows added up);
 # - `subset_prep(prep, keep)`, `lineage`.
 
-# Tree functions use rank **labels** (`"Class"`); `dv_fo_table()` and friends
-# use rank **column names** (`"class"`).
+# Tree functions use rank **labels** (`"Class"`); `dv_foodweb()` and the
+# other predator-prey functions use rank **column names** (`"class"`).
 
 # ==== Exercise 2.1 · Verify the tree invariants on the cod tree (~20 min) ====
 
@@ -46,9 +46,10 @@ source("R/course-setup.R")   # chunks run from the project root
 
 # Then:
 
-# 4. Is every child of an `"NA"` node itself `"NA"`? Find the exceptions and
-#    explain them with the lineage table. What does this mean when you read the
-#    `NA` share at order rank?
+# 4. Some nodes are labelled `"<taxon> (no <rank>)"`. Find them in the cod
+#    tree and explain them with the lineage table: are their records
+#    unidentified? What would change if they were left `NA`
+#    (`dv_prepare(gaps = "keep")`)?
 # 5. Recompute the class shares of records by hand from `prep_cod$data` and
 #    compare them with `dv_rank_table(tree, "Class")`. Careful: how many `"NA"`
 #    rows does the Class ring have, and why?
@@ -66,9 +67,9 @@ inv
 stopifnot(all(inv))
 
 # ---- ex-2-1b ----
-# (4) children of "NA" nodes that are not "NA"
-na_ids <- tree_cod$id[tree_cod$label == "NA"]
-tree_cod[tree_cod$parent %in% na_ids & tree_cod$label != ___, c("id", "rank", "value_occ")]
+# (4) lineage gaps: nodes labelled "<taxon> (no <rank>)"
+tree_cod[grepl("(no ", tree_cod$label, fixed = ___), c("id", "rank", "value_occ")]
+attr(prep_cod, "lineage_gaps")          # records filled per rank (whole prepared dataset)
 lineage[!is.na(lineage$family) & is.na(lineage$___), c("scientific_name", "class", "family")]
 
 # (5) class shares by hand
@@ -118,7 +119,8 @@ three("Order")
 
 # **Task**
 
-# 1. For cod and for whiting: `dv_fo_table(rank = "class")` next to the record
+# 1. For cod and for whiting: %FO at class from `dv_foodweb(rank = "class")`
+#    (column `pct_fo`) next to the record
 #    share at Class, plus records per stomach containing the taxon. Sort by
 #    the absolute gap `pct_fo - pct_occ`.
 # 2. Which class has the largest gap in each predator, and why?
@@ -129,7 +131,7 @@ three("Order")
 
 # ---- ex-2-3 ----
 fo_vs_share <- function(prep_x) {
-  fo <- dv_fo_table(prep_x, rank = ___)
+  fo <- dv_foodweb(prep_x, rank = ___)
   sh <- rank_share(dv_tree(prep_x), ___)
   # TODO: merge, records_per_stomach, gap
   ___
@@ -144,10 +146,11 @@ rps_cod <- ___      # records per stomach, all cod stomachs
 
 # 4. and 5.
 c(cod = sum(fo_cod$pct_fo), whiting = ___)
-fo_nna <- dv_fo_table(prep_cod, rank = "class", include_na = ___)
+fo_nna <- dv_foodweb(prep_cod, rank = "class", include_na = ___)
 
 # ==== Hint ====
-# `dv_fo_table()` returns `taxon`, `n_stomachs`, `n_total` and `pct_fo`;
+# `dv_foodweb()` returns, per predator and taxon, `taxon`, `n_stomachs`,
+# `n_total` and `pct_fo` (plus record, number and weight shares);
 # `rank_share()` returns `label`, `value_occ` and `pct_occ`. Merge with
 # `by.x = "taxon", by.y = "label"`. Records per stomach containing the taxon
 # = `value_occ / n_stomachs`.

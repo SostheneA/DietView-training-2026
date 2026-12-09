@@ -8,7 +8,7 @@
 # (it also works from a subfolder of the project: it looks for the .Rproj
 # upward from the working directory).
 #
-# It checks R and the packages, that DietView is the corrected version, that
+# It checks R and the packages, that DietView is version 0.1.0, that
 # the course data can be read, and runs a short offline smoke test. It ends
 # with an OK / TODO list. It installs nothing and writes only to tempdir().
 
@@ -72,15 +72,17 @@ add("Quarto (optional: render the course website)", nzchar(quarto_bin),
                                      error = function(e) "")
     else "https://quarto.org/docs/get-started/ (RStudio bundles it); not needed for the exercises")
 
-# ---- DietView is the corrected version ---------------------------------------
+# ---- DietView is version 0.1.0 ---------------------------------------
 if (has("DietView")) {
   ns_exports <- getNamespaceExports("DietView")
-  corrected <- "photo_source" %in% names(formals(DietView::dv_species_card_assets))
-  add("DietView has photo_source (corrected version)", corrected,
-      if (corrected) "" else "old version: reinstall with pak::pak('SostheneA/DietView')")
-  add("DietView has dv_tree() and dv_palette_tree()",
-      all(c("dv_tree", "dv_palette_tree") %in% ns_exports))
-  add("DietView exports the 24 course functions", length(ns_exports) >= 24,
+  v <- utils::packageVersion("DietView")
+  current <- v >= "0.1.0" &&
+    all(c("dv_tree", "dv_palette", "dv_resolution", "dv_foodweb",
+          "dv_overlap", "dv_size_diet") %in% ns_exports)
+  add("DietView is version 0.1.0 or later", current,
+      if (current) as.character(v)
+      else paste(v, "- old version: reinstall with pak::pak('SostheneA/DietView')"))
+  add("DietView exports the 23 course functions", length(ns_exports) >= 23,
       paste(length(ns_exports), "exports"))
 }
 
@@ -116,9 +118,9 @@ if (has("DietView") && data_ok) {
     prep <- dv_prepare(cod, spec, taxonomy = "table", lineage = lineage, verbose = FALSE)
     tree <- dv_tree(prep)
     stopifnot(all(abs(tapply(tree$pct_occ, tree$rank, sum) - 100) < 1e-8))
-    invisible(dv_fo_table(prep, rank = "class"))
+    invisible(dv_foodweb(prep, rank = "class"))
     invisible(dv_digestion_diagnostic(prep))
-    p <- dv_sunburst(tree, mode = "occurrence", colors = dv_palette_tree(tree))
+    p <- dv_sunburst(tree, mode = "occurrence")
     invisible(plotly::plotly_build(p))
     # a small dashboard from the package's bundled example
     ex  <- read.csv(system.file("extdata", "dietview_example.csv", package = "DietView"),
@@ -135,7 +137,7 @@ if (has("DietView") && data_ok) {
     stopifnot(ok)
     sprintf("cod: %d records, %d nodes in the tree", nrow(prep$data), nrow(tree))
   }, error = function(e) paste("failed:", conditionMessage(e)))
-  add("smoke test (prepare, tree, %FO, digestion, sunburst, dashboard)",
+  add("smoke test (prepare, tree, food web, digestion, sunburst, dashboard)",
       !startsWith(smoke, "failed"),
       paste0(smoke, sprintf(" (%.1f s)", as.numeric(difftime(Sys.time(), t0, units = "secs")))))
 }

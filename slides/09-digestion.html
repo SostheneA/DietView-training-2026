@@ -301,13 +301,13 @@
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>dg <span class="ot">&lt;-</span> <span class="fu">dv_digestion_diagnostic</span>(prep4, <span class="at">by =</span> <span class="st">"predator_common"</span>)</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>dg<span class="sc">$</span>digestion <span class="ot">&lt;-</span> <span class="fu">factor</span>(dg<span class="sc">$</span>digestion, <span class="at">levels =</span> dig_levels)</span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dg[dg<span class="sc">$</span>by <span class="sc">==</span> <span class="st">"Atlantic cod"</span> <span class="sc">&amp;</span> dg<span class="sc">$</span>digestion <span class="sc">==</span> <span class="st">"0 pristine"</span>, ], <span class="dv">7</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dg[dg<span class="sc">$</span>predator_common <span class="sc">==</span> <span class="st">"Atlantic cod"</span> <span class="sc">&amp;</span> dg<span class="sc">$</span>digestion <span class="sc">==</span> <span class="st">"0 pristine"</span>, ], <span class="dv">7</span>) <span class="sc">|&gt;</span></span>
 <span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">1</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top">
 <colgroup>
-<col style="width: 15%">
-<col style="width: 18%">
+<col style="width: 14%">
+<col style="width: 21%">
 <col style="width: 16%">
 <col style="width: 13%">
 <col style="width: 9%">
@@ -317,7 +317,7 @@
 <thead>
 <tr class="header">
 <th style="text-align: left;">digestion</th>
-<th style="text-align: left;">by</th>
+<th style="text-align: left;">predator_common</th>
 <th style="text-align: left;">finest_rank</th>
 <th style="text-align: right;">n_records</th>
 <th style="text-align: right;">weight</th>
@@ -428,8 +428,8 @@
 <section class="slide level2">
 <h2>Cod and whiting: the numbers behind the bars</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>dg <span class="sc">|&gt;</span> <span class="fu">filter</span>(by <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">predator =</span> by, digestion) <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>dg <span class="sc">|&gt;</span> <span class="fu">filter</span>(predator_common <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">predator =</span> predator_common, digestion) <span class="sc">|&gt;</span></span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">sum</span>(n_records),</span>
 <span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>            <span class="at">species =</span> <span class="fu">sum</span>(p_records[finest_rank <span class="sc">==</span> <span class="st">"Species"</span>]),</span>
 <span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>            <span class="at">unresolved =</span> <span class="fu">sum</span>(p_records[finest_rank <span class="sc">==</span> <span class="st">"Unresolved"</span>]),</span>
@@ -602,21 +602,21 @@
 <td style="text-align: right;">21.9</td>
 <td style="text-align: right;">17.1</td>
 <td style="text-align: right;">18.6</td>
-<td style="text-align: left;">17.1–25.4</td>
+<td style="text-align: left;">17.1&lt;U+2013&gt;25.4</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Malacostraca</td>
 <td style="text-align: right;">48.7</td>
 <td style="text-align: right;">45.8</td>
 <td style="text-align: right;">49.9</td>
-<td style="text-align: left;">45.8–54.1</td>
+<td style="text-align: left;">45.8&lt;U+2013&gt;54.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Teleostei</td>
 <td style="text-align: right;">29.4</td>
 <td style="text-align: right;">28.9</td>
 <td style="text-align: right;">31.5</td>
-<td style="text-align: left;">28.9–37.2</td>
+<td style="text-align: left;">28.9&lt;U+2013&gt;37.2</td>
 </tr>
 </tbody>
 </table>
@@ -682,7 +682,7 @@
 <li>Every record reaches every rank (taxon or “NA”): each ring sums to 100 % and a parent equals the sum of its children.</li>
 <li>Records, numbers and weight answer different questions; say which currency you use.</li>
 <li>%FO counts stomachs and is not additive; the record share counts records and is. They diverge with records per stomach.</li>
-<li>Compare sunbursts by colour, with one <code>dv_palette_tree()</code> palette built from the pooled tree.</li>
+<li>Compare sunbursts by colour, with one <code>dv_palette()</code> palette built from the labels of the pooled tree.</li>
 <li>Digestion limits identification; keeping unidentified records shows how large the bias could be. The ICES 0/1/2 labels are inferred.</li>
 </ol>
 <aside class="notes">

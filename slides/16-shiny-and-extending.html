@@ -210,7 +210,7 @@
 <h2><code>run_dietview()</code>: interactive exploration</h2>
 <div class="columns">
 <div class="column" style="width:66%;">
-<p><img data-src="images/s4_shiny_app.png" style="width:100.0%" alt="The DietView Shiny app: a sidebar with predator, size wedges by, facet by covariate, cross with a second covariate and importance table rank; on the right a sunburst of all predators and the start of the within-rank importance table."></p>
+<p><img data-src="images/s4_shiny_app.png" style="width:100.0%" alt="The DietView Shiny app: a sidebar with predator, size wedges by, reporting resolution, facet and cross covariates and the rank for the tables; on the right tabs Sunburst, Rank table, Frequency of occurrence, Digestion and Reproduce, with a sunburst of all predators."></p>
 </div><div class="column" style="width:34%;">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interactive</span>()) {</span>
@@ -218,14 +218,15 @@
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>predator, or all pooled</li>
-<li>wedges by records, weight or distinct items</li>
+<li>predator, or all pooled; records, weight or numbers</li>
+<li>reporting resolution: full hierarchy or aggregated</li>
 <li>facet by a covariate; cross with a second</li>
-<li>importance table at a chosen rank</li>
+<li>tables at a chosen rank: ranks, %FO, digestion</li>
+<li><strong>Reproduce</strong>: an R script that rebuilds the view</li>
 </ul>
 </div></div>
 <aside class="notes">
-<p>[1:15–1:18] Block 3, 20 minutes: about 5 minutes of demo, then exercise 4.3. Run it live on <code>prep4</code> (needs shiny and DT). Show: choose plaice, facet by region, table at Class. The <code>interactive()</code> guard keeps scripts runnable with <code>Rscript</code>.</p>
+<p>[1:15–1:18] Block 3, 20 minutes: about 5 minutes of demo, then exercise 4.3. Run it live on <code>prep4</code> (needs shiny and DT). Show: choose plaice, facet by region, table at Class. Then open the Reproduce tab: it writes the R code of the view on screen, the bridge from exploring to a script. The <code>interactive()</code> guard keeps scripts runnable with <code>Rscript</code>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -302,7 +303,7 @@
 <h2>A pattern from the app, checked in code</h2>
 <p>In the app: plaice, facet by region, table at Class. Brittle stars (Ophiuroidea) look more important outside the North Sea.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>fo_reg <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_pla, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">by =</span> <span class="st">"region"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>fo_reg <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_pla, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">by =</span> <span class="st">"region"</span>)</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>fo3 <span class="ot">&lt;-</span> fo_reg[fo_reg<span class="sc">$</span>taxon <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Ophiuroidea"</span>, <span class="st">"Polychaeta"</span>, <span class="st">"Bivalvia"</span>), ]</span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">xtabs</span>(pct_fo <span class="sc">~</span> taxon <span class="sc">+</span> region, <span class="at">data =</span> fo3), <span class="dv">1</span>)   <span class="co"># % of stomachs</span></span>
 <span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              region</span></span>
@@ -312,9 +313,9 @@
 <span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Polychaeta        39.5      49.1               63.7</span></span>
 <span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fo3[, <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"n_total"</span>)])                  <span class="co"># stomachs per region</span></span>
 <span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                region n_total</span></span>
-<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2           North Sea     426</span></span>
-<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 16 Skagerrak-Kattegat     262</span></span>
-<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 26         Baltic Sea      38</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          Baltic Sea      38</span></span>
+<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6           North Sea     426</span></span>
+<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 21 Skagerrak-Kattegat     262</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p>[1:19–1:21] %FO: the share of stomachs with at least one record of the class. Ophiuroidea in 68.4% of Baltic stomachs, 29.3% North Sea, 68.7% Skagerrak-Kattegat. The pattern holds in %FO, but look at n: the Baltic column rests on 38 stomachs.</p>
@@ -372,7 +373,7 @@
 <ol type="1">
 <li>Run the app on <code>prep4</code>; explore predator, currency, facet, cross, table rank.</li>
 <li>Write down <strong>one</strong> pattern worth checking.</li>
-<li>Check it in code: <code>dv_fo_table(by = )</code> next to the record share, with stomachs per level.</li>
+<li>Check it in code: <code>dv_foodweb(by = )</code>, %FO next to the record share, with stomachs per level.</li>
 <li>Does it hold? Is it supported by enough stomachs?</li>
 </ol>
 <ul>
@@ -485,11 +486,12 @@
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>prep <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(mydata, spec, <span class="at">taxonomy =</span> <span class="st">"worms"</span>)   <span class="co"># once, online</span></span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_taxonomy_report</span>(prep)                               <span class="co"># fix what it lists</span></span>
-<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>lineage <span class="ot">&lt;-</span> <span class="fu">unique</span>(prep<span class="sc">$</span>data[, <span class="fu">c</span>(spec<span class="sc">$</span>prey_name, prep<span class="sc">$</span>ranks)])</span>
-<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(lineage, <span class="st">"lineage_2026-10-21.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a>lineage <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"lineage_2026-10-21.csv"</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
-<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a>prep <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(mydata, spec, <span class="at">taxonomy =</span> <span class="st">"table"</span>, <span class="at">lineage =</span> lineage)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_lineage_check</span>(prep)                                 <span class="co"># spelling variants, two parents</span></span>
+<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a>lineage <span class="ot">&lt;-</span> <span class="fu">unique</span>(prep<span class="sc">$</span>data[, <span class="fu">c</span>(spec<span class="sc">$</span>prey_name, prep<span class="sc">$</span>ranks)])</span>
+<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(lineage, <span class="st">"lineage_2026-10-21.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a>lineage <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"lineage_2026-10-21.csv"</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
+<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a>prep <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(mydata, spec, <span class="at">taxonomy =</span> <span class="st">"table"</span>, <span class="at">lineage =</span> lineage)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="key">
 <p>WoRMS changes. Resolve once, freeze, date, archive with the data, and run every later step from the file: same result every time, no network.</p>
@@ -540,6 +542,7 @@
 <h2>Exporting for other tools</h2>
 <ul>
 <li><code>dv_matrix()</code>: units × categories for vegan, mvabund, compositional models</li>
+<li><code>dv_foodweb(format = "matrix")</code>: predator × prey, for food-web and mass-balance models</li>
 <li><code>dv_tree()</code> and <code>dv_rank_table()</code> return data frames: <code>write.csv()</code> them</li>
 <li><code>prey_category</code> / <code>prey_rank</code> after <code>dv_aggregate_threshold()</code>: one column to join on</li>
 <li>the dashboard: one HTML file for readers without R</li>

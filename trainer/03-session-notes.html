@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -289,7 +290,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#run-sheet" id="toc-run-sheet" class="nav-link" data-scroll-target="#run-sheet">Run sheet</a></li>
   <li><a href="#before-the-session" id="toc-before-the-session" class="nav-link" data-scroll-target="#before-the-session">Before the session</a></li>
   <li><a href="#block-1" id="toc-block-1" class="nav-link" data-scroll-target="#block-1">Block 1 (0:00–0:40): Stratified diets</a></li>
-  <li><a href="#block-2" id="toc-block-2" class="nav-link" data-scroll-target="#block-2">Block 2 (0:40–1:15): How much is enough?</a></li>
+  <li><a href="#block-2" id="toc-block-2" class="nav-link" data-scroll-target="#block-2">Block 2 (0:40–1:15): What can you compare? Identification depth</a></li>
   <li><a href="#break-115125" id="toc-break-115125" class="nav-link" data-scroll-target="#break-115125">Break (1:15–1:25)</a></li>
   <li><a href="#block-3" id="toc-block-3" class="nav-link" data-scroll-target="#block-3">Block 3 (1:25–1:55): Threshold aggregation</a></li>
   <li><a href="#block-4" id="toc-block-4" class="nav-link" data-scroll-target="#block-4">Block 4 (1:55–2:30): Matrices for multivariate work</a></li>
@@ -324,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
-<p>Participants can (1) stratify and cross diets by covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a reproducible resolution and justify the threshold, and (4) export a matrix for multivariate analysis and run a first analysis.</p>
-<p>Materials: decks <a href="../slides/10-covariates.html">10-covariates</a>, <a href="../slides/11-sampling-sufficiency.html">11-sampling-sufficiency</a>, <a href="../slides/12-aggregation.html">12-aggregation</a>, <a href="../slides/13-multivariate.html">13-multivariate</a>; exercises <a href="../exercises/05-exercise-strata-and-sufficiency.html">05-exercise-strata-and-sufficiency</a> (3.1–3.2, <a href="../exercises/05-exercise-strata-and-sufficiency-answers.html">answers</a>) and <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06-exercise-aggregation-and-multivariate</a> (3.3–3.4, <a href="../exercises/06-exercise-aggregation-and-multivariate-answers.html">answers</a>). Plain R versions: <code>scripts/05-exercise-strata-and-sufficiency.R</code>, <code>scripts/06-exercise-aggregation-and-multivariate.R</code>.</p>
+<p>Participants can (1) stratify and cross diets by covariates, (2) say at which rank diets can be compared, from their identification depth, (3) aggregate rare prey to a reproducible resolution and justify the threshold, and (4) export a matrix for multivariate analysis and run a first analysis.</p>
+<p>Materials: decks <a href="../slides/10-covariates.html">10-covariates</a>, <a href="../slides/11-identification-depth.html">11-identification-depth</a>, <a href="../slides/12-aggregation.html">12-aggregation</a>, <a href="../slides/13-multivariate.html">13-multivariate</a>; exercises <a href="../exercises/05-exercise-strata-and-depth.html">05-exercise-strata-and-depth</a> (3.1–3.2, <a href="../exercises/05-exercise-strata-and-depth-answers.html">answers</a>) and <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06-exercise-aggregation-and-multivariate</a> (3.3–3.4, <a href="../exercises/06-exercise-aggregation-and-multivariate-answers.html">answers</a>). Plain R versions: <code>scripts/05-exercise-strata-and-depth.R</code>, <code>scripts/06-exercise-aggregation-and-multivariate.R</code>.</p>
 </section>
 <section id="run-sheet" class="level2">
 <h2 class="anchored" data-anchor-id="run-sheet">Run sheet</h2>
@@ -355,31 +356,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">0:12–0:35</td>
 <td style="text-align: left;">Exercise 3.1</td>
 <td style="text-align: left;">Cod by length class × region; (1)–(3) core, (4)–(5) stretch.</td>
-<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-sufficiency.html">exercise 05</a></td>
+<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-depth.html">exercise 05</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">0:35–0:40</td>
 <td style="text-align: left;">Debrief</td>
 <td style="text-align: left;">What we would and would not claim.</td>
-<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-sufficiency-answers.html">answers 05</a></td>
+<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-depth-answers.html">answers 05</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">0:40–0:46</td>
-<td style="text-align: left;">How much is enough?</td>
-<td style="text-align: left;"><code>dv_summary()</code> and accumulation at a stated rank. Demo.</td>
-<td style="text-align: left;"><a href="../slides/11-sampling-sufficiency.html">11-sampling-sufficiency</a></td>
+<td style="text-align: left;">0:40–0:53</td>
+<td style="text-align: left;">What can you compare?</td>
+<td style="text-align: left;"><code>dv_summary()</code> at a stated rank, <code>dv_resolution()</code>, <code>dv_overlap()</code> with its coverage. Demo.</td>
+<td style="text-align: left;"><a href="../slides/11-identification-depth.html">11-identification-depth</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">0:46–1:08</td>
+<td style="text-align: left;">0:53–1:10</td>
 <td style="text-align: left;">Exercise 3.2</td>
-<td style="text-align: left;">Accumulation curves, four predators, family rank.</td>
-<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-sufficiency.html">exercise 05</a></td>
+<td style="text-align: left;">Identification depth, overlap and coverage, four predators.</td>
+<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-depth.html">exercise 05</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">1:08–1:15</td>
+<td style="text-align: left;">1:10–1:15</td>
 <td style="text-align: left;">Debrief</td>
-<td style="text-align: left;">The mackerel curve.</td>
-<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-sufficiency-answers.html">answers 05</a></td>
+<td style="text-align: left;">The mackerel / whiting overlap at species rank.</td>
+<td style="text-align: left;"><a href="../exercises/05-exercise-strata-and-depth-answers.html">answers 05</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1:15–1:25</td>
@@ -442,7 +443,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="block-1" class="level2">
 <h2 class="anchored" data-anchor-id="block-1">Block 1 (0:00–0:40): Stratified diets</h2>
-<p>Deck: <a href="../slides/10-covariates.html">10-covariates</a>. Exercise 3.1: <a href="../exercises/05-exercise-strata-and-sufficiency.html">05-exercise-strata-and-sufficiency</a>.</p>
+<p>Deck: <a href="../slides/10-covariates.html">10-covariates</a>. Exercise 3.1: <a href="../exercises/05-exercise-strata-and-depth.html">05-exercise-strata-and-depth</a>.</p>
 <p><strong>Key messages</strong></p>
 <ul>
 <li>A stratified diet is one tree per stratum: subset <code>$data</code>, build the tree, compare. Use one palette built from the pooled tree for every panel (the setup’s <code>pal_all</code>).</li>
@@ -457,13 +458,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>st <span class="ot">&lt;-</span> <span class="fu">unique</span>(cod[, <span class="fu">c</span>(<span class="st">"stomach_id"</span>, <span class="st">"length_class"</span>, <span class="st">"region"</span>)])</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>(<span class="sc">~</span> length_class <span class="sc">+</span> region, <span class="at">data =</span> st)          <span class="co"># stomachs, not records</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>ns_small <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep_cod, cod<span class="sc">$</span>region <span class="sc">==</span> <span class="st">"North Sea"</span> <span class="sc">&amp;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                                   cod<span class="sc">$</span>length_class <span class="sc">==</span> <span class="st">"[0, 20)"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                                   cod<span class="sc">$</span>length_class <span class="sc">==</span> <span class="st">"[0-20["</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_sunburst</span>(<span class="fu">dv_tree</span>(ns_small), <span class="at">mode =</span> <span class="st">"occurrence"</span>, <span class="at">colors =</span> pal_all,</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"Cod &lt; 20 cm, North Sea"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="ex-3-1" class="level3">
 <h3 class="anchored" data-anchor-id="ex-3-1">Exercise 3.1 · Cod by length class × region (23 min)</h3>
-<p><a href="../exercises/05-exercise-strata-and-sufficiency.html">Exercise</a> · <a href="../exercises/05-exercise-strata-and-sufficiency-answers.html">answers</a></p>
+<p><a href="../exercises/05-exercise-strata-and-depth.html">Exercise</a> · <a href="../exercises/05-exercise-strata-and-depth-answers.html">answers</a></p>
 <p><strong>Goal.</strong> Compare strata without over-reading the small ones.</p>
 <p><strong>How to introduce it.</strong> “Stomachs per cell first, then a small-cell rule, then the fish, malacostracan and unidentified shares per cell. If you have time, a bootstrap interval for the fish share, resampling stomachs.”</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -506,25 +507,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">[0, 20)</td>
+<td style="text-align: left;">[0-20[</td>
 <td style="text-align: right;">25</td>
 <td style="text-align: right;">177</td>
 <td style="text-align: right;">6</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">[20, 30)</td>
+<td style="text-align: left;">[20-30[</td>
 <td style="text-align: right;">92</td>
 <td style="text-align: right;">188</td>
 <td style="text-align: right;">19</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">[30, 40)</td>
+<td style="text-align: left;">[30-40[</td>
 <td style="text-align: right;">35</td>
 <td style="text-align: right;">204</td>
 <td style="text-align: right;">18</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">[40, 120)</td>
+<td style="text-align: left;">[40-120[</td>
 <td style="text-align: right;">46</td>
 <td style="text-align: right;">162</td>
 <td style="text-align: right;">19</td>
@@ -532,9 +533,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <ul>
-<li>Small cells (&lt; 30 stomachs): Baltic [0, 20) and all four Skagerrak-Kattegat cells.</li>
+<li>Small cells (&lt; 30 stomachs): Baltic [0-20[ and all four Skagerrak-Kattegat cells.</li>
 <li>Teleostei share of records rises with length: Baltic 4.4 → 14.3 → 29.7 → 49.2 %; North Sea 15.7 → 18.9 → 27.0 → 41.0 %. By weight: North Sea 20.1 → 74.4 %, Baltic 10.2 → 80.4 %.</li>
-<li>Widest 90 % bootstrap intervals (fish share, B = 500, seed 1): Skagerrak-Kattegat [30, 40) 11.4–37.1; Baltic [30, 40) 18.4–40.3; Skagerrak-Kattegat [40, 120) 31.6–52.6.</li>
+<li>Widest 90 % bootstrap intervals (fish share, B = 500, seed 1): Skagerrak-Kattegat [30-40[ 11.4–37.1; Baltic [30-40[ 18.4–40.3; Skagerrak-Kattegat [40-120[ 31.6–52.6.</li>
 <li>Covariate NA: 0 cod records without region; 17 whiting records.</li>
 </ul>
 </div>
@@ -547,29 +548,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </section>
 <section id="block-2" class="level2">
-<h2 class="anchored" data-anchor-id="block-2">Block 2 (0:40–1:15): How much is enough?</h2>
-<p>Deck: <a href="../slides/11-sampling-sufficiency.html">11-sampling-sufficiency</a>. Exercise 3.2: <a href="../exercises/05-exercise-strata-and-sufficiency.html">05-exercise-strata-and-sufficiency</a>.</p>
+<h2 class="anchored" data-anchor-id="block-2">Block 2 (0:40–1:15): What can you compare? Identification depth</h2>
+<p>Deck: <a href="../slides/11-identification-depth.html">11-identification-depth</a>. Exercise 3.2: <a href="../exercises/05-exercise-strata-and-depth.html">05-exercise-strata-and-depth</a>.</p>
 <p><strong>Key messages</strong></p>
 <ul>
-<li><code>dv_summary(prep, by, rank)</code>: per predator (× <code>by</code>), stomachs, records, number of taxa, records per stomach. Without <code>rank</code>, taxa are the finest resolved labels, which mix ranks (“Amphipoda” and a species of amphipod count as two) and inflate richness. Always state the rank.</li>
+<li><code>dv_summary(prep, by, rank)</code>: per predator (× <code>by</code>), stomachs, records, number of taxa, records per stomach, and weight and count coverage. Without <code>rank</code>, taxa are the finest resolved labels, which mix ranks (“Amphipoda” and a species of amphipod count as two) and inflate richness. Always state the rank.</li>
+<li><code>dv_resolution(prep, by)</code>: for each group, the share of records (<code>p_records</code>) and of weight (<code>p_weight</code>) whose finest resolved rank is phylum … species, or unresolved. Identification depth differs by predator (digestion, prey type, laboratory), and it differs between records and weight: large prey are named, fragments are not.</li>
+<li><code>dv_overlap(prep, rank, currency = "weight")</code>: Schoener (or Pianka) overlap of every pair of predators at one rank. Material not identified at that rank is left out of the index; <code>attr(o, "coverage")</code> gives, for each predator, the share of its diet the index rests on. Read the two together.</li>
+<li>A high overlap at a fine rank can rest on a sliver of a diet; a low one can come from identification rather than diet. Report an overlap only at a rank both diets mostly reach, with the coverage next to it.</li>
 <li><code>dv_summary()</code> has no vacuity index: empty stomachs are not in the record table.</li>
-<li><code>dv_prey_accumulation(prep, by, rank, permutations, seed)</code>: mean and sd of richness against stomachs examined, over random orderings. A curve that flattens suggests the diet at that rank is adequately sampled. It is a descriptive diagnostic, not a test. <code>seed</code> is used for that call only.</li>
-<li>Read a curve next to the share of records resolved at the rank you count. A flat curve can mean “well sampled” or “identification stopped above this rank”.</li>
 </ul>
 <p><strong>Live demo</strong> (4 minutes):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_summary</span>(prep4)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_summary</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>acc_cod <span class="ot">&lt;-</span> <span class="fu">dv_prey_accumulation</span>(prep_cod, <span class="at">rank =</span> <span class="st">"family"</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                                <span class="at">permutations =</span> <span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">42</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(acc_cod<span class="sc">$</span>n_stomachs, acc_cod<span class="sc">$</span>mean_richness, <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Stomachs"</span>, <span class="at">ylab =</span> <span class="st">"Families"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_resolution</span>(prep4, <span class="at">by =</span> <span class="st">"predator_common"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>o <span class="ot">&lt;-</span> <span class="fu">dv_overlap</span>(prep4, <span class="at">rank =</span> <span class="st">"species"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(o[, ], <span class="dv">2</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(o, <span class="st">"coverage"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="ex-3-2" class="level3">
-<h3 class="anchored" data-anchor-id="ex-3-2">Exercise 3.2 · Accumulation curves at family rank (22 min)</h3>
-<p><a href="../exercises/05-exercise-strata-and-sufficiency.html">Exercise</a> · <a href="../exercises/05-exercise-strata-and-sufficiency-answers.html">answers</a></p>
-<p><strong>Goal.</strong> Judge sampling sufficiency at a stated rank.</p>
-<p><strong>How to introduce it.</strong> “Accumulation by predator at family rank, 50 permutations, seed 42. Define a saturation criterion you can compute. Which predators are not saturated? One of them looks saturated for the wrong reason.”</p>
+<h3 class="anchored" data-anchor-id="ex-3-2">Exercise 3.2 · Identification depth: what can you compare? (17 min)</h3>
+<p><a href="../exercises/05-exercise-strata-and-depth.html">Exercise</a> · <a href="../exercises/05-exercise-strata-and-depth-answers.html">answers</a></p>
+<p><strong>Goal.</strong> Never compare diets at a rank the identifications do not reach.</p>
+<p><strong>How to introduce it.</strong> “Richness at a stated rank; then how deep each predator is identified, in records and in weight; then the overlap of every pair at class, family and species, with the coverage of both predators. One overlap in that table looks impressive and means little: find it.”</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -581,9 +583,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><code>rank = "Family"</code>: it takes the column name, <code>"family"</code>.</li>
-<li>Eyeballing saturation: ask for a number (new families per 100 stomachs over the last 10 % of the sample; % of final richness at half the sample).</li>
-<li>Indexing <code>mean_richness</code> at exactly half the sample: use <code>floor(max(n_stomachs) / 2)</code>.</li>
+<li><code>rank = "Family"</code> in <code>dv_summary()</code> or <code>dv_overlap()</code>: they take the column name, <code>"family"</code>. <code>dv_resolution()</code> returns the rank <strong>labels</strong> in <code>finest_rank</code> (<code>"Family"</code>, <code>"Genus"</code>, <code>"Species"</code>).</li>
+<li>Printing the overlap matrix and missing the coverage: <code>round(o, 2)</code> prints the attributes too; <code>attr(o, "coverage")</code> is the part to read.</li>
+<li>Taking <code>coverage</code> for one predator of a pair only: use the smaller of the two.</li>
 </ul>
 </div>
 </div>
@@ -597,77 +599,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>50 permutations, seed 42:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 13%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Predator</th>
-<th style="text-align: right;">Stomachs</th>
-<th style="text-align: right;">Families</th>
-<th style="text-align: right;">% of final at half sample</th>
-<th style="text-align: right;">New families / 100 stomachs (last 10 %)</th>
-<th style="text-align: left;">Saturated (&lt; 1)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Cod</td>
-<td style="text-align: right;">991</td>
-<td style="text-align: right;">67</td>
-<td style="text-align: right;">80.3</td>
-<td style="text-align: right;">2.00</td>
-<td style="text-align: left;">no</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Mackerel</td>
-<td style="text-align: right;">1,048</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">99.3</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: left;">yes (for the wrong reason)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Plaice</td>
-<td style="text-align: right;">726</td>
-<td style="text-align: right;">37</td>
-<td style="text-align: right;">76.2</td>
-<td style="text-align: right;">2.38</td>
-<td style="text-align: left;">no</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Whiting</td>
-<td style="text-align: right;">892</td>
-<td style="text-align: right;">39</td>
-<td style="text-align: right;">76.7</td>
-<td style="text-align: right;">1.80</td>
-<td style="text-align: left;">no</td>
-</tr>
-</tbody>
-</table>
 <ul>
 <li><code>dv_summary()</code> <code>n_taxa</code>, finest label vs family: cod 144 vs 67, whiting 101 vs 39, plaice 69 vs 37, mackerel 10 vs 3.</li>
-<li>Mackerel: only 21.8 % of records reach family, all fish (Ammodytidae 318, Gadidae 17, Clupeidae 13). Its curve is flat because identification stopped at coarse ranks, not because its diet is well sampled.</li>
+<li>Records (weight) reaching family or finer: cod 60.6 (87.3) %, whiting 30.7 (60.9) %, plaice 14.3 (7.1) %, mackerel 21.8 (40.1) %.</li>
+<li>Cod and whiting: overlap 0.92 at class, 0.56 at family (coverage 87 and 61 %), 0.36 at species.</li>
+<li>Mackerel and whiting at species: 0.54, on 5.6 % of the mackerel diet.</li>
+<li>The answers page computes all of these inline: if a number differs, trust the rendered page.</li>
 </ul>
 </div>
 </div>
 <p><strong>Debrief questions</strong></p>
 <ul>
-<li>What rank would you use for mackerel, and what would its curve look like?</li>
-<li>With 991 cod stomachs still adding two families per 100, what do you say about rare prey in the cod diet?</li>
+<li>Which overlaps of the table would you put in a paper, and at which rank?</li>
+<li>Plaice is mostly identified to class (polychaetes). What would you need to compare it with cod at family rank?</li>
 </ul>
 </section>
 </section>
 <section id="break-115125" class="level2">
 <h2 class="anchored" data-anchor-id="break-115125">Break (1:15–1:25)</h2>
-<p>“After the break we decide how fine a diet we can report. If 3.2 is not done, the <a href="../exercises/05-exercise-strata-and-sufficiency-answers.html">answers page</a> has the table.” Check that <code>vegan</code> is installed on every laptop for exercise 3.4.</p>
+<p>“After the break we decide how fine a diet we can report. If 3.2 is not done, the <a href="../exercises/05-exercise-strata-and-depth-answers.html">answers page</a> has the table.” Check that <code>vegan</code> is installed on every laptop for exercise 3.4.</p>
 </section>
 <section id="block-3" class="level2">
 <h2 class="anchored" data-anchor-id="block-3">Block 3 (1:25–1:55): Threshold aggregation</h2>
@@ -678,11 +628,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Each record settles at the deepest ancestor whose whole subtree is found in at least <code>threshold</code> stomachs. A node’s category is its residual (records that settled there and not deeper); a residual below the threshold moves up again. Residuals of a node that also has retained descendants are labelled <code>"&lt;taxon&gt; (other)"</code>. Records that reach the threshold at no rank go to <code>"other (below threshold)"</code> (default <code>other_label</code>), the only category allowed below the threshold.</li>
 <li>Three architectures: pooled (default), pooled cross-predator (<code>min_predators = 2</code>: a category must span at least two predators), per predator (<code>scope = "per_predator"</code>: each predator its own tree).</li>
 <li>The result is a <code>dietview_prep</code> with pruned rank columns and two new columns, <code>prey_category</code> and <code>prey_rank</code>: it goes straight into the tree, sunburst and matrix functions.</li>
-<li><code>dv_threshold_sweep(prep, thresholds)</code>: number of categories and <code>pct_coarser</code> (share of records whose category is coarser than species) for each threshold. Choose by a rule written before you look, and justify the choice with numbers from the code.</li>
+<li><code>threshold_sweep(prep, thresholds)</code> (course helper in <code>R/course-setup.R</code>, around <code>dv_aggregate_threshold()</code>): number of categories and <code>pct_coarser</code> (share of records whose category is coarser than species) for each threshold. Choose by a rule written before you look, and justify the choice with numbers from the code.</li>
 </ul>
 <p><strong>Live demo</strong> (4 minutes):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_threshold</span>(prep4, <span class="at">threshold =</span> <span class="dv">40</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">sort</span>(<span class="fu">table</span>(agg<span class="sc">$</span>data<span class="sc">$</span>prey_category), <span class="at">decreasing =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -758,11 +708,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">pooled</td>
-<td style="text-align: right;">211</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">122</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">71</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">72</td>
 <td style="text-align: right;">60</td>
 <td style="text-align: right;">52</td>
 <td style="text-align: right;">46</td>
@@ -774,8 +724,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">pooled, ≥ 2 predators</td>
-<td style="text-align: right;">83</td>
-<td style="text-align: right;">83</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">84</td>
 <td style="text-align: right;">81</td>
 <td style="text-align: right;">73</td>
 <td style="text-align: right;">57</td>
@@ -790,19 +740,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">per predator</td>
-<td style="text-align: right;">211</td>
-<td style="text-align: right;">144</td>
-<td style="text-align: right;">118</td>
-<td style="text-align: right;">90</td>
-<td style="text-align: right;">69</td>
-<td style="text-align: right;">56</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">41</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">29</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">18</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">% coarser than species (pooled)</td>
@@ -916,7 +866,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>3.1 is the longest; cut its (4) bootstrap and (5) sunbursts to a demo of the <a href="../exercises/05-exercise-strata-and-sufficiency-answers.html">answers page</a>.</li>
+<li>3.1 is the longest; cut its (4) bootstrap and (5) sunbursts to a demo of the <a href="../exercises/05-exercise-strata-and-depth-answers.html">answers page</a>.</li>
 <li>3.4 depends on vegan; check it in the break. Cut the NMDS plot, keep the overlap and the PERMANOVA.</li>
 <li>Keep the mackerel point of 3.2 and the threshold rule of 3.3: they are the two habits the session is about.</li>
 </ul>

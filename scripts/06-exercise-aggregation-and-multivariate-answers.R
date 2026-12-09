@@ -20,9 +20,9 @@ num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mar
 
 # ---- ans-3-3 ----
 thr <- c(1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100)
-sw_pooled  <- dv_threshold_sweep(prep4, thresholds = thr)
-sw_cross   <- dv_threshold_sweep(prep4, thresholds = thr, min_predators = 2)
-sw_perpred <- dv_threshold_sweep(prep4, thresholds = thr, scope = "per_predator")
+sw_pooled  <- threshold_sweep(prep4, thresholds = thr)
+sw_cross   <- threshold_sweep(prep4, thresholds = thr, min_predators = 2)
+sw_perpred <- threshold_sweep(prep4, thresholds = thr, scope = "per_predator")
 sweep <- data.frame(threshold = thr,
                     pooled = sw_pooled$n_categories,
                     pooled_2pred = sw_cross$n_categories,

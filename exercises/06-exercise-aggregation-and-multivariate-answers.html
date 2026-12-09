@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -313,14 +314,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Exercises: <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06-exercise-aggregation-and-multivariate</a>. Every chunk below is run when the site is rendered, so the numbers on this page are the ones your code should give (see also <a href="../data.html">Data</a> for known issues). NMDS and PERMANOVA use <code>set.seed(2026)</code> and vegan 2.6.4; other versions of vegan may give slightly different stress and F values.</p>
+<p>Exercises: <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06-exercise-aggregation-and-multivariate</a>. Every chunk below is run when the site is rendered, so the numbers on this page are the ones your code should give (see also <a href="../data.html">Data</a> for known issues). NMDS and PERMANOVA use <code>set.seed(2026)</code> and vegan 2.7.8; other versions of vegan may give slightly different stress and F values.</p>
 <section id="exercise-3.3-threshold-sweep-choose-and-justify-a-threshold" class="level1">
 <h1>Exercise 3.3 · Threshold sweep; choose and justify a threshold</h1>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>thr <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sw_pooled  <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sw_cross   <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">min_predators =</span> <span class="dv">2</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sw_perpred <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sw_pooled  <span class="ot">&lt;-</span> <span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sw_cross   <span class="ot">&lt;-</span> <span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">min_predators =</span> <span class="dv">2</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sw_perpred <span class="ot">&lt;-</span> <span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">threshold =</span> thr,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled =</span> sw_pooled<span class="sc">$</span>n_categories,</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled_2pred =</span> sw_cross<span class="sc">$</span>n_categories,</span>
@@ -332,19 +333,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sweep<span class="sc">$</span>lost_per_step <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="fu">round</span>(<span class="sc">-</span><span class="fu">diff</span>(sweep<span class="sc">$</span>pooled) <span class="sc">/</span> <span class="fu">diff</span>(sweep<span class="sc">$</span>threshold), <span class="dv">2</span>))</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>sweep</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    threshold pooled pooled_2pred per_predator pct_coarser_pooled lost_per_step</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1    211           83          211              83.00            NA</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2    148           83          144              83.58         63.00</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3    122           81          118              83.95         26.00</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          5    100           73           90              84.75         11.00</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5         10     71           57           69              85.56          5.80</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6         15     60           51           56              86.51          2.20</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7         20     52           45           46              86.94          1.60</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8         25     46           40           41              89.21          1.20</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9         30     33           32           30              90.08          2.60</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10        40     30           30           29              90.08          0.30</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11        50     26           26           28              92.08          0.40</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12        75     23           23           21              94.83          0.12</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13       100     19           19           14              96.32          0.16</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1    220           84          236              82.95            NA</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2    153           84          161              83.56         67.00</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3    125           81          132              83.95         28.00</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          5    102           73          102              84.75         11.50</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5         10     72           57           75              85.56          6.00</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6         15     60           51           61              86.51          2.40</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7         20     52           45           52              86.94          1.60</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8         25     46           40           48              89.21          1.20</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9         30     33           32           36              90.08          2.60</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10        40     30           30           32              90.08          0.30</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11        50     26           26           31              92.08          0.40</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12        75     23           23           23              94.83          0.12</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13       100     19           19           18              96.32          0.16</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Rule: the smallest threshold at which raising it further costs less than</span></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># one category per extra stomach, and which is at least 0.5% of the stomachs</span></span>
@@ -385,13 +386,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(prey_category) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>below <span class="ot">&lt;-</span> cat_st[cat_st<span class="sc">$</span>stomachs <span class="sc">&lt;</span> chosen, ]</span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>below</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 2</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 x 2</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   prey_category           stomachs</span></span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                      &lt;int&gt;</span></span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 other (below threshold)       28</span></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(cat_st<span class="sc">$</span>stomachs[cat_st<span class="sc">$</span>prey_category <span class="sc">!=</span> <span class="st">"other (below threshold)"</span>] <span class="sc">&gt;=</span> chosen))</span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">arrange</span>(cat_st, <span class="fu">desc</span>(stomachs)), <span class="dv">10</span>)</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 x 2</span></span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    prey_category      stomachs</span></span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;                 &lt;int&gt;</span></span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1 Decapoda (other)        658</span></span>
@@ -428,7 +429,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; threshold each extra stomach of threshold merges more than one category, above</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; it the number of categories changes slowly. 90.1% of records keep a category</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; coarser than species, and the result was checked against the per-predator and</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2-predator variants (29 and 30 categories).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2-predator variants (32 and 30 categories).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -478,11 +479,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">pooled</td>
-<td style="text-align: right;">211</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">122</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">71</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">72</td>
 <td style="text-align: right;">60</td>
 <td style="text-align: right;">52</td>
 <td style="text-align: right;">46</td>
@@ -494,8 +495,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">pooled, ≥ 2 predators</td>
-<td style="text-align: right;">83</td>
-<td style="text-align: right;">83</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">84</td>
 <td style="text-align: right;">81</td>
 <td style="text-align: right;">73</td>
 <td style="text-align: right;">57</td>
@@ -510,19 +511,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">per predator</td>
-<td style="text-align: right;">211</td>
-<td style="text-align: right;">144</td>
-<td style="text-align: right;">118</td>
-<td style="text-align: right;">90</td>
-<td style="text-align: right;">69</td>
-<td style="text-align: right;">56</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">41</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">29</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">18</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">% records coarser than species (pooled)</td>
@@ -1210,9 +1211,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-3-3</span></span>
 <span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>thr <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>)</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>sw_pooled  <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>sw_cross   <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">min_predators =</span> <span class="dv">2</span>)</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>sw_perpred <span class="ot">&lt;-</span> <span class="fu">dv_threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>sw_pooled  <span class="ot">&lt;-</span> <span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>sw_cross   <span class="ot">&lt;-</span> <span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">min_predators =</span> <span class="dv">2</span>)</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>sw_perpred <span class="ot">&lt;-</span> <span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> thr, <span class="at">scope =</span> <span class="st">"per_predator"</span>)</span>
 <span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">threshold =</span> thr,</span>
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled =</span> sw_pooled<span class="sc">$</span>n_categories,</span>
 <span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pooled_2pred =</span> sw_cross<span class="sc">$</span>n_categories,</span>

@@ -286,7 +286,7 @@ C = 1 − ½ Σ<sub>i</sub> |p<sub>i</sub> − q<sub>i</sub>| <span class="muted
 <span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Whiting                  0.626             0.460           0.183   1.000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="small">
-<p>The Manhattan distance between two rows is Σ |p<sub>i</sub> − q<sub>i</sub>|, so this is Schoener’s C for every pair.</p>
+<p>The Manhattan distance between two rows is Σ |p<sub>i</sub> − q<sub>i</sub>|, so this is Schoener’s C for every pair. On the aggregated categories here; at a taxonomic rank, <code>dv_overlap()</code> gives the same matrix with the coverage of each diet (exercise 3.2).</p>
 </div>
 <aside class="notes">
 <p>[2:00–2:01] Cod and whiting overlap most; mackerel and whiting share sandeels (0.460); plaice, a benthic feeder, overlaps little with anyone, and almost not at all with mackerel (0.023). One line of base R gives the full table.</p>
@@ -481,8 +481,8 @@ C = 1 − ½ Σ<sub>i</sub> |p<sub>i</sub> − q<sub>i</sub>| <span class="muted
 <ol type="1">
 <li>Stratify by subsetting; count <strong>stomachs</strong> per cell and flag small cells before reading diets.</li>
 <li>Bootstrap stomachs, not records.</li>
-<li>Sufficiency is rank-specific: read a curve next to the share of records resolved at that rank.</li>
-<li><code>dv_aggregate_threshold()</code> merges rare prey upward; pick the threshold with a written rule from <code>dv_threshold_sweep()</code>.</li>
+<li>Compare diets only at a rank both reach: read <code>dv_overlap()</code> next to its coverage (<code>dv_resolution()</code> for depth).</li>
+<li><code>dv_aggregate_threshold()</code> merges rare prey upward; pick the threshold with a written rule from <code>threshold_sweep()</code>.</li>
 <li><code>dv_matrix()</code> feeds vegan; leave out the NA column for overlap, and check dispersion before reading PERMANOVA.</li>
 </ol>
 <aside class="notes">

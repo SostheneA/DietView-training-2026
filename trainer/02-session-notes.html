@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -456,7 +457,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Tree columns: <code>id</code> (path “Animalia|Arthropoda|…”), <code>parent</code>, <code>label</code>, <code>rank</code> (a label such as “Class”), <code>value_item</code> (distinct prey items under the node), <code>value_occ</code> (records, or individuals with the numbers currency), <code>pct_occ</code>, <code>value_w</code>, <code>pct_w</code>.</li>
 <li>One “NA” node per parent: records named only to Arthropoda and records named to nothing are different things, and the tree keeps them apart. To get one line per taxon at a rank, add the NA rows up (the course helper <code>rank_share()</code> in <code>R/course-setup.R</code>).</li>
 <li>Currencies: records (default: each record counts 1), numbers (<code>dv_tree(prep, currency = "numbers")</code>: each record counts its <code>count</code>; records without a count add 0, with a warning), weight (<code>pct_w</code>; records without a weight add 0 g).</li>
-<li>Tree functions take rank <strong>labels</strong> (“Class”); <code>dv_fo_table()</code>, <code>dv_summary()</code>, <code>dv_matrix()</code> and <code>dv_prey_accumulation()</code> take rank <strong>columns</strong> (“class”). Expect this mistake ten times today.</li>
+<li>Tree functions take rank <strong>labels</strong> (“Class”); <code>dv_foodweb()</code>, <code>dv_summary()</code>, <code>dv_matrix()</code> and <code>dv_overlap()</code> take rank <strong>columns</strong> (“class”). Expect this mistake ten times today.</li>
 </ul>
 <p><strong>Live demo</strong> (5 minutes, after the setup):</p>
 <div class="cell">
@@ -501,14 +502,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <ul>
 <li>All four checks TRUE: every record at every rank (records and weight), each ring sums to 100 %, parent = sum of children (records, weight, items).</li>
-<li>NA nodes with a named child exist. In cod, the ids <code>Priapulida|NA|Priapulomorpha</code> and <code>Polychaeta|NA|Arenicolidae</code> (shown here without their leading kingdom). WoRMS gives no order to 14 polychaete and lancelet taxa (e.g.&nbsp;Arenicolidae, Capitellidae) and no class to Priapulida: an NA there is a gap in the classification, not an identification failure.</li>
-<li>The Class ring has 7 NA nodes (one per parent); summed, 18.4 % of cod records are unidentified at class. Hand-computed class shares agree with <code>dv_rank_table()</code>.</li>
+<li>Lineage gaps are labelled, not <code>NA</code>: in cod, <code>Priapulida (no class)</code> and <code>Polychaeta (no order)</code>. WoRMS gives no order to 14 polychaete and lancelet taxa (e.g.&nbsp;Arenicolidae, Capitellidae) and no class to Priapulida: a gap in the classification, not an identification failure. <code>dv_prepare()</code> fills it by default (<code>gaps = "label"</code>; <code>attr(prep, "lineage_gaps")</code> counts the records).</li>
+<li>The Class ring has 6 NA nodes (one per parent); summed, 18.4 % of cod records are unidentified at class. Hand-computed class shares agree with <code>dv_rank_table()</code>.</li>
 </ul>
 </div>
 </div>
 <p><strong>Debrief questions</strong></p>
 <ul>
-<li>So is “NA at order” always “unidentified at order”? What would you check before reporting it? (The NA rows that have named children.)</li>
+<li>Why does DietView label lineage gaps instead of leaving them <code>NA</code>? (They are identified records; as <code>NA</code> they would inflate the unidentified share at that rank.)</li>
 <li>Why is it useful that a parent equals the sum of its children? (Rings nest; a sunburst can be read at any depth.)</li>
 </ul>
 </section>
@@ -605,7 +606,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Key messages</strong></p>
 <ul>
 <li>Record share (<code>pct_occ</code>): records of the taxon ÷ all records at that rank. Additive: it sums to 100 % and can be drawn as a sunburst.</li>
-<li>%FO (<code>dv_fo_table()$pct_fo</code>): stomachs containing the taxon ÷ stomachs in the group (stomachs with records). Not additive: it is recomputed at each rank and sums to more than 100 %.</li>
+<li>%FO (<code>dv_foodweb()$pct_fo</code>): stomachs containing the taxon ÷ stomachs in the group (stomachs with records). Not additive: it is recomputed at each rank and sums to more than 100 %.</li>
 <li>They agree only when no stomach holds two records of the taxon, which rarely holds at coarse ranks.</li>
 <li><code>pct_fo / pct_occ</code> = (records per stomach, all stomachs) ÷ (records per stomach, among stomachs containing the taxon).</li>
 <li><code>include_na = FALSE</code> drops the NA row; the taxon rows do not change (the denominator is still all stomachs).</li>
@@ -613,8 +614,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Live demo</strong> (4 minutes; <code>tree_cod</code> from the block 1 demo):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fo <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fo <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>)   <span class="co"># %FO and three additive shares</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo[, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"n_stomachs"</span>, <span class="st">"pct_fo"</span>, <span class="st">"pct_records"</span>, <span class="st">"pct_weight"</span>)])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(fo<span class="sc">$</span>pct_fo)                                  <span class="co"># above 100</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rank_share</span>(tree_cod, <span class="st">"Class"</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="fu">c</span>(<span class="st">"label"</span>, <span class="st">"pct_occ"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -634,7 +635,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><code>dv_fo_table(prep, rank = "Class")</code>: error “rank(s) not found”. It takes the column name, <code>"class"</code>; <code>rank_share()</code> takes the label, <code>"Class"</code>.</li>
+<li><code>dv_foodweb(prep, rank = "Class")</code>: error, rank not found. It takes the column name, <code>"class"</code>; <code>rank_share()</code> takes the label, <code>"Class"</code>.</li>
 <li>Merging %FO (one NA row) with the raw <code>dv_rank_table()</code> (seven NA rows): use <code>rank_share()</code>, which adds them up.</li>
 <li>Computing records per stomach over all stomachs instead of stomachs containing the taxon.</li>
 </ul>
@@ -676,24 +677,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Deck: <a href="../slides/08-sunbursts.html">08-sunbursts</a>. Exercise 2.4: <a href="../exercises/04-exercise-sunbursts-and-digestion.html">04-exercise-sunbursts-and-digestion</a>.</p>
 <p><strong>Key messages</strong></p>
 <ul>
-<li><code>dv_sunburst(x, mode = ...)</code>: <code>"count"</code> (distinct prey items, <strong>the default</strong>), <code>"occurrence"</code> (prey records) or <code>"weight"</code>. For a diet figure you almost always want <code>"occurrence"</code> or <code>"weight"</code>, and you say which in the subtitle.</li>
+<li><code>dv_sunburst(x, mode = ...)</code>: <code>"occurrence"</code> (prey records, <strong>the default</strong>), <code>"weight"</code> or <code>"count"</code> (numbers of prey). Say which in the subtitle.</li>
 <li>Wedges are sized from leaf values (<code>branchvalues = "remainder"</code>), so a parent equals the sum of its children. Unidentified wedges are white with a thin grey outline; hover says “Not identified at this rank”.</li>
-<li>Colours: <code>dv_palette(labels)</code> gives one colour per taxon name (20 colours, reused after 20; NA always white). <code>dv_palette_tree(tree, base_rank = 2)</code> gives one hue per node at <code>base_rank</code> (2 = phylum) and lighter tints below, keyed by node id. Build it from the <strong>pooled</strong> tree, then pass it to every panel: colours then mean the same thing in every figure. The setup’s <code>pal_all</code> is such a palette, built from the four main predators.</li>
+<li>Colours: <code>dv_palette(labels)</code> gives one flat colour per taxon name (NA always white). Build it from the labels of the <strong>pooled</strong> tree (<code>dv_palette(unique(dv_tree(pooled)$label))</code>), then pass it as <code>colors</code> to every panel: colours then mean the same thing in every figure. <code>colors</code> is keyed by label (node ids also work). The setup’s <code>pal_all</code> is such a palette, built from the four main predators.</li>
 <li>Compare panels by colour, not by angle: angles depend on what else is in the panel.</li>
 <li>The result is an ordinary plotly object: <code>plotly::layout()</code>, <code>plotly::config()</code>, <code>htmlwidgets::saveWidget()</code> all work.</li>
 </ul>
 <p><strong>Live demo</strong> (4 minutes):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">dv_palette_tree</span>(tree_cod, <span class="at">base_rank =</span> <span class="dv">3</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_sunburst</span>(tree_cod, <span class="at">mode =</span> <span class="st">"occurrence"</span>, <span class="at">colors =</span> pal,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">dv_palette</span>(<span class="fu">unique</span>(tree_cod<span class="sc">$</span>label))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_sunburst</span>(tree_cod, <span class="at">colors =</span> pal,                          <span class="co"># mode = "occurrence"</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"Atlantic cod"</span>, <span class="at">subtitle =</span> <span class="st">"share of prey records"</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_sunburst</span>(tree_cod, <span class="at">title =</span> <span class="st">"Same tree, default mode"</span>)    <span class="co"># mode = "count"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_sunburst</span>(tree_cod, <span class="at">mode =</span> <span class="st">"weight"</span>, <span class="at">colors =</span> pal, <span class="at">title =</span> <span class="st">"Same tree, weight"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="ex-2-4" class="level3">
 <h3 class="anchored" data-anchor-id="ex-2-4">Exercise 2.4 · Cod vs whiting with one shared palette (20 min)</h3>
 <p><a href="../exercises/04-exercise-sunbursts-and-digestion.html">Exercise</a> · <a href="../exercises/04-exercise-sunbursts-and-digestion-answers.html">answers</a></p>
 <p><strong>Goal.</strong> Two figures a reader can compare by colour.</p>
-<p><strong>How to introduce it.</strong> “One palette from the pooled cod + whiting tree; which <code>base_rank</code> gives fish and crustaceans different hues? Then two sunbursts, a programmatic check that shared taxa have the same colour, and one HTML file with both side by side, written to <code>out_dir</code>.”</p>
+<p><strong>How to introduce it.</strong> “One palette from the labels of the pooled cod + whiting tree. Then two sunbursts, a programmatic check that shared taxa have the same colour, and one HTML file with both side by side, written to <code>out_dir</code>.”</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -705,9 +706,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Leaving <code>mode</code> at its default (<code>"count"</code>): the figure shows distinct prey items, not the diet. Use <code>"occurrence"</code>.</li>
+<li>Using <code>mode = "count"</code> for a diet figure: it counts prey numbers, which records without a count do not have. Use <code>"occurrence"</code> (the default) or <code>"weight"</code>.</li>
 <li>Building the palette from each predator’s own tree: colours then differ between panels.</li>
-<li><code>base_rank = 2</code> (phylum): Teleostei and every other chordate share a hue. Use 3 (class).</li>
 <li>Saving with <code>htmltools::save_html()</code> without <code>libdir</code>: the JavaScript lands in a <code>lib/</code> folder next to the file; the file does not work without it. For one self-contained file per figure, use <code>htmlwidgets::saveWidget(fig, file, selfcontained = TRUE)</code> (needs pandoc).</li>
 <li>Saving into the project folder: write to <code>file.path(out_dir, ...)</code>.</li>
 </ul>
@@ -723,7 +723,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>dv_palette_tree(pooled cod + whiting tree, base_rank = 3)</code>; 221 node ids are shared by the two trees and get identical colours in both figures (the check with <code>plotly::plotly_build(fig)$x$data[[1]]</code> passes). The HTML file is written in <code>out_dir</code>.</p>
+<p><code>dv_palette(unique(dv_tree(pooled cod + whiting)$label))</code>; the node ids shared by the two trees get identical colours in both figures (the check with <code>plotly::plotly_build(fig)$x$data[[1]]</code> passes). The HTML file is written in <code>out_dir</code>.</p>
 </div>
 </div>
 <p><strong>Debrief questions</strong></p>
@@ -738,7 +738,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Deck: <a href="../slides/09-digestion.html">09-digestion</a>. Exercises 2.5–2.6: <a href="../exercises/04-exercise-sunbursts-and-digestion.html">04-exercise-sunbursts-and-digestion</a>.</p>
 <p><strong>Key messages</strong></p>
 <ul>
-<li><code>dv_digestion_diagnostic(prep, by = )</code>: for each digestion level, the share of records (and of weight) whose finest resolved rank is kingdom … species, or unresolved. It needs <code>digestion</code> in the spec (the setup’s <code>spec</code> maps it to <code>digestion_label</code>).</li>
+<li><code>dv_digestion_diagnostic(prep, by = )</code>: for each digestion level, the share of records (and of weight) whose finest resolved rank is kingdom … species, or unresolved. It needs <code>digestion</code> in the spec (the setup’s <code>spec</code> maps it to <code>digestion_label</code>). The grouping column of the result is named after <code>by</code> (<code>predator_common</code>), not <code>by</code>.</li>
 <li>As digestion advances, records shift to coarse ranks. That is the mechanism behind the bias: prey that digest fast are under-identified.</li>
 <li>The labels of ICES codes 0/1/2 are inferred. Say it.</li>
 <li>In a real survey you never know the truth. DietView’s simulated survey (vignette “A known diet”) has a known diet, so you can see what dropping the unidentified records does: it rescales the identified ones to 100 % and hides the bias. Keeping them gives a bound: each class’s true share lies in [kept, kept + unidentified].</li>

@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -375,21 +376,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">2.5</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Sampling sufficiency</td>
-<td style="text-align: left;">accumulation curve at family rank</td>
+<td style="text-align: left;">Identification depth</td>
+<td style="text-align: left;">finest rank reached, records and weight (<code>dv_resolution()</code>)</td>
 <td style="text-align: left;">3.2</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Diet by length</td>
+<td style="text-align: left;">class shares of weight by length class (<code>dv_size_diet()</code>)</td>
+<td style="text-align: left;">3.1</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Aggregated categories</td>
 <td style="text-align: left;">threshold sweep and <code>dv_aggregate_threshold()</code></td>
 <td style="text-align: left;">3.3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">By region</td>
 <td style="text-align: left;">%FO by region with the number of stomachs</td>
 <td style="text-align: left;">3.1, 4.3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Methods paragraph</td>
 <td style="text-align: left;">counts and versions written by inline R</td>
 <td style="text-align: left;">1.6</td>
@@ -962,71 +968,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preparation <span class="pp">|</span> <span class="in">`dv_spec()`</span>, <span class="in">`dv_prepare()`</span> with the frozen lineage <span class="pp">|</span> 1.1–1.3 <span class="pp">|</span></span>
 <span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Diet at class rank <span class="pp">|</span> % records, % weight and %FO side by side; a sunburst <span class="pp">|</span> 2.1–2.4 <span class="pp">|</span></span>
 <span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Identification and digestion <span class="pp">|</span> finest rank by digestion stage <span class="pp">|</span> 2.5 <span class="pp">|</span></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Sampling sufficiency <span class="pp">|</span> accumulation curve at family rank <span class="pp">|</span> 3.2 <span class="pp">|</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Aggregated categories <span class="pp">|</span> threshold sweep and <span class="in">`dv_aggregate_threshold()`</span> <span class="pp">|</span> 3.3 <span class="pp">|</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> By region <span class="pp">|</span> %FO by region with the number of stomachs <span class="pp">|</span> 3.1, 4.3 <span class="pp">|</span></span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Methods paragraph <span class="pp">|</span> counts and versions written by inline R <span class="pp">|</span> 1.6 <span class="pp">|</span></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>Each section ends with a *TODO* note in italics: these are the decisions</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>that are yours to make and justify.</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>**Task**</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Render the template once as it is for a predator of your choice (code</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>   below), output to <span class="in">`out_dir`</span>. Open the result.</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Work through its TODO notes: length classes for your predator, which</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>   currency you report, the threshold and its justification, which regional</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>   differences are supported by enough stomachs, the methods paragraph.</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Or adapt it to your own data: replace the Data and Cleaning sections</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>   (your columns go in <span class="in">`dv_spec()`</span>; freeze your lineage) and keep the rest.</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Note what you would add to make it reproducible beyond the report</span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>   (<span class="in">`renv`</span>, a frozen and dated lineage, <span class="in">`citation("DietView")`</span>).</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-4</span></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>template <span class="ot">&lt;-</span> <span class="fu">course_path</span>(<span class="st">"exercises"</span>, <span class="st">"capstone-template.Rmd"</span>)</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>rendered <span class="ot">&lt;-</span> rmarkdown<span class="sc">::</span><span class="fu">render</span>(template, <span class="at">output_dir =</span> out_dir, <span class="at">intermediates_dir =</span> out_dir,</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>                              <span class="at">params =</span> <span class="fu">list</span>(<span class="at">predator =</span> ___, <span class="at">course_root =</span> course_root),</span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>                              <span class="at">envir =</span> <span class="fu">new.env</span>())</span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="co"># browseURL(rendered)</span></span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>To edit the template, copy it to your own folder first, and keep pointing</span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="in">`course_root`</span> to the course folder (it is an absolute path in</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="in">`course_root`</span>, so the copy can live anywhere):</span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-4b</span></span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>my_report <span class="ot">&lt;-</span> <span class="fu">file.path</span>(___, <span class="st">"my_capstone.Rmd"</span>)      <span class="co"># a folder of your own</span></span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="fu">file.copy</span>(<span class="fu">course_path</span>(<span class="st">"exercises"</span>, <span class="st">"capstone-template.Rmd"</span>), my_report)</span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="co"># ... edit my_report, then:</span></span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>rendered <span class="ot">&lt;-</span> rmarkdown<span class="sc">::</span><span class="fu">render</span>(my_report, <span class="at">output_dir =</span> out_dir, <span class="at">intermediates_dir =</span> out_dir,</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>                              <span class="at">params =</span> <span class="fu">list</span>(<span class="at">predator =</span> ___, <span class="at">course_root =</span> course_root),</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>                              <span class="at">envir =</span> <span class="fu">new.env</span>())</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfalls</span></span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>R Markdown runs the code from the folder that holds the <span class="in">`.Rmd`</span>, not from</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>  the course folder. That is why <span class="in">`course_root`</span> is a parameter: pass an</span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>  absolute path (<span class="in">`course_root`</span> from the setup, or <span class="in">`normalizePath(".")`</span> from</span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>  the course folder), evaluated **before** <span class="in">`render()`</span>.</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The "Knit" button writes the HTML next to the <span class="in">`.Rmd`</span>; <span class="in">`render()`</span> with</span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>  <span class="in">`output_dir = out_dir`</span> keeps the course folder clean.</span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`envir = new.env()`</span> renders in a fresh environment, so that objects of</span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>  your session (e.g. the course's <span class="in">`prep`</span>) cannot leak into the report.</span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint: length classes for your predator</span></span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>The template takes the quartiles of your predator's lengths as breaks. For</span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>cod, whiting, plaice and mackerel the course used readable edges instead</span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>(<span class="in">`length_breaks`</span> in <span class="in">`R/course-setup.R`</span>, e.g. cod <span class="in">`c(0, 20, 30, 40, 120)`</span>);</span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>copy them into the <span class="in">`clean`</span> chunk of the template as <span class="in">`br`</span>. Say in the methods paragraph which breaks you</span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>used and why.</span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Identification depth <span class="pp">|</span> finest rank reached, records and weight (<span class="in">`dv_resolution()`</span>) <span class="pp">|</span> 3.2 <span class="pp">|</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Diet by length <span class="pp">|</span> class shares of weight by length class (<span class="in">`dv_size_diet()`</span>) <span class="pp">|</span> 3.1 <span class="pp">|</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Aggregated categories <span class="pp">|</span> threshold sweep and <span class="in">`dv_aggregate_threshold()`</span> <span class="pp">|</span> 3.3 <span class="pp">|</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> By region <span class="pp">|</span> %FO by region with the number of stomachs <span class="pp">|</span> 3.1, 4.3 <span class="pp">|</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Methods paragraph <span class="pp">|</span> counts and versions written by inline R <span class="pp">|</span> 1.6 <span class="pp">|</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>Each section ends with a *TODO* note in italics: these are the decisions</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>that are yours to make and justify.</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Render the template once as it is for a predator of your choice (code</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>   below), output to <span class="in">`out_dir`</span>. Open the result.</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Work through its TODO notes: length classes for your predator, which</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>   currency you report, the threshold and its justification, which regional</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>   differences are supported by enough stomachs, the methods paragraph.</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Or adapt it to your own data: replace the Data and Cleaning sections</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>   (your columns go in <span class="in">`dv_spec()`</span>; freeze your lineage) and keep the rest.</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Note what you would add to make it reproducible beyond the report</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>   (<span class="in">`renv`</span>, a frozen and dated lineage, <span class="in">`citation("DietView")`</span>).</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-4</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>template <span class="ot">&lt;-</span> <span class="fu">course_path</span>(<span class="st">"exercises"</span>, <span class="st">"capstone-template.Rmd"</span>)</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>rendered <span class="ot">&lt;-</span> rmarkdown<span class="sc">::</span><span class="fu">render</span>(template, <span class="at">output_dir =</span> out_dir, <span class="at">intermediates_dir =</span> out_dir,</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>                              <span class="at">params =</span> <span class="fu">list</span>(<span class="at">predator =</span> ___, <span class="at">course_root =</span> course_root),</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>                              <span class="at">envir =</span> <span class="fu">new.env</span>())</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="co"># browseURL(rendered)</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>To edit the template, copy it to your own folder first, and keep pointing</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="in">`course_root`</span> to the course folder (it is an absolute path in</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a><span class="in">`course_root`</span>, so the copy can live anywhere):</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-4b</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>my_report <span class="ot">&lt;-</span> <span class="fu">file.path</span>(___, <span class="st">"my_capstone.Rmd"</span>)      <span class="co"># a folder of your own</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="fu">file.copy</span>(<span class="fu">course_path</span>(<span class="st">"exercises"</span>, <span class="st">"capstone-template.Rmd"</span>), my_report)</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a><span class="co"># ... edit my_report, then:</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>rendered <span class="ot">&lt;-</span> rmarkdown<span class="sc">::</span><span class="fu">render</span>(my_report, <span class="at">output_dir =</span> out_dir, <span class="at">intermediates_dir =</span> out_dir,</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>                              <span class="at">params =</span> <span class="fu">list</span>(<span class="at">predator =</span> ___, <span class="at">course_root =</span> course_root),</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>                              <span class="at">envir =</span> <span class="fu">new.env</span>())</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfalls</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>R Markdown runs the code from the folder that holds the <span class="in">`.Rmd`</span>, not from</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>  the course folder. That is why <span class="in">`course_root`</span> is a parameter: pass an</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>  absolute path (<span class="in">`course_root`</span> from the setup, or <span class="in">`normalizePath(".")`</span> from</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>  the course folder), evaluated **before** <span class="in">`render()`</span>.</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The "Knit" button writes the HTML next to the <span class="in">`.Rmd`</span>; <span class="in">`render()`</span> with</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>  <span class="in">`output_dir = out_dir`</span> keeps the course folder clean.</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`envir = new.env()`</span> renders in a fresh environment, so that objects of</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>  your session (e.g. the course's <span class="in">`prep`</span>) cannot leak into the report.</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint: length classes for your predator</span></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>The template takes the quartiles of your predator's lengths as breaks. For</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>cod, whiting, plaice and mackerel the course used readable edges instead</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>(<span class="in">`length_breaks`</span> in <span class="in">`R/course-setup.R`</span>, e.g. cod <span class="in">`c(0, 20, 30, 40, 120)`</span>);</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>copy them into the <span class="in">`clean`</span> chunk of the template as <span class="in">`br`</span>. Say in the methods paragraph which breaks you</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>used and why.</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

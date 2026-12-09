@@ -56,12 +56,16 @@ q_tab
 #   (covariate `NA` levels are omitted) but are in "Aggregated".
 
 # ---- ans-4-1b ----
-# Deployment: the same file in a folder you serve (web server, intranet
-# share, GitHub Pages...). Here, into a temporary folder.
-deployed <- dv_deploy(prep4, file = "index.html", dir = file.path(out_dir, "site"),
-                      strata = "region", bands = "occurrence",
-                      title = "ICES four predators (records)",
-                      self_contained = rmarkdown::pandoc_available())
+# Deployment: the dashboard is one file. Write it as index.html in the folder
+# you serve (web server, intranet share, GitHub Pages...). Here, a temporary
+# folder.
+site_dir <- file.path(out_dir, "site")
+dir.create(site_dir, showWarnings = FALSE)
+deployed <- file.path(site_dir, "index.html")
+dv_build_html(prep4, output = deployed,
+              strata = "region", bands = "occurrence",
+              title = "ICES four predators (records)",
+              self_contained = rmarkdown::pandoc_available())
 file.exists(deployed)
 basename(deployed)
 
@@ -201,7 +205,7 @@ if (interactive()) {
 
 # ---- ans-4-3b ----
 prep_pla <- subset_prep(prep, prep$data$predator_common == "European plaice")
-fo_reg <- dv_fo_table(prep_pla, rank = "class", by = "region")
+fo_reg <- dv_foodweb(prep_pla, rank = "class", by = "region")
 fo_reg <- fo_reg[fo_reg$taxon %in% c("Ophiuroidea", "Bivalvia", "Polychaeta"), ]
 fo_tab <- xtabs(pct_fo ~ taxon + region, data = fo_reg)
 fo_tab

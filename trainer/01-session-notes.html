@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -510,7 +511,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Required roles: <code>predator</code>, <code>stomach</code>, and at least one of <code>prey_id</code> (AphiaID, preferred) and <code>prey_name</code>. Optional: <code>weight</code>, <code>count</code>, <code>digestion</code>, <code>covariates</code>, <code>ranks</code>, <code>predator_latin</code>.</li>
 <li>Stomach IDs must be unique across the whole table, not only within a predator or a year.</li>
 <li>Records exist only for stomachs with something in them. Vacuity (% empty stomachs) and the sampling frame come from the stomach table, not from DietView.</li>
-<li><code>dv_validate()</code> reports; it never repairs. It stops on what DietView cannot work around (a declared column missing, no prey key column, a negative weight, a missing covariate when strict) and warns on what changes the meaning of the figures (keys that are not AphiaIDs, records with no key, non-numeric weights, stomach IDs shared between predators).</li>
+<li><code>dv_validate()</code> reports; it never repairs. It stops on what DietView cannot work around (a declared column missing, no prey key column, a negative weight, stomach IDs shared between predators, a missing covariate when strict) and warns on what changes the meaning of the figures (keys that are not AphiaIDs, records with no key, non-numeric weights).</li>
 <li><code>count</code> is used only for the “numbers” currency. By default each record counts once.</li>
 </ul>
 <p><strong>Live demo</strong> (5 minutes; <code>prey</code> and <code>stomachs</code> are the raw tables read by the setup):</p>
@@ -634,7 +635,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(c) stomach IDs numbered within species</td>
-<td style="text-align: left;">passes with a warning: 1,025 stomach id(s) occur under more than one predator</td>
+<td style="text-align: left;">error: 1,025 stomach id(s) occur under more than one predator; the message gives the fix</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(d) covariate <code>season</code> absent</td>
@@ -650,7 +651,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><strong>Debrief questions</strong></p>
 <ul>
-<li>Why is (c) only a warning, and what would it break? (Stomach counts would silently merge two fish: %FO, aggregation thresholds and matrices count distinct stomach IDs.)</li>
+<li>Why is (c) an error, and what would it break? (Stomach counts would silently merge two fish: %FO, aggregation thresholds and matrices count distinct stomach IDs.)</li>
 <li>Where would you rather find out about (c): here, or in a reviewer’s comment?</li>
 </ul>
 </section>
@@ -786,8 +787,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>A <code>dietview_prep</code> is a list: <code>$data</code> (the records with one column per rank, real <code>NA</code> where unresolved), <code>$spec</code> (minus any dropped covariates), <code>$ranks</code>, <code>$taxonomy_source</code> (the path actually used: useful when you passed <code>"auto"</code>), <code>$taxonomy_log</code> (WoRMS only; otherwise <code>NULL</code>). <code>print()</code> shows records, stomachs, predators, ranks, covariates, source.</li>
 <li>To subset, change <code>$data</code> and keep the rest (<code>R/course-setup.R</code> defines a small helper for it, <code>subset_prep()</code>).</li>
-<li><code>dv_add_period(year, breaks, labels)</code>: the first period includes its lower break; each later period starts the year after the previous break. Default labels name the years each period contains. Years outside the breaks are <code>NA</code>.</li>
-<li><code>dv_size_bins(length, breaks, right = FALSE)</code>: labels <code>[a, b)</code> (or <code>(a, b]</code> with <code>right = TRUE</code>). Lengths outside the breaks are <code>NA</code>. Use breaks per predator.</li>
+<li>Periods: base <code>cut(year, breaks, labels, include.lowest = TRUE)</code>. The first period includes its lower break, so use a fractional lower break (<code>2021.5</code>) and explicit labels. Years outside the breaks are <code>NA</code>. DietView has no period helper on purpose.</li>
+<li>Length classes: the course helper <code>length_bins(length, breaks)</code> (in <code>R/course-setup.R</code>) is <code>cut(right = FALSE)</code> with labels <code>[a-b[</code>. Lengths outside the breaks are <code>NA</code>. Use breaks per predator.</li>
 <li>A covariate must exist in the data when you validate: add it to the raw table before <code>dv_spec()</code>/<code>dv_prepare()</code>.</li>
 <li>Covariate <code>NA</code> is not taxonomic <code>NA</code>: a record with no region leaves the region strata but stays in the pooled tree. The dashboard omits <code>NA</code> strata; the Shiny app shows them as an “NA” panel.</li>
 </ul>
@@ -795,11 +796,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(prep1, <span class="at">max.level =</span> <span class="dv">1</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>prep1<span class="sc">$</span>taxonomy_source</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 2021 lands in "2021-2022":</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_add_period</span>(<span class="fu">c</span>(<span class="dv">2021</span>, <span class="dv">2022</span>, <span class="dv">2023</span>), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">2021</span>, <span class="dv">2022</span>, <span class="dv">2024</span>))</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_add_period</span>(<span class="fu">c</span>(<span class="dv">2021</span>, <span class="dv">2022</span>, <span class="dv">2023</span>), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">2021.5</span>, <span class="dv">2022</span>, <span class="dv">2024</span>),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"2022"</span>, <span class="st">"2023-2024"</span>))                     <span class="co"># 2021 is NA</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_size_bins</span>(<span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">26</span>, <span class="dv">349</span>), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">120</span>))       <span class="co"># 349 -&gt; NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 2021 lands in the first period:</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span>(<span class="fu">c</span>(<span class="dv">2021</span>, <span class="dv">2022</span>, <span class="dv">2023</span>), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">2021</span>, <span class="dv">2022</span>, <span class="dv">2024</span>), <span class="at">include.lowest =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span>(<span class="fu">c</span>(<span class="dv">2021</span>, <span class="dv">2022</span>, <span class="dv">2023</span>), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">2021.5</span>, <span class="dv">2022</span>, <span class="dv">2024</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"2022"</span>, <span class="st">"2023-2024"</span>), <span class="at">include.lowest =</span> <span class="cn">TRUE</span>)        <span class="co"># 2021 is NA</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">length_bins</span>(<span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">26</span>, <span class="dv">349</span>), <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">120</span>))        <span class="co"># 349 -&gt; NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="ex-1-5" class="level3">
 <h3 class="anchored" data-anchor-id="ex-1-5">Exercise 1.5 · Period and length classes (20 min)</h3>
@@ -820,7 +821,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>breaks = c(2021, 2022, 2024)</code>: the first period silently contains 2021. Use a fractional lower break (<code>2021.5</code>) and explicit labels.</li>
 <li>One set of length breaks for all predators: mackerel and cod do not share a size range.</li>
 <li>Building <code>length_class</code> on the prepared object’s <code>$data</code> after preparing, then wondering why the spec does not know it: add it to a copy of <code>prey</code> first, then re-prepare.</li>
-<li><code>dv_size_bins()</code> returns a factor; inside a loop over predators, convert with <code>as.character()</code> before assigning into one vector.</li>
+<li><code>length_bins()</code> and <code>cut()</code> return a factor; inside a loop over predators, convert with <code>as.character()</code> before assigning into one vector.</li>
 <li>Comparing with <code>clean$length_class</code> from the setup: <code>clean</code> already has the Belgian lengths divided by 10 (exercise 1.6), so its classes have no out-of-range values. Exercise 1.5 works on the raw <code>prey</code>.</li>
 </ul>
 </div>

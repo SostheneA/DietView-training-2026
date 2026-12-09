@@ -193,6 +193,22 @@
       margin-right: 0; 
     }
   </style>
+  <script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+  <script src="../site_libs/plotly-binding-4.10.4/plotly.js"></script>
+
+  <script src="../site_libs/typedarray-0.1/typedarray.min.js"></script>
+
+  <script src="../site_libs/jquery-3.5.1/jquery.min.js"></script>
+
+  <link href="../site_libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+
+  <script src="../site_libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+
+  <link href="../site_libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+
+  <script src="../site_libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
+
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -213,7 +229,7 @@
 <p>By the end of the session you can:</p>
 <ol type="1">
 <li>stratify and cross diets by covariates, without over-reading small cells</li>
-<li>judge sampling sufficiency at a stated rank</li>
+<li>say at which rank predators can be compared, from identification depth</li>
 <li>aggregate rare prey to a threshold you can justify</li>
 <li>export a matrix and run a first multivariate analysis</li>
 </ol>
@@ -281,7 +297,7 @@
 <span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(trees)</span>
 <span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 12</span></span>
 <span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(trees)[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "[0, 20).Baltic Sea"  "[20, 30).Baltic Sea" "[30, 40).Baltic Sea"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "[0-20[.Baltic Sea"  "[20-30[.Baltic Sea" "[30-40[.Baltic Sea"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Same ranks in every cell; for figures, the same palette (<code>pal_all</code>).</li>
@@ -310,10 +326,10 @@
 <span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>(stomachs <span class="sc">~</span> length_class <span class="sc">+</span> region, <span class="at">data =</span> cell_n)</span>
 <span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             region</span></span>
 <span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; length_class Baltic Sea North Sea Skagerrak-Kattegat</span></span>
-<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    [0, 20)           25       177                  6</span></span>
-<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    [20, 30)          92       188                 19</span></span>
-<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    [30, 40)          35       204                 18</span></span>
-<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    [40, 120)         46       162                 19</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     [0-20[           25       177                  6</span></span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     [20-30[          92       188                 19</span></span>
+<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     [30-40[          35       204                 18</span></span>
+<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     [40-120[         46       162                 19</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="key">
 <p>Choose a small-cell rule <strong>before</strong> looking at the diets (here: fewer than 30 stomachs). Then report every cell, flag the small ones, and do not interpret differences there.</p>
@@ -350,22 +366,22 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">[0, 20)</td>
+<td style="text-align: left;">[0-20[</td>
 <td style="text-align: right;">4.4</td>
 <td style="text-align: right;">15.7</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">[20, 30)</td>
+<td style="text-align: left;">[20-30[</td>
 <td style="text-align: right;">14.3</td>
 <td style="text-align: right;">18.9</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">[30, 40)</td>
+<td style="text-align: left;">[30-40[</td>
 <td style="text-align: right;">29.7</td>
 <td style="text-align: right;">27.0</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">[40, 120)</td>
+<td style="text-align: left;">[40-120[</td>
 <td style="text-align: right;">49.2</td>
 <td style="text-align: right;">41.0</td>
 </tr>
@@ -391,28 +407,57 @@
       }</style></aside>
 </section>
 <section class="slide level2">
+<h2>One call: <code>dv_size_diet()</code></h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_size_diet</span>(prep_cod, <span class="at">size =</span> <span class="st">"length_class"</span>, <span class="at">rank =</span> <span class="st">"class"</span>,</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>             <span class="at">currency =</span> <span class="st">"weight"</span>, <span class="at">top =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="htmlwidget-93ce689db3a4b137bc04" style="width:1050px;height:430px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-93ce689db3a4b137bc04">{"x":{"visdat":{"2f6677867481":["function () ","plotlyVisDat"]},"cur_data":"2f6677867481","attrs":{"2f6677867481":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0,0.31819108734271861,0.58705526084281678,0.12231842719104379],"name":"Cephalopoda","legendgroup":"Cephalopoda","showlegend":true,"marker":{"color":"#c49c94","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"Cephalopoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true},"2f6677867481.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0.080942166821805828,0.81752329022811654,0.32851202823326231,0.20791406269317844],"name":"Ophiuroidea","legendgroup":"Ophiuroidea","showlegend":true,"marker":{"color":"#dbdb8d","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"Ophiuroidea: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true},"2f6677867481.2":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0.37773011183509392,0.16350465804562331,1.2056818075158433,0.0061639288825799761],"name":"Gastropoda","legendgroup":"Gastropoda","showlegend":true,"marker":{"color":"#bcbd22","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"Gastropoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true},"2f6677867481.3":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[8.6729531749564934,3.9292557598649345,11.773444452882414,2.5452166264205571],"name":"Polychaeta","legendgroup":"Polychaeta","showlegend":true,"marker":{"color":"#7f7f7f","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"Polychaeta: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true},"2f6677867481.4":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[16.254536133932305,28.098734767887688,40.720388480405752,75.907928351154467],"name":"Teleostei","legendgroup":"Teleostei","showlegend":true,"marker":{"color":"#1f77b4","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"Teleostei: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true},"2f6677867481.5":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[57.257139773631749,50.262801588016025,36.968781117981891,18.225516773721864],"name":"Malacostraca","legendgroup":"Malacostraca","showlegend":true,"marker":{"color":"#c49c94","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"Malacostraca: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true},"2f6677867481.6":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0.20235541705451457,0.55867153383903423,0.55548397501260727,0.053614327569056222],"name":"Other prey","legendgroup":"Other prey","showlegend":true,"marker":{"color":"#BDBDBD","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"Other prey: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true},"2f6677867481.7":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[17.154343221768048,15.85131731477586,7.8606528771254096,2.9313275023672452],"name":"NA","legendgroup":"NA","showlegend":true,"marker":{"color":"#FFFFFF","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":"NA: %{y:.1f}%<extra>Atlantic cod<\/extra>","inherit":true}},"layout":{"margin":{"b":50,"l":50,"t":30,"r":10},"barmode":"stack","xaxis":{"domain":[0,1],"automargin":true,"title":{"text":"Atlantic cod - length_class"},"categoryorder":"array","categoryarray":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"type":"category"},"yaxis":{"domain":[0,1],"automargin":true,"title":{"text":"Share of prey weight (%)"},"range":[0,100]},"legend":{"traceorder":"reversed"},"title":{"text":"Diet by length_class at class level"},"font":{"size":12},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false},"data":[{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0,0.31819108734271861,0.58705526084281678,0.12231842719104379],"name":"Cephalopoda","legendgroup":"Cephalopoda","showlegend":true,"marker":{"color":"#c49c94","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["Cephalopoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","Cephalopoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","Cephalopoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","Cephalopoda: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0.080942166821805828,0.81752329022811654,0.32851202823326231,0.20791406269317844],"name":"Ophiuroidea","legendgroup":"Ophiuroidea","showlegend":true,"marker":{"color":"#dbdb8d","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["Ophiuroidea: %{y:.1f}%<extra>Atlantic cod<\/extra>","Ophiuroidea: %{y:.1f}%<extra>Atlantic cod<\/extra>","Ophiuroidea: %{y:.1f}%<extra>Atlantic cod<\/extra>","Ophiuroidea: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0.37773011183509392,0.16350465804562331,1.2056818075158433,0.0061639288825799761],"name":"Gastropoda","legendgroup":"Gastropoda","showlegend":true,"marker":{"color":"#bcbd22","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["Gastropoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","Gastropoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","Gastropoda: %{y:.1f}%<extra>Atlantic cod<\/extra>","Gastropoda: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[8.6729531749564934,3.9292557598649345,11.773444452882414,2.5452166264205571],"name":"Polychaeta","legendgroup":"Polychaeta","showlegend":true,"marker":{"color":"#7f7f7f","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["Polychaeta: %{y:.1f}%<extra>Atlantic cod<\/extra>","Polychaeta: %{y:.1f}%<extra>Atlantic cod<\/extra>","Polychaeta: %{y:.1f}%<extra>Atlantic cod<\/extra>","Polychaeta: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[16.254536133932305,28.098734767887688,40.720388480405752,75.907928351154467],"name":"Teleostei","legendgroup":"Teleostei","showlegend":true,"marker":{"color":"#1f77b4","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["Teleostei: %{y:.1f}%<extra>Atlantic cod<\/extra>","Teleostei: %{y:.1f}%<extra>Atlantic cod<\/extra>","Teleostei: %{y:.1f}%<extra>Atlantic cod<\/extra>","Teleostei: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(148,103,189,1)"},"error_x":{"color":"rgba(148,103,189,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[57.257139773631749,50.262801588016025,36.968781117981891,18.225516773721864],"name":"Malacostraca","legendgroup":"Malacostraca","showlegend":true,"marker":{"color":"#c49c94","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["Malacostraca: %{y:.1f}%<extra>Atlantic cod<\/extra>","Malacostraca: %{y:.1f}%<extra>Atlantic cod<\/extra>","Malacostraca: %{y:.1f}%<extra>Atlantic cod<\/extra>","Malacostraca: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(140,86,75,1)"},"error_x":{"color":"rgba(140,86,75,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[0.20235541705451457,0.55867153383903423,0.55548397501260727,0.053614327569056222],"name":"Other prey","legendgroup":"Other prey","showlegend":true,"marker":{"color":"#BDBDBD","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["Other prey: %{y:.1f}%<extra>Atlantic cod<\/extra>","Other prey: %{y:.1f}%<extra>Atlantic cod<\/extra>","Other prey: %{y:.1f}%<extra>Atlantic cod<\/extra>","Other prey: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(227,119,194,1)"},"error_x":{"color":"rgba(227,119,194,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"bar","x":["[0-20[<br>n=208","[20-30[<br>n=299","[30-40[<br>n=257","[40-120[<br>n=227"],"y":[17.154343221768048,15.85131731477586,7.8606528771254096,2.9313275023672452],"name":"NA","legendgroup":"NA","showlegend":true,"marker":{"color":"#FFFFFF","line":{"color":"#8C8C8C","width":0.5}},"hovertemplate":["NA: %{y:.1f}%<extra>Atlantic cod<\/extra>","NA: %{y:.1f}%<extra>Atlantic cod<\/extra>","NA: %{y:.1f}%<extra>Atlantic cod<\/extra>","NA: %{y:.1f}%<extra>Atlantic cod<\/extra>"],"error_y":{"color":"rgba(127,127,127,1)"},"error_x":{"color":"rgba(127,127,127,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="small">
+<p>Any size covariate, any rank, records, number or weight; <code>plot = FALSE</code> returns the table, with <code>n_stomachs</code> per class.</p>
+</div>
+<aside class="notes">
+<p>[0:10–0:11] The pooled version of the previous figure in one call, here in weight. <code>top</code> keeps the largest classes and lumps the rest; the hover shows the stomachs behind each bar. With <code>plot = FALSE</code> you get the table, %FO included, for a report.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
 <h2>Resample stomachs, not records</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>boot_share <span class="ot">&lt;-</span> <span class="cf">function</span>(d, <span class="at">taxon =</span> <span class="st">"Teleostei"</span>, <span class="at">B =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>) {</span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>  per_st <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(stomach_id) <span class="sc">%&gt;%</span></span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">k =</span> <span class="fu">sum</span>(class <span class="sc">%in%</span> taxon), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, { i <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="fu">nrow</span>(per_st), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>                        <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(per_st<span class="sc">$</span>k[i]) <span class="sc">/</span> <span class="fu">sum</span>(per_st<span class="sc">$</span>n[i]) })</span>
-<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">quantile</span>(est, <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.95</span>)), <span class="dv">1</span>)</span>
-<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="fu">boot_share</span>(cells[[<span class="st">"[30, 40).Skagerrak-Kattegat"</span>]])   <span class="co"># 18 stomachs</span></span>
-<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   5%  95% </span></span>
-<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11.4 37.1</span></span>
-<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a><span class="fu">boot_share</span>(cells[[<span class="st">"[30, 40).North Sea"</span>]])            <span class="co"># 204 stomachs</span></span>
-<span id="cb3-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   5%  95% </span></span>
-<span id="cb3-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 20.5 33.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>boot_share <span class="ot">&lt;-</span> <span class="cf">function</span>(d, <span class="at">taxon =</span> <span class="st">"Teleostei"</span>, <span class="at">B =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>) {</span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>  per_st <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(stomach_id) <span class="sc">%&gt;%</span></span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">k =</span> <span class="fu">sum</span>(class <span class="sc">%in%</span> taxon), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, { i <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="fu">nrow</span>(per_st), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>                        <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(per_st<span class="sc">$</span>k[i]) <span class="sc">/</span> <span class="fu">sum</span>(per_st<span class="sc">$</span>n[i]) })</span>
+<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">quantile</span>(est, <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.95</span>)), <span class="dv">1</span>)</span>
+<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-9"><a aria-hidden="true" tabindex="-1"></a><span class="fu">boot_share</span>(cells[[<span class="st">"[30-40[.Skagerrak-Kattegat"</span>]])   <span class="co"># 18 stomachs</span></span>
+<span id="cb4-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   5%  95% </span></span>
+<span id="cb4-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11.4 37.1</span></span>
+<span id="cb4-12"><a aria-hidden="true" tabindex="-1"></a><span class="fu">boot_share</span>(cells[[<span class="st">"[30-40[.North Sea"</span>]])            <span class="co"># 204 stomachs</span></span>
+<span id="cb4-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   5%  95% </span></span>
+<span id="cb4-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 20.5 33.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="small">
 <p>Records in one stomach are not independent: resampling records would make the intervals too narrow.</p>
 </div>
 <aside class="notes">
-<p>[0:10–0:12] The bootstrap draws whole stomachs with replacement and recomputes the share of records. Same length class, two regions: 11 to 37% with 18 stomachs, a much narrower band with 204. A 20-point difference between two small cells means little. Seed 1 and 500 draws, as in the answers.</p>
+<p>[0:11–0:12] The bootstrap draws whole stomachs with replacement and recomputes the share of records. Same length class, two regions: 11 to 37% with 18 stomachs, a much narrower band with 204. A 20-point difference between two small cells means little. Seed 1 and 500 draws, as in the answers.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -489,20 +534,20 @@
 <section class="slide level2">
 <h2>Comparable panels: one palette</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>ns <span class="ot">&lt;-</span> cod[cod<span class="sc">$</span>region <span class="sc">==</span> <span class="st">"North Sea"</span>, ]</span>
-<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>figs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">sort</span>(<span class="fu">unique</span>(ns<span class="sc">$</span>length_class)), <span class="cf">function</span>(lc) {</span>
-<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> ns[ns<span class="sc">$</span>length_class <span class="sc">==</span> lc, ]</span>
-<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">dv_sunburst</span>(<span class="fu">dv_build_tree</span>(d, prep_cod<span class="sc">$</span>ranks, <span class="at">weight_col =</span> <span class="st">"prey_weight_g"</span>),</span>
-<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>              <span class="at">mode =</span> <span class="st">"occurrence"</span>, <span class="at">colors =</span> pal_all,</span>
-<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="fu">paste</span>(<span class="st">"Cod"</span>, lc, <span class="st">"cm, North Sea"</span>),</span>
-<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a>              <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="fu">n_distinct</span>(d<span class="sc">$</span>stomach_id), <span class="st">"stomachs"</span>))</span>
-<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>ns <span class="ot">&lt;-</span> cod[cod<span class="sc">$</span>region <span class="sc">==</span> <span class="st">"North Sea"</span>, ]</span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>figs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">sort</span>(<span class="fu">unique</span>(ns<span class="sc">$</span>length_class)), <span class="cf">function</span>(lc) {</span>
+<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> ns[ns<span class="sc">$</span>length_class <span class="sc">==</span> lc, ]</span>
+<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">dv_sunburst</span>(<span class="fu">dv_build_tree</span>(d, prep_cod<span class="sc">$</span>ranks, <span class="at">weight_col =</span> <span class="st">"prey_weight_g"</span>),</span>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>              <span class="at">mode =</span> <span class="st">"occurrence"</span>, <span class="at">colors =</span> pal_all,</span>
+<span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="fu">paste</span>(<span class="st">"Cod"</span>, lc, <span class="st">"cm, North Sea"</span>),</span>
+<span id="cb5-7"><a aria-hidden="true" tabindex="-1"></a>              <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="fu">n_distinct</span>(d<span class="sc">$</span>stomach_id), <span class="st">"stomachs"</span>))</span>
+<span id="cb5-8"><a aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="key">
 <p>Same colours for the same taxa in every panel, and the number of stomachs in every subtitle.</p>
 </div>
 <aside class="notes">
-<p>[0:14–0:15] <code>pal_all</code> is built once from the four predators at order rank (<code>dv_palette_tree(..., base_rank = 3)</code>), so a taxon keeps its colour in every panel. Without it, each sunburst picks its own colours and readers compare colours, not taxa. Put n in the subtitle. Then launch 3.1.</p>
+<p>[0:14–0:15] <code>pal_all</code> is built once with <code>dv_palette()</code> from the labels of the pooled tree of the four predators, so a taxon keeps its colour in every panel. Without it, each sunburst picks its own colours and readers compare colours, not taxa. Put n in the subtitle. Then launch 3.1.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -535,14 +580,14 @@
 <li>Two sentences: what you would and would not claim.</li>
 </ol>
 <ul>
-<li>Exercise: <a href="../exercises/05-exercise-strata-and-sufficiency.html">05-exercise-strata-and-sufficiency</a></li>
-<li>Plain R script: <code>scripts/05-exercise-strata-and-sufficiency.R</code></li>
+<li>Exercise: <a href="../exercises/05-exercise-strata-and-depth.html">05-exercise-strata-and-depth</a></li>
+<li>Plain R script: <code>scripts/05-exercise-strata-and-depth.R</code></li>
 </ul>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>[0:15–0:40] 25 minutes. Expected: the stomach table as on slide 4; small cells are Baltic [0, 20) and all four Skagerrak-Kattegat cells. Teleostei share of records: Baltic 4.4 → 14.3 → 29.7 → 49.2%; North Sea 15.7 → 18.9 → 27.0 → 41.0%. Widest 90% intervals: S-K [30, 40) 11.4–37.1, Baltic [30, 40) 18.4–40.3, S-K [40, 120) 31.6–52.6. Common mistake: counting records per cell instead of stomachs.</p>
+<p>[0:15–0:40] 25 minutes. Expected: the stomach table as on slide 4; small cells are Baltic [0-20[ and all four Skagerrak-Kattegat cells. Teleostei share of records: Baltic 4.4 → 14.3 → 29.7 → 49.2%; North Sea 15.7 → 18.9 → 27.0 → 41.0%. Widest 90% intervals: S-K [30-40[ 11.4–37.1, Baltic [30-40[ 18.4–40.3, S-K [40-120[ 31.6–52.6. Common mistake: counting records per cell instead of stomachs.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

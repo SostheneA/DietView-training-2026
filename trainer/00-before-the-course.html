@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -351,7 +352,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The course is for advanced R users: fisheries and ecology analysts who work with stomach-content data, or will. They are at ease with data frames, functions, dplyr or base R, R Markdown or Quarto, and git. It does not teach R; it teaches DietView, the reasoning behind it, and good practice with stomach-content data, on a real ICES extract.</p>
 <p>Participants need:</p>
 <ul>
-<li>R 4.1 or later, with DietView (corrected version of October 2026) and the packages listed on the <a href="../00-install.html">Setup</a> page;</li>
+<li>R 4.1 or later, with DietView 0.1.0 or later and the packages listed on the <a href="../00-install.html">Setup</a> page;</li>
 <li>a laptop on which they can install packages (or a pre-built environment);</li>
 <li>the project folder <code>DietView-training-2026/</code>, cloned or unzipped, opened as an RStudio project (<code>DietView-training-2026.Rproj</code>);</li>
 <li>a working knowledge of what a stomach-content record is. No knowledge of WoRMS, %FO or multivariate statistics is assumed beyond what an analyst meets in a first diet study.</li>
@@ -367,7 +368,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>code data-quality decisions (parasites, unit errors, placeholder rows, non-food items, pooled samples) and report them with counts;</li>
 <li>compute within-rank importance in records, numbers and weight, explain the explicit-NA rule, and tell record share from frequency of occurrence;</li>
 <li>draw comparable sunbursts and quantify how digestion limits identification;</li>
-<li>compare diets across strata, judge sampling sufficiency, aggregate rare prey to a stated threshold and hand a matrix to vegan;</li>
+<li>compare diets across strata, say at which rank they can be compared, aggregate rare prey to a stated threshold and hand a matrix to vegan;</li>
 <li>build and share a self-contained dashboard with properly credited photos, use the Shiny explorer, and adapt the pipeline to their own survey in a reproducible report.</li>
 </ol>
 </section>
@@ -390,28 +391,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">From stomachs to a DietView object: the data contract, taxonomy, covariates, a data-quality clinic</td>
 <td style="text-align: left;"><code>01</code>–<code>05</code></td>
 <td style="text-align: left;">1.1–1.6: <a href="../exercises/01-exercise-input-and-taxonomy.html">01</a>, <a href="../exercises/02-exercise-covariates-and-quality.html">02</a></td>
-<td style="text-align: left;"><code>dv_spec()</code>, <code>dv_validate()</code>, <code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code>, <code>dv_add_period()</code>, <code>dv_size_bins()</code></td>
+<td style="text-align: left;"><code>dv_spec()</code>, <code>dv_validate()</code>, <code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code>, <code>dv_lineage_check()</code>, base <code>cut()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2 · <a href="../trainer/02-session-notes.html">notes</a></td>
 <td style="text-align: left;">Counting the diet honestly: the diet tree and its currencies, %FO, sunbursts, digestion, a known-diet simulation</td>
 <td style="text-align: left;"><code>06</code>–<code>09</code></td>
 <td style="text-align: left;">2.1–2.6: <a href="../exercises/03-exercise-trees-and-fo.html">03</a>, <a href="../exercises/04-exercise-sunbursts-and-digestion.html">04</a></td>
-<td style="text-align: left;"><code>dv_tree()</code>, <code>dv_build_tree()</code>, <code>dv_rank_table()</code>, <code>dv_fo_table()</code>, <code>dv_sunburst()</code>, <code>dv_palette()</code>, <code>dv_palette_tree()</code>, <code>dv_digestion_diagnostic()</code></td>
+<td style="text-align: left;"><code>dv_tree()</code>, <code>dv_build_tree()</code>, <code>dv_rank_table()</code>, <code>dv_foodweb()</code>, <code>dv_sunburst()</code>, <code>dv_palette()</code>, <code>dv_digestion_diagnostic()</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3 · <a href="../trainer/03-session-notes.html">notes</a></td>
-<td style="text-align: left;">Comparing diets: strata, sampling sufficiency, threshold aggregation, matrices, NMDS and PERMANOVA</td>
+<td style="text-align: left;">Comparing diets: strata, identification depth and overlap, threshold aggregation, matrices, NMDS and PERMANOVA</td>
 <td style="text-align: left;"><code>10</code>–<code>13</code></td>
-<td style="text-align: left;">3.1–3.4: <a href="../exercises/05-exercise-strata-and-sufficiency.html">05</a>, <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06</a></td>
-<td style="text-align: left;"><code>dv_summary()</code>, <code>dv_prey_accumulation()</code>, <code>dv_threshold_sweep()</code>, <code>dv_aggregate_threshold()</code>, <code>dv_matrix()</code></td>
+<td style="text-align: left;">3.1–3.4: <a href="../exercises/05-exercise-strata-and-depth.html">05</a>, <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06</a></td>
+<td style="text-align: left;"><code>dv_summary()</code>, <code>dv_resolution()</code>, <code>dv_overlap()</code>, <code>dv_size_diet()</code>, <code>threshold_sweep()</code>, <code>dv_aggregate_threshold()</code>, <code>dv_matrix()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4 · <a href="../trainer/04-session-notes.html">notes</a></td>
 <td style="text-align: left;">Sharing and extending: dashboard, species cards, the Shiny explorer, a capstone report</td>
 <td style="text-align: left;"><code>14</code>–<code>17</code></td>
 <td style="text-align: left;">4.1–4.4: <a href="../exercises/07-exercise-dashboard-and-cards.html">07</a>, <a href="../exercises/08-exercise-capstone.html">08</a></td>
-<td style="text-align: left;"><code>dv_build_html()</code>, <code>dv_deploy()</code>, <code>dv_species_card_assets()</code>, <code>run_dietview()</code></td>
+<td style="text-align: left;"><code>dv_build_html()</code>, <code>dv_species_card_assets()</code>, <code>run_dietview()</code></td>
 </tr>
 </tbody>
 </table>
@@ -613,7 +614,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="participant-setup">Participant setup</h3>
 <p>Ask participants to do this at least three working days before session 1, and to send you the output of the setup check. The participant version of these steps is the <a href="../00-install.html">Setup</a> page.</p>
 <p><strong>1. R and an editor.</strong> R 4.1 or later (4.3 or later recommended), RStudio or Positron. RStudio bundles pandoc, which self-contained HTML needs, and Quarto.</p>
-<p><strong>2. DietView from GitHub</strong> (the corrected version of October 2026):</p>
+<p><strong>2. DietView from GitHub</strong> (version 0.1.0 or later):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"SostheneA/DietView"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or, if pak is not allowed:</p>
@@ -630,7 +631,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>here</code> is optional: <code>R/course-setup.R</code> uses it if it is installed, and finds the project folder by itself otherwise.</p>
 <p><strong>4. The setup check</strong>, from the project folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> setup/check_setup.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>or in R, with <code>DietView-training-2026.Rproj</code> open: <code>source("setup/check_setup.R")</code>. It checks R and the packages, that DietView is the corrected version (it must have <code>photo_source</code> in <code>dv_species_card_assets()</code>, and export <code>dv_tree()</code> and <code>dv_palette_tree()</code>), reads the course data (10,018 records, 8,886 stomachs, 461 taxa), runs an offline smoke test of about 10 seconds (prepare, tree, %FO, digestion, sunburst, small dashboard) and ends with an OK / TODO list. It installs nothing and writes only to <code>tempdir()</code>.</p>
+<p>or in R, with <code>DietView-training-2026.Rproj</code> open: <code>source("setup/check_setup.R")</code>. It checks R and the packages, that DietView is version 0.1.0 or later (with <code>dv_foodweb()</code>, <code>dv_overlap()</code>, <code>dv_resolution()</code> and <code>dv_size_diet()</code>), reads the course data (10,018 records, 8,886 stomachs, 461 taxa), runs an offline smoke test of about 10 seconds (prepare, tree, %FO, digestion, sunburst, small dashboard) and ends with an OK / TODO list. It installs nothing and writes only to <code>tempdir()</code>.</p>
 <section id="when-the-setup-check-fails" class="level4">
 <h4 class="anchored" data-anchor-id="when-the-setup-check-fails">When the setup check fails</h4>
 <table class="caption-top table">
@@ -958,7 +959,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="function-list" class="level2">
 <h2 class="anchored" data-anchor-id="function-list">Function list and where each is taught</h2>
-<p>All 24 exported functions, plus the print method.</p>
+<p>All 23 exported functions, plus the print method.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1004,14 +1005,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">1 (block 4)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_add_period()</code></td>
-<td style="text-align: left;">Cuts years into periods</td>
-<td style="text-align: left;">1 (1.5), used in 3</td>
+<td style="text-align: left;"><code>dv_lineage_check()</code></td>
+<td style="text-align: left;">Flags spelling variants, two parents and genus mismatches in a lineage</td>
+<td style="text-align: left;">1 (block 3), 4</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_size_bins()</code></td>
-<td style="text-align: left;">Cuts lengths into classes</td>
-<td style="text-align: left;">1 (1.5), used in 3</td>
+<td style="text-align: left;"><code>dv_cache_clear()</code></td>
+<td style="text-align: left;">Empties the WoRMS cache</td>
+<td style="text-align: left;">1 (block 3)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>dv_tree()</code></td>
@@ -1029,44 +1030,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">2 (2.1–2.3)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_fo_table()</code></td>
-<td style="text-align: left;">Frequency of occurrence per rank, optionally by covariate</td>
+<td style="text-align: left;"><code>dv_foodweb()</code></td>
+<td style="text-align: left;">Predator × prey table: %FO and the shares of records, numbers and weight; long or matrix</td>
 <td style="text-align: left;">2 (2.3), 4 (4.3)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>dv_sunburst()</code></td>
-<td style="text-align: left;">Plotly sunburst (count, occurrence, weight)</td>
+<td style="text-align: left;">Plotly sunburst (occurrence by default, weight, count)</td>
 <td style="text-align: left;">2 (2.4), 3 (3.1)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>dv_palette()</code></td>
-<td style="text-align: left;">One colour per taxon label; NA white</td>
-<td style="text-align: left;">2 (block 3)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>dv_palette_tree()</code></td>
-<td style="text-align: left;">One hue per node at a base rank, tints below</td>
+<td style="text-align: left;">One colour per taxon label; NA white; build it from a pooled tree to share it</td>
 <td style="text-align: left;">2 (2.4), 3</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>dv_digestion_diagnostic()</code></td>
 <td style="text-align: left;">Finest resolved rank by digestion level</td>
 <td style="text-align: left;">2 (2.5, 2.6)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>dv_summary()</code></td>
 <td style="text-align: left;">Sample structure per predator; taxa at a stated rank</td>
 <td style="text-align: left;">3 (3.2)</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;"><code>dv_size_diet()</code></td>
+<td style="text-align: left;">Diet by size class (figure or table)</td>
+<td style="text-align: left;">3 (block 1), 4 (4.4)</td>
+</tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_prey_accumulation()</code></td>
-<td style="text-align: left;">Prey accumulation curves</td>
-<td style="text-align: left;">3 (3.2)</td>
+<td style="text-align: left;"><code>dv_resolution()</code></td>
+<td style="text-align: left;">Share of records and weight by finest rank reached</td>
+<td style="text-align: left;">3 (3.2), 4 (4.4)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_threshold_sweep()</code></td>
-<td style="text-align: left;">Number of categories across thresholds</td>
-<td style="text-align: left;">3 (3.3)</td>
+<td style="text-align: left;"><code>dv_overlap()</code></td>
+<td style="text-align: left;">Diet overlap of every pair at one rank, with the coverage of each diet</td>
+<td style="text-align: left;">3 (3.2)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>dv_aggregate_threshold()</code></td>
@@ -1084,23 +1085,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">4 (4.1, 4.2)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_deploy()</code></td>
-<td style="text-align: left;">Writes the dashboard into a folder to serve</td>
-<td style="text-align: left;">4 (4.1)</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;"><code>dv_species_card_assets()</code></td>
 <td style="text-align: left;">Photo, description and credit for one predator card</td>
 <td style="text-align: left;">4 (4.2)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>run_dietview()</code></td>
 <td style="text-align: left;">Shiny explorer</td>
 <td style="text-align: left;">4 (4.3)</td>
 </tr>
 </tbody>
 </table>
-<p>The course helpers in <code>R/course-setup.R</code> are not DietView functions: <code>subset_prep()</code> (a prepared object restricted to some records) and <code>rank_share()</code> (one row per taxon at a rank, with the per-parent NA rows added up). Say so when participants ask where they come from.</p>
+<p>The course helpers in <code>R/course-setup.R</code> are not DietView functions: <code>subset_prep()</code> (a prepared object restricted to some records), <code>rank_share()</code> (one row per taxon at a rank, with the per-parent NA rows added up), <code>length_bins()</code> (length classes with <code>cut()</code>) and <code>threshold_sweep()</code> (categories and <code>pct_coarser</code> across thresholds, 3.3). Say so when participants ask where they come from.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1111,7 +1107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Tree functions (<code>dv_rank_table()</code>, <code>rank_share()</code>) use rank labels (“Class”); <code>dv_fo_table()</code>, <code>dv_summary()</code>, <code>dv_matrix()</code> and <code>dv_prey_accumulation()</code> use rank columns (“class”).</p>
+<p>Tree functions (<code>dv_rank_table()</code>, <code>rank_share()</code>) use rank labels (“Class”); <code>dv_foodweb()</code>, <code>dv_summary()</code>, <code>dv_overlap()</code>, <code>dv_matrix()</code> and <code>dv_size_diet()</code> use rank columns (“class”).</p>
 </div>
 </div>
 </section>

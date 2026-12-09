@@ -74,12 +74,13 @@ is_pred <- prey$predator_common == params$predator
 removed <- sapply(steps, function(x) sum(x & is_pred))
 drop <- Reduce(`|`, steps)
 d <- prey[is_pred & !drop, ]
-d$period <- dv_add_period(d$year, breaks = c(2021.5, 2022, 2024),
-                          labels = c("2022", "2023-2024"))
+d$period <- cut(d$year, breaks = c(2021.5, 2022, 2024),
+                labels = c("2022", "2023-2024"), include.lowest = TRUE)
 # TODO: choose length classes for your predator from its length distribution
 br <- unique(c(0, round(quantile(d$length_cm, c(0.25, 0.5, 0.75), na.rm = TRUE)),
                ceiling(max(d$length_cm, na.rm = TRUE)) + 1))
-d$length_class <- as.character(dv_size_bins(d$length_cm, breaks = br))
+d$length_class <- cut(d$length_cm, breaks = br, right = FALSE,
+                      labels = paste0("[", head(br, -1), "-", tail(br, -1), "["))
 removed
 ```
 
@@ -105,7 +106,7 @@ n_st_examined <- sum(stomachs$predator_common == params$predator)
 tree <- dv_tree(prep)
 cls  <- dv_rank_table(tree, "Class")
 cls_sum <- aggregate(cbind(pct_occ, pct_w) ~ label, data = cls, FUN = sum)
-fo  <- dv_fo_table(prep, rank = "class")
+fo  <- dv_foodweb(prep, rank = "class")     # one predator: %FO per class
 tab <- merge(cls_sum, fo[, c("taxon", "pct_fo")], by.x = "label", by.y = "taxon")
 tab[, -1] <- round(tab[, -1], 1)
 knitr::kable(tab[order(-tab$pct_occ), ], row.names = FALSE,
@@ -116,7 +117,7 @@ The `NA` row is the share of records not identified to class. *TODO: two
 sentences on what the three currencies say, and which one you report.*
 
 ```{r sunburst, fig.height = 6}
-dv_sunburst(tree, mode = "occurrence", colors = dv_palette_tree(tree, base_rank = 3),
+dv_sunburst(tree, mode = "occurrence",
             title = params$predator, subtitle = "share of prey records")
 ```
 
@@ -135,18 +136,31 @@ barplot(m, col = grDevices::hcl.colors(nrow(m), "Blues"), legend.text = TRUE,
 The labels of ICES digestion codes 0/1/2 are inferred from the older ICES
 format; check them against the ICES vocabulary before quoting them.
 
-## Sampling sufficiency
+How deep the identifications go, overall (records and weight):
 
-```{r accumulation}
-acc <- dv_prey_accumulation(prep, rank = "family", permutations = 30, seed = 1)
-plot(acc$n_stomachs, acc$mean_richness, type = "l", lwd = 2,
-     xlab = "Stomachs examined", ylab = "Families", main = "Prey accumulation (family)")
+```{r resolution}
+res <- dv_resolution(prep)
+knitr::kable(res, digits = 1, row.names = FALSE)
 ```
+
+*TODO: down to which rank would you compare this diet with another one?*
+
+## Diet by length
+
+```{r size}
+dv_size_diet(prep, size = "length_class", rank = "class", currency = "weight")
+```
+
+*TODO: one sentence on the change with length, and the stomachs behind each
+bar.*
 
 ## Aggregated categories
 
 ```{r threshold}
-sw <- dv_threshold_sweep(prep, thresholds = c(2, 5, 10, 20, 30))
+# number of categories for a series of thresholds
+sw <- do.call(rbind, lapply(c(2, 5, 10, 20, 30), function(x)
+  data.frame(threshold = x,
+             n_categories = attr(dv_aggregate_threshold(prep, x), "aggregation")$n_categories)))
 sw
 thr <- 10    # TODO: choose from the sweep and justify in two sentences
 agg <- dv_aggregate_threshold(prep, threshold = thr)
@@ -156,7 +170,8 @@ head(sort(table(agg$data$prey_category), decreasing = TRUE), 10)
 ## By region
 
 ```{r region}
-fo_reg <- dv_fo_table(prep, rank = "class", by = "region")
+fo_reg <- dv_foodweb(prep, rank = "class", by = "region")
+fo_reg <- fo_reg[, c("region", "taxon", "n_stomachs", "n_total", "pct_fo", "pct_records")]
 knitr::kable(head(fo_reg[order(fo_reg$region, -fo_reg$pct_fo), ], 15), row.names = FALSE)
 ```
 
@@ -169,8 +184,8 @@ knitr::kable(head(fo_reg[order(fo_reg$region, -fo_reg$pct_fo), ], 15), row.names
 (R `r getRversion()`). We removed `r sum(removed)` records
 (`r paste(names(removed), removed, sep = ": ", collapse = "; ")`).
 Taxonomy was joined from a frozen WoRMS lineage. Shares are given as
-percentages of prey records, of weight and as frequency of occurrence, with
-the unidentified share reported at each rank.
+percentages of prey records and of weight, pooled over stomachs, and as
+frequency of occurrence, with the unidentified share reported at each rank.
 
 ```{r session, echo = FALSE}
 sessionInfo()$otherPkgs$DietView$Version

@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -334,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>rank_share(tree, rank)</code>: one row per taxon at a rank (the per-parent <code>NA</code> rows added up);</li>
 <li><code>subset_prep(prep, keep)</code>, <code>lineage</code>.</li>
 </ul>
-<p>Tree functions use rank <strong>labels</strong> (<code>"Class"</code>); <code>dv_fo_table()</code> and friends use rank <strong>column names</strong> (<code>"class"</code>).</p>
+<p>Tree functions use rank <strong>labels</strong> (<code>"Class"</code>); <code>dv_foodweb()</code> and the other predator-prey functions use rank <strong>column names</strong> (<code>"class"</code>).</p>
 <section id="exercise-2.1-verify-the-tree-invariants-on-the-cod-tree-20-min" class="level1">
 <h1>Exercise 2.1 · Verify the tree invariants on the cod tree (~20 min)</h1>
 <p><strong>Goal:</strong> trust the numbers because you checked them, not because the package says so.</p>
@@ -346,7 +347,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p>Then:</p>
 <ol start="4" type="1">
-<li>Is every child of an <code>"NA"</code> node itself <code>"NA"</code>? Find the exceptions and explain them with the lineage table. What does this mean when you read the <code>NA</code> share at order rank?</li>
+<li>Some nodes are labelled <code>"&lt;taxon&gt; (no &lt;rank&gt;)"</code>. Find them in the cod tree and explain them with the lineage table: are their records unidentified? What would change if they were left <code>NA</code> (<code>dv_prepare(gaps = "keep")</code>)?</li>
 <li>Recompute the class shares of records by hand from <code>prep_cod$data</code> and compare them with <code>dv_rank_table(tree, "Class")</code>. Careful: how many <code>"NA"</code> rows does the Class ring have, and why?</li>
 </ol>
 <div class="cell" data-layout-align="center">
@@ -362,9 +363,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(inv))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) children of "NA" nodes that are not "NA"</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>na_ids <span class="ot">&lt;-</span> tree_cod<span class="sc">$</span>id[tree_cod<span class="sc">$</span>label <span class="sc">==</span> <span class="st">"NA"</span>]</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>tree_cod[tree_cod<span class="sc">$</span>parent <span class="sc">%in%</span> na_ids <span class="sc">&amp;</span> tree_cod<span class="sc">$</span>label <span class="sc">!=</span> ___, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"rank"</span>, <span class="st">"value_occ"</span>)]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) lineage gaps: nodes labelled "&lt;taxon&gt; (no &lt;rank&gt;)"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>tree_cod[<span class="fu">grepl</span>(<span class="st">"(no "</span>, tree_cod<span class="sc">$</span>label, <span class="at">fixed =</span> ___), <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"rank"</span>, <span class="st">"value_occ"</span>)]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(prep_cod, <span class="st">"lineage_gaps"</span>)          <span class="co"># records filled per rank (whole prepared dataset)</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>lineage[<span class="sc">!</span><span class="fu">is.na</span>(lineage<span class="sc">$</span>family) <span class="sc">&amp;</span> <span class="fu">is.na</span>(lineage<span class="sc">$</span>___), <span class="fu">c</span>(<span class="st">"scientific_name"</span>, <span class="st">"class"</span>, <span class="st">"family"</span>)]</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># (5) class shares by hand</span></span>
@@ -431,7 +432,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Goal:</strong> never confuse %FO (share of stomachs) with the share of records.</p>
 <p><strong>Task</strong></p>
 <ol type="1">
-<li>For cod and for whiting: <code>dv_fo_table(rank = "class")</code> next to the record share at Class, plus records per stomach containing the taxon. Sort by the absolute gap <code>pct_fo - pct_occ</code>.</li>
+<li>For cod and for whiting: %FO at class from <code>dv_foodweb(rank = "class")</code> (column <code>pct_fo</code>) next to the record share at Class, plus records per stomach containing the taxon. Sort by the absolute gap <code>pct_fo - pct_occ</code>.</li>
 <li>Which class has the largest gap in each predator, and why?</li>
 <li>Show that <code>pct_fo / pct_occ</code> = (records per stomach, all stomachs) / (records per stomach, stomachs containing the taxon).</li>
 <li>Sum %FO over classes. Why is it above 100?</li>
@@ -439,7 +440,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fo_vs_share <span class="ot">&lt;-</span> <span class="cf">function</span>(prep_x) {</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  fo <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_x, <span class="at">rank =</span> ___)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  fo <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_x, <span class="at">rank =</span> ___)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  sh <span class="ot">&lt;-</span> <span class="fu">rank_share</span>(<span class="fu">dv_tree</span>(prep_x), ___)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: merge, records_per_stomach, gap</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  ___</span>
@@ -454,7 +455,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. and 5.</span></span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cod =</span> <span class="fu">sum</span>(fo_cod<span class="sc">$</span>pct_fo), <span class="at">whiting =</span> ___)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>fo_nna <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>fo_nna <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
@@ -468,7 +469,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>dv_fo_table()</code> returns <code>taxon</code>, <code>n_stomachs</code>, <code>n_total</code> and <code>pct_fo</code>; <code>rank_share()</code> returns <code>label</code>, <code>value_occ</code> and <code>pct_occ</code>. Merge with <code>by.x = "taxon", by.y = "label"</code>. Records per stomach containing the taxon = <code>value_occ / n_stomachs</code>.</p>
+<p><code>dv_foodweb()</code> returns, per predator and taxon, <code>taxon</code>, <code>n_stomachs</code>, <code>n_total</code> and <code>pct_fo</code> (plus record, number and weight shares); <code>rank_share()</code> returns <code>label</code>, <code>value_occ</code> and <code>pct_occ</code>. Merge with <code>by.x = "taxon", by.y = "label"</code>. Records per stomach containing the taxon = <code>value_occ / n_stomachs</code>.</p>
 </div>
 </div>
 </div>
@@ -967,8 +968,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  rows added up);</span>
 <span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`subset_prep(prep, keep)`</span>, <span class="in">`lineage`</span>.</span>
 <span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>Tree functions use rank **labels** (<span class="in">`"Class"`</span>); <span class="in">`dv_fo_table()`</span> and friends</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>use rank **column names** (<span class="in">`"class"`</span>).</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>Tree functions use rank **labels** (<span class="in">`"Class"`</span>); <span class="in">`dv_foodweb()`</span> and the</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>other predator-prey functions use rank **column names** (<span class="in">`"class"`</span>).</span>
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.1 · Verify the tree invariants on the cod tree (~20 min)</span></span>
 <span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
@@ -986,129 +987,132 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>Then:</span>
 <span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Is every child of an <span class="in">`"NA"`</span> node itself <span class="in">`"NA"`</span>? Find the exceptions and</span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>   explain them with the lineage table. What does this mean when you read the</span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>   <span class="in">`NA`</span> share at order rank?</span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Recompute the class shares of records by hand from <span class="in">`prep_cod$data`</span> and</span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>   compare them with <span class="in">`dv_rank_table(tree, "Class")`</span>. Careful: how many <span class="in">`"NA"`</span></span>
-<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>   rows does the Class ring have, and why?</span>
-<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-1</span></span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>tree_cod <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_cod)</span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tree_cod)</span>
-<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>check_tree <span class="ot">&lt;-</span> <span class="cf">function</span>(tree, records, weight_col) {</span>
-<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span></span>
-<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>  ___</span>
-<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>inv <span class="ot">&lt;-</span> <span class="fu">check_tree</span>(tree_cod, prep_cod<span class="sc">$</span>data, <span class="st">"prey_weight_g"</span>)</span>
-<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>inv</span>
-<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(inv))</span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-1b</span></span>
-<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) children of "NA" nodes that are not "NA"</span></span>
-<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>na_ids <span class="ot">&lt;-</span> tree_cod<span class="sc">$</span>id[tree_cod<span class="sc">$</span>label <span class="sc">==</span> <span class="st">"NA"</span>]</span>
-<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>tree_cod[tree_cod<span class="sc">$</span>parent <span class="sc">%in%</span> na_ids <span class="sc">&amp;</span> tree_cod<span class="sc">$</span>label <span class="sc">!=</span> ___, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"rank"</span>, <span class="st">"value_occ"</span>)]</span>
-<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>lineage[<span class="sc">!</span><span class="fu">is.na</span>(lineage<span class="sc">$</span>family) <span class="sc">&amp;</span> <span class="fu">is.na</span>(lineage<span class="sc">$</span>___), <span class="fu">c</span>(<span class="st">"scientific_name"</span>, <span class="st">"class"</span>, <span class="st">"family"</span>)]</span>
-<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="co"># (5) class shares by hand</span></span>
-<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>by_hand <span class="ot">&lt;-</span> prep_cod<span class="sc">$</span>data <span class="sc">%&gt;%</span></span>
-<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">class =</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(class), <span class="st">"NA"</span>, class)) <span class="sc">%&gt;%</span></span>
-<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(___) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">pct =</span> ___)</span>
-<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>cls_cod <span class="ot">&lt;-</span> <span class="fu">dv_rank_table</span>(tree_cod, <span class="st">"Class"</span>)</span>
-<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: compare (how many "NA" rows does cls_cod have?)</span></span>
-<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a><span class="in">`split(tree, tree$rank)`</span> gives one data frame per rank. Compare doubles</span>
-<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>with <span class="in">`isTRUE(all.equal(a, b))`</span>, not <span class="in">`==`</span>. For (3):</span>
-<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="in">`aggregate(cbind(value_occ, value_w, value_item) ~ parent, data = tree[tree$parent != "", ], FUN = sum)`</span>,</span>
-<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>then <span class="in">`match()`</span> the parents back to <span class="in">`tree$id`</span>.</span>
-<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.2 · Records vs numbers vs weight for cod (~20 min)</span></span>
-<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>**Goal:** see what each currency rewards.</span>
-<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>**Task**</span>
-<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Build the cod tree in the numbers currency</span>
-<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>   (<span class="in">`dv_tree(..., currency = "numbers")`</span>). Read the warning: which records</span>
-<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>   does it concern?</span>
-<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Make one table at Class rank, then at Order rank, with % records,</span>
-<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>   % numbers and % weight side by side (use <span class="in">`rank_share()`</span>).</span>
-<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>In three sentences: which taxa gain or lose between currencies, and why?</span>
-<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>   What happens to the unidentified share in the numbers currency?</span>
-<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-2</span></span>
-<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>tree_cod_n <span class="ot">&lt;-</span> ___</span>
-<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>three <span class="ot">&lt;-</span> <span class="cf">function</span>(rank) {</span>
-<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: merge rank_share() of the two trees</span></span>
-<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>  ___</span>
-<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a><span class="fu">three</span>(<span class="st">"Class"</span>)</span>
-<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a><span class="fu">three</span>(<span class="st">"Order"</span>)</span>
-<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="in">`rank_share(tree_cod, rank)`</span> gives <span class="in">`pct_occ`</span> (records) and <span class="in">`pct_w`</span></span>
-<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a>(weight); <span class="in">`rank_share(tree_cod_n, rank)$pct_occ`</span> is the share of numbers.</span>
-<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>Rename the columns before <span class="in">`merge(..., by = "taxon", all = TRUE)`</span>.</span>
-<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.3 · %FO vs record share at class rank, cod and whiting (~25 min)</span></span>
-<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>**Goal:** never confuse %FO (share of stomachs) with the share of records.</span>
-<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>**Task**</span>
-<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>For cod and for whiting: <span class="in">`dv_fo_table(rank = "class")`</span> next to the record</span>
-<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>   share at Class, plus records per stomach containing the taxon. Sort by</span>
-<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>   the absolute gap <span class="in">`pct_fo - pct_occ`</span>.</span>
-<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Which class has the largest gap in each predator, and why?</span>
-<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Show that <span class="in">`pct_fo / pct_occ`</span> = (records per stomach, all stomachs) /</span>
-<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>   (records per stomach, stomachs containing the taxon).</span>
-<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Sum %FO over classes. Why is it above 100?</span>
-<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>%FO with <span class="in">`include_na = FALSE`</span>: what changes, what does not?</span>
-<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-3</span></span>
-<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>fo_vs_share <span class="ot">&lt;-</span> <span class="cf">function</span>(prep_x) {</span>
-<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a>  fo <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_x, <span class="at">rank =</span> ___)</span>
-<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a>  sh <span class="ot">&lt;-</span> <span class="fu">rank_share</span>(<span class="fu">dv_tree</span>(prep_x), ___)</span>
-<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: merge, records_per_stomach, gap</span></span>
-<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a>  ___</span>
-<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a>fo_cod <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_cod)</span>
-<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a>fo_whi <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_whi)</span>
-<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_cod)</span>
-<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_whi)</span>
-<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. the ratio</span></span>
-<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a>rps_cod <span class="ot">&lt;-</span> ___      <span class="co"># records per stomach, all cod stomachs</span></span>
-<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. and 5.</span></span>
-<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cod =</span> <span class="fu">sum</span>(fo_cod<span class="sc">$</span>pct_fo), <span class="at">whiting =</span> ___)</span>
-<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a>fo_nna <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> ___)</span>
-<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_fo_table()`</span> returns <span class="in">`taxon`</span>, <span class="in">`n_stomachs`</span>, <span class="in">`n_total`</span> and <span class="in">`pct_fo`</span>;</span>
-<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a><span class="in">`rank_share()`</span> returns <span class="in">`label`</span>, <span class="in">`value_occ`</span> and <span class="in">`pct_occ`</span>. Merge with</span>
-<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a><span class="in">`by.x = "taxon", by.y = "label"`</span>. Records per stomach containing the taxon</span>
-<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>= <span class="in">`value_occ / n_stomachs`</span>.</span>
-<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Some nodes are labelled <span class="in">`"&lt;taxon&gt; (no &lt;rank&gt;)"`</span>. Find them in the cod</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>   tree and explain them with the lineage table: are their records</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>   unidentified? What would change if they were left <span class="in">`NA`</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>   (<span class="in">`dv_prepare(gaps = "keep")`</span>)?</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Recompute the class shares of records by hand from <span class="in">`prep_cod$data`</span> and</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>   compare them with <span class="in">`dv_rank_table(tree, "Class")`</span>. Careful: how many <span class="in">`"NA"`</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>   rows does the Class ring have, and why?</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-1</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>tree_cod <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_cod)</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tree_cod)</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>check_tree <span class="ot">&lt;-</span> <span class="cf">function</span>(tree, records, weight_col) {</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>inv <span class="ot">&lt;-</span> <span class="fu">check_tree</span>(tree_cod, prep_cod<span class="sc">$</span>data, <span class="st">"prey_weight_g"</span>)</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>inv</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(inv))</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-1b</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) lineage gaps: nodes labelled "&lt;taxon&gt; (no &lt;rank&gt;)"</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>tree_cod[<span class="fu">grepl</span>(<span class="st">"(no "</span>, tree_cod<span class="sc">$</span>label, <span class="at">fixed =</span> ___), <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"rank"</span>, <span class="st">"value_occ"</span>)]</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(prep_cod, <span class="st">"lineage_gaps"</span>)          <span class="co"># records filled per rank (whole prepared dataset)</span></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>lineage[<span class="sc">!</span><span class="fu">is.na</span>(lineage<span class="sc">$</span>family) <span class="sc">&amp;</span> <span class="fu">is.na</span>(lineage<span class="sc">$</span>___), <span class="fu">c</span>(<span class="st">"scientific_name"</span>, <span class="st">"class"</span>, <span class="st">"family"</span>)]</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="co"># (5) class shares by hand</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>by_hand <span class="ot">&lt;-</span> prep_cod<span class="sc">$</span>data <span class="sc">%&gt;%</span></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">class =</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(class), <span class="st">"NA"</span>, class)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(___) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">pct =</span> ___)</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>cls_cod <span class="ot">&lt;-</span> <span class="fu">dv_rank_table</span>(tree_cod, <span class="st">"Class"</span>)</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: compare (how many "NA" rows does cls_cod have?)</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="in">`split(tree, tree$rank)`</span> gives one data frame per rank. Compare doubles</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>with <span class="in">`isTRUE(all.equal(a, b))`</span>, not <span class="in">`==`</span>. For (3):</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="in">`aggregate(cbind(value_occ, value_w, value_item) ~ parent, data = tree[tree$parent != "", ], FUN = sum)`</span>,</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>then <span class="in">`match()`</span> the parents back to <span class="in">`tree$id`</span>.</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.2 · Records vs numbers vs weight for cod (~20 min)</span></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>**Goal:** see what each currency rewards.</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Build the cod tree in the numbers currency</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>   (<span class="in">`dv_tree(..., currency = "numbers")`</span>). Read the warning: which records</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>   does it concern?</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Make one table at Class rank, then at Order rank, with % records,</span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>   % numbers and % weight side by side (use <span class="in">`rank_share()`</span>).</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>In three sentences: which taxa gain or lose between currencies, and why?</span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>   What happens to the unidentified share in the numbers currency?</span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-2</span></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>tree_cod_n <span class="ot">&lt;-</span> ___</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>three <span class="ot">&lt;-</span> <span class="cf">function</span>(rank) {</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: merge rank_share() of the two trees</span></span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a><span class="fu">three</span>(<span class="st">"Class"</span>)</span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a><span class="fu">three</span>(<span class="st">"Order"</span>)</span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="in">`rank_share(tree_cod, rank)`</span> gives <span class="in">`pct_occ`</span> (records) and <span class="in">`pct_w`</span></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>(weight); <span class="in">`rank_share(tree_cod_n, rank)$pct_occ`</span> is the share of numbers.</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>Rename the columns before <span class="in">`merge(..., by = "taxon", all = TRUE)`</span>.</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.3 · %FO vs record share at class rank, cod and whiting (~25 min)</span></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>**Goal:** never confuse %FO (share of stomachs) with the share of records.</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>For cod and for whiting: %FO at class from <span class="in">`dv_foodweb(rank = "class")`</span></span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>   (column <span class="in">`pct_fo`</span>) next to the record</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>   share at Class, plus records per stomach containing the taxon. Sort by</span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>   the absolute gap <span class="in">`pct_fo - pct_occ`</span>.</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Which class has the largest gap in each predator, and why?</span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Show that <span class="in">`pct_fo / pct_occ`</span> = (records per stomach, all stomachs) /</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a>   (records per stomach, stomachs containing the taxon).</span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Sum %FO over classes. Why is it above 100?</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>%FO with <span class="in">`include_na = FALSE`</span>: what changes, what does not?</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-3</span></span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a>fo_vs_share <span class="ot">&lt;-</span> <span class="cf">function</span>(prep_x) {</span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>  fo <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_x, <span class="at">rank =</span> ___)</span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a>  sh <span class="ot">&lt;-</span> <span class="fu">rank_share</span>(<span class="fu">dv_tree</span>(prep_x), ___)</span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: merge, records_per_stomach, gap</span></span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a>fo_cod <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_cod)</span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a>fo_whi <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_whi)</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_cod)</span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_whi)</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. the ratio</span></span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a>rps_cod <span class="ot">&lt;-</span> ___      <span class="co"># records per stomach, all cod stomachs</span></span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. and 5.</span></span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cod =</span> <span class="fu">sum</span>(fo_cod<span class="sc">$</span>pct_fo), <span class="at">whiting =</span> ___)</span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a>fo_nna <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> ___)</span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_foodweb()`</span> returns, per predator and taxon, <span class="in">`taxon`</span>, <span class="in">`n_stomachs`</span>,</span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a><span class="in">`n_total`</span> and <span class="in">`pct_fo`</span> (plus record, number and weight shares);</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a><span class="in">`rank_share()`</span> returns <span class="in">`label`</span>, <span class="in">`value_occ`</span> and <span class="in">`pct_occ`</span>. Merge with</span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a><span class="in">`by.x = "taxon", by.y = "label"`</span>. Records per stomach containing the taxon</span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a>= <span class="in">`value_occ / n_stomachs`</span>.</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -112,7 +113,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="./exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./exercises/06-exercise-aggregation-and-multivariate.html">
@@ -280,7 +281,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#course-overview" id="toc-course-overview" class="nav-link active" data-scroll-target="#course-overview">Course overview</a>
+  <ul class="collapse">
+  <li><a href="#is-this-course-for-me" id="toc-is-this-course-for-me" class="nav-link" data-scroll-target="#is-this-course-for-me">Is this course for me?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
+  </ul></li>
+  <li><a href="#sessions" id="toc-sessions" class="nav-link" data-scroll-target="#sessions">Sessions</a></li>
+  <li><a href="#materials" id="toc-materials" class="nav-link" data-scroll-target="#materials">Materials</a></li>
+  <li><a href="#using-this-project-locally" id="toc-using-this-project-locally" class="nav-link" data-scroll-target="#using-this-project-locally">Using this project locally</a></li>
+  <li><a href="#citation-and-data-attribution" id="toc-citation-and-data-attribution" class="nav-link" data-scroll-target="#citation-and-data-attribution">Citation and data attribution</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -307,10 +324,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="images/logo.png" class="hero-logo img-fluid" alt="DietView hex logo"></p>
 <p>A hands-on course on the R package <a href="https://sosthenea.github.io/DietView/">DietView</a></p>
 <hr>
-<p><span class="keyinfo">📆  Four half-days of 2 h 30 (ten hours)</span><br>
-<span class="keyinfo">💻  R ≥ 4.1 and the DietView package; runs offline</span><br>
-<span class="keyinfo">🐟  Public ICES stomach-content data, 2020–2024</span><br>
-</p>
+<p><span class="keyinfo">📆 Four half-days of 2 h 30 (ten hours)</span><br>
+<span class="keyinfo">💻 R ≥ 4.1 and the DietView package (0.1.0 or later); runs offline</span><br>
+<span class="keyinfo">🐟 Public ICES stomach-content data, 2020–2024</span></p>
 <hr>
 <p>DietView builds hierarchical views of predator diet from stomach-content records and keeps the prey that could not be identified in view at every taxonomic rank. Slides, exercises, answers, the cheat sheet and the course data are all in this project.</p>
 <section id="course-overview" class="level1">
@@ -327,7 +343,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>turn raw stomach tables into the DietView input contract, validate them and attach a taxonomy (frozen lineage or WoRMS) they can audit;</li>
 <li>compute within-rank importance in records, numbers and weight, explain the explicit-NA rule, and tell record share from frequency of occurrence;</li>
 <li>draw comparable sunbursts and quantify how digestion limits identification;</li>
-<li>compare diets across strata, judge sampling sufficiency, aggregate rare prey to a defensible resolution and run a first multivariate analysis;</li>
+<li>compare diets across strata, say at which rank diets can be compared from how deep they are identified, aggregate rare prey to a defensible resolution and run a first multivariate analysis;</li>
 <li>share results as a self-contained dashboard with credited species cards, explore them in the Shiny app, and adapt the pipeline to their own survey.</li>
 </ol>
 </section>
@@ -356,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><a href="./sessions/s3-comparing.html">Comparing diets</a></td>
-<td style="text-align: left;">strata, sampling sufficiency, aggregation, multivariate analysis</td>
+<td style="text-align: left;">strata, identification depth, aggregation, multivariate analysis</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4</td>
@@ -374,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong><a href="./data.html">Data</a></strong>: provenance, attribution, columns, known issues.</li>
 <li><strong>Sessions</strong> (menu above): one page per session, with every deck embedded and links to its exercises and answers. In a deck, press <code>F</code> for full screen, <code>S</code> for the speaker view, <code>?</code> for all shortcuts.</li>
 <li><strong>Exercises</strong> (menu above) and their <strong>answers</strong>: one page per pair of blocks. Each exercise page is also available as a plain R script in <code>scripts/</code> for those who prefer to work outside Quarto.</li>
-<li><strong><a href="./cheatsheet.html">Cheat sheet</a></strong>: two A4 pages, the 24 functions.</li>
+<li><strong><a href="./cheatsheet.html">Cheat sheet</a></strong>: two A4 pages, the 23 functions.</li>
 <li><strong><a href="./00-plan.html">Course plan</a></strong>: sessions, blocks, timings, function coverage.</li>
 </ul>
 </section>
@@ -821,7 +837,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org/">Quarto</a> · DietView course 2026</p>
 </div>

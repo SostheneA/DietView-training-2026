@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -333,8 +334,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Goal:</strong> two figures a reader can compare by color.</p>
 <p><strong>Task</strong></p>
 <ol type="1">
-<li>Build ONE palette with <code>dv_palette_tree()</code> from the pooled cod + whiting tree. Which <code>base_rank</code> makes fish and crustaceans different hues?</li>
-<li>Draw both sunbursts with that palette. <code>dv_sunburst()</code> defaults to <code>mode = "count"</code>: which mode do you want here?</li>
+<li>Build ONE palette with <code>dv_palette()</code> from the taxon labels of the pooled cod + whiting tree. Why not let each sunburst pick its own colours?</li>
+<li>Draw both sunbursts with that palette. Which <code>mode</code> sizes the wedges by the share of prey records, and which by distinct prey items?</li>
 <li>Check programmatically that a taxon present in both figures has the same color in both (hint: <code>plotly::plotly_build(fig)$x$data[[1]]</code> holds <code>ids</code> and <code>marker$colors</code>).</li>
 <li>Customise the plotly objects (font, margins, <code>uniformtext</code>, <code>config</code>) and save both side by side in one HTML file in <code>out_dir</code>.</li>
 </ol>
@@ -343,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>tree_whi  <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_whi)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>prep_cw   <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep, prep<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>))</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>tree_pool <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_cw)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pal       <span class="ot">&lt;-</span> <span class="fu">dv_palette_tree</span>(tree_pool, <span class="at">base_rank =</span> ___)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pal       <span class="ot">&lt;-</span> <span class="fu">dv_palette</span>(<span class="fu">unique</span>(___<span class="sc">$</span>label))</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sb_cod <span class="ot">&lt;-</span> <span class="fu">dv_sunburst</span>(tree_cod, <span class="at">mode =</span> ___, <span class="at">colors =</span> pal, <span class="at">title =</span> <span class="st">"Atlantic cod"</span>)</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>sb_whi <span class="ot">&lt;-</span> ___</span>
@@ -384,7 +385,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>base_rank</code> counts ranks from the top: 1 = kingdom, 2 = phylum, 3 = class. With the default, all chordates share one hue. Modes of <code>dv_sunburst()</code>: see <code>?dv_sunburst</code> (<code>"occurrence"</code> for the share of records, <code>"weight"</code>). For <code>plotly::layout()</code>: <code>font = list(family = "Arial", size = 11)</code>, <code>margin = list(t = 70, l = 10, r = 10, b = 10)</code>, <code>uniformtext = list(minsize = 9, mode = "hide")</code>; for <code>plotly::config()</code>: <code>displaylogo = FALSE</code>.</p>
+<p><code>dv_palette()</code> takes a vector of labels and returns one colour per label, in order: the same labels in the same order give the same colours. Modes of <code>dv_sunburst()</code>: see <code>?dv_sunburst</code> (<code>"occurrence"</code> for the share of records, <code>"weight"</code>). For <code>plotly::layout()</code>: <code>font = list(family = "Arial", size = 11)</code>, <code>margin = list(t = 70, l = 10, r = 10, b = 10)</code>, <code>uniformtext = list(minsize = 9, mode = "hide")</code>; for <code>plotly::config()</code>: <code>displaylogo = FALSE</code>.</p>
 </div>
 </div>
 </div>
@@ -406,7 +407,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>dg<span class="sc">$</span>digestion <span class="ot">&lt;-</span> <span class="fu">factor</span>(dg<span class="sc">$</span>digestion, <span class="at">levels =</span> ___)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>summ <span class="ot">&lt;-</span> dg <span class="sc">%&gt;%</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">predator =</span> by, digestion) <span class="sc">%&gt;%</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">predator =</span> predator_common, digestion) <span class="sc">%&gt;%</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_records   =</span> <span class="fu">sum</span>(n_records),</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_species =</span> ___,</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_genus_or_finer =</span> ___,</span>
@@ -419,7 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pdf</span>(<span class="fu">file.path</span>(out_dir, <span class="st">"digestion_by_predator.pdf"</span>), <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (p <span class="cf">in</span> main4) {</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> dg[dg<span class="sc">$</span>by <span class="sc">==</span> p, ]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> dg[dg<span class="sc">$</span>predator_common <span class="sc">==</span> p, ]</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  sub<span class="sc">$</span>digestion <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(sub<span class="sc">$</span>digestion)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">xtabs</span>(___ <span class="sc">~</span> finest_rank <span class="sc">+</span> digestion, <span class="at">data =</span> sub)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">tapply</span>(sub<span class="sc">$</span>n_records, sub<span class="sc">$</span>digestion, sum)</span>
@@ -998,10 +999,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>**Task**</span>
 <span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Build ONE palette with <span class="in">`dv_palette_tree()`</span> from the pooled cod + whiting</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>   tree. Which <span class="in">`base_rank`</span> makes fish and crustaceans different hues?</span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Draw both sunbursts with that palette. <span class="in">`dv_sunburst()`</span> defaults to</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>   <span class="in">`mode = "count"`</span>: which mode do you want here?</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Build ONE palette with <span class="in">`dv_palette()`</span> from the taxon labels of the pooled</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>   cod + whiting tree. Why not let each sunburst pick its own colours?</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Draw both sunbursts with that palette. Which <span class="in">`mode`</span> sizes the wedges by</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>   the share of prey records, and which by distinct prey items?</span>
 <span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Check programmatically that a taxon present in both figures has the same</span>
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>   color in both (hint: <span class="in">`plotly::plotly_build(fig)$x$data[[1]]`</span> holds <span class="in">`ids`</span></span>
 <span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>   and <span class="in">`marker$colors`</span>).</span>
@@ -1015,7 +1016,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>tree_whi  <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_whi)</span>
 <span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>prep_cw   <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep, prep<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>))</span>
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>tree_pool <span class="ot">&lt;-</span> <span class="fu">dv_tree</span>(prep_cw)</span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>pal       <span class="ot">&lt;-</span> <span class="fu">dv_palette_tree</span>(tree_pool, <span class="at">base_rank =</span> ___)</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>pal       <span class="ot">&lt;-</span> <span class="fu">dv_palette</span>(<span class="fu">unique</span>(___<span class="sc">$</span>label))</span>
 <span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>sb_cod <span class="ot">&lt;-</span> <span class="fu">dv_sunburst</span>(tree_cod, <span class="at">mode =</span> ___, <span class="at">colors =</span> pal, <span class="at">title =</span> <span class="st">"Atlantic cod"</span>)</span>
 <span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>sb_whi <span class="ot">&lt;-</span> ___</span>
@@ -1050,127 +1051,128 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
 <span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a><span class="in">`base_rank`</span> counts ranks from the top: 1 = kingdom, 2 = phylum, 3 = class.</span>
-<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a>With the default, all chordates share one hue. Modes of <span class="in">`dv_sunburst()`</span>:</span>
-<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a>see <span class="in">`?dv_sunburst`</span> (<span class="in">`"occurrence"`</span> for the share of records, <span class="in">`"weight"`</span>).</span>
-<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a>For <span class="in">`plotly::layout()`</span>: <span class="in">`font = list(family = "Arial", size = 11)`</span>,</span>
-<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a><span class="in">`margin = list(t = 70, l = 10, r = 10, b = 10)`</span>,</span>
-<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a><span class="in">`uniformtext = list(minsize = 9, mode = "hide")`</span>; for <span class="in">`plotly::config()`</span>:</span>
-<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a><span class="in">`displaylogo = FALSE`</span>.</span>
-<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.5 · Digestion diagnostic by predator (~20 min)</span></span>
-<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a>**Goal:** show how identification depth depends on digestion, per predator.</span>
-<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a>**Task**</span>
-<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`dv_digestion_diagnostic(..., by = "predator_common")`</span> on the four main</span>
-<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a>   predators (<span class="in">`prep4`</span>).</span>
-<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Order the digestion levels from fresh to digested, with "not recorded"</span>
-<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a>   last (not alphabetically by accident).</span>
-<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Per predator and stage: <span class="in">`n_records`</span>, % to species, % to genus or finer,</span>
-<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a>   % unresolved, and % of weight identified to species.</span>
-<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>One stacked bar chart per predator (finest rank by stage, with *n* under</span>
-<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a>   each bar), saved to <span class="in">`out_dir`</span>.</span>
-<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Which predator's diagnostic tells you little, and why?</span>
-<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-5</span></span>
-<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a>dg <span class="ot">&lt;-</span> <span class="fu">dv_digestion_diagnostic</span>(___, <span class="at">by =</span> ___)</span>
-<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dg)</span>
-<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a>dg<span class="sc">$</span>digestion <span class="ot">&lt;-</span> <span class="fu">factor</span>(dg<span class="sc">$</span>digestion, <span class="at">levels =</span> ___)</span>
-<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a>summ <span class="ot">&lt;-</span> dg <span class="sc">%&gt;%</span></span>
-<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">predator =</span> by, digestion) <span class="sc">%&gt;%</span></span>
-<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_records   =</span> <span class="fu">sum</span>(n_records),</span>
-<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_species =</span> ___,</span>
-<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_genus_or_finer =</span> ___,</span>
-<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_unresolved =</span> ___,</span>
-<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_weight_species =</span> ___,</span>
-<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(summ)</span>
-<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-5b</span></span>
-<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a><span class="fu">pdf</span>(<span class="fu">file.path</span>(out_dir, <span class="st">"digestion_by_predator.pdf"</span>), <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>)</span>
-<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
-<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (p <span class="cf">in</span> main4) {</span>
-<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> dg[dg<span class="sc">$</span>by <span class="sc">==</span> p, ]</span>
-<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a>  sub<span class="sc">$</span>digestion <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(sub<span class="sc">$</span>digestion)</span>
-<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">xtabs</span>(___ <span class="sc">~</span> finest_rank <span class="sc">+</span> digestion, <span class="at">data =</span> sub)</span>
-<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">tapply</span>(sub<span class="sc">$</span>n_records, sub<span class="sc">$</span>digestion, sum)</span>
-<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">barplot</span>(m, <span class="at">names.arg =</span> <span class="fu">paste0</span>(<span class="fu">colnames</span>(m), <span class="st">"</span><span class="sc">\n</span><span class="st">n="</span>, n[<span class="fu">colnames</span>(m)]),</span>
-<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a>          <span class="at">main =</span> p, <span class="at">ylab =</span> <span class="st">"% of records"</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.names =</span> <span class="fl">0.8</span>)</span>
-<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op); <span class="fu">dev.off</span>()</span>
-<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a><span class="fu">## The digestion labels are inferred</span></span>
-<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a>The labels of ICES codes 0/1/2 ("0 pristine", "1 affected", "2 skeletal</span>
-<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a>remains") are inferred from the older ICES format. Say so whenever you show</span>
-<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a>them (see <span class="co">[</span><span class="ot">Data</span><span class="co">](../data.qmd#digestion-labels)</span>).</span>
-<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a><span class="in">`dg`</span> has one row per predator (<span class="in">`by`</span>), stage (<span class="in">`digestion`</span>) and</span>
-<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a><span class="in">`finest_rank`</span>, with <span class="in">`n_records`</span>, <span class="in">`p_records`</span> and <span class="in">`p_weight`</span> (percentages</span>
-<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a>within the stage). <span class="in">`sum(p_records[finest_rank == "Species"])`</span> is the share</span>
-<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a>named to species. The levels: <span class="in">`c("0 pristine", "1 affected", "2 skeletal remains", "not recorded")`</span>.</span>
-<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.6 · Known-diet simulation: truth vs kept vs dropped (~15 min)</span></span>
-<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a>**Goal:** see, where the truth is known, what dropping unidentified records</span>
-<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a>does.</span>
-<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a>**Task**</span>
-<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Load DietView's simulated survey (<span class="in">`dietview_sim.csv`</span> and</span>
-<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a>   <span class="in">`dietview_sim_lineage.csv`</span> in the package's <span class="in">`extdata`</span>) and prepare it.</span>
-<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a>   The true species of each record is in <span class="in">`true_species`</span>; its true class can</span>
-<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a>   be taken from <span class="in">`dietview_example_lineage.csv`</span>.</span>
-<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>At class rank, pooled and per predator, make a table with: truth, kept</span>
-<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1"></a>   (DietView's share, unidentified kept), dropped (unidentified removed and</span>
-<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1"></a>   the rest rescaled to 100 %), and the bound <span class="co">[</span><span class="ot">kept, kept + unidentified</span><span class="co">]</span>.</span>
-<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Check programmatically that the truth always lies in the bound. Does</span>
-<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1"></a>   <span class="in">`dropped`</span> lie in it? Which class does <span class="in">`dropped`</span> under-represent?</span>
-<span id="cb6-186"><a href="#cb6-186" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Which true class lost its identity most often?</span>
-<span id="cb6-187"><a href="#cb6-187" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Why must the direction of the bias here not be quoted as a finding?</span>
-<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-191"><a href="#cb6-191" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-6</span></span>
-<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">system.file</span>(<span class="st">"extdata"</span>, x, <span class="at">package =</span> <span class="st">"DietView"</span>)</span>
-<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1"></a>sim      <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">f</span>(<span class="st">"dietview_sim.csv"</span>), <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
-<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1"></a>sim_lin  <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">f</span>(<span class="st">"dietview_sim_lineage.csv"</span>), <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
-<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a>full_lin <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">f</span>(<span class="st">"dietview_example_lineage.csv"</span>), <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
-<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a>sim_spec <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator_species_common_name"</span>, <span class="at">stomach =</span> <span class="st">"stomach_id"</span>,</span>
-<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a>                    <span class="at">prey_name =</span> <span class="st">"verified_name"</span>, <span class="at">weight =</span> <span class="st">"prey_weight"</span>,</span>
-<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a>                    <span class="at">digestion =</span> <span class="st">"digestion_level_id"</span>)</span>
-<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a>sim_prep <span class="ot">&lt;-</span> ___</span>
-<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>sim_prep<span class="sc">$</span>data<span class="sc">$</span>true_class <span class="ot">&lt;-</span> ___</span>
-<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a>compare_three <span class="ot">&lt;-</span> <span class="cf">function</span>(d, ranks) {</span>
-<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span></span>
-<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a>  ___</span>
-<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a><span class="fu">compare_three</span>(sim_prep<span class="sc">$</span>data, sim_prep<span class="sc">$</span>ranks)</span>
-<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1"></a><span class="in">`true_class`</span>: <span class="in">`full_lin$class[match(sim_prep$data$true_species, full_lin$verified_name)]`</span>.</span>
-<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1"></a>In <span class="in">`compare_three()`</span>: <span class="in">`dv_build_tree(d, ranks)`</span> then</span>
-<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_rank_table(tree, "Class")`</span>; the truth is</span>
-<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1"></a><span class="in">`100 * prop.table(table(d$true_class))`</span>; <span class="in">`dropped`</span> is</span>
-<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1"></a><span class="in">`100 * kept / sum(kept)`</span> over the identified classes.</span>
-<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_palette()`</span> takes a vector of labels and returns one colour per label,</span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a>in order: the same labels in the same order give the same colours. Modes</span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a>of <span class="in">`dv_sunburst()`</span>:</span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a>see <span class="in">`?dv_sunburst`</span> (<span class="in">`"occurrence"`</span> for the share of records, <span class="in">`"weight"`</span>).</span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a>For <span class="in">`plotly::layout()`</span>: <span class="in">`font = list(family = "Arial", size = 11)`</span>,</span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a><span class="in">`margin = list(t = 70, l = 10, r = 10, b = 10)`</span>,</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a><span class="in">`uniformtext = list(minsize = 9, mode = "hide")`</span>; for <span class="in">`plotly::config()`</span>:</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a><span class="in">`displaylogo = FALSE`</span>.</span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.5 · Digestion diagnostic by predator (~20 min)</span></span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a>**Goal:** show how identification depth depends on digestion, per predator.</span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`dv_digestion_diagnostic(..., by = "predator_common")`</span> on the four main</span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a>   predators (<span class="in">`prep4`</span>).</span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Order the digestion levels from fresh to digested, with "not recorded"</span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a>   last (not alphabetically by accident).</span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Per predator and stage: <span class="in">`n_records`</span>, % to species, % to genus or finer,</span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a>   % unresolved, and % of weight identified to species.</span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>One stacked bar chart per predator (finest rank by stage, with *n* under</span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a>   each bar), saved to <span class="in">`out_dir`</span>.</span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Which predator's diagnostic tells you little, and why?</span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-5</span></span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a>dg <span class="ot">&lt;-</span> <span class="fu">dv_digestion_diagnostic</span>(___, <span class="at">by =</span> ___)</span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dg)</span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a>dg<span class="sc">$</span>digestion <span class="ot">&lt;-</span> <span class="fu">factor</span>(dg<span class="sc">$</span>digestion, <span class="at">levels =</span> ___)</span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a>summ <span class="ot">&lt;-</span> dg <span class="sc">%&gt;%</span></span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">predator =</span> predator_common, digestion) <span class="sc">%&gt;%</span></span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_records   =</span> <span class="fu">sum</span>(n_records),</span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_species =</span> ___,</span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_genus_or_finer =</span> ___,</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_unresolved =</span> ___,</span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_weight_species =</span> ___,</span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(summ)</span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-5b</span></span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a><span class="fu">pdf</span>(<span class="fu">file.path</span>(out_dir, <span class="st">"digestion_by_predator.pdf"</span>), <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>)</span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (p <span class="cf">in</span> main4) {</span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> dg[dg<span class="sc">$</span>predator_common <span class="sc">==</span> p, ]</span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a>  sub<span class="sc">$</span>digestion <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(sub<span class="sc">$</span>digestion)</span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">xtabs</span>(___ <span class="sc">~</span> finest_rank <span class="sc">+</span> digestion, <span class="at">data =</span> sub)</span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">tapply</span>(sub<span class="sc">$</span>n_records, sub<span class="sc">$</span>digestion, sum)</span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">barplot</span>(m, <span class="at">names.arg =</span> <span class="fu">paste0</span>(<span class="fu">colnames</span>(m), <span class="st">"</span><span class="sc">\n</span><span class="st">n="</span>, n[<span class="fu">colnames</span>(m)]),</span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>          <span class="at">main =</span> p, <span class="at">ylab =</span> <span class="st">"% of records"</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.names =</span> <span class="fl">0.8</span>)</span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op); <span class="fu">dev.off</span>()</span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a><span class="fu">## The digestion labels are inferred</span></span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a>The labels of ICES codes 0/1/2 ("0 pristine", "1 affected", "2 skeletal</span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a>remains") are inferred from the older ICES format. Say so whenever you show</span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a>them (see <span class="co">[</span><span class="ot">Data</span><span class="co">](../data.qmd#digestion-labels)</span>).</span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a><span class="in">`dg`</span> has one row per predator (<span class="in">`by`</span>), stage (<span class="in">`digestion`</span>) and</span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a><span class="in">`finest_rank`</span>, with <span class="in">`n_records`</span>, <span class="in">`p_records`</span> and <span class="in">`p_weight`</span> (percentages</span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a>within the stage). <span class="in">`sum(p_records[finest_rank == "Species"])`</span> is the share</span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a>named to species. The levels: <span class="in">`c("0 pristine", "1 affected", "2 skeletal remains", "not recorded")`</span>.</span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.6 · Known-diet simulation: truth vs kept vs dropped (~15 min)</span></span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a>**Goal:** see, where the truth is known, what dropping unidentified records</span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a>does.</span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Load DietView's simulated survey (<span class="in">`dietview_sim.csv`</span> and</span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a>   <span class="in">`dietview_sim_lineage.csv`</span> in the package's <span class="in">`extdata`</span>) and prepare it.</span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a>   The true species of each record is in <span class="in">`true_species`</span>; its true class can</span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a>   be taken from <span class="in">`dietview_example_lineage.csv`</span>.</span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>At class rank, pooled and per predator, make a table with: truth, kept</span>
+<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1"></a>   (DietView's share, unidentified kept), dropped (unidentified removed and</span>
+<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1"></a>   the rest rescaled to 100 %), and the bound <span class="co">[</span><span class="ot">kept, kept + unidentified</span><span class="co">]</span>.</span>
+<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Check programmatically that the truth always lies in the bound. Does</span>
+<span id="cb6-186"><a href="#cb6-186" aria-hidden="true" tabindex="-1"></a>   <span class="in">`dropped`</span> lie in it? Which class does <span class="in">`dropped`</span> under-represent?</span>
+<span id="cb6-187"><a href="#cb6-187" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Which true class lost its identity most often?</span>
+<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Why must the direction of the bias here not be quoted as a finding?</span>
+<span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-2-6</span></span>
+<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">system.file</span>(<span class="st">"extdata"</span>, x, <span class="at">package =</span> <span class="st">"DietView"</span>)</span>
+<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1"></a>sim      <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">f</span>(<span class="st">"dietview_sim.csv"</span>), <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
+<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a>sim_lin  <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">f</span>(<span class="st">"dietview_sim_lineage.csv"</span>), <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
+<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a>full_lin <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">f</span>(<span class="st">"dietview_example_lineage.csv"</span>), <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
+<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a>sim_spec <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator_species_common_name"</span>, <span class="at">stomach =</span> <span class="st">"stomach_id"</span>,</span>
+<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a>                    <span class="at">prey_name =</span> <span class="st">"verified_name"</span>, <span class="at">weight =</span> <span class="st">"prey_weight"</span>,</span>
+<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a>                    <span class="at">digestion =</span> <span class="st">"digestion_level_id"</span>)</span>
+<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>sim_prep <span class="ot">&lt;-</span> ___</span>
+<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a>sim_prep<span class="sc">$</span>data<span class="sc">$</span>true_class <span class="ot">&lt;-</span> ___</span>
+<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a>compare_three <span class="ot">&lt;-</span> <span class="cf">function</span>(d, ranks) {</span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span></span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1"></a><span class="fu">compare_three</span>(sim_prep<span class="sc">$</span>data, sim_prep<span class="sc">$</span>ranks)</span>
+<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1"></a><span class="in">`true_class`</span>: <span class="in">`full_lin$class[match(sim_prep$data$true_species, full_lin$verified_name)]`</span>.</span>
+<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1"></a>In <span class="in">`compare_three()`</span>: <span class="in">`dv_build_tree(d, ranks)`</span> then</span>
+<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_rank_table(tree, "Class")`</span>; the truth is</span>
+<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1"></a><span class="in">`100 * prop.table(table(d$true_class))`</span>; <span class="in">`dropped`</span> is</span>
+<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1"></a><span class="in">`100 * kept / sum(kept)`</span> over the identified classes.</span>
+<span id="cb6-219"><a href="#cb6-219" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

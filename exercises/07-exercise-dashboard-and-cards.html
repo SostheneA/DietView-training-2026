@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -205,8 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">2.4–2.6 · Sunbursts and digestion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-sufficiency.html">
- <span class="dropdown-text">3.1–3.2 · Strata and sampling sufficiency</span></a>
+    <a class="dropdown-item" href="../exercises/05-exercise-strata-and-depth.html">
+ <span class="dropdown-text">3.1–3.2 · Strata and identification depth</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../exercises/06-exercise-aggregation-and-multivariate.html">
@@ -328,7 +329,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Objects ready to use (from <code>R/course-setup.R</code>): <code>prep</code>, <code>prep4</code> (the four main predators), <code>main4</code>, <code>subset_prep()</code>, <code>rank_share()</code>, <code>%||%</code>, <code>ONLINE</code> and <code>out_dir</code>. Every dashboard, image and HTML file goes to <code>out_dir</code>, a temporary folder; open them with <code>browseURL()</code>.</p>
-<p>Help: <code>?dv_build_html</code>, <code>?dv_deploy</code>, <code>?dv_species_card_assets</code>, <code>?run_dietview</code>, <code>vignette("dashboard", package = "DietView")</code>; the “species-cards”, “shiny-app” and “extending” articles on <a href="https://sosthenea.github.io/DietView/articles/" class="uri">https://sosthenea.github.io/DietView/articles/</a>.</p>
+<p>Help: <code>?dv_build_html</code>, <code>?dv_species_card_assets</code>, <code>?run_dietview</code>, <code>vignette("dashboard", package = "DietView")</code>; the “species-cards”, “shiny-app” and “extending” articles on <a href="https://sosthenea.github.io/DietView/articles/" class="uri">https://sosthenea.github.io/DietView/articles/</a>.</p>
 <section id="exercise-4.1-dashboard-for-the-four-main-predators-30-min" class="level1">
 <h1>Exercise 4.1 · Dashboard for the four main predators (~30 min)</h1>
 <p><strong>Goal:</strong> one self-contained HTML file a colleague can open without R.</p>
@@ -336,7 +337,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li><code>dv_build_html()</code> for <code>prep4</code> into <code>out_dir</code>, with: strata <code>region</code> and <code>quarter</code>; crossed rows of <code>length_class</code> within <code>region</code>; the records and weight bands only (why might you drop the “distinct prey items” band?); length ranges on the cards (<code>length_col</code>). Time it and report the file size.</li>
 <li>Open it in a browser. Which predator × quarter panels are empty, and why (check with a table)? Where do the 17 whiting records without a region go?</li>
-<li><code>dv_deploy()</code> a lighter version (one stratum, one band) as <code>index.html</code> in <code>out_dir/site</code>.</li>
+<li>Write a lighter version (one stratum, one band) as <code>index.html</code> in <code>out_dir/site</code>, the folder you would serve.</li>
 </ol>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dash <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"ices_main4_dashboard.html"</span>)</span>
@@ -353,7 +354,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>___, prep4<span class="sc">$</span>data<span class="sc">$</span>___)</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. a lighter version, deployed</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">dv_deploy</span>(prep4, <span class="at">file =</span> <span class="st">"index.html"</span>, <span class="at">dir =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>), ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>site_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>); <span class="fu">dir.create</span>(site_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">file.path</span>(site_dir, <span class="st">"index.html"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> deployed, ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -367,7 +370,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>strata = c("region", "quarter")</code>, <code>cross = list(c("length_class", "region"))</code>, <code>bands = c("occurrence", "weight")</code>, <code>length_col = "length_cm"</code>. For <code>dv_deploy()</code>, the same arguments as <code>dv_build_html()</code>: e.g. <code>strata = "region", bands = "occurrence"</code>.</p>
+<p><code>strata = c("region", "quarter")</code>, <code>cross = list(c("length_class", "region"))</code>, <code>bands = c("occurrence", "weight")</code>, <code>length_col = "length_cm"</code>. The dashboard is a single file: deploying it means writing it where it will be served. For the light version: <code>strata = "region", bands = "occurrence"</code>.</p>
 </div>
 </div>
 </div>
@@ -466,7 +469,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li>In an interactive R session, run the app on <code>prep4</code>. Explore: predator, currency, facet by a covariate, cross with a second one, importance table rank.</li>
 <li>Write down ONE pattern worth checking (e.g.&nbsp;a prey class whose share changes between regions for one predator).</li>
-<li>Check it in code: %FO by region (<code>dv_fo_table(by = )</code>) next to the record share, with the number of stomachs per region. Does it hold? Is it supported by enough stomachs?</li>
+<li>Check it in code: %FO by region (<code>dv_foodweb(by = )</code>, column <code>pct_fo</code>) next to the record share, with the number of stomachs per region. Does it hold? Is it supported by enough stomachs?</li>
 </ol>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interactive</span>()) {</span>
@@ -476,7 +479,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the check in code, e.g. for plaice</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>prep_pla <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep, prep<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">==</span> ___)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>fo_reg <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_pla, <span class="at">rank =</span> ___, <span class="at">by =</span> ___)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>fo_reg <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_pla, <span class="at">rank =</span> ___, <span class="at">by =</span> ___)</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>(pct_fo <span class="sc">~</span> taxon <span class="sc">+</span> region, <span class="at">data =</span> fo_reg[fo_reg<span class="sc">$</span>taxon <span class="sc">%in%</span> <span class="fu">c</span>(___), ])</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fo_reg[, <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"n_total"</span>)])</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: the record share per region (rank_share() on one tree per region)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -989,7 +992,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>and <span class="in">`out_dir`</span>. Every dashboard, image and HTML file goes to <span class="in">`out_dir`</span>, a</span>
 <span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>temporary folder; open them with <span class="in">`browseURL()`</span>.</span>
 <span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>Help: <span class="in">`?dv_build_html`</span>, <span class="in">`?dv_deploy`</span>, <span class="in">`?dv_species_card_assets`</span>,</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>Help: <span class="in">`?dv_build_html`</span>, <span class="in">`?dv_species_card_assets`</span>,</span>
 <span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="in">`?run_dietview`</span>, <span class="in">`vignette("dashboard", package = "DietView")`</span>; the</span>
 <span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>"species-cards", "shiny-app" and "extending" articles on</span>
 <span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;https://sosthenea.github.io/DietView/articles/&gt;</span>.</span>
@@ -1008,8 +1011,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Open it in a browser. Which predator × quarter panels are empty, and why</span>
 <span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>   (check with a table)? Where do the 17 whiting records without a region</span>
 <span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>   go?</span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span><span class="in">`dv_deploy()`</span> a lighter version (one stratum, one band) as <span class="in">`index.html`</span></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>   in <span class="in">`out_dir/site`</span>.</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Write a lighter version (one stratum, one band) as <span class="in">`index.html`</span> in</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>   <span class="in">`out_dir/site`</span>, the folder you would serve.</span>
 <span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-1</span></span>
@@ -1028,153 +1031,156 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>___, prep4<span class="sc">$</span>data<span class="sc">$</span>___)</span>
 <span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. a lighter version, deployed</span></span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">dv_deploy</span>(prep4, <span class="at">file =</span> <span class="st">"index.html"</span>, <span class="at">dir =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>), ___)</span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a><span class="in">`strata = c("region", "quarter")`</span>, <span class="in">`cross = list(c("length_class", "region"))`</span>,</span>
-<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a><span class="in">`bands = c("occurrence", "weight")`</span>, <span class="in">`length_col = "length_cm"`</span>. For</span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_deploy()`</span>, the same arguments as <span class="in">`dv_build_html()`</span>: e.g.</span>
-<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="in">`strata = "region", bands = "occurrence"`</span>.</span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 4.2 · Species cards from local photos with credits (~30 min)</span></span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>site_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>); <span class="fu">dir.create</span>(site_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">file.path</span>(site_dir, <span class="st">"index.html"</span>)</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> deployed, ___)</span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="in">`strata = c("region", "quarter")`</span>, <span class="in">`cross = list(c("length_class", "region"))`</span>,</span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="in">`bands = c("occurrence", "weight")`</span>, <span class="in">`length_col = "length_cm"`</span>. The</span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>dashboard is a single file: deploying it means writing it where it will be</span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>served. For the light version: <span class="in">`strata = "region", bands = "occurrence"`</span>.</span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>**Goal:** cards whose photos carry author and license, built offline.</span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 4.2 · Species cards from local photos with credits (~30 min)</span></span>
 <span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>**Goal:** cards whose photos carry author and license, built offline.</span>
 <span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Draw four placeholder PNG images with <span class="in">`grDevices::png()`</span> (one per main</span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>   predator) and put them where <span class="in">`dv_species_card_assets()`</span> will find them,</span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>   using each of the routes: a file named after the predator in <span class="in">`image_dir`</span>,</span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>   a file named after the Latin name, an explicit path in <span class="in">`species_info`</span>,</span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>   and an image with a <span class="in">`.json`</span> credit file next to it.</span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Give <span class="in">`author`</span>/<span class="in">`license`</span>/<span class="in">`url`</span> in <span class="in">`species_info`</span> for some predators and</span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>   leave one without credit on purpose.</span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Call <span class="in">`dv_species_card_assets()`</span> for each predator (offline:</span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>   <span class="in">`photo_source = "none"`</span>, the default) and tabulate photo, source, author,</span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>   license, credit. Which card would be shared without a credit line?</span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Build the dashboard with the cards. Count the photos and credit lines in</span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>   the HTML file.</span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Optional, online) An iNaturalist photo for cod with the default</span>
-<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>   <span class="in">`licenses`</span>. What does the <span class="in">`.json`</span> file next to the downloaded image hold?</span>
-<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>   When would you add <span class="in">`"cc-by-nc"`</span>?</span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-2</span></span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a>img_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"images"</span>)</span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(img_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a>draw_placeholder <span class="ot">&lt;-</span> <span class="cf">function</span>(file, label, col) {</span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: png(), a colored rectangle with the label, dev.off()</span></span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>  ___</span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: four images (four routes), one .json credit file</span></span>
-<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>___</span>
-<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>species_info <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Atlantic cod"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">desc =</span> ___, <span class="at">author =</span> ___, <span class="at">license =</span> ___, <span class="at">url =</span> ___),</span>
-<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>  ___</span>
-<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-2b</span></span>
-<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a>latin_of <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span> <span class="ot">=</span> <span class="st">"Gadus morhua"</span>, <span class="st">"Whiting"</span> <span class="ot">=</span> <span class="st">"Merlangius merlangus"</span>,</span>
-<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a>              <span class="st">"European plaice"</span> <span class="ot">=</span> <span class="st">"Pleuronectes platessa"</span>,</span>
-<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Atlantic mackerel"</span> <span class="ot">=</span> <span class="st">"Scomber scombrus"</span>)</span>
-<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a>cards <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(main4, <span class="cf">function</span>(p) {</span>
-<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">dv_species_card_assets</span>(p, <span class="at">latin =</span> latin_of[[p]], <span class="at">info =</span> ___, <span class="at">image_dir =</span> ___)</span>
-<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">predator =</span> p, <span class="at">photo =</span> <span class="fu">basename</span>(a<span class="sc">$</span>path <span class="sc">%||%</span> <span class="cn">NA_character_</span>),</span>
-<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>             <span class="at">source =</span> a<span class="sc">$</span>source <span class="sc">%||%</span> <span class="cn">NA</span>, <span class="at">author =</span> a<span class="sc">$</span>author <span class="sc">%||%</span> <span class="cn">NA</span>,</span>
-<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>             <span class="at">license =</span> a<span class="sc">$</span>license <span class="sc">%||%</span> <span class="cn">NA</span>, <span class="at">credit =</span> a<span class="sc">$</span>credit <span class="sc">%||%</span> <span class="cn">NA</span>)</span>
-<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a>cards</span>
-<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. the dashboard with the cards</span></span>
-<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>dash_cards <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"ices_cards_dashboard.html"</span>)</span>
-<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> dash_cards, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
-<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>              <span class="at">length_col =</span> <span class="st">"length_cm"</span>, <span class="at">species_info =</span> ___, <span class="at">image_dir =</span> ___,</span>
-<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"ICES four predators, with cards"</span>,</span>
-<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>              <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span>
-<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>html <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">readLines</span>(dash_cards, <span class="at">warn =</span> <span class="cn">FALSE</span>), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: count class="species-photo" and class="photo-credit"</span></span>
-<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>Optional, online (needs the network; never run when the site is built):</span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Draw four placeholder PNG images with <span class="in">`grDevices::png()`</span> (one per main</span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>   predator) and put them where <span class="in">`dv_species_card_assets()`</span> will find them,</span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>   using each of the routes: a file named after the predator in <span class="in">`image_dir`</span>,</span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>   a file named after the Latin name, an explicit path in <span class="in">`species_info`</span>,</span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>   and an image with a <span class="in">`.json`</span> credit file next to it.</span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Give <span class="in">`author`</span>/<span class="in">`license`</span>/<span class="in">`url`</span> in <span class="in">`species_info`</span> for some predators and</span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>   leave one without credit on purpose.</span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Call <span class="in">`dv_species_card_assets()`</span> for each predator (offline:</span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>   <span class="in">`photo_source = "none"`</span>, the default) and tabulate photo, source, author,</span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>   license, credit. Which card would be shared without a credit line?</span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Build the dashboard with the cards. Count the photos and credit lines in</span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>   the HTML file.</span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Optional, online) An iNaturalist photo for cod with the default</span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>   <span class="in">`licenses`</span>. What does the <span class="in">`.json`</span> file next to the downloaded image hold?</span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>   When would you add <span class="in">`"cc-by-nc"`</span>?</span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-2</span></span>
+<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a>img_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"images"</span>)</span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(img_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>draw_placeholder <span class="ot">&lt;-</span> <span class="cf">function</span>(file, label, col) {</span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: png(), a colored rectangle with the label, dev.off()</span></span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: four images (four routes), one .json credit file</span></span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>species_info <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Atlantic cod"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">desc =</span> ___, <span class="at">author =</span> ___, <span class="at">license =</span> ___, <span class="at">url =</span> ___),</span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>  ___</span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-2b</span></span>
+<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a>latin_of <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span> <span class="ot">=</span> <span class="st">"Gadus morhua"</span>, <span class="st">"Whiting"</span> <span class="ot">=</span> <span class="st">"Merlangius merlangus"</span>,</span>
+<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a>              <span class="st">"European plaice"</span> <span class="ot">=</span> <span class="st">"Pleuronectes platessa"</span>,</span>
+<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Atlantic mackerel"</span> <span class="ot">=</span> <span class="st">"Scomber scombrus"</span>)</span>
+<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a>cards <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(main4, <span class="cf">function</span>(p) {</span>
+<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">dv_species_card_assets</span>(p, <span class="at">latin =</span> latin_of[[p]], <span class="at">info =</span> ___, <span class="at">image_dir =</span> ___)</span>
+<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">predator =</span> p, <span class="at">photo =</span> <span class="fu">basename</span>(a<span class="sc">$</span>path <span class="sc">%||%</span> <span class="cn">NA_character_</span>),</span>
+<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a>             <span class="at">source =</span> a<span class="sc">$</span>source <span class="sc">%||%</span> <span class="cn">NA</span>, <span class="at">author =</span> a<span class="sc">$</span>author <span class="sc">%||%</span> <span class="cn">NA</span>,</span>
+<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a>             <span class="at">license =</span> a<span class="sc">$</span>license <span class="sc">%||%</span> <span class="cn">NA</span>, <span class="at">credit =</span> a<span class="sc">$</span>credit <span class="sc">%||%</span> <span class="cn">NA</span>)</span>
+<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a>cards</span>
+<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. the dashboard with the cards</span></span>
+<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>dash_cards <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"ices_cards_dashboard.html"</span>)</span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> dash_cards, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
+<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>              <span class="at">length_col =</span> <span class="st">"length_cm"</span>, <span class="at">species_info =</span> ___, <span class="at">image_dir =</span> ___,</span>
+<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"ICES four predators, with cards"</span>,</span>
+<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>              <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span>
+<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>html <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">readLines</span>(dash_cards, <span class="at">warn =</span> <span class="cn">FALSE</span>), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: count class="species-photo" and class="photo-credit"</span></span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-2-online</span></span>
-<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (ONLINE) {</span>
-<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">dv_species_card_assets</span>(<span class="st">"Atlantic cod"</span>, <span class="at">latin =</span> <span class="st">"Gadus morhua"</span>,</span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a>                              <span class="at">photo_source =</span> ___, <span class="at">licenses =</span> ___,</span>
-<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>                              <span class="at">image_dir =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"inat"</span>))</span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>  a[<span class="fu">c</span>(<span class="st">"credit"</span>, <span class="st">"author"</span>, <span class="st">"license"</span>, <span class="st">"source"</span>, <span class="st">"url"</span>)]</span>
-<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list.files</span>(<span class="fu">file.path</span>(out_dir, <span class="st">"inat"</span>))</span>
-<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>Placeholder: <span class="in">`grDevices::png(file, width = 360, height = 220)`</span>, <span class="in">`plot.new()`</span>,</span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="in">`rect(0, 0, 1, 1, col = col, border = NA)`</span>, <span class="in">`text(0.5, 0.5, label, col = "white")`</span>,</span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="in">`grDevices::dev.off()`</span>. File names are lower case with underscores:</span>
-<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="in">`atlantic_cod.png`</span>, <span class="in">`merlangius_merlangus.png`</span>. The credit file has the same</span>
-<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a>name as the image with <span class="in">`.json`</span>, written with</span>
-<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="in">`jsonlite::write_json(list(author = , license = , url = ), file, auto_unbox = TRUE)`</span>.</span>
-<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>An explicit path goes in <span class="in">`species_info[["European plaice"]]$photo`</span>.</span>
-<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a><span class="fu">## Photo licenses</span></span>
-<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>Only CC0, CC BY and CC BY-SA are accepted by default. Add <span class="in">`"cc-by-nc"`</span> only</span>
-<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a>if every use of the dashboard is non-commercial, and never share a card</span>
-<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>without its credit line.</span>
-<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 4.3 · The Shiny explorer (~20 min)</span></span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>Optional, online (needs the network; never run when the site is built):</span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-2-online</span></span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (ONLINE) {</span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">dv_species_card_assets</span>(<span class="st">"Atlantic cod"</span>, <span class="at">latin =</span> <span class="st">"Gadus morhua"</span>,</span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>                              <span class="at">photo_source =</span> ___, <span class="at">licenses =</span> ___,</span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>                              <span class="at">image_dir =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"inat"</span>))</span>
+<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a>  a[<span class="fu">c</span>(<span class="st">"credit"</span>, <span class="st">"author"</span>, <span class="st">"license"</span>, <span class="st">"source"</span>, <span class="st">"url"</span>)]</span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list.files</span>(<span class="fu">file.path</span>(out_dir, <span class="st">"inat"</span>))</span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a>Placeholder: <span class="in">`grDevices::png(file, width = 360, height = 220)`</span>, <span class="in">`plot.new()`</span>,</span>
+<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="in">`rect(0, 0, 1, 1, col = col, border = NA)`</span>, <span class="in">`text(0.5, 0.5, label, col = "white")`</span>,</span>
+<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="in">`grDevices::dev.off()`</span>. File names are lower case with underscores:</span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="in">`atlantic_cod.png`</span>, <span class="in">`merlangius_merlangus.png`</span>. The credit file has the same</span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>name as the image with <span class="in">`.json`</span>, written with</span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a><span class="in">`jsonlite::write_json(list(author = , license = , url = ), file, auto_unbox = TRUE)`</span>.</span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>An explicit path goes in <span class="in">`species_info[["European plaice"]]$photo`</span>.</span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Photo licenses</span></span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>Only CC0, CC BY and CC BY-SA are accepted by default. Add <span class="in">`"cc-by-nc"`</span> only</span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a>if every use of the dashboard is non-commercial, and never share a card</span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>without its credit line.</span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a>**Goal:** use the app to find a pattern, then check it in code.</span>
+<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 4.3 · The Shiny explorer (~20 min)</span></span>
 <span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a>**Goal:** use the app to find a pattern, then check it in code.</span>
 <span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In an interactive R session, run the app on <span class="in">`prep4`</span>. Explore: predator,</span>
-<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a>   currency, facet by a covariate, cross with a second one, importance table</span>
-<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>   rank.</span>
-<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Write down ONE pattern worth checking (e.g. a prey class whose share</span>
-<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>   changes between regions for one predator).</span>
-<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Check it in code: %FO by region (<span class="in">`dv_fo_table(by = )`</span>) next to the record</span>
-<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a>   share, with the number of stomachs per region. Does it hold? Is it</span>
-<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a>   supported by enough stomachs?</span>
-<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-3</span></span>
-<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interactive</span>()) {</span>
-<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run_dietview</span>(prep4)</span>
-<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-3b</span></span>
-<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a><span class="co"># the check in code, e.g. for plaice</span></span>
-<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a>prep_pla <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep, prep<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">==</span> ___)</span>
-<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a>fo_reg <span class="ot">&lt;-</span> <span class="fu">dv_fo_table</span>(prep_pla, <span class="at">rank =</span> ___, <span class="at">by =</span> ___)</span>
-<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>(pct_fo <span class="sc">~</span> taxon <span class="sc">+</span> region, <span class="at">data =</span> fo_reg[fo_reg<span class="sc">$</span>taxon <span class="sc">%in%</span> <span class="fu">c</span>(___), ])</span>
-<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fo_reg[, <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"n_total"</span>)])</span>
-<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: the record share per region (rank_share() on one tree per region)</span></span>
-<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-223"><a href="#cb7-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
-<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a>The app stops when you close its browser tab or press Esc in the R</span>
-<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a>console. For the record share per region:</span>
-<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a><span class="in">`sapply(split(prep_pla$data, prep_pla$data$region), function(d) { pr &lt;- prep_pla; pr$data &lt;- d; rs &lt;- rank_share(dv_tree(pr), "Class"); ... })`</span>.</span>
-<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a>**Task**</span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In an interactive R session, run the app on <span class="in">`prep4`</span>. Explore: predator,</span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a>   currency, facet by a covariate, cross with a second one, importance table</span>
+<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>   rank.</span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Write down ONE pattern worth checking (e.g. a prey class whose share</span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a>   changes between regions for one predator).</span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Check it in code: %FO by region (<span class="in">`dv_foodweb(by = )`</span>, column <span class="in">`pct_fo`</span>)</span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a>   next to the record</span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a>   share, with the number of stomachs per region. Does it hold? Is it</span>
+<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a>   supported by enough stomachs?</span>
+<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-3</span></span>
+<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interactive</span>()) {</span>
+<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run_dietview</span>(prep4)</span>
+<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-4-3b</span></span>
+<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a><span class="co"># the check in code, e.g. for plaice</span></span>
+<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a>prep_pla <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep, prep<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">==</span> ___)</span>
+<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a>fo_reg <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_pla, <span class="at">rank =</span> ___, <span class="at">by =</span> ___)</span>
+<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>(pct_fo <span class="sc">~</span> taxon <span class="sc">+</span> region, <span class="at">data =</span> fo_reg[fo_reg<span class="sc">$</span>taxon <span class="sc">%in%</span> <span class="fu">c</span>(___), ])</span>
+<span id="cb7-223"><a href="#cb7-223" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fo_reg[, <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"n_total"</span>)])</span>
+<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: the record share per region (rank_share() on one tree per region)</span></span>
+<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
+<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a>The app stops when you close its browser tab or press Esc in the R</span>
+<span id="cb7-230"><a href="#cb7-230" aria-hidden="true" tabindex="-1"></a>console. For the record share per region:</span>
+<span id="cb7-231"><a href="#cb7-231" aria-hidden="true" tabindex="-1"></a><span class="in">`sapply(split(prep_pla$data, prep_pla$data$region), function(d) { pr &lt;- prep_pla; pr$data &lt;- d; rs &lt;- rank_share(dv_tree(pr), "Class"); ... })`</span>.</span>
+<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
