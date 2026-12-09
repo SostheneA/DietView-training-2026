@@ -250,7 +250,7 @@ doubtful rows with a lineage table, not by hand in the data.
 ::: {.grid4}
 ::: {.card}
 [1 · Resolve]{.ct}
-`taxonomy = "worms"` once, with a cache
+`taxonomy = "worms"` once, with a cache (`dv_cache_clear()` resets it)
 :::
 ::: {.card}
 [2 · Review]{.ct}
@@ -281,6 +281,29 @@ taxa, three kingdoms, 27 taxa without a class (e.g. Priapulida). Then launch
 1.3, and 1.4 for those who want it.
 :::
 
+## Check the frozen lineage: `dv_lineage_check()`
+
+```{r}
+#| label: lineage-check
+lc <- dv_lineage_check(lineage)
+lc[, c("check", "label", "variant")]
+```
+
+::: {.key}
+Two spellings of one taxon make two wedges and two categories. Check the
+lineage before the first figure, offline, in one call.
+:::
+
+::: notes
+[1:00–1:01] `dv_lineage_check()` flags near-duplicate labels under the same
+parent, labels with two parents, and binomials whose genus does not match.
+The course lineage has `r nrow(lc)` near-duplicates (e.g. *Trisopterus
+esmarki* / *esmarkii*): the ICES export kept two spellings. We leave them in
+the course data on purpose; in your own work, fix the prey names and
+re-freeze. Pass the prepared object instead of the lineage to get the number
+of records behind each flag.
+:::
+
 ## Exercises 1.3–1.4 {.exercise-slide}
 
 ::: {.callout-note}
@@ -301,7 +324,7 @@ rehearsal.
 :::
 
 ::: notes
-[1:00–1:15] 1.3 expected: kingdom 0.0%, phylum 25.1%, class 13.6%, order
+[1:01–1:15] 1.3 expected: kingdom 0.0%, phylum 25.1%, class 13.6%, order
 10.7%, family 10.3%, genus 4.7%, species 15.6%, unresolved 20.0% = exactly the
 1,932 unidentified + 67 non-food rows (1,999). Lineage: 461 taxa, 27 without
 class. 1.4 offline: id 5, exact 2, fuzzy 1, unresolved 1; the report flags

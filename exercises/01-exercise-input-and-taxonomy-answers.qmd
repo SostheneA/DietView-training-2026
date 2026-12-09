@@ -113,7 +113,7 @@ i_w <- which(!is.na(bad_b$prey_weight_g))[1:3]
 bad_b$prey_weight_g[i_w] <- -bad_b$prey_weight_g[i_w]
 try_validate(bad_b, spec11)
 
-# (c) stomach IDs shared between predators -> warning, not an error
+# (c) stomach IDs shared between predators -> error
 bad_c <- prey %>%
   group_by(predator_common) %>%
   mutate(stomach_id = paste0("fish_", as.integer(factor(stomach_id)))) %>%
@@ -136,11 +136,12 @@ bad_e$prey_aphia_id[which(!is.na(bad_e$prey_aphia_id))[1:2]] <- c(-5, 12.5)
 try_validate(bad_e, spec11)
 ```
 
-(c) is only a warning because the data are still valid in form: DietView
-cannot know that two fish called `fish_13` are different fish. But every
-count of stomachs would merge them, so %FO (session 2) and sample sizes
-would be wrong without any error. Build a unique stomach id (e.g. haul +
-fish number) before anything else.
+(c) stops the validation. The data look valid in form, but every count of
+stomachs groups records by this id, so a cod `fish_13` and a whiting
+`fish_13` would become one stomach: %FO (session 2), sample sizes and the
+matrices of session 3 would all be wrong without any other sign. The error
+message gives the fix: build a unique stomach id (predator + fish number,
+or haul + fish number) and declare that one as `stomach`.
 
 ::: {.callout-tip}
 ## Expected result
@@ -149,16 +150,17 @@ fish number) before anything else.
 |:--|:--|
 | `stomach_id` column removed | error: "Missing required column(s): stomach_id" |
 | 3 negative weights | error: "3 negative weight value(s)." |
-| stomach IDs numbered within species | passes with a warning: `r num(as.numeric(sub("^WARNING: ([0-9]+) .*", "\\1", res_c[2])))` stomach id(s) occur under more than one predator |
+| stomach IDs numbered within species | error: `r num(as.numeric(sub("^ERROR: ([0-9]+) .*", "\\1", res_c[1])))` stomach id(s) occur under more than one predator, with the fix in the message |
 | covariate `season` absent | error; with `strict_covariates = FALSE` a warning, and the spec keeps only `r attr(chk_d, "dv_spec")$covariates` |
-| AphiaIDs −5 and 12.5 | warning: 2 prey_id value(s) are not positive whole numbers |
+| AphiaIDs −5 and 12.5 | warning: 2 prey_id value(s) are not positive whole numbers; they are ignored and those records are matched by name |
 :::
 
 ::: {.callout-important}
 ## Common pitfall
-A warning is not a pass. `dv_validate()` stops only on problems that make
-the data unusable; problems that change what the figures *mean* (shared ids,
-odd AphiaIDs) are warnings. Read them, and fix them before you go on.
+A warning is not a pass. `dv_validate()` stops on problems that make the
+data unusable or would merge two stomachs (shared ids); problems that change
+what the figures *mean* (odd AphiaIDs, a covariate that changes within a
+stomach) are warnings. Read them, and fix them before you go on.
 :::
 
 # Exercise 1.3 · Prepare with the frozen lineage; what stays unresolved?

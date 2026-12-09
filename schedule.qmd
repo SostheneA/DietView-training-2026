@@ -1,0 +1,71 @@
+---
+title: "Schedule"
+subtitle: "Four half-days of 2 h 30, ten hours in all"
+listing:
+  - id: sessions
+    contents:
+      - sessions/s*.qmd
+    type: table
+    fields: [image, title, description]
+    field-display-names:
+      image: " "
+      title: "Session"
+      description: "Topics"
+    table-hover: true
+    sort: [filename]
+    sort-ui: false
+    filter-ui: false
+toc: true
+---
+
+::: {#sessions}
+:::
+
+## Block by block
+
+Times are from the start of each session. Exercises link to the statement;
+answers are rendered with their output. Full timings and the function
+coverage are in the [course plan](00-plan.qmd).
+
+### Session 1 · From stomachs to a DietView object
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:15 | Why DietView; tour of the course data | [01](slides/01-why-dietview.qmd) | — | — |
+| 0:15–0:45 | The input contract: `dv_spec()`, `dv_validate()` | [02](slides/02-input-contract.qmd) | [1.1–1.2](exercises/01-exercise-input-and-taxonomy.qmd) | [answers](exercises/01-exercise-input-and-taxonomy-answers.qmd) |
+| 0:45–1:15 | Taxonomy: frozen lineage, WoRMS, provenance | [03](slides/03-taxonomy.qmd) | [1.3–1.4](exercises/01-exercise-input-and-taxonomy.qmd) | [answers](exercises/01-exercise-input-and-taxonomy-answers.qmd) |
+| 1:15–1:25 | *Break* | | | |
+| 1:25–2:00 | The prepared object; covariates | [04](slides/04-prepared-object.qmd) | [1.5](exercises/02-exercise-covariates-and-quality.qmd) | [answers](exercises/02-exercise-covariates-and-quality-answers.qmd) |
+| 2:00–2:30 | Data-quality clinic and wrap-up | [05](slides/05-data-quality.qmd) | [1.6](exercises/02-exercise-covariates-and-quality.qmd) | [answers](exercises/02-exercise-covariates-and-quality-answers.qmd) |
+
+### Session 2 · Counting the diet honestly
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:40 | The diet tree and its currencies | [06](slides/06-diet-tree.qmd) | [2.1–2.2](exercises/03-exercise-trees-and-fo.qmd) | [answers](exercises/03-exercise-trees-and-fo-answers.qmd) |
+| 0:40–1:15 | Record share vs frequency of occurrence | [07](slides/07-frequency-of-occurrence.qmd) | [2.3](exercises/03-exercise-trees-and-fo.qmd) | [answers](exercises/03-exercise-trees-and-fo-answers.qmd) |
+| 1:15–1:25 | *Break* | | | |
+| 1:25–1:55 | Sunbursts and shared palettes | [08](slides/08-sunbursts.qmd) | [2.4](exercises/04-exercise-sunbursts-and-digestion.qmd) | [answers](exercises/04-exercise-sunbursts-and-digestion-answers.qmd) |
+| 1:55–2:30 | Digestion; a known diet | [09](slides/09-digestion.qmd) | [2.5–2.6](exercises/04-exercise-sunbursts-and-digestion.qmd) | [answers](exercises/04-exercise-sunbursts-and-digestion-answers.qmd) |
+
+### Session 3 · Comparing diets
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:40 | Stratified diets | [10](slides/10-covariates.qmd) | [3.1](exercises/05-exercise-strata-and-sufficiency.qmd) | [answers](exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
+| 0:40–1:15 | How much is enough? Sampling sufficiency | [11](slides/11-sampling-sufficiency.qmd) | [3.2](exercises/05-exercise-strata-and-sufficiency.qmd) | [answers](exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
+| 1:15–1:25 | *Break* | | | |
+| 1:25–1:55 | Resolution-robust aggregation | [12](slides/12-aggregation.qmd) | [3.3](exercises/06-exercise-aggregation-and-multivariate.qmd) | [answers](exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |
+| 1:55–2:30 | Matrices, overlap, NMDS, PERMANOVA | [13](slides/13-multivariate.qmd) | [3.4](exercises/06-exercise-aggregation-and-multivariate.qmd) | [answers](exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |
+
+### Session 4 · Sharing and extending
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:35 | The self-contained dashboard | [14](slides/14-dashboard.qmd) | [4.1](exercises/07-exercise-dashboard-and-cards.qmd) | [answers](exercises/07-exercise-dashboard-and-cards-answers.qmd) |
+| 0:35–1:05 | Species cards and photo credits | [15](slides/15-species-cards.qmd) | [4.2](exercises/07-exercise-dashboard-and-cards.qmd) | [answers](exercises/07-exercise-dashboard-and-cards-answers.qmd) |
+| 1:05–1:15 | *Break* | | | |
+| 1:15–1:35 | The Shiny explorer | [16](slides/16-shiny-and-extending.qmd) | [4.3](exercises/07-exercise-dashboard-and-cards.qmd) | [answers](exercises/07-exercise-dashboard-and-cards-answers.qmd) |
+| 1:35–2:20 | Extending and reproducing; capstone | [16](slides/16-shiny-and-extending.qmd) | [4.4](exercises/08-exercise-capstone.qmd) | [answers](exercises/08-exercise-capstone-answers.qmd) |
+| 2:20–2:30 | Wrap-up, evaluation, getting help | [17](slides/17-wrap-up.qmd) | — | — |
+

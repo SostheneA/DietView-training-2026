@@ -77,6 +77,7 @@ round(1 - 0.5 * as.matrix(dist(p, method = "manhattan")), 3)
 
 ::: {.small}
 The Manhattan distance between two rows is Σ |p<sub>i</sub> − q<sub>i</sub>|, so this is Schoener's C for every pair.
+On the aggregated categories here; at a taxonomic rank, `dv_overlap()` gives the same matrix with the coverage of each diet (exercise 3.2).
 :::
 
 ::: notes
@@ -231,8 +232,8 @@ different stress, F and p.
 
 1. Stratify by subsetting; count **stomachs** per cell and flag small cells before reading diets.
 2. Bootstrap stomachs, not records.
-3. Sufficiency is rank-specific: read a curve next to the share of records resolved at that rank.
-4. `dv_aggregate_threshold()` merges rare prey upward; pick the threshold with a written rule from `dv_threshold_sweep()`.
+3. Compare diets only at a rank both reach: read `dv_overlap()` next to its coverage (`dv_resolution()` for depth).
+4. `dv_aggregate_threshold()` merges rare prey upward; pick the threshold with a written rule from `threshold_sweep()`.
 5. `dv_matrix()` feeds vegan; leave out the NA column for overlap, and check dispersion before reading PERMANOVA.
 
 ::: notes

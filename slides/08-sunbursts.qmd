@@ -131,8 +131,8 @@ question and say which one you used.
 prep_cw <- subset_prep(prep,
   prep$data$predator_common %in%
     c("Atlantic cod", "Whiting"))
-pal <- dv_palette_tree(dv_tree(prep_cw),
-                       base_rank = 3)   # class
+pal <- dv_palette(
+  unique(dv_tree(prep_cw)$label))
 sb_cod <- dv_sunburst(tree_cod,
   mode = "occurrence", colors = pal,
   title = "Atlantic cod")
@@ -145,8 +145,9 @@ sb_whi <- dv_sunburst(tree_whi,
 ::: {.column width="45%"}
 - Default: each figure colours **its own** labels (`dv_palette()`): the same
   taxon can change colour between panels.
-- `dv_palette_tree()`: one palette from the **pooled** tree, keyed by node id.
-- One hue per branch at `base_rank`, lighter shades below.
+- `dv_palette()` on the labels of the **pooled** tree: one colour per taxon,
+  the same in every panel that uses it.
+- Pass it as `colors`; it is keyed by label (node ids also work).
 - Course setup: `pal_all`, the same for the four main predators.
 :::
 
@@ -155,10 +156,9 @@ sb_whi <- dv_sunburst(tree_whi,
 ::: notes
 [1:32–1:34] By default each sunburst gets colours from `dv_palette()` for its
 own labels, so the same taxon can change colour between figures.
-`dv_palette_tree()` builds one palette from a pooled tree, keyed by node id:
-one hue per branch at `base_rank`, lighter shades below. `base_rank = 3`
-(class) separates fish, malacostracans and polychaetes; the default, phylum,
-gives every chordate one hue.
+Calling `dv_palette()` once on the labels of the pooled tree fixes that: one
+flat colour per taxon, shared by every panel. Colours carry identity, not
+hierarchy; the rings already show the hierarchy.
 :::
 
 ## Cod and whiting, one palette
@@ -169,7 +169,7 @@ gives every chordate one hue.
 ```{r}
 #| label: sb-cod-pal
 #| echo: false
-#| fig-alt: "Interactive sunburst of the cod diet coloured with the palette shared with whiting: malacostracans in red, fish in brown."
+#| fig-alt: "Interactive sunburst of the cod diet coloured with the palette shared with whiting."
 fit(sb_cod, 520)
 ```
 :::
@@ -266,7 +266,7 @@ plotly applies: fonts, margins, `uniformtext` to hide unreadable labels,
 
 **Cod vs whiting sunbursts with one shared palette.**
 
-1. Build ONE palette with `dv_palette_tree()` from the pooled tree; which `base_rank`?
+1. Build ONE palette with `dv_palette()` from the labels of the pooled tree.
 2. Draw both sunbursts; which `mode` do you want here?
 3. Check programmatically that shared taxa get the same colour.
 4. Customise (font, margins, `uniformtext`, `config`).

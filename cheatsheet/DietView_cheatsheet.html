@@ -160,7 +160,7 @@
 <section class="page p1">
   <header class="top">
     <h1>DietView <span>From stomach-content records to hierarchical diets &middot; 1/2: workflow and data model</span></h1>
-    <div class="meta"><b>Cheat sheet</b> for the 10-hour DietView course<br>R &ge; 4.1 &middot; <code>library(DietView)</code> &middot; 24 exported functions</div>
+    <div class="meta"><b>Cheat sheet</b> for the 10-hour DietView course<br>R &ge; 4.1 &middot; <code>library(DietView)</code> &middot; 23 exported functions</div>
   </header>
 
   <div class="flow">
@@ -184,36 +184,36 @@
     <div class="arrow">&#9656;</div>
     <div class="step w">
       <h3><span class="n">4</span>Taxonomy</h3>
-      <div class="fns">dv_prepare()<br>dv_taxonomy_worms()<br>dv_taxonomy_report()</div>
+      <div class="fns">dv_prepare()<br>dv_taxonomy_report()<br>dv_lineage_check()</div>
       <p>table | columns | worms | auto</p>
     </div>
     <div class="arrow">&#9656;</div>
     <div class="step">
       <h3><span class="n">5</span>Covariates</h3>
-      <div class="fns">dv_add_period()<br>dv_size_bins()</div>
+      <div class="fns">base cut()</div>
       <p>Periods; length classes.</p>
     </div>
     <div class="arrow">&#9656;</div>
     <div class="step">
       <h3><span class="n">6</span>Trees</h3>
-      <div class="fns">dv_tree()<br>dv_build_tree()<br>dv_rank_table()<br>dv_fo_table()</div>
+      <div class="fns">dv_tree()<br>dv_rank_table()<br>dv_foodweb()</div>
       <p>Shares at every rank; %FO.</p>
     </div>
     <div class="arrow">&#9656;</div>
     <div class="step">
       <h3><span class="n">7</span>Figures</h3>
-      <div class="fns">dv_sunburst()<br>dv_palette()<br>dv_palette_tree()<br>dv_digestion_<br>&nbsp;diagnostic()</div>
+      <div class="fns">dv_sunburst()<br>dv_palette()<br>dv_size_diet()<br>dv_digestion_<br>&nbsp;diagnostic()</div>
       
     </div>
     <div class="arrow">&#9656;</div>
     <div class="step w">
-      <h3><span class="n">8</span>Explore &amp; aggregate</h3>
-      <div class="fns">dv_summary()<br>dv_prey_accumulation()<br>dv_aggregate_threshold()<br>dv_threshold_sweep()<br>dv_matrix()</div>
+      <h3><span class="n">8</span>Compare &amp; aggregate</h3>
+      <div class="fns">dv_resolution()<br>dv_overlap()<br>dv_aggregate_threshold()<br>dv_matrix()</div>
     </div>
     <div class="arrow">&#9656;</div>
     <div class="step">
       <h3><span class="n">9</span>Outputs</h3>
-      <div class="fns">dv_build_html()<br>dv_deploy()<br>dv_species_card_<br>&nbsp;assets()<br>run_dietview()</div>
+      <div class="fns">dv_build_html()<br>dv_species_card_<br>&nbsp;assets()<br>run_dietview()</div>
     </div>
   </div>
 
@@ -294,16 +294,16 @@ prep  <span class="c"># print(): records, stomachs, ranks, source</span></pre>
       <div class="box">
         <h2><span>Covariates</span> <span class="tag">step 5</span></h2>
         <div class="in">
-<pre>prey$period <- <b>dv_add_period</b>(prey$year,
-                 breaks = c(2020, 2022, 2024))
-<span class="c">#  -> "2020-2022", "2023-2024"</span>
-prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
+<pre>prey$period <- <b>cut</b>(prey$year, breaks = c(2021.5, 2022, 2024),
+                 labels = c("2022", "2023-2024"),
+                 include.lowest = TRUE)
+prey$length_class <- <b>cut</b>(prey$length_cm, right = FALSE,
                  breaks = c(0, 20, 30, 40, 60, 150))
-<span class="c">#  -> "[0, 20)", "[20, 30)", ... ; right = TRUE: "(a, b]"</span></pre>
+<span class="c">#  -> "[0,20)", "[20,30)", ... ; lower break: mind the edges</span></pre>
           <ul>
             <li>Values outside <code>breaks</code> become <code>NA</code> (e.g. a 349-cm &ldquo;whiting&rdquo;, really 34.9 cm). Use different <code>breaks</code> per predator.</li>
             <li>Covariates named in <code>dv_spec()</code> must exist when validating. Add them to the raw table first, or to <code>prep$data</code> and then append the name to <code>prep$spec$covariates</code>.</li>
-            <li><b>Covariate <code>NA</code> &ne; taxonomic <code>NA</code></b>: the dashboard omits <code>NA</code> strata; the Shiny app shows an &ldquo;NA&rdquo; panel.</li>
+            <li><b>Covariate <code>NA</code> &ne; taxonomic <code>NA</code></b>: dashboard and app omit <code>NA</code> strata unless <code>na_strata = "show"</code>.</li>
           </ul>
         </div>
       </div>
@@ -385,7 +385,7 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
           <div class="vs">
             <div><h5>Record share &mdash; <code>pct_occ</code></h5>
               records of the taxon &divide; all records at that rank. <b>Additive</b>: drawn as a sunburst.</div>
-            <div><h5>%FO &mdash; <code>dv_fo_table()$pct_fo</code></h5>
+            <div><h5>%FO &mdash; <code>dv_foodweb()$pct_fo</code></h5>
               stomachs containing the taxon &divide; non-empty stomachs. <b>Not additive</b>: recomputed at each rank.</div>
           </div>
           <p>Equal only if no stomach holds two records of the taxon. Cleaned course data, cod, class rank: Malacostraca = <b>43.4 % of records</b> but <b>62.4 % FO</b>.</p>
@@ -395,7 +395,7 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
   </div>
 
   <footer>
-    <span><b>DietView 0.1.0</b>, corrected version of October 2026 &middot; cheat sheet October 2026 &middot; MIT licence &middot; <span class="mono">https://sosthenea.github.io/DietView/</span></span>
+    <span><b>DietView 0.1.0</b> &middot; cheat sheet December 2026 &middot; MIT licence &middot; <span class="mono">https://sosthenea.github.io/DietView/</span></span>
     <span>Course data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).</span>
   </footer>
 </section>
@@ -403,7 +403,7 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
 <!-- ======================================================= PAGE 2 ======================================================= -->
 <section class="page p2">
   <header class="top">
-    <h1>DietView <span>2/2: function reference &middot; all 24 exports</span></h1>
+    <h1>DietView <span>2/2: function reference &middot; all 23 exports</span></h1>
     <div class="meta">Signatures and defaults as in the package source &middot; <code>prep</code> = a <code>dietview_prep</code> from <code>dv_prepare()</code><br><code>tree</code> = a <code>dietview_tree</code> &middot; <code>…</code> = arguments elided here, see <code>?function</code></div>
   </header>
 
@@ -422,7 +422,7 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
       <div class="box">
         <h2><span>Taxonomy</span> <span class="tag">session 1</span></h2>
         <div class="in">
-          <div class="fn"><span class="sig"><b>dv_prepare</b>(data, spec, taxonomy = c("auto", "columns", "worms", "table"), lineage = NULL, fuzzy = TRUE, cache_dir = tools::R_user_dir("DietView", "cache"), cache_max_age = 180, strict_covariates = TRUE, verbose = TRUE)</span>
+          <div class="fn"><span class="sig"><b>dv_prepare</b>(data, spec, taxonomy = c("auto", "columns", "worms", "table"), lineage = NULL, fuzzy = TRUE, marine_only = TRUE, cache_dir = …, cache_max_age = 180, strict_covariates = TRUE, gaps = c("label", "keep"), verbose = TRUE)</span>
             <p>Validate, then attach the lineage for <code>spec$ranks</code>. Unresolved ranks stay <code>NA</code>, never dropped.</p><p class="ret"><code>dietview_prep</code>: <code>data, spec, ranks, taxonomy_source, taxonomy_log</code></p></div>
           <div class="fn"><span class="sig"><b>dv_taxonomy_worms</b>(keys, ranks = c("kingdom", …, "species"), cache_dir = tools::R_user_dir("DietView", "cache"), fuzzy = TRUE, marine_only = TRUE, cache_max_age = 180, verbose = TRUE)</span>
             <p>Resolve a key table (<code>prey_id</code>, <code>prey_name</code>) against WoRMS: id, exact, fuzzy. Needs <b>worrms</b> + internet; <code>cache_max_age = Inf</code> trusts the cache.</p><p class="ret"><code>keys</code> + ranks, <code>match_type</code>, <code>name_check</code>, <code>homonym</code>, <code>lineage_ok</code>, &hellip;</p></div>
@@ -431,15 +431,15 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
         </div>
       </div>
       <div class="box">
-        <h2><span>Covariates</span> <span class="tag">sessions 1, 3</span></h2>
+        <h2><span>Lineage &amp; cache</span> <span class="tag">sessions 1, 4</span></h2>
         <div class="in">
-          <div class="fn"><span class="sig"><b>dv_add_period</b>(year, breaks, labels = NULL)</span>
-            <p>Cut years into periods; <code>breaks = c(2003, 2007, 2020)</code> &rarr; <code>"2003-2007"</code>, <code>"2008-2020"</code>.</p><p class="ret">factor (outside breaks &rarr; <code>NA</code>)</p></div>
-          <div class="fn"><span class="sig"><b>dv_size_bins</b>(length, breaks, right = FALSE, labels = NULL)</span>
-            <p>Length classes with interval labels <code>[a, b)</code>, or <code>(a, b]</code> with <code>right = TRUE</code>.</p><p class="ret">factor</p></div>
+          <div class="fn"><span class="sig"><b>dv_lineage_check</b>(x, ranks = NULL, max_dist = 2L)</span>
+            <p>Offline check of a lineage table or a <code>prep</code>: near-duplicate spellings under one parent, a label with two parents, binomials whose genus differs.</p><p class="ret"><code>check, rank, parent, label, variant, distance, n_records</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_cache_clear</b>(cache_dir = tools::R_user_dir("DietView", "cache"))</span>
+            <p>Empty the WoRMS cache. Periods and length classes: base <code>cut()</code>.</p></div>
         </div>
       </div>
-    </div>
+        </div>
 
     <!-- ---------------- col B ---------------- -->
     <div class="col">
@@ -452,26 +452,26 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
             <p>Low-level builder on any data.frame of records (e.g. a subset or <code>agg$data</code>). <code>count_col = NULL</code>: each record counts 1.</p><p class="ret"><code>id, label, parent, rank, value_item, value_occ, value_w, pct_occ, pct_w</code></p></div>
           <div class="fn"><span class="sig"><b>dv_rank_table</b>(tree, rank)</span>
             <p>Within-rank importance for one rank; <code>rank</code> is the label, e.g. <code>"Class"</code>.</p><p class="ret"><code>label, value_item, value_occ, pct_occ, value_w, pct_w</code></p></div>
-          <div class="fn"><span class="sig"><b>dv_fo_table</b>(prep, rank = NULL, by = NULL, include_na = TRUE)</span>
-            <p>Classical %FO per rank (stomachs containing the taxon / non-empty stomachs in the group); <code>rank = NULL</code> stacks all ranks. Here <code>rank</code> is the column name, e.g. <code>"class"</code>.</p><p class="ret"><code>[by,] rank, taxon, n_stomachs, n_total, pct_fo</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_foodweb</b>(prep, rank = "family", by = NULL, include_na = TRUE, format = c("long", "matrix"), currency = c("weight", "records", "number", "fo"))</span>
+            <p>Predator &times; prey at one rank (column name, e.g. <code>"class"</code>): %FO next to the additive shares. <code>"matrix"</code>: predators &times; prey in one <code>currency</code>.</p><p class="ret"><code>predator, [by,] taxon, n_stomachs, n_total, pct_fo, pct_records, pct_number, pct_weight</code></p></div>
         </div>
       </div>
       <div class="box">
         <h2><span>Figures</span> <span class="tag">session 2</span></h2>
         <div class="in">
-          <div class="fn"><span class="sig"><b>dv_sunburst</b>(x, mode = c("count", "occurrence", "weight"), ranks = NULL, weight_col = NULL, count_col = NULL, colors = NULL, rotation = 90, title = "", subtitle = "")</span>
-            <p>Plotly sunburst of a tree (or of raw records + <code>ranks</code>). <code>"count"</code> = distinct prey items (<b>the default</b>), <code>"occurrence"</code> = prey records, <code>"weight"</code> = weight. Compare panels by color, not angle.</p><p class="ret">plotly object (save with <code>htmlwidgets::saveWidget()</code>)</p></div>
+          <div class="fn"><span class="sig"><b>dv_sunburst</b>(x, mode = c("occurrence", "weight", "count"), ranks = NULL, weight_col = NULL, count_col = NULL, colors = NULL, rotation = 90, title = "", subtitle = "")</span>
+            <p>Plotly sunburst of a tree (or of raw records + <code>ranks</code>). <code>"occurrence"</code> = prey records (<b>the default</b>), <code>"weight"</code>, <code>"count"</code> = prey numbers. Compare panels by color, not angle.</p><p class="ret">plotly object (save with <code>htmlwidgets::saveWidget()</code>)</p></div>
           <div class="fn"><span class="sig"><b>dv_palette</b>(labels, palette = .DV_D3)</span>
-            <p>One color per taxon label (d3 category-20, cycles after 20); <code>"NA"</code> always white.</p><p class="ret">named vector label &rarr; hex</p></div>
-          <div class="fn"><span class="sig"><b>dv_palette_tree</b>(tree, base_rank = 2L, palette = .DV_D3[c(TRUE, FALSE)])</span>
-            <p>One hue per node at <code>base_rank</code> (2 = phylum), lighter tints below. Build it from the <b>pooled</b> tree to keep colors stable across panels.</p><p class="ret">named vector node id &rarr; hex, for <code>colors =</code></p></div>
+            <p>One flat color per taxon label; <code>"NA"</code> always white. Build it from the labels of the <b>pooled</b> tree to keep colors stable across panels.</p><p class="ret">named vector label &rarr; hex, for <code>colors =</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_size_diet</b>(prep, size, rank = "class", currency = c("weight", "records", "number"), top = 8, include_na = TRUE, plot = TRUE, colors = NULL)</span>
+            <p>Diet by size class (<code>size</code> = a covariate, e.g. <code>"length_class"</code>); <code>plot = FALSE</code>: the table, with stomachs per class.</p><p class="ret">plotly object or data.frame</p></div>
         </div>
       </div>
       <div class="box">
         <h2><span>Digestion</span> <span class="tag">session 2</span></h2>
         <div class="in">
           <div class="fn"><span class="sig"><b>dv_digestion_diagnostic</b>(prep, by = NULL)</span>
-            <p>Share of records and weight by finest resolved rank, per digestion level. Needs <code>digestion</code> in the spec.</p><p class="ret"><code>digestion, [by,] finest_rank, n_records, p_records, weight, p_weight</code></p></div>
+            <p>Share of records and weight by finest resolved rank, per digestion level. Needs <code>digestion</code> in the spec.</p><p class="ret"><code>digestion, [&lt;by&gt;,] finest_rank, n_records, weight, p_records, p_weight</code></p></div>
         </div>
       </div>
     </div>
@@ -479,21 +479,21 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
     <!-- ---------------- col C ---------------- -->
     <div class="col">
       <div class="box">
-        <h2><span>Explore &amp; sample sufficiency</span> <span class="tag">session 3</span></h2>
+        <h2><span>What can you compare?</span> <span class="tag">session 3</span></h2>
         <div class="in">
           <div class="fn"><span class="sig"><b>dv_summary</b>(prep, by = NULL, rank = NULL)</span>
-            <p>Per predator (&times; <code>by</code>): sample structure. Give <code>rank</code> to count taxa at one rank; the default (finest label) mixes ranks and inflates richness. No vacuity index.</p><p class="ret"><code>n_stomachs, n_records, n_taxa, records_per_stomach[, total_weight]</code></p></div>
-          <div class="fn"><span class="sig"><b>dv_prey_accumulation</b>(prep, by = NULL, rank = NULL, permutations = 100, seed = NULL)</span>
-            <p>Richness vs stomachs examined, over random orderings; plateau = sufficient sampling. <code>seed</code> leaves your random stream untouched.</p><p class="ret"><code>[by,] n_stomachs, mean_richness, sd_richness</code></p></div>
+            <p>Per predator (&times; <code>by</code>): sample structure. Give <code>rank</code> to count taxa at one rank; the default (finest label) mixes ranks and inflates richness. No vacuity index.</p><p class="ret"><code>n_stomachs, n_records, n_taxa, records_per_stomach, total_weight, weight_coverage, count_coverage</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_resolution</b>(prep, by = NULL)</span>
+            <p>How deep each diet is identified: share of records and of weight by finest rank reached.</p><p class="ret"><code>[by,] finest_rank, n_records, weight, p_records, p_weight</code></p></div>
+          <div class="fn"><span class="sig"><b>dv_overlap</b>(prep, rank = "family", group = NULL, currency = c("weight", "records", "number"), index = c("schoener", "pianka"), include_na = FALSE, min_stomachs = 1)</span>
+            <p>Overlap of every pair of predators (or <code>group</code> levels) at one rank, on the identified part only: read <code>attr(o, "coverage")</code>, the % of each diet behind the index.</p><p class="ret">symmetric matrix + <code>n_stomachs</code>, <code>coverage</code></p></div>
         </div>
       </div>
       <div class="box">
         <h2><span>Aggregation &amp; matrices</span> <span class="tag">session 3</span></h2>
         <div class="in">
           <div class="fn"><span class="sig"><b>dv_aggregate_threshold</b>(prep, threshold, scope = c("pooled", "per_predator"), min_predators = 1L, other_label = NULL)</span>
-            <p>Merge prey seen in &lt; <code>threshold</code> stomachs upward until every category reaches it. Residuals: <code>"&lt;taxon&gt; (other)"</code>; default <code>other_label</code> <code>"other (below threshold)"</code>. <code>min_predators = 2</code>: cross-predator variant.</p><p class="ret"><code>dietview_prep</code>, pruned ranks + <code>prey_category</code>, <code>prey_rank</code></p></div>
-          <div class="fn"><span class="sig"><b>dv_threshold_sweep</b>(prep, thresholds, scope = c("pooled", "per_predator"), min_predators = 1L)</span>
-            <p>Run the aggregation over many thresholds to choose and justify one.</p><p class="ret"><code>threshold, n_categories, pct_coarser</code></p></div>
+            <p>Merge prey seen in &lt; <code>threshold</code> stomachs upward until every category reaches it. Residuals: <code>"&lt;taxon&gt; (other)"</code>. <code>min_predators = 2</code>: cross-predator. Sweep thresholds with <code>attr(a, "aggregation")$n_categories</code>.</p><p class="ret"><code>dietview_prep</code> + <code>prey_category</code>, <code>prey_rank</code></p></div>
           <div class="fn"><span class="sig"><b>dv_matrix</b>(prep, category = NULL, unit = NULL, rank = NULL, currency = c("weight", "occurrence", "fo"), include_na = TRUE)</span>
             <p>Unit &times; prey-category matrix for vegan &amp; co. Unit = stomach by default; category = <code>prey_category</code> if present, else finest label; or a stated <code>rank</code>. <code>"fo"</code> = presence/absence.</p><p class="ret">numeric matrix</p></div>
         </div>
@@ -502,7 +502,7 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
         <h2><span>Pitfalls</span></h2>
         <div class="in">
           <ul>
-            <li>Tree ranks are <b>labels</b> (<code>"Class"</code>); <code>dv_fo_table</code>, <code>dv_summary</code>, <code>dv_matrix</code> and <code>dv_prey_accumulation</code> take <b>columns</b> (<code>"class"</code>).</li>
+            <li>Tree ranks are <b>labels</b> (<code>"Class"</code>); <code>dv_foodweb</code>, <code>dv_summary</code>, <code>dv_overlap</code>, <code>dv_matrix</code> take <b>columns</b> (<code>"class"</code>).</li>
             <li><code>currency = "numbers"</code>: records without a count (often unidentified material) add 0.</li>
             <li>Subset a <code>prep</code> via <code>$data</code>; keep <code>$spec</code>, <code>$ranks</code>.</li>
           </ul>
@@ -524,13 +524,11 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
       <div class="box">
         <h2><span>Share: dashboard, cards, app</span> <span class="tag">session 4</span></h2>
         <div class="in">
-          <div class="fn"><span class="sig"><b>dv_build_html</b>(prep, output, strata = prep$spec$covariates, cross = list(), bands = c("count", "occurrence", "weight"), currency = c("records", "numbers"), length_col = NULL, species_info = list(), image_dir = file.path(tempdir(), …), photo_source = "none", licenses = …, use_wiki = NULL, title = "DietView", self_contained = TRUE)</span>
-            <p>Self-contained dashboard: predator cards, one tab per predator, bands of sunbursts per stratum; e.g. <code>cross = list(c("length_class", "period"))</code>. <code>output</code> required; by default no network access.</p><p class="ret">output path, invisibly</p></div>
-          <div class="fn"><span class="sig"><b>dv_deploy</b>(prep, file = "dietview_dashboard.html", dir = ".", ...)</span>
-            <p>Write the dashboard into <code>dir</code> (created if needed); <code>...</code> go to <code>dv_build_html()</code>.</p><p class="ret">path, invisibly</p></div>
-          <div class="fn"><span class="sig"><b>dv_species_card_assets</b>(predator, latin = NA, info = NULL, image_dir = file.path(tempdir(), "dietview-images"), photo_source = "none", licenses = c("cc0", "cc-by", "cc-by-sa"), use_wiki = NULL)</span>
-            <p>Photo, description and credit for one predator card: <code>info$photo</code>, then a file in <code>image_dir</code>, then <code>photo_source</code> <code>"inaturalist"</code> / <code>"wikipedia"</code> in the order given. Only <code>licenses</code> accepted (never &ldquo;all rights reserved&rdquo;); credit kept in a <code>.json</code> beside each image. <code>use_wiki</code>: deprecated.</p><p class="ret"><code>uri, path, desc, desc_credit, credit, author, license, source, url</code></p></div>
-          <div class="fn"><span class="sig"><b>run_dietview</b>(prep, currency = c("records", "numbers"), ...)</span>
+          <div class="fn"><span class="sig"><b>dv_build_html</b>(prep, output, strata = prep$spec$covariates, cross = list(), bands = c("occurrence", "weight"), currency = c("records", "numbers"), length_col = NULL, species_info = list(), image_dir = …, photo_source = "none", licenses = …, na_strata = c("drop", "show"), min_stomachs = 0, colors = NULL, title = "DietView", self_contained = TRUE)</span>
+            <p>Self-contained dashboard: predator cards, one tab per predator, bands of sunbursts per stratum; e.g. <code>cross = list(c("length_class", "period"))</code>. <code>output</code> required (name it <code>index.html</code> to deploy); no network access by default.</p><p class="ret">output path, invisibly</p></div>
+          <div class="fn"><span class="sig"><b>dv_species_card_assets</b>(predator, latin = NA, info = NULL, image_dir = file.path(tempdir(), "dietview-images"), photo_source = "none", licenses = c("cc0", "cc-by", "cc-by-sa"))</span>
+            <p>Photo, description and credit for one predator card: <code>info$photo</code>, then a file in <code>image_dir</code>, then <code>photo_source</code> <code>"inaturalist"</code> / <code>"wikipedia"</code> in the order given. Only <code>licenses</code> accepted (never &ldquo;all rights reserved&rdquo;); credit kept in a <code>.json</code> beside each image.</p><p class="ret"><code>uri, path, desc, desc_credit, credit, author, license, source, url</code></p></div>
+          <div class="fn"><span class="sig"><b>run_dietview</b>(prep, currency = c("records", "numbers"), na_strata = c("drop", "show"), min_stomachs = 0, ...)</span>
             <p>Shiny explorer: predator or &ldquo;(all predators)&rdquo;, wedge sizing, facet &times; cross covariates, importance table. Needs <b>shiny</b>, <b>DT</b>.</p></div>
         </div>
       </div>
@@ -540,7 +538,7 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
           <ul>
             <li><b>Freeze the lineage</b>: resolve with WoRMS once, review, save as CSV, re-prepare with <code>taxonomy = "table"</code>; report date and <code>worrms</code> version.</li>
             <li><b>Report what was excluded</b> (non-food, parasites, bad lengths, pooled fish), with counts.</li>
-            <li><b>State the rank</b> of any accumulation curve, richness or matrix.</li>
+            <li><b>State the rank</b> of any richness, overlap or matrix, and give the <b>coverage</b> next to an overlap.</li>
             <li><b>Credit every photo</b>: author + license on each card; keep the <code>.json</code> files.</li>
             <li>Keep unidentified records; name each figure&rsquo;s currency (records, %N, %W, %FO).</li>
           </ul>
@@ -550,7 +548,7 @@ prey$length_class <- <b>dv_size_bins</b>(prey$length_cm,
   </div>
 
   <footer>
-    <span><b>DietView 0.1.0</b>, corrected version of October 2026 &middot; cheat sheet October 2026 &middot; MIT licence</span>
+    <span><b>DietView 0.1.0</b> &middot; cheat sheet December 2026 &middot; MIT licence</span>
     <span>Course data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026).</span>
   </footer>
 </section>

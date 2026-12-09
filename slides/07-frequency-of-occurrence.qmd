@@ -48,7 +48,7 @@ tab <- function(d, digits = 1, ...) {   # a rounded kable
 }
 # %FO next to the record share, one row per class
 fo_vs_share <- function(p) {
-  fo <- dv_fo_table(p, rank = "class")
+  fo <- dv_foodweb(p, rank = "class")
   sh <- rank_share(dv_tree(p), "Class")
   out <- merge(fo[, c("taxon", "n_stomachs", "pct_fo")],
                sh[, c("label", "value_occ", "pct_occ")], by.x = "taxon", by.y = "label")
@@ -72,7 +72,7 @@ records of the taxon ÷ all records at that rank
 **Additive:** sums to 100 % per rank. What a sunburst draws.
 :::
 ::: {.card .amber}
-[%FO · `dv_fo_table()$pct_fo`]{.ct}
+[%FO · `dv_foodweb()$pct_fo`]{.ct}
 
 stomachs containing the taxon ÷ stomachs
 
@@ -87,22 +87,25 @@ holds two records of the same taxon.
 [0:40–0:43] Block 2, 35 minutes: about 10 minutes of input, then exercise 2.3
 (25 min). The record share, `pct_occ`, is records of the taxon divided by all
 records at that rank; it is additive and that is what a sunburst draws. %FO,
-from `dv_fo_table()`, is stomachs containing the taxon divided by stomachs; it
+from `dv_foodweb()`, is stomachs containing the taxon divided by stomachs; it
 is not additive and is recomputed at each rank.
 :::
 
-## `dv_fo_table()`
+## `dv_foodweb()`: %FO next to three shares
 
 ```{r}
 #| label: fo-table
-fo <- dv_fo_table(prep_cod, rank = "class")     # rank COLUMN name
-head(fo, 6) |> tab()
+fo <- dv_foodweb(prep_cod, rank = "class")      # rank COLUMN name
+head(fo[, c("taxon", "n_stomachs", "n_total", "pct_fo",
+            "pct_records", "pct_weight")], 6) |> tab()
 sum(fo$pct_fo)
 ```
 
 ::: notes
-[0:43–0:45] `rank = "class"`, lower case: `dv_fo_table()` reads `prep$data`
-directly, so it takes the rank column name. `n_total` is 991 cod stomachs. The
+[0:43–0:45] `rank = "class"`, lower case: `dv_foodweb()` reads `prep$data`
+directly, so it takes the rank column name. One call gives %FO and the
+additive shares side by side (`pct_records`, `pct_number`, `pct_weight`), per
+predator, so the comparison of this block is one table. `n_total` is 991 cod stomachs. The
 NA row is the stomachs that contain at least one record not identified to
 class. Summed over classes, %FO is 153.2: a stomach holds several classes.
 :::
@@ -175,7 +178,7 @@ head(cmp_whi[, c("taxon", "pct_fo", "pct_occ", "gap")], 5) |>
 
 ::: notes
 [0:48–0:50] Same numbers as the figure, sorted by the size of the gap. This
-merge of `dv_fo_table()` and `rank_share()` is step 1 of exercise 2.3; the
+merge of `dv_foodweb()` and `rank_share()` is step 1 of exercise 2.3; the
 code is in the answers.
 :::
 
@@ -206,9 +209,9 @@ per stomach gets a relatively larger %FO.
 
 ```{r}
 #| label: include-na
-with_na <- dv_fo_table(prep_cod, rank = "class")
-no_na   <- dv_fo_table(prep_cod, rank = "class", include_na = FALSE)
-all.equal(with_na[with_na$taxon != "NA", ], no_na, check.attributes = FALSE)
+with_na <- dv_foodweb(prep_cod, rank = "class")
+no_na   <- dv_foodweb(prep_cod, rank = "class", include_na = FALSE)
+all.equal(with_na$pct_fo[match(no_na$taxon, with_na$taxon)], no_na$pct_fo)
 ```
 
 ::: {.key}
@@ -230,7 +233,7 @@ everything. Launch 2.3.
 
 **%FO vs record share at class rank, for cod and whiting.**
 
-1. `dv_fo_table(rank = "class")` next to the record share.
+1. `dv_foodweb(rank = "class")` next to the record share.
 2. Add records per stomach containing the taxon; sort by the gap.
 3. Which class has the largest gap, and why?
 4. Show the ratio identity numerically.

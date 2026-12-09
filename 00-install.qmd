@@ -13,7 +13,7 @@ below ends with a TODO you cannot fix. No network is needed during the course.
 
 ## 2. DietView
 
-Install DietView (the corrected version of October 2026) from GitHub with pak:
+Install DietView (version 0.1.0 or later) from GitHub with pak:
 
 ```r
 install.packages("pak")
@@ -86,8 +86,8 @@ Rscript setup/check_setup.R
 ```
 
 It checks R and the packages (required and optional), that DietView is the
-corrected version (it must have `photo_source` in `dv_species_card_assets()`,
-and `dv_tree()` and `dv_palette_tree()`), reads the course data, runs a short
+version 0.1.0 or later (with `dv_foodweb()`, `dv_overlap()`,
+`dv_resolution()` and `dv_size_diet()`), reads the course data, runs a short
 offline smoke test, and ends with an OK / TODO list. It installs nothing and
 writes only to `tempdir()`.
 

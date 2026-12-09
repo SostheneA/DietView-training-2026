@@ -1,0 +1,66 @@
+---
+title: "Session 2 · Counting the diet honestly"
+subtitle: "2 h 30, with a 10-minute break"
+image: "../slides/images/s2_sunburst_cod_weight.png"
+description: "diet trees, frequency of occurrence, sunbursts, digestion"
+toc: true
+toc-depth: 2
+---
+
+::: {.question}
+**By the end of this session:** participants can (1) compute within-rank importance in each currency and explain the explicit-NA rule, (2) distinguish record share from frequency of occurrence, (3) draw comparable sunbursts, (4) quantify identification loss with digestion and its effect on diet estimates.
+:::
+
+Trainer notes for this session: [Session 2 notes](../trainer/02-session-notes.qmd) (not for participants).
+
+## The diet tree and its currencies
+
+<span class='block-time'>0:00–0:40</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/06-diet-tree.html" loading="lazy" title="Slides: The diet tree and its currencies"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/06-diet-tree.html' target='_blank'>View slides in full screen</a> <a href='../exercises/03-exercise-trees-and-fo.html'>Exercise 2.1–2.2</a> <a href='../exercises/03-exercise-trees-and-fo-answers.html'>Answers</a>
+:::
+
+## Record share vs frequency of occurrence
+
+<span class='block-time'>0:40–1:15</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/07-frequency-of-occurrence.html" loading="lazy" title="Slides: Record share vs frequency of occurrence"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/07-frequency-of-occurrence.html' target='_blank'>View slides in full screen</a> <a href='../exercises/03-exercise-trees-and-fo.html'>Exercise 2.3</a> <a href='../exercises/03-exercise-trees-and-fo-answers.html'>Answers</a>
+:::
+
+## Break {.unnumbered}
+
+<span class='block-time'>1:15–1:25</span> · 10 minutes.
+
+## Sunbursts and shared palettes
+
+<span class='block-time'>1:25–1:55</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/08-sunbursts.html" loading="lazy" title="Slides: Sunbursts and shared palettes"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/08-sunbursts.html' target='_blank'>View slides in full screen</a> <a href='../exercises/04-exercise-sunbursts-and-digestion.html'>Exercise 2.4</a> <a href='../exercises/04-exercise-sunbursts-and-digestion-answers.html'>Answers</a>
+:::
+
+## Digestion; a known diet
+
+<span class='block-time'>1:55–2:30</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/09-digestion.html" loading="lazy" title="Slides: Digestion; a known diet"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/09-digestion.html' target='_blank'>View slides in full screen</a> <a href='../exercises/04-exercise-sunbursts-and-digestion.html'>Exercise 2.5–2.6</a> <a href='../exercises/04-exercise-sunbursts-and-digestion-answers.html'>Answers</a>
+:::

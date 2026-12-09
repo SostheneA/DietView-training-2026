@@ -1,14 +1,23 @@
 /*-- scss:defaults --*/
-// Colours of the DietView cheat sheet (cheatsheet/DietView_cheatsheet.html).
-// slides/theme.scss uses the same values: change both together.
-$dv-teal:       #0f5c66;
-$dv-teal-tint:  #e9f2f3;
+// Colours taken from the DietView hex logo (images/logo.png).
+// slides/theme.scss and the cheat sheet keep their own teal (#0f5c66).
+$dv-teal:       #1f7a70;   // links and accents (AA contrast on white)
+$dv-teal-light: #3aa99a;
+$dv-mint:       #d9efeb;   // navbar and footer background
+$dv-mint-soft:  #edf7f5;
+$dv-slate:      #37495b;   // logo outline, headings
 $dv-amber:      #a8521a;
 $dv-amber-tint: #fbf1e8;
 $dv-ink:        #1d2327;
 $dv-muted:      #55606a;
-$dv-line:       #b9c4c8;
-$dv-code-bg:    #f3f5f6;
+$dv-line:       #c9d6d9;
+$dv-code-bg:    #f3f6f6;
+
+// Fonts: the Bootstrap 5 system stacks, as on pkgdown sites (e.g. tinyVAST).
+// No web fonts to download, so the site looks the same offline.
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+$font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+$headings-font-weight: 500;
 
 $primary:   $dv-teal;
 $secondary: $dv-muted;
@@ -20,18 +29,70 @@ $code-color: $dv-amber;
 $code-block-bg: $dv-code-bg;
 $border-color: $dv-line;
 
-// Local fonts only (the site must work offline); falls back to system fonts.
-$font-family-sans-serif: "Inter", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
-$font-family-monospace: "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
-
-$navbar-bg: $dv-teal;
-$footer-bg: $dv-teal-tint;
+$navbar-bg: $dv-mint;
+$navbar-fg: $dv-slate;
+$navbar-hl: $dv-teal;
+$footer-bg: $dv-mint;
 
 /*-- scss:rules --*/
-h1, h2, h3 { color: $dv-teal; }
-.title { color: $dv-teal; }
 
-// course schedule table on the home page
+h1, h1.title { font-weight: 500; color: $dv-slate; }
+h1.title { font-size: 2.4rem; line-height: 1.15; }
+
+@media screen and (max-width: 768px) {
+  h1.title { font-size: 1.8rem; }
+}
+
+h2 { font-weight: 500; color: $dv-slate; }
+h3 { font-weight: 500; color: $dv-teal; }
+.subtitle { color: $dv-muted; font-weight: 500; }
+
+.navbar { padding-top: 1px; padding-bottom: 1px; }
+.navbar-logo { max-height: 56px; }
+.navbar-title { font-weight: 600; }
+.navbar .dropdown-header { color: $dv-teal; font-weight: 700; }
+
+code, .code { font-family: $font-family-monospace; }
+
+// "📆 4 half-days" lines on the home page
+.keyinfo { font-size: 1em; font-weight: 500; color: $dv-slate; }
+
+// home-page logo
+.hero-logo { float: right; width: 190px; padding: 0 0 10px 18px; }
+@media screen and (max-width: 576px) {
+  .hero-logo { float: none; display: block; margin: 0 auto 1rem; padding: 0; width: 150px; }
+}
+
+// coloured boxes, as in the posit::conf workshop pages
+.question {
+  border-left: 3px solid $dv-teal-light;
+  padding: .5rem .5rem .2rem 1rem;
+  margin: .5rem 0 .4rem;
+  background: $dv-mint-soft;
+}
+.recap {
+  border-left: 3px solid $dv-amber;
+  padding: .5rem .5rem .2rem 1rem;
+  margin: .5rem 0 .5rem;
+  background: $dv-amber-tint;
+}
+
+// one block on a session page: embedded deck + links
+.slide-deck {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 1px solid $dv-slate;
+  border-radius: 4px;
+}
+.block-links { font-size: .95em; margin: .3rem 0 1.6rem; }
+.block-links a { margin-right: 1.1rem; white-space: nowrap; }
+.block-time { font-family: $font-family-monospace; font-size: .85em; color: $dv-muted; }
+
+// schedule listing: thumbnails
+.quarto-listing-table img.thumbnail-image, .listing-image img {
+  max-height: 90px; object-fit: cover; border-radius: 4px;
+}
 table.schedule td, table.schedule th { vertical-align: top; }
 
 // "expected result" callouts in the answers use .callout-tip
@@ -45,7 +106,7 @@ table.schedule td, table.schedule th { vertical-align: top; }
 .attribution { font-size: .9em; color: $dv-muted; border-left: 3px solid $dv-line;
   padding-left: .8rem; }
 
-.nav-footer { font-size: .85em; color: $dv-muted; }
+.nav-footer { font-size: .85em; color: $dv-slate; }
 
 /* Plain ASCII operators in code: no ligatures, so `<-` and `!=` copy and read as typed. */
 code, pre, .sourceCode, .reveal pre code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

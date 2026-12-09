@@ -23,7 +23,7 @@ tree_cod  <- dv_tree(prep_cod)
 tree_whi  <- dv_tree(prep_whi)
 prep_cw   <- subset_prep(prep, prep$data$predator_common %in% c("Atlantic cod", "Whiting"))
 tree_pool <- dv_tree(prep_cw)                            # pooled tree -> one palette
-pal       <- dv_palette_tree(tree_pool, base_rank = 3)   # one hue per class
+pal       <- dv_palette(unique(tree_pool$label))      # one flat colour per taxon
 
 sb_cod <- dv_sunburst(tree_cod, mode = "occurrence", colors = pal,
                       title = "Atlantic cod", subtitle = "share of prey records")
@@ -42,11 +42,13 @@ stopifnot(same_colors)
 length(shared_ids)
 ```
 
-Why `base_rank = 3`? With the default (phylum), Teleostei and every other
-chordate share one hue; at class rank fish, malacostracans and polychaetes
-are told apart at a glance. Why `mode = "occurrence"`? The default `"count"`
-sizes wedges by the number of distinct prey items (the "distinct items"
-band), which with mixed identification depths says more about how much was
+`dv_palette()` gives one flat colour per taxon label (the unidentified
+`"NA"` wedges stay white), so Teleostei has the same colour at every depth
+of both figures. The colours depend on the order of the labels it is given:
+built from the pooled tree, the palette covers every taxon of both panels.
+`mode = "occurrence"` (the default) sizes wedges by the share of prey
+records; `"count"` would size them by the number of distinct prey items,
+which with mixed identification depths says more about how much was
 identified than about the diet.
 
 ```{r}
@@ -87,16 +89,16 @@ sb_whi
 
 ::: {.callout-tip}
 ## Expected result
-`dv_palette_tree(pooled cod + whiting tree, base_rank = 3)`;
+`dv_palette(unique(dv_tree(pooled cod + whiting)$label))`;
 `r length(shared_ids)` node ids are shared by the two trees and get
 identical colors in both figures (`r same_colors`).
 :::
 
 ::: {.callout-important}
 ## Common pitfall
-Two palettes built separately (`dv_palette_tree(tree_cod)` and
-`dv_palette_tree(tree_whi)`) give the same taxon different colors as soon as
-the trees differ. Build the palette once, from the pooled tree of every
+Leaving `colors` empty, or building two palettes separately
+(`dv_palette(unique(tree_cod$label))` and the same for whiting), gives the
+same taxon different colours as soon as the trees differ. Build the palette once, from the pooled tree of every
 panel you will show together (the course's `pal_all` does this for the four
 main predators).
 :::
@@ -110,10 +112,10 @@ dg <- dv_digestion_diagnostic(prep4, by = "predator_common")
 # Order the digestion levels from fresh to digested, "not recorded" last
 dig_levels <- c("0 pristine", "1 affected", "2 skeletal remains", "not recorded")
 dg$digestion <- factor(dg$digestion, levels = dig_levels)
-dg <- dg[order(dg$by, dg$digestion, dg$finest_rank), ]
+dg <- dg[order(dg$predator_common, dg$digestion, dg$finest_rank), ]
 
 summ <- dg %>%
-  group_by(predator = by, digestion) %>%
+  group_by(predator = predator_common, digestion) %>%
   summarise(n_records   = sum(n_records),
             pct_species = round(sum(p_records[finest_rank == "Species"]), 1),
             pct_genus_or_finer = round(sum(p_records[finest_rank %in% c("Genus", "Species")]), 1),
@@ -133,7 +135,7 @@ plot_digestion <- function(dg) {
   op <- par(mfrow = c(2, 2), mar = c(6, 4, 3, 1))
   on.exit(par(op))
   for (p in main4) {
-    sub <- dg[dg$by == p, ]
+    sub <- dg[dg$predator_common == p, ]
     sub$digestion <- droplevels(sub$digestion)
     m <- xtabs(p_records ~ finest_rank + digestion, data = sub)
     n <- tapply(sub$n_records, sub$digestion, sum)

@@ -1,0 +1,74 @@
+---
+title: "Session 4 · Sharing and extending"
+subtitle: "2 h 30, with a 10-minute break"
+image: "../slides/images/s4_dashboard_home_crop.png"
+description: "dashboard, species cards, Shiny app, capstone"
+toc: true
+toc-depth: 2
+---
+
+::: {.question}
+**By the end of this session:** participants can share results as a self-contained dashboard with credited species cards, explore them in the Shiny app, and adapt the pipeline to their own survey.
+:::
+
+Trainer notes for this session: [Session 4 notes](../trainer/04-session-notes.qmd) (not for participants).
+
+## The self-contained dashboard
+
+<span class='block-time'>0:00–0:35</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/14-dashboard.html" loading="lazy" title="Slides: The self-contained dashboard"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/14-dashboard.html' target='_blank'>View slides in full screen</a> <a href='../exercises/07-exercise-dashboard-and-cards.html'>Exercise 4.1</a> <a href='../exercises/07-exercise-dashboard-and-cards-answers.html'>Answers</a>
+:::
+
+## Species cards and photo credits
+
+<span class='block-time'>0:35–1:05</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/15-species-cards.html" loading="lazy" title="Slides: Species cards and photo credits"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/15-species-cards.html' target='_blank'>View slides in full screen</a> <a href='../exercises/07-exercise-dashboard-and-cards.html'>Exercise 4.2</a> <a href='../exercises/07-exercise-dashboard-and-cards-answers.html'>Answers</a>
+:::
+
+## Break {.unnumbered}
+
+<span class='block-time'>1:05–1:15</span> · 10 minutes.
+
+## The Shiny explorer
+
+<span class='block-time'>1:15–1:35</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/16-shiny-and-extending.html" loading="lazy" title="Slides: The Shiny explorer"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/16-shiny-and-extending.html' target='_blank'>View slides in full screen</a> <a href='../exercises/07-exercise-dashboard-and-cards.html'>Exercise 4.3</a> <a href='../exercises/07-exercise-dashboard-and-cards-answers.html'>Answers</a>
+:::
+
+## Extending and reproducing; capstone
+
+<span class='block-time'>1:35–2:20</span>
+
+::: {.block-links}
+<a href='../slides/16-shiny-and-extending.html' target='_blank'>Slides: second half of deck 16</a> <a href='../exercises/08-exercise-capstone.html'>Exercise 4.4</a> <a href='../exercises/08-exercise-capstone-answers.html'>Answers</a>
+:::
+
+## Wrap-up, evaluation, getting help
+
+<span class='block-time'>2:20–2:30</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/17-wrap-up.html" loading="lazy" title="Slides: Wrap-up, evaluation, getting help"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/17-wrap-up.html' target='_blank'>View slides in full screen</a>
+:::

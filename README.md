@@ -1,8 +1,9 @@
 # DietView course 2026
 
 A 10-hour hands-on course on the R package
-[DietView](https://github.com/SostheneA/DietView) (hierarchical views of
-predator diet from stomach-content records), built as one R + Quarto project:
+[DietView](https://github.com/SostheneA/DietView) (reproducible,
+resolution-aware analysis of predator stomach-content data), version 0.1.0
+or later, built as one R + Quarto project:
 slides (reveal.js), exercises, rendered answers, trainer notes and the course
 data, rendered together as a local website.
 

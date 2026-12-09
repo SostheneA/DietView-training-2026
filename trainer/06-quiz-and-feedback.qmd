@@ -26,8 +26,9 @@ record in one stomach; (c) a prey species in a haul.
 
 ::: {.callout-tip collapse="true"}
 ## Answer 2
-It passes with a warning ("stomach id(s) occur under more than one
-predator"); stomach counts would merge different fish, so %FO, aggregation
+It stops with an error ("stomach id(s) occur under more than one
+predator") whose message gives the fix; otherwise stomach counts would merge
+different fish, so %FO, aggregation
 thresholds and matrices would be wrong. Build a unique ID (exercise 1.2 c).
 :::
 
@@ -64,8 +65,8 @@ the figures can be compared.
 
 ::: {.callout-tip collapse="true"}
 ## Answer 6
-One palette built from the pooled tree (e.g. `dv_palette_tree(base_rank =
-3)`), passed to both; the same `mode` (e.g. `"occurrence"`), named in the
+One palette built from the labels of the pooled tree
+(`dv_palette(unique(dv_tree(pooled)$label))`), passed to both; the same `mode` (e.g. `"occurrence"`), named in the
 subtitle. Compare by colour, not angle. Exercise 2.4.
 :::
 
@@ -79,13 +80,15 @@ About three quarters (1,192 of 1,593 records): the diagnostic says little
 about the effect of digestion in mackerel. Exercise 2.5.
 :::
 
-**8.** Mackerel's accumulation curve at family rank is flat. Is its diet well
-sampled? Explain.
+**8.** At species rank, the overlap of mackerel and whiting is about 0.5.
+Can you report that they share half their diet? Explain.
 
 ::: {.callout-tip collapse="true"}
 ## Answer 8
-No. Only 21.8 % of its records reach family; the curve is flat because
-identification stopped at coarse ranks. Exercise 3.2.
+No. The index is computed on the identified part of each diet only, and only
+about 6 % of the mackerel diet (by weight) is identified to species
+(`attr(dv_overlap(prep4, rank = "species"), "coverage")`). Report overlaps at
+a rank both diets mostly reach, with the coverage. Exercise 3.2.
 :::
 
 **9.** What does `dv_aggregate_threshold(prep, threshold = 40)` guarantee,

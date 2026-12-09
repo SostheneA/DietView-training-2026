@@ -1,0 +1,78 @@
+---
+title: "Session 1 · From stomachs to a DietView object"
+subtitle: "2 h 30, with a 10-minute break"
+image: "../slides/images/s1_predators.png"
+description: "input contract, taxonomy, the prepared object, data quality"
+toc: true
+toc-depth: 2
+---
+
+::: {.question}
+**By the end of this session:** participants can (1) turn raw stomach tables into the DietView input contract, (2) declare a spec and validate data, (3) attach a taxonomy offline or from WoRMS and audit it, (4) build covariates.
+:::
+
+Trainer notes for this session: [Session 1 notes](../trainer/01-session-notes.qmd) (not for participants).
+
+## Why DietView; tour of the course data
+
+<span class='block-time'>0:00–0:15</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/01-why-dietview.html" loading="lazy" title="Slides: Why DietView; tour of the course data"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/01-why-dietview.html' target='_blank'>View slides in full screen</a>
+:::
+
+## The input contract: `dv_spec()`, `dv_validate()`
+
+<span class='block-time'>0:15–0:45</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/02-input-contract.html" loading="lazy" title="Slides: The input contract: dv_spec(), dv_validate()"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/02-input-contract.html' target='_blank'>View slides in full screen</a> <a href='../exercises/01-exercise-input-and-taxonomy.html'>Exercise 1.1–1.2</a> <a href='../exercises/01-exercise-input-and-taxonomy-answers.html'>Answers</a>
+:::
+
+## Taxonomy: frozen lineage, WoRMS, provenance
+
+<span class='block-time'>0:45–1:15</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/03-taxonomy.html" loading="lazy" title="Slides: Taxonomy: frozen lineage, WoRMS, provenance"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/03-taxonomy.html' target='_blank'>View slides in full screen</a> <a href='../exercises/01-exercise-input-and-taxonomy.html'>Exercise 1.3–1.4</a> <a href='../exercises/01-exercise-input-and-taxonomy-answers.html'>Answers</a>
+:::
+
+## Break {.unnumbered}
+
+<span class='block-time'>1:15–1:25</span> · 10 minutes.
+
+## The prepared object; covariates
+
+<span class='block-time'>1:25–2:00</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/04-prepared-object.html" loading="lazy" title="Slides: The prepared object; covariates"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/04-prepared-object.html' target='_blank'>View slides in full screen</a> <a href='../exercises/02-exercise-covariates-and-quality.html'>Exercise 1.5</a> <a href='../exercises/02-exercise-covariates-and-quality-answers.html'>Answers</a>
+:::
+
+## Data-quality clinic and wrap-up
+
+<span class='block-time'>2:00–2:30</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/05-data-quality.html" loading="lazy" title="Slides: Data-quality clinic and wrap-up"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/05-data-quality.html' target='_blank'>View slides in full screen</a> <a href='../exercises/02-exercise-covariates-and-quality.html'>Exercise 1.6</a> <a href='../exercises/02-exercise-covariates-and-quality-answers.html'>Answers</a>
+:::

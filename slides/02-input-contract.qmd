@@ -160,14 +160,14 @@ recorded" instead of disappearing as NA. `count` is declared but only used with
 ::: {.card .amber}
 [Stops (error)]{.ct}
 
-Missing declared column · no prey key column · negative weight · covariate
-absent (with `strict_covariates = TRUE`, the default)
+Missing declared column · no prey key column · negative weight · stomach IDs
+shared between predators · covariate absent (with `strict_covariates = TRUE`,
+the default)
 :::
 ::: {.card}
 [Warns]{.ct}
 
-Keys that are not AphiaIDs · records with no key · non-numeric weights ·
-stomach IDs shared between predators
+Keys that are not AphiaIDs · records with no key · non-numeric weights
 :::
 :::
 
@@ -187,7 +187,7 @@ records, 4,610 stomachs, 22 predators, 1,974 single-record stomachs, 1,001
 records without weight, 0 records without a key.
 :::
 
-## A warning can still break your numbers
+## Errors stop you; warnings are yours to read
 
 ```{r}
 #| label: fail
@@ -197,14 +197,16 @@ dv_validate(broken, spec1)
 ```
 
 ::: {.key}
-Stomach IDs numbered 1, 2, 3… *within* each species only **warn**, yet they
-silently merge fish of different predators in stomach counts and %FO.
+Stomach IDs numbered 1, 2, 3… *within* each species would silently merge fish
+of different predators in stomach counts and %FO: `dv_validate()` **stops**,
+and its message gives the fix.
 :::
 
 ::: notes
 [0:29–0:30] One error live. The point for exercise 1.2: an error stops you,
 which is safe; a warning lets you continue, which is where mistakes slip
-through. Shared stomach IDs are the classic case. Ask participants to predict
+through. Shared stomach IDs are an error, not a warning, because no figure
+built on them can be right. Ask participants to predict
 "error or warning" for each case before running it. Then launch 1.1 and 1.2.
 :::
 
@@ -232,10 +234,10 @@ single-record stomachs (42.8%); 1,001 records without weight; 0 without a key
 (unidentified and non-food rows are keyed by `prey_name`). The
 `digestion_label` choice is the point to discuss.
 1.2, outcomes: (a) error "Missing required column(s): stomach_id"; (b) error
-"3 negative weight value(s)."; (c) passes with a warning: 1,025 stomach ids
-occur under more than one predator; (d) error, and with
+"3 negative weight value(s)."; (c) error: 1,025 stomach ids occur under more
+than one predator, with the fix (a predator-prefixed id) in the message; (d) error, and with
 `strict_covariates = FALSE` a warning and the spec keeps only `region`; (e)
-warning: 2 prey_id values are not positive whole numbers. Why is (c) only a
-warning? DietView cannot know whether the IDs are wrong; it tells you, you
-decide.
+warning: 2 prey_id values are not positive whole numbers. Why is (c) an error?
+A shared ID merges two fish into one stomach in every count, and nothing
+downstream can detect it.
 :::

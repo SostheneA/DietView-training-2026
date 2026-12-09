@@ -100,12 +100,12 @@ tree functions, consistently, in session 2.
 #| label: add-covariate
 #| eval: false
 # (a) add to the raw table, then re-prepare (recommended)
-prey$period <- dv_add_period(prey$year, breaks = ..., labels = ...)
+prey$period <- cut(prey$year, breaks = ..., labels = ..., include.lowest = TRUE)
 spec1$covariates <- c(spec1$covariates, "period")
 prep1 <- dv_prepare(prey, spec1, taxonomy = "table", lineage = lineage)
 
 # (b) add to prep$data and register the name
-prep1$data$period <- dv_add_period(prep1$data$year, ...)
+prep1$data$period <- cut(prep1$data$year, ...)
 prep1$spec$covariates <- c(prep1$spec$covariates, "period")
 ```
 
@@ -120,15 +120,15 @@ With the default `strict_covariates = TRUE`, a declared covariate that is
 absent is an error, which is what you want in a script.
 :::
 
-## Periods: `dv_add_period()` includes the lower break
+## Periods with `cut()`: the lower break is included
 
 :::: {.columns}
 
 ::: {.column width="50%"}
 ```{r}
 #| label: period-trap
-dv_add_period(2020:2024,
-              breaks = c(2021, 2022, 2024))
+cut(2020:2024, breaks = c(2021, 2022, 2024),
+    include.lowest = TRUE)
 ```
 [2021 is silently in the first period.]{.accent}
 :::
@@ -136,9 +136,9 @@ dv_add_period(2020:2024,
 ::: {.column width="50%"}
 ```{r}
 #| label: period-fix
-dv_add_period(2020:2024,
-              breaks = c(2021.5, 2022, 2024),
-              labels = c("2022", "2023-2024"))
+cut(2020:2024, breaks = c(2021.5, 2022, 2024),
+    labels = c("2022", "2023-2024"),
+    include.lowest = TRUE)
 ```
 [Each label names exactly its years.]{.accent}
 :::
@@ -146,9 +146,11 @@ dv_add_period(2020:2024,
 ::::
 
 ::: notes
-[1:34–1:37] A classic trap. `dv_add_period()` includes the lowest break in the
-first period, so `breaks = c(2021, 2022, 2024)` puts 2021 into the first
-period, labelled 2021-2022. Use a fractional lower break and explicit labels so
+[1:34–1:37] A classic trap. With `include.lowest = TRUE` (needed so 2022 is
+not lost), `cut()` puts the lowest break in the first period, so
+`breaks = c(2021, 2022, 2024)` puts 2021 into the first period. DietView 0.1.0
+has no period helper on purpose: base `cut()` does the job and every R user
+already knows it. Use a fractional lower break and explicit labels so
 each label names exactly the years it contains. The years 2020–2021 then become
 NA.
 :::
@@ -157,8 +159,8 @@ NA.
 
 ```{r}
 #| label: period-table
-period <- dv_add_period(prey$year, breaks = c(2021.5, 2022, 2024),
-                        labels = c("2022", "2023-2024"))
+period <- cut(prey$year, breaks = c(2021.5, 2022, 2024),
+              labels = c("2022", "2023-2024"), include.lowest = TRUE)
 table(year = prey$year, period, useNA = "ifany")
 ```
 
@@ -191,8 +193,8 @@ from. Expected: 4,316 records in 2022, 5,672 in 2023–2024, 30 (2020–2021) NA
 ::: {.column width="55%"}
 ```{r}
 #| label: size-bins
-dv_size_bins(c(10, 25, 349),
-             breaks = c(0, 20, 30, 40, 120))
+length_bins(c(10, 25, 349),
+            breaks = c(0, 20, 30, 40, 120))
 ```
 
 ::: {.card .amber}
@@ -207,8 +209,10 @@ before you move on.
 
 ::: notes
 [1:39–1:42] Length classes should follow each predator's length distribution,
-roughly its quartiles rounded to readable edges. `dv_size_bins()` gives
-left-closed intervals, and values outside the breaks become NA. That NA is
+roughly its quartiles rounded to readable edges. `length_bins()` is a
+two-line course helper (in `R/course-setup.R`) around `cut(right = FALSE)`: it
+gives left-closed intervals labelled `[a-b[`, and values outside the breaks
+become NA. That NA is
 useful: it is how exercise 1.5 catches the Belgian whiting in millimetres.
 :::
 
@@ -244,7 +248,7 @@ diagnose it; the fix comes in 1.6. Launch 1.5.
 
 1. Add `period` (2022 vs 2023–2024); check `table(year, period)`.
 2. Look at the length quantiles of the four main predators.
-3. Add `length_class` with per-predator breaks (`dv_size_bins()`).
+3. Add `length_class` with per-predator breaks (`length_bins()`, or `cut(right = FALSE)`).
 4. Which records got no class? Summarise by predator × country, with min/max length.
 5. Re-prepare with covariates `region`, `quarter`, `period`, `length_class`.
 

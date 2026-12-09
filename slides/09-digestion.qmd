@@ -90,7 +90,7 @@ why the spec uses `digestion_label`.
 #| label: diagnostic
 dg <- dv_digestion_diagnostic(prep4, by = "predator_common")
 dg$digestion <- factor(dg$digestion, levels = dig_levels)
-head(dg[dg$by == "Atlantic cod" & dg$digestion == "0 pristine", ], 7) |>
+head(dg[dg$predator_common == "Atlantic cod" & dg$digestion == "0 pristine", ], 7) |>
   knitr::kable(digits = 1, row.names = FALSE)
 ```
 
@@ -113,7 +113,7 @@ plot. Cod at stage 0: 69% of records named to species, 94% of the weight.
 #| fig-alt: "Stacked bars of the finest identified rank by digestion stage for cod, mackerel, plaice and whiting: the share named to species falls from stage 0 to stage 2; mackerel records are mostly without a stage and unresolved."
 rank_lv <- c("Unresolved", "Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species")
 dg$finest_rank <- factor(dg$finest_rank, levels = rank_lv)
-nlab <- dg |> group_by(by, digestion) |> summarise(n = sum(n_records), .groups = "drop")
+nlab <- dg |> group_by(predator_common, digestion) |> summarise(n = sum(n_records), .groups = "drop")
 rank_cols <- c("Unresolved" = "#FFFFFF", "Kingdom" = "#EEF3F4", "Phylum" = "#D3E4E6",
                "Class" = "#A9CBCF", "Order" = "#7FB2B8", "Family" = "#4C8D95",
                "Genus" = "#2A737C", "Species" = "#0F5C66")
@@ -121,7 +121,7 @@ ggplot(dg, aes(digestion, p_records, fill = finest_rank)) +
   geom_col(width = 0.75, colour = "#9AA5AA", linewidth = 0.2) +
   geom_text(data = nlab, aes(digestion, 104, label = paste0("n=", scales::comma(n))),
             inherit.aes = FALSE, size = 3.4, colour = muted) +
-  facet_wrap(~by, nrow = 1) +
+  facet_wrap(~predator_common, nrow = 1) +
   scale_fill_manual(values = rank_cols, name = "Finest rank", drop = FALSE) +
   scale_x_discrete(labels = c("0", "1", "2", "n.r.")) +
   scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 25), expand = c(0, 0)) +
@@ -143,8 +143,8 @@ named to species.
 
 ```{r}
 #| label: digestion-summary
-dg |> filter(by %in% c("Atlantic cod", "Whiting")) |>
-  group_by(predator = by, digestion) |>
+dg |> filter(predator_common %in% c("Atlantic cod", "Whiting")) |>
+  group_by(predator = predator_common, digestion) |>
   summarise(n = sum(n_records),
             species = sum(p_records[finest_rank == "Species"]),
             unresolved = sum(p_records[finest_rank == "Unresolved"]),
@@ -290,8 +290,8 @@ copepods 22%, Malacostraca 6%, fish 2%.
    you use.
 3. %FO counts stomachs and is not additive; the record share counts records
    and is. They diverge with records per stomach.
-4. Compare sunbursts by colour, with one `dv_palette_tree()` palette built
-   from the pooled tree.
+4. Compare sunbursts by colour, with one `dv_palette()` palette built
+   from the labels of the pooled tree.
 5. Digestion limits identification; keeping unidentified records shows how
    large the bias could be. The ICES 0/1/2 labels are inferred.
 

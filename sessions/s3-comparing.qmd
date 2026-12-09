@@ -1,0 +1,66 @@
+---
+title: "Session 3 · Comparing diets"
+subtitle: "2 h 30, with a 10-minute break"
+image: "../slides/images/s3_nmds.png"
+description: "strata, sampling sufficiency, aggregation, multivariate analysis"
+toc: true
+toc-depth: 2
+---
+
+::: {.question}
+**By the end of this session:** participants can (1) stratify and cross diets by covariates, (2) judge sampling sufficiency, (3) aggregate rare prey to a reproducible resolution and justify the threshold, (4) export a matrix for multivariate analysis and run a first analysis.
+:::
+
+Trainer notes for this session: [Session 3 notes](../trainer/03-session-notes.qmd) (not for participants).
+
+## Stratified diets
+
+<span class='block-time'>0:00–0:40</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/10-covariates.html" loading="lazy" title="Slides: Stratified diets"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/10-covariates.html' target='_blank'>View slides in full screen</a> <a href='../exercises/05-exercise-strata-and-sufficiency.html'>Exercise 3.1</a> <a href='../exercises/05-exercise-strata-and-sufficiency-answers.html'>Answers</a>
+:::
+
+## How much is enough? Sampling sufficiency
+
+<span class='block-time'>0:40–1:15</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/11-sampling-sufficiency.html" loading="lazy" title="Slides: How much is enough? Sampling sufficiency"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/11-sampling-sufficiency.html' target='_blank'>View slides in full screen</a> <a href='../exercises/05-exercise-strata-and-sufficiency.html'>Exercise 3.2</a> <a href='../exercises/05-exercise-strata-and-sufficiency-answers.html'>Answers</a>
+:::
+
+## Break {.unnumbered}
+
+<span class='block-time'>1:15–1:25</span> · 10 minutes.
+
+## Resolution-robust aggregation
+
+<span class='block-time'>1:25–1:55</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/12-aggregation.html" loading="lazy" title="Slides: Resolution-robust aggregation"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/12-aggregation.html' target='_blank'>View slides in full screen</a> <a href='../exercises/06-exercise-aggregation-and-multivariate.html'>Exercise 3.3</a> <a href='../exercises/06-exercise-aggregation-and-multivariate-answers.html'>Answers</a>
+:::
+
+## Matrices, overlap, NMDS, PERMANOVA
+
+<span class='block-time'>1:55–2:30</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/13-multivariate.html" loading="lazy" title="Slides: Matrices, overlap, NMDS, PERMANOVA"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/13-multivariate.html' target='_blank'>View slides in full screen</a> <a href='../exercises/06-exercise-aggregation-and-multivariate.html'>Exercise 3.4</a> <a href='../exercises/06-exercise-aggregation-and-multivariate-answers.html'>Answers</a>
+:::

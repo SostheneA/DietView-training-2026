@@ -13,3 +13,5 @@ outputs/
 Rplots.pdf
 
 /.quarto/
+
+**/*.quarto_ipynb

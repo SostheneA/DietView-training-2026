@@ -38,13 +38,16 @@
 #     prep              dv_prepare(clean, spec, taxonomy = "table", lineage)
 #     prep4             prep restricted to main4
 #     prep_cod, prep_whi  prep restricted to Atlantic cod / Whiting
-#     pal_all           dv_palette_tree(dv_tree(prep4), base_rank = 3): one
-#                       palette for every panel
+#     pal_all           dv_palette() of every taxon of prep4: one flat colour
+#                       per taxon, the same in every panel
 #
 #   Helpers
+#     length_bins(x, breaks)   length classes "[a-b[" (base R cut())
 #     subset_prep(prep, keep)  a prepared object restricted to some records
 #                              (keeps spec, ranks, taxonomy source)
 #     rank_share(tree, rank)   one row per taxon at a rank (NA rows added up)
+#     threshold_sweep(prep, thresholds, ...)  categories and % coarser for each
+#                              threshold (a loop over dv_aggregate_threshold())
 #     %||%                     null default (base R only from 4.4)
 #     ONLINE                   FALSE unless you set it to TRUE before sourcing
 #
@@ -109,6 +112,12 @@ stomachs <- read_course("ices_stomachs.csv")   # one row per stomach, empty ones
 lineage  <- read_course("ices_lineage.csv")    # frozen WoRMS lineage, key prey_aphia_id
 main4    <- c("Atlantic cod", "Atlantic mackerel", "European plaice", "Whiting")
 
+# Length classes labelled "[20-30[" (lower bound included), in size order
+length_bins <- function(length, breaks) {
+  labs <- paste0("[", utils::head(breaks, -1), "-", utils::tail(breaks, -1), "[")
+  cut(length, breaks = breaks, labels = labs, right = FALSE)
+}
+
 # ---- The cleaned data of session 1 (exercise 1.6) ----------------------------
 # BE lengths are in mm, DK predator weights in kg; Nematoda are parasites;
 # flagged-empty stomachs carry a placeholder row; non-food items and pooled
@@ -125,8 +134,9 @@ local({
   x[!drop, ]
 }) -> clean
 
-clean$period <- dv_add_period(clean$year, breaks = c(2021.5, 2022, 2024),
-                              labels = c("2022", "2023-2024"))
+# Covariates are ordinary columns: build them with base R before dv_spec()
+clean$period <- cut(clean$year, breaks = c(2021.5, 2022, 2024),
+                    labels = c("2022", "2023-2024"), include.lowest = TRUE)
 length_breaks <- list("Atlantic cod"      = c(0, 20, 30, 40, 120),
                       "Whiting"           = c(0, 15, 20, 25, 60),
                       "European plaice"   = c(0, 20, 25, 30, 60),
@@ -135,7 +145,7 @@ clean$length_class <- NA_character_
 for (.p in unique(clean$predator_common)) {
   .i <- clean$predator_common == .p
   .b <- if (.p %in% names(length_breaks)) length_breaks[[.p]] else c(0, 20, 40, 150)
-  clean$length_class[.i] <- as.character(dv_size_bins(clean$length_cm[.i], breaks = .b))
+  clean$length_class[.i] <- as.character(length_bins(clean$length_cm[.i], .b))
 }
 rm(.p, .i, .b)
 
@@ -159,9 +169,22 @@ rank_share <- function(tree, rank) {
   out[order(-out$pct_occ), ]
 }
 
+# Number of categories and % of records reported coarser than species, for a
+# series of thresholds: a loop over dv_aggregate_threshold() (sessions 3-4)
+threshold_sweep <- function(prep, thresholds, ...) {
+  finest <- utils::tail(prep$ranks, 1)
+  do.call(rbind, lapply(thresholds, function(x) {
+    a  <- dv_aggregate_threshold(prep, x, ...)
+    pr <- a$data$prey_rank
+    data.frame(threshold    = x,
+               n_categories = attr(a, "aggregation")$n_categories,
+               pct_coarser  = round(100 * mean(is.na(pr) | pr != finest), 2))
+  }))
+}
+
 # ---- Subsets and the shared palette ------------------------------------------
 
 prep4    <- subset_prep(prep, prep$data$predator_common %in% main4)
 prep_cod <- subset_prep(prep, prep$data$predator_common == "Atlantic cod")
 prep_whi <- subset_prep(prep, prep$data$predator_common == "Whiting")
-pal_all  <- dv_palette_tree(dv_tree(prep4), base_rank = 3)   # one palette for every panel
+pal_all  <- dv_palette(unique(dv_tree(prep4)$label))   # one colour per taxon, for every panel

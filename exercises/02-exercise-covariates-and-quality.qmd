@@ -36,11 +36,13 @@ bins.
 **Task**
 
 1. Add `period`: 2022 versus 2023–2024. Check `table(year, period)`. Watch
-   out: `dv_add_period()` includes the lower break of the first period. What
+   out: with `cut(..., include.lowest = TRUE)` the lower break of the first
+   period is included. What
    do you do with 2020–2021 (30 records)?
 2. Add `length_class` with breaks chosen per predator for the four main
    predators (look at their length quantiles first) and one coarse set for
-   the others. Use `dv_size_bins()`.
+   the others. Use `length_bins()` from the course setup (a `cut()` that
+   labels classes `[20-30[`).
 3. Which records got no length class? Summarise them by predator and
    country, with min and max length. What is going on?
 4. Re-prepare with the covariates `region`, `quarter`, `period`,
@@ -51,7 +53,8 @@ bins.
 #| eval: false
 prey15 <- prey          # a copy: `prey` stays raw for exercise 1.6
 table(prey15$year)
-prey15$period <- dv_add_period(prey15$year, breaks = ___, labels = ___)
+prey15$period <- cut(prey15$year, breaks = ___, labels = ___,
+                     include.lowest = TRUE)
 table(prey15$year, prey15$period, useNA = "ifany")
 ```
 
@@ -72,7 +75,7 @@ breaks15 <- list(
 default_breaks <- ___
 
 add_length_class <- function(d, breaks_list, default) {
-  # TODO: loop over predators, dv_size_bins() with that predator's breaks,
+  # TODO: loop over predators, length_bins() with that predator's breaks,
   # return a character vector
   ___
 }
@@ -103,7 +106,7 @@ prep15
 2. Round quartiles to readable edges, starting at 0 and ending above the
    largest fish, e.g. `c(0, 20, 30, 40, 120)` for cod. In the loop:
    `i <- d$predator_common == p`, then
-   `as.character(dv_size_bins(d$length_cm[i], breaks = b))`.
+   `as.character(length_bins(d$length_cm[i], b))`.
 :::
 
 # Exercise 1.6 · Data-quality clinic: decide, code, re-prepare, report (~30 min)

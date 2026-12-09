@@ -160,7 +160,7 @@ dv_rank_table(tree_cod, "Class") |>
 [Labels vs columns]{.ct}
 
 Tree functions take rank **labels** (`"Class"`).
-`dv_fo_table()`, `dv_summary()`, `dv_matrix()` take rank **columns**
+`dv_foodweb()`, `dv_summary()`, `dv_matrix()` take rank **columns**
 (`"class"`).
 :::
 
@@ -205,24 +205,26 @@ each ring sums to 100%, parent = sum of children for `value_occ`, `value_w`
 and `value_item`.
 :::
 
-## An NA node is not always "unidentified"
+## A gap in the classification is not "unidentified"
 
 ```{r}
 #| label: na-children
-na_ids <- tree_cod$id[tree_cod$label == "NA"]
-tree_cod$id[tree_cod$parent %in% na_ids & tree_cod$label != "NA"]
+tree_cod[grepl("(no ", tree_cod$label, fixed = TRUE),
+         c("id", "value_occ")]
 ```
 
 - WoRMS gives **no order** to 14 polychaete and lancelet taxa (Arenicolidae,
   Capitellidae…) and **no class** to Priapulida.
-- Those records are identified to family or species: the NA is a **gap in
-  the classification**, not an identification failure.
+- Those records are identified to family or species. `dv_prepare()` fills the
+  empty rank with `"<taxon> (no <rank>)"`, drawn **gray**, not white
+  (`gaps = "keep"` would leave it `NA`).
 
 ::: notes
-[0:13–0:15] First subtlety in reading NA. A few NA nodes have named children.
-Those records are identified well; the lineage simply has no order (or class)
-for them. When you report "not identified at order", say that it includes these
-gaps, or move them with a lineage fix.
+[0:13–0:15] First subtlety in reading NA. Some records are identified well,
+but the lineage simply has no order (or class) for them. By default DietView
+labels those cells "Polychaeta (no order)", "Priapulida (no class)", so they
+do not count as unidentified. `attr(prep, "lineage_gaps")` says how many
+records were filled at each rank: report it in the methods.
 :::
 
 ## Sum the NA rows before you quote them
@@ -321,9 +323,10 @@ unidentified share in numbers?
 :::
 
 ::: notes
-[0:22–0:40] 2.1: all four checks TRUE on cod's 2,304 records. NA nodes with a
-named child: Priapulida|NA|Priapulomorpha and Polychaeta|NA|Arenicolidae. Class
-ring: 7 NA nodes summing to 18.4%. Hand-computed class shares agree with
+[0:22–0:40] 2.1: all four checks TRUE on cod's 2,304 records. Lineage-gap
+nodes: Priapulida (no class) and Polychaeta (no order). Class ring:
+`r sum(tree_cod$label == "NA" & tree_cod$rank == "Class")` NA nodes summing to
+`r round(sum(tree_cod$pct_occ[tree_cod$label == "NA" & tree_cod$rank == "Class"]), 1)`%. Hand-computed class shares agree with
 `dv_rank_table()`. 2.2, Class (records / numbers / weight): Malacostraca 43.4 /
 55.0 / 22.4; Teleostei 27.1 / 25.9 / 68.9; NA 18.4 / 6.5 / 4.3; Polychaeta 6.2
 / 4.9 / 3.7; Ophiuroidea 2.2 / 5.3 / 0.3. 461 cod records have no count, 95 no

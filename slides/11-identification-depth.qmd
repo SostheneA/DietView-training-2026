@@ -1,0 +1,226 @@
+---
+title: "What can you compare?"
+subtitle: "DietView course · Session 3 · Identification depth"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/course-setup.R")
+library(ggplot2)
+pred_cols <- c("Atlantic cod" = "#0F5C66", "Atlantic mackerel" = "#A8521A",
+               "European plaice" = "#6E9A3C", "Whiting" = "#5A6FA8")
+theme_set(theme_minimal(base_size = 13) +
+            theme(legend.position = "bottom", panel.grid.minor = element_blank()))
+rank_levels <- c("Unresolved", "Phylum", "Class", "Order", "Family", "Genus", "Species")
+res  <- dv_resolution(prep4, by = "predator_common")
+deep <- res %>% filter(finest_rank %in% c("Family", "Genus", "Species")) %>%
+  group_by(predator_common) %>%
+  summarise(records = round(sum(p_records), 1), weight = round(sum(p_weight), 1),
+            .groups = "drop") %>% as.data.frame()
+dp <- function(p, col) deep[[col]][deep$predator_common == p]
+o_sp <- dv_overlap(prep4, rank = "species"); cv_sp <- attr(o_sp, "coverage")
+o_fa <- dv_overlap(prep4, rank = "family");  cv_fa <- attr(o_fa, "coverage")
+o_cl <- dv_overlap(prep4, rank = "class");  cv_cl <- attr(o_cl, "coverage")
+r2 <- function(x) sprintf("%.2f", x)
+r1 <- function(x) sprintf("%.1f", x)
+```
+
+## The question
+
+Four predators, one prey table. **At which rank can their diets be compared?**
+
+- Each record stops at the finest rank the lab could reach: species for an
+  intact sandeel, phylum for a digested crustacean, nothing for a paste.
+- How deep identification goes differs **by predator**: digestion rate, prey
+  type, how the lab works.
+- A comparison made at a rank one predator rarely reaches compares
+  identification, not diets.
+
+::: {.key}
+Before comparing diets, measure how deep each one is identified, at the rank
+you intend to compare at.
+:::
+
+::: notes
+[0:40–0:42] Block 2, 35 minutes: about 10 minutes of input, then exercise 3.2
+(25 min). Session 2 showed that unidentified material stays in the totals.
+Here the question is the reverse: what does the identified part let you say,
+and for which predators?
+:::
+
+## Richness depends on the rank you count at
+
+```{r}
+#| label: richness
+fin <- dv_summary(prep4)                    # finest label of each record
+fam <- dv_summary(prep4, rank = "family")   # only records resolved to family
+data.frame(predator = fin$predator_common, stomachs = fin$n_stomachs,
+           taxa_finest = fin$n_taxa,
+           families = fam$n_taxa[match(fin$predator_common, fam$predator_common)])
+```
+
+::: {.small}
+Without a rank, "Crustacea" and *Crangon crangon* both count as one taxon:
+richness mixes ranks and grows with digestion.
+:::
+
+::: notes
+[0:42–0:44] `dv_summary()` without `rank` counts the finest label of each
+record, which mixes ranks. Cod: `r fin$n_taxa[fin$predator_common == "Atlantic cod"]`
+finest labels but `r fam$n_taxa[fam$predator_common == "Atlantic cod"]`
+families; mackerel `r fam$n_taxa[fam$predator_common == "Atlantic mackerel"]`
+families. Always state the rank of any richness figure.
+:::
+
+## `dv_resolution()`: how deep each diet goes
+
+```{r}
+#| label: resolution-plot
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.9
+#| fig-alt: "Stacked bars of the share of prey weight by the finest rank reached, one bar per predator. Cod is mostly identified to species; plaice mostly stops at class; mackerel has a large unresolved share and a family share; whiting is split between phylum and species."
+rs <- res; rs$finest_rank <- factor(rs$finest_rank, levels = rank_levels)
+ggplot(rs, aes(p_weight, predator_common, fill = finest_rank)) +
+  geom_col(width = 0.7, colour = "white", linewidth = 0.3) +
+  scale_fill_manual(values = c(Unresolved = "#D9DEE2", Phylum = "#F1D3B3",
+                               Class = "#E2A66B", Order = "#C9DFE1",
+                               Family = "#7FB2B8", Genus = "#3F8A93",
+                               Species = "#0F5C66"), name = "Finest rank") +
+  scale_x_continuous(labels = function(x) paste0(x, " %"), expand = c(0, 0)) +
+  labs(x = "Share of prey weight", y = NULL) +
+  guides(fill = guide_legend(nrow = 1))
+```
+
+```{r}
+#| label: resolution-code
+#| eval: false
+res <- dv_resolution(prep4, by = "predator_common")   # finest_rank, p_records, p_weight
+```
+
+::: notes
+[0:44–0:46] One row per predator and finest rank, with the share of records
+and of weight. Cod is identified to species for most of its prey weight;
+plaice mostly stops at class (polychaetes); mackerel has a large unresolved
+share; whiting is split between phylum and species.
+:::
+
+## Records and weight tell different stories
+
+```{r}
+#| label: deep
+deep   # % of records and of weight identified to family or finer
+```
+
+::: {.key}
+Weight is what an overlap or a consumption estimate uses: read depth on the
+currency you will report.
+:::
+
+::: notes
+[0:46–0:47] Family or finer: cod `r dp("Atlantic cod", "records")` % of
+records but `r dp("Atlantic cod", "weight")` % of weight (large prey are
+named, small fragments are not); plaice `r dp("European plaice", "weight")` %
+of weight; mackerel `r dp("Atlantic mackerel", "records")` % of records.
+:::
+
+## Overlap is computed on the identified part only
+
+```{r}
+#| label: overlap
+o <- dv_overlap(prep4, rank = "species")   # Schoener, on prey weight
+round(o[, ], 2)                             # o[, ] drops the attributes
+round(attr(o, "coverage"), 1)              # % of each diet behind the index
+```
+
+::: notes
+[0:47–0:49] `dv_overlap()` returns the overlap matrix of the predators at one
+rank. Material not identified at that rank is left out of the index, so the
+attribute `coverage` gives, for each predator, the share of its diet the
+index rests on. The two must be read together.
+:::
+
+## Overlap by rank, with what it rests on
+
+![](images/s3_overlap_coverage.png){fig-alt="Tile plot of Schoener overlap for six predator pairs at class, family and species rank, each tile labelled with the overlap and the identified share of the less identified diet; most tiles at family and species rank rest on less than 50 percent of a diet." width="92%"}
+
+::: notes
+[0:49–0:51] Upper number: the overlap; lower: the coverage of the less
+identified predator of the pair. Dashed frames: less than half of one diet
+behind the index. Cod and whiting are the one pair comparable at family rank
+(`r r2(o_fa["Atlantic cod", "Whiting"])`, with
+`r r1(cv_fa["Atlantic cod"])` and `r r1(cv_fa["Whiting"])` % covered).
+:::
+
+## Mackerel and whiting: a high overlap on a sliver
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Species rank: overlap **`r r2(o_sp["Atlantic mackerel", "Whiting"])`**
+- on **`r r1(cv_sp["Atlantic mackerel"])` %** of the mackerel diet
+- class rank: `r r2(o_cl["Atlantic mackerel", "Whiting"])`, on
+  `r r1(cv_cl["Atlantic mackerel"])` %
+:::
+
+::: {.column width="50%"}
+::: {.card .amber}
+[Read coverage first]{.ct}
+
+The species-rank number compares the few mackerel prey named to species
+with whiting. It says nothing about the rest of the mackerel diet.
+:::
+:::
+
+::::
+
+::: {.key}
+Report an overlap only at a rank both diets mostly reach, and give the
+coverage next to the index.
+:::
+
+::: notes
+[0:51–0:53] The trap: a high overlap at a fine rank looks like strong
+evidence of shared prey. Here it rests on
+`r r1(cv_sp["Atlantic mackerel"])` % of the mackerel diet. A low overlap can
+also come from identification rather than diet: plaice at family rank is
+covered for only `r r1(cv_fa["European plaice"])` % of its weight. Launch 3.2.
+:::
+
+## Exercise 3.2 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~25 min): identification depth
+
+1. Compare `dv_summary(prep4)` with `dv_summary(prep4, rank = "family")`.
+2. `dv_resolution()` by predator: records and weight to family or finer.
+3. `dv_overlap()` at class, family and species, with `attr(o, "coverage")`, in one table.
+4. What does the mackerel / whiting overlap at species rank rest on?
+5. Write your rule in one sentence.
+
+- Exercise: [05-exercise-strata-and-depth](../exercises/05-exercise-strata-and-depth.qmd)
+- Plain R script: `scripts/05-exercise-strata-and-depth.R`
+:::
+
+::: notes
+[0:53–1:15] Expected: family or finer, records: cod
+`r dp("Atlantic cod", "records")`, whiting `r dp("Whiting", "records")`,
+plaice `r dp("European plaice", "records")`, mackerel
+`r dp("Atlantic mackerel", "records")` %. Cod / whiting overlap
+`r r2(o_cl["Atlantic cod", "Whiting"])` at class,
+`r r2(o_fa["Atlantic cod", "Whiting"])` at family,
+`r r2(o_sp["Atlantic cod", "Whiting"])` at species. Common mistake: reading
+the matrix without the coverage attribute.
+:::
+
+## Break {.center}
+
+**1:15–1:25**
+
+Next: aggregating rare prey to a threshold you can defend.
+
+::: notes
+[1:15–1:25] Break. Before restarting, check that `threshold_sweep()` (from
+`R/course-setup.R`) runs on a few laptops: block 3 needs it.
+:::

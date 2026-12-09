@@ -22,15 +22,17 @@ num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mar
 prey15 <- prey          # a copy: `prey` stays raw for exercise 1.6
 table(prey15$year)
 
-# The trap: dv_add_period() includes the lower break of the first period
-# (include.lowest = TRUE), so c(2021, 2022, 2024) puts 2021 into "2022"
-table(prey15$year, dv_add_period(prey15$year, breaks = c(2021, 2022, 2024),
-                                 labels = c("2022", "2023-2024")), useNA = "ifany")
+# Covariates are ordinary columns, built with base R before dv_spec().
+# The trap: cut(include.lowest = TRUE) includes the lower break of the first
+# period, so c(2021, 2022, 2024) puts 2021 into "2022"
+table(prey15$year, cut(prey15$year, breaks = c(2021, 2022, 2024),
+                       labels = c("2022", "2023-2024"), include.lowest = TRUE),
+      useNA = "ifany")
 
 # A fractional lower break and explicit labels: each label names exactly the
 # years it contains
-prey15$period <- dv_add_period(prey15$year, breaks = c(2021.5, 2022, 2024),
-                               labels = c("2022", "2023-2024"))
+prey15$period <- cut(prey15$year, breaks = c(2021.5, 2022, 2024),
+                     labels = c("2022", "2023-2024"), include.lowest = TRUE)
 period_tab <- table(prey15$year, prey15$period, useNA = "ifany")
 period_tab
 
@@ -61,7 +63,7 @@ add_length_class <- function(d, breaks_list, default) {
   for (p in unique(d$predator_common)) {
     i <- d$predator_common == p
     b <- if (p %in% names(breaks_list)) breaks_list[[p]] else default
-    out[i] <- as.character(dv_size_bins(d$length_cm[i], breaks = b))
+    out[i] <- as.character(length_bins(d$length_cm[i], b))
   }
   out
 }
@@ -216,8 +218,8 @@ clean16 <- d4
 log_excl
 
 # Rebuild the covariates on the corrected lengths, then re-prepare
-clean16$period <- dv_add_period(clean16$year, breaks = c(2021.5, 2022, 2024),
-                                labels = c("2022", "2023-2024"))
+clean16$period <- cut(clean16$year, breaks = c(2021.5, 2022, 2024),
+                      labels = c("2022", "2023-2024"), include.lowest = TRUE)
 clean16$length_class <- add_length_class(clean16, breaks15, default_breaks)
 sum(is.na(clean16$length_class))       # 0: no length is out of range any more
 

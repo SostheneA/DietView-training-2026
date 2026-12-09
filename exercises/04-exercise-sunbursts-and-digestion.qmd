@@ -31,10 +31,10 @@ HTML file there, never into the project.
 
 **Task**
 
-1. Build ONE palette with `dv_palette_tree()` from the pooled cod + whiting
-   tree. Which `base_rank` makes fish and crustaceans different hues?
-2. Draw both sunbursts with that palette. `dv_sunburst()` defaults to
-   `mode = "count"`: which mode do you want here?
+1. Build ONE palette with `dv_palette()` from the taxon labels of the pooled
+   cod + whiting tree. Why not let each sunburst pick its own colours?
+2. Draw both sunbursts with that palette. Which `mode` sizes the wedges by
+   the share of prey records, and which by distinct prey items?
 3. Check programmatically that a taxon present in both figures has the same
    color in both (hint: `plotly::plotly_build(fig)$x$data[[1]]` holds `ids`
    and `marker$colors`).
@@ -48,7 +48,7 @@ tree_cod  <- dv_tree(prep_cod)
 tree_whi  <- dv_tree(prep_whi)
 prep_cw   <- subset_prep(prep, prep$data$predator_common %in% c("Atlantic cod", "Whiting"))
 tree_pool <- dv_tree(prep_cw)
-pal       <- dv_palette_tree(tree_pool, base_rank = ___)
+pal       <- dv_palette(unique(___$label))
 
 sb_cod <- dv_sunburst(tree_cod, mode = ___, colors = pal, title = "Atlantic cod")
 sb_whi <- ___
@@ -83,8 +83,9 @@ htmltools::save_html(page, file.path(out_dir, "cod_vs_whiting.html"),
 
 ::: {.callout-note collapse="true"}
 ## Hint
-`base_rank` counts ranks from the top: 1 = kingdom, 2 = phylum, 3 = class.
-With the default, all chordates share one hue. Modes of `dv_sunburst()`:
+`dv_palette()` takes a vector of labels and returns one colour per label,
+in order: the same labels in the same order give the same colours. Modes
+of `dv_sunburst()`:
 see `?dv_sunburst` (`"occurrence"` for the share of records, `"weight"`).
 For `plotly::layout()`: `font = list(family = "Arial", size = 11)`,
 `margin = list(t = 70, l = 10, r = 10, b = 10)`,
@@ -116,7 +117,7 @@ head(dg)
 dg$digestion <- factor(dg$digestion, levels = ___)
 
 summ <- dg %>%
-  group_by(predator = by, digestion) %>%
+  group_by(predator = predator_common, digestion) %>%
   summarise(n_records   = sum(n_records),
             pct_species = ___,
             pct_genus_or_finer = ___,
@@ -132,7 +133,7 @@ as.data.frame(summ)
 pdf(file.path(out_dir, "digestion_by_predator.pdf"), width = 10, height = 7)
 op <- par(mfrow = c(2, 2), mar = c(6, 4, 3, 1))
 for (p in main4) {
-  sub <- dg[dg$by == p, ]
+  sub <- dg[dg$predator_common == p, ]
   sub$digestion <- droplevels(sub$digestion)
   m <- xtabs(___ ~ finest_rank + digestion, data = sub)
   n <- tapply(sub$n_records, sub$digestion, sum)

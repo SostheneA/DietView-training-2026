@@ -15,7 +15,7 @@ prep_pla <- subset_prep(prep, prep$data$predator_common == "European plaice")
 :::: {.columns}
 
 ::: {.column width="66%"}
-![](images/s4_shiny_app.png){fig-alt="The DietView Shiny app: a sidebar with predator, size wedges by, facet by covariate, cross with a second covariate and importance table rank; on the right a sunburst of all predators and the start of the within-rank importance table." width="100%"}
+![](images/s4_shiny_app.png){fig-alt="The DietView Shiny app: a sidebar with predator, size wedges by, reporting resolution, facet and cross covariates and the rank for the tables; on the right tabs Sunburst, Rank table, Frequency of occurrence, Digestion and Reproduce, with a sunburst of all predators." width="100%"}
 :::
 
 ::: {.column width="34%"}
@@ -27,10 +27,11 @@ if (interactive()) {
 }
 ```
 
-- predator, or all pooled
-- wedges by records, weight or distinct items
+- predator, or all pooled; records, weight or numbers
+- reporting resolution: full hierarchy or aggregated
 - facet by a covariate; cross with a second
-- importance table at a chosen rank
+- tables at a chosen rank: ranks, %FO, digestion
+- **Reproduce**: an R script that rebuilds the view
 :::
 
 ::::
@@ -38,8 +39,9 @@ if (interactive()) {
 ::: notes
 [1:15–1:18] Block 3, 20 minutes: about 5 minutes of demo, then exercise 4.3.
 Run it live on `prep4` (needs shiny and DT). Show: choose plaice, facet by
-region, table at Class. The `interactive()` guard keeps scripts runnable
-with `Rscript`.
+region, table at Class. Then open the Reproduce tab: it writes the R code
+of the view on screen, the bridge from exploring to a script. The
+`interactive()` guard keeps scripts runnable with `Rscript`.
 :::
 
 ## App or dashboard?
@@ -69,7 +71,7 @@ In the app: plaice, facet by region, table at Class. Brittle stars (Ophiuroidea)
 
 ```{r}
 #| label: fo-check
-fo_reg <- dv_fo_table(prep_pla, rank = "class", by = "region")
+fo_reg <- dv_foodweb(prep_pla, rank = "class", by = "region")
 fo3 <- fo_reg[fo_reg$taxon %in% c("Ophiuroidea", "Polychaeta", "Bivalvia"), ]
 round(xtabs(pct_fo ~ taxon + region, data = fo3), 1)   # % of stomachs
 unique(fo3[, c("region", "n_total")])                  # stomachs per region
@@ -111,7 +113,7 @@ sentence → code with %FO, record share and n → verdict. Launch 4.3.
 
 1. Run the app on `prep4`; explore predator, currency, facet, cross, table rank.
 2. Write down **one** pattern worth checking.
-3. Check it in code: `dv_fo_table(by = )` next to the record share, with stomachs per level.
+3. Check it in code: `dv_foodweb(by = )`, %FO next to the record share, with stomachs per level.
 4. Does it hold? Is it supported by enough stomachs?
 
 - Exercise: [07-exercise-dashboard-and-cards](../exercises/07-exercise-dashboard-and-cards.qmd)
@@ -210,6 +212,7 @@ from another authority solves it; cite each authority in the methods.
 #| eval: false
 prep <- dv_prepare(mydata, spec, taxonomy = "worms")   # once, online
 dv_taxonomy_report(prep)                               # fix what it lists
+dv_lineage_check(prep)                                 # spelling variants, two parents
 lineage <- unique(prep$data[, c(spec$prey_name, prep$ranks)])
 write.csv(lineage, "lineage_2026-10-21.csv", row.names = FALSE)
 
@@ -253,6 +256,7 @@ HTML file. Add `citation("DietView")` and the data attribution to the report.
 ## Exporting for other tools
 
 - `dv_matrix()`: units × categories for vegan, mvabund, compositional models
+- `dv_foodweb(format = "matrix")`: predator × prey, for food-web and mass-balance models
 - `dv_tree()` and `dv_rank_table()` return data frames: `write.csv()` them
 - `prey_category` / `prey_rank` after `dv_aggregate_threshold()`: one column to join on
 - the dashboard: one HTML file for readers without R

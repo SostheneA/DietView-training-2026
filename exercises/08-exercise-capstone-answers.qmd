@@ -75,7 +75,7 @@ placeholder threshold):
 
 ```{r}
 #| label: ans-4-4d
-res$sw[, c("threshold", "n_categories", "pct_coarser")]
+res$sw
 c(threshold = res$thr, categories = res$n_categories)
 ```
 
@@ -121,7 +121,11 @@ The TODO notes of the template, answered for whiting as an example:
   different question (how many fish ate it) and is not additive.
 - **Threshold:** choose it from the sweep with a written rule (exercise
   3.3), not the placeholder 10; state the number of stomachs and the share
-  of records kept coarser than species.
+  of records kept coarser than species (`threshold_sweep()` of the course
+  setup gives it).
+- **Comparisons:** give the identification depth (`dv_resolution()`) next
+  to any comparison with another predator; an overlap at a rank the
+  identifications do not reach says little (exercise 3.2).
 - **Regions:** compare only regions with enough stomachs (`n_total`); give
   the small ones, but do not interpret them.
 - **Methods paragraph:** every count from inline R, the lineage frozen and

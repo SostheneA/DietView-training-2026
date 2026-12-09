@@ -190,8 +190,7 @@ dv_build_html(prep4, output = file.path(out_dir, "cards.html"),
 :::
 
 ::: notes
-[0:46–0:47] The same arguments go through `dv_build_html()` (and
-`dv_deploy()`). In the exercise, four photos reach the dashboard through the
+[0:46–0:47] The same arguments go through `dv_build_html()`. In the exercise, four photos reach the dashboard through the
 four routes and three of them carry a credit line. Launch 4.2.
 :::
 

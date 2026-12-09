@@ -43,18 +43,20 @@ inv <- check_tree(tree_cod, prep_cod$data, "prey_weight_g")
 inv
 stopifnot(all(inv))
 
-# **(4) "NA" nodes with a named child.** Most `NA` nodes only hold `NA` below
-# them, but a few do not: WoRMS assigns no order to some polychaete families
+# **(4) Lineage gaps.** WoRMS assigns no order to some polychaete families
 # (Arenicolidae, Capitellidae…) and to the lancelets, and no class to
-# Priapulida. Those records *are* identified to family or species; the `NA` at
-# order is a gap in the classification, not an identification failure. Know
-# they exist before you read the `NA` share at a given rank as "unidentified".
+# Priapulida. Those records *are* identified to family or species: the empty
+# rank is a gap in the classification, not an identification failure. By
+# default (`gaps = "label"`), `dv_prepare()` fills such a rank with
+# `"<nearest named ancestor> (no <rank>)"`, drawn gray in a sunburst, so these
+# records do not inflate the unidentified (`NA`) share. With `gaps = "keep"`
+# they would sit under the `NA` node of that rank.
 
 # ---- ans-2-1b ----
-na_ids <- tree_cod$id[tree_cod$label == "NA"]
-gaps <- tree_cod[tree_cod$parent %in% na_ids & tree_cod$label != "NA",
+gaps <- tree_cod[grepl("(no ", tree_cod$label, fixed = TRUE),
                  c("id", "rank", "value_occ")]
 gaps
+attr(prep_cod, "lineage_gaps")          # records filled per rank (whole prepared dataset)
 no_order <- lineage[!is.na(lineage$family) & is.na(lineage$order),
                     c("scientific_name", "class", "family")]
 no_order
@@ -81,8 +83,9 @@ na_class
 
 # ==== Expected result ====
 # All four checks `r if (all(inv)) "TRUE" else "NOT all TRUE"` on the
-# `r num(nrow(prep_cod$data))` cod records. "NA" nodes with a named child in
-# cod: `r paste0("<code>", sub("^Animalia\\|", "", gaps$id), "</code>", collapse = " and ")`;
+# `r num(nrow(prep_cod$data))` cod records. Lineage-gap nodes in cod:
+# `r paste0("<code>", sub("^Animalia\\|", "", gaps$id), "</code>", collapse = " and ")`
+# (`r sum(gaps$value_occ[gaps$rank == "Order"])` records at order);
 # `r nrow(no_order)` taxa of the lineage have a family but no order. The Class
 # ring has `r nrow(na_class)` "NA" nodes (one per parent); summed, the cod
 # record share unidentified at class is `r num(sum(na_class$pct_occ), 1)` %.
@@ -155,7 +158,7 @@ co <- function(t, col) cod_order[[col]][cod_order$taxon == t]
 
 # ---- ans-2-3 ----
 fo_vs_share <- function(prep_x) {
-  fo <- dv_fo_table(prep_x, rank = "class")
+  fo <- dv_foodweb(prep_x, rank = "class")   # one predator: one row per class
   sh <- rank_share(dv_tree(prep_x), "Class")
   out <- merge(fo[, c("taxon", "n_stomachs", "n_total", "pct_fo")],
                sh[, c("label", "value_occ", "pct_occ")],
@@ -191,10 +194,11 @@ head(fo_cod[, c("taxon", "pct_fo", "pct_occ", "records_per_stomach",
                 "ratio_obs", "ratio_check")], 5)
 
 # %FO with and without the unidentified category
-fo_na  <- dv_fo_table(prep_cod, rank = "class", include_na = TRUE)
-fo_nna <- dv_fo_table(prep_cod, rank = "class", include_na = FALSE)
-fo_na[fo_na$taxon == "NA", ]
-same_rows <- identical(fo_na$pct_fo[fo_na$taxon != "NA"], fo_nna$pct_fo)
+fo_na  <- dv_foodweb(prep_cod, rank = "class", include_na = TRUE)
+fo_nna <- dv_foodweb(prep_cod, rank = "class", include_na = FALSE)
+fo_na[fo_na$taxon == "NA", c("taxon", "n_stomachs", "n_total", "pct_fo")]
+same_rows <- isTRUE(all.equal(fo_na$pct_fo[match(fo_nna$taxon, fo_na$taxon)],
+                              fo_nna$pct_fo))
 same_rows
 
 # Dropping `NA` removes the `NA` row and leaves the taxon rows unchanged: the
@@ -226,7 +230,7 @@ fw <- function(t, col) fo_whi[[col]][fo_whi$taxon == t]
 #   Polychaeta (`r fc("Polychaeta", "records_per_stomach")`).
 # - `include_na = FALSE` leaves the taxon rows unchanged (`r same_rows`).
 
-# %FO is given as `dv_fo_table()` prints it (two decimals).
+# %FO is the `pct_fo` column of `dv_foodweb()`, rounded here.
 
 # ==== Common pitfall ====
 # %FO answers "how many fish ate it?", the record share "how much of what we

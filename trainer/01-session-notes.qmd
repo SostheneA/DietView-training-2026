@@ -134,9 +134,9 @@ Deck: [02-input-contract](../slides/02-input-contract.qmd). Exercises 1.1–1.2:
   DietView.
 - `dv_validate()` reports; it never repairs. It stops on what DietView cannot
   work around (a declared column missing, no prey key column, a negative
-  weight, a missing covariate when strict) and warns on what changes the
-  meaning of the figures (keys that are not AphiaIDs, records with no key,
-  non-numeric weights, stomach IDs shared between predators).
+  weight, stomach IDs shared between predators, a missing covariate when
+  strict) and warns on what changes the meaning of the figures (keys that are
+  not AphiaIDs, records with no key, non-numeric weights).
 - `count` is used only for the "numbers" currency. By default each record
   counts once.
 
@@ -248,14 +248,14 @@ for the fast ones, and you go through them in the debrief.
 |:------|:--------|
 | (a) `stomach_id` column removed | error: "Missing required column(s): stomach_id" |
 | (b) 3 negative weights | error: "3 negative weight value(s)." |
-| (c) stomach IDs numbered within species | passes with a warning: 1,025 stomach id(s) occur under more than one predator |
+| (c) stomach IDs numbered within species | error: 1,025 stomach id(s) occur under more than one predator; the message gives the fix |
 | (d) covariate `season` absent | error; with `strict_covariates = FALSE` a warning, and the spec keeps only `region` |
 | (e) AphiaIDs −5 and 12.5 | warning: 2 prey_id value(s) are not positive whole numbers |
 :::
 
 **Debrief questions**
 
-- Why is (c) only a warning, and what would it break? (Stomach counts would
+- Why is (c) an error, and what would it break? (Stomach counts would
   silently merge two fish: %FO, aggregation thresholds and matrices count
   distinct stomach IDs.)
 - Where would you rather find out about (c): here, or in a reviewer's comment?
@@ -418,13 +418,13 @@ Deck: [04-prepared-object](../slides/04-prepared-object.qmd). Exercise 1.5:
   records, stomachs, predators, ranks, covariates, source.
 - To subset, change `$data` and keep the rest (`R/course-setup.R` defines a
   small helper for it, `subset_prep()`).
-- `dv_add_period(year, breaks, labels)`: the first period includes its lower
-  break; each later period starts the year after the previous break. Default
-  labels name the years each period contains. Years outside the breaks are
-  `NA`.
-- `dv_size_bins(length, breaks, right = FALSE)`: labels `[a, b)` (or `(a, b]`
-  with `right = TRUE`). Lengths outside the breaks are `NA`. Use breaks per
-  predator.
+- Periods: base `cut(year, breaks, labels, include.lowest = TRUE)`. The
+  first period includes its lower break, so use a fractional lower break
+  (`2021.5`) and explicit labels. Years outside the breaks are `NA`. DietView
+  has no period helper on purpose.
+- Length classes: the course helper `length_bins(length, breaks)` (in
+  `R/course-setup.R`) is `cut(right = FALSE)` with labels `[a-b[`. Lengths
+  outside the breaks are `NA`. Use breaks per predator.
 - A covariate must exist in the data when you validate: add it to the raw
   table before `dv_spec()`/`dv_prepare()`.
 - Covariate `NA` is not taxonomic `NA`: a record with no region leaves the
@@ -438,11 +438,11 @@ Deck: [04-prepared-object](../slides/04-prepared-object.qmd). Exercise 1.5:
 #| eval: false
 str(prep1, max.level = 1)
 prep1$taxonomy_source
-# 2021 lands in "2021-2022":
-dv_add_period(c(2021, 2022, 2023), breaks = c(2021, 2022, 2024))
-dv_add_period(c(2021, 2022, 2023), breaks = c(2021.5, 2022, 2024),
-              labels = c("2022", "2023-2024"))                     # 2021 is NA
-dv_size_bins(c(18, 26, 349), breaks = c(0, 20, 30, 40, 120))       # 349 -> NA
+# 2021 lands in the first period:
+cut(c(2021, 2022, 2023), breaks = c(2021, 2022, 2024), include.lowest = TRUE)
+cut(c(2021, 2022, 2023), breaks = c(2021.5, 2022, 2024),
+    labels = c("2022", "2023-2024"), include.lowest = TRUE)        # 2021 is NA
+length_bins(c(18, 26, 349), breaks = c(0, 20, 30, 40, 120))        # 349 -> NA
 ```
 
 ### Exercise 1.5 · Period and length classes (20 min) {#ex-1-5}
@@ -467,7 +467,7 @@ class, and why?"
 - Building `length_class` on the prepared object's `$data` after preparing,
   then wondering why the spec does not know it: add it to a copy of `prey`
   first, then re-prepare.
-- `dv_size_bins()` returns a factor; inside a loop over predators, convert
+- `length_bins()` and `cut()` return a factor; inside a loop over predators, convert
   with `as.character()` before assigning into one vector.
 - Comparing with `clean$length_class` from the setup: `clean` already has the
   Belgian lengths divided by 10 (exercise 1.6), so its classes have no

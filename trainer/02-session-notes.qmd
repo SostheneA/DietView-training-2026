@@ -84,8 +84,8 @@ Deck: [06-diet-tree](../slides/06-diet-tree.qmd). Exercises 2.1–2.2:
   (`dv_tree(prep, currency = "numbers")`: each record counts its `count`;
   records without a count add 0, with a warning), weight (`pct_w`; records
   without a weight add 0 g).
-- Tree functions take rank **labels** ("Class"); `dv_fo_table()`,
-  `dv_summary()`, `dv_matrix()` and `dv_prey_accumulation()` take rank
+- Tree functions take rank **labels** ("Class"); `dv_foodweb()`,
+  `dv_summary()`, `dv_matrix()` and `dv_overlap()` take rank
   **columns** ("class"). Expect this mistake ten times today.
 
 **Live demo** (5 minutes, after the setup):
@@ -127,20 +127,22 @@ node NA? And how many NA rows does the Class ring have?"
 ## Expected result
 - All four checks TRUE: every record at every rank (records and weight), each
   ring sums to 100 %, parent = sum of children (records, weight, items).
-- NA nodes with a named child exist. In cod, the ids
-  `Priapulida|NA|Priapulomorpha` and `Polychaeta|NA|Arenicolidae` (shown here
-  without their leading kingdom). WoRMS gives no order to 14 polychaete and
-  lancelet taxa (e.g. Arenicolidae, Capitellidae) and no class to Priapulida:
-  an NA there is a gap in the classification, not an identification failure.
-- The Class ring has 7 NA nodes (one per parent); summed, 18.4 % of cod
+- Lineage gaps are labelled, not `NA`: in cod, `Priapulida (no class)` and
+  `Polychaeta (no order)`. WoRMS gives no order to 14 polychaete and lancelet
+  taxa (e.g. Arenicolidae, Capitellidae) and no class to Priapulida: a gap in
+  the classification, not an identification failure. `dv_prepare()` fills it
+  by default (`gaps = "label"`; `attr(prep, "lineage_gaps")` counts the
+  records).
+- The Class ring has 6 NA nodes (one per parent); summed, 18.4 % of cod
   records are unidentified at class. Hand-computed class shares agree with
   `dv_rank_table()`.
 :::
 
 **Debrief questions**
 
-- So is "NA at order" always "unidentified at order"? What would you check
-  before reporting it? (The NA rows that have named children.)
+- Why does DietView label lineage gaps instead of leaving them `NA`? (They
+  are identified records; as `NA` they would inflate the unidentified share
+  at that rank.)
 - Why is it useful that a parent equals the sum of its children? (Rings nest;
   a sunburst can be read at any depth.)
 
@@ -196,7 +198,7 @@ Exercise 2.3: [03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.q
 
 - Record share (`pct_occ`): records of the taxon ÷ all records at that rank.
   Additive: it sums to 100 % and can be drawn as a sunburst.
-- %FO (`dv_fo_table()$pct_fo`): stomachs containing the taxon ÷ stomachs in
+- %FO (`dv_foodweb()$pct_fo`): stomachs containing the taxon ÷ stomachs in
   the group (stomachs with records). Not additive: it is recomputed at each
   rank and sums to more than 100 %.
 - They agree only when no stomach holds two records of the taxon, which
@@ -213,8 +215,8 @@ Exercise 2.3: [03-exercise-trees-and-fo](../exercises/03-exercise-trees-and-fo.q
 ```{r}
 #| label: demo-2-2
 #| eval: false
-fo <- dv_fo_table(prep_cod, rank = "class")
-head(fo)
+fo <- dv_foodweb(prep_cod, rank = "class")   # %FO and three additive shares
+head(fo[, c("taxon", "n_stomachs", "pct_fo", "pct_records", "pct_weight")])
 sum(fo$pct_fo)                                  # above 100
 rank_share(tree_cod, "Class")[1:5, c("label", "pct_occ")]
 ```
@@ -232,7 +234,7 @@ largest gap in each predator, then prove the ratio formula on cod."
 
 ::: {.callout-important}
 ## Common mistakes and how to unblock
-- `dv_fo_table(prep, rank = "Class")`: error "rank(s) not found". It takes the
+- `dv_foodweb(prep, rank = "Class")`: error, rank not found. It takes the
   column name, `"class"`; `rank_share()` takes the label, `"Class"`.
 - Merging %FO (one NA row) with the raw `dv_rank_table()` (seven NA rows):
   use `rank_share()`, which adds them up.
@@ -277,18 +279,17 @@ Deck: [08-sunbursts](../slides/08-sunbursts.qmd). Exercise 2.4:
 
 **Key messages**
 
-- `dv_sunburst(x, mode = ...)`: `"count"` (distinct prey items, **the
-  default**), `"occurrence"` (prey records) or `"weight"`. For a diet figure
-  you almost always want `"occurrence"` or `"weight"`, and you say which in the
+- `dv_sunburst(x, mode = ...)`: `"occurrence"` (prey records, **the
+  default**), `"weight"` or `"count"` (numbers of prey). Say which in the
   subtitle.
 - Wedges are sized from leaf values (`branchvalues = "remainder"`), so a
   parent equals the sum of its children. Unidentified wedges are white with a
   thin grey outline; hover says "Not identified at this rank".
-- Colours: `dv_palette(labels)` gives one colour per taxon name (20 colours,
-  reused after 20; NA always white). `dv_palette_tree(tree, base_rank = 2)`
-  gives one hue per node at `base_rank` (2 = phylum) and lighter tints below,
-  keyed by node id. Build it from the **pooled** tree, then pass it to every
-  panel: colours then mean the same thing in every figure. The setup's
+- Colours: `dv_palette(labels)` gives one flat colour per taxon name (NA
+  always white). Build it from the labels of the **pooled** tree
+  (`dv_palette(unique(dv_tree(pooled)$label))`), then pass it as `colors` to
+  every panel: colours then mean the same thing in every figure. `colors` is
+  keyed by label (node ids also work). The setup's
   `pal_all` is such a palette, built from the four main predators.
 - Compare panels by colour, not by angle: angles depend on what else is in
   the panel.
@@ -300,10 +301,10 @@ Deck: [08-sunbursts](../slides/08-sunbursts.qmd). Exercise 2.4:
 ```{r}
 #| label: demo-2-3
 #| eval: false
-pal <- dv_palette_tree(tree_cod, base_rank = 3)
-dv_sunburst(tree_cod, mode = "occurrence", colors = pal,
+pal <- dv_palette(unique(tree_cod$label))
+dv_sunburst(tree_cod, colors = pal,                          # mode = "occurrence"
             title = "Atlantic cod", subtitle = "share of prey records")
-dv_sunburst(tree_cod, title = "Same tree, default mode")    # mode = "count"
+dv_sunburst(tree_cod, mode = "weight", colors = pal, title = "Same tree, weight")
 ```
 
 ### Exercise 2.4 · Cod vs whiting with one shared palette (20 min) {#ex-2-4}
@@ -313,19 +314,17 @@ dv_sunburst(tree_cod, title = "Same tree, default mode")    # mode = "count"
 
 **Goal.** Two figures a reader can compare by colour.
 
-**How to introduce it.** "One palette from the pooled cod + whiting tree;
-which `base_rank` gives fish and crustaceans different hues? Then two
-sunbursts, a programmatic check that shared taxa have the same colour, and one
+**How to introduce it.** "One palette from the labels of the pooled cod +
+whiting tree. Then two sunbursts, a programmatic check that shared taxa have the same colour, and one
 HTML file with both side by side, written to `out_dir`."
 
 ::: {.callout-important}
 ## Common mistakes and how to unblock
-- Leaving `mode` at its default (`"count"`): the figure shows distinct prey
-  items, not the diet. Use `"occurrence"`.
+- Using `mode = "count"` for a diet figure: it counts prey numbers, which
+  records without a count do not have. Use `"occurrence"` (the default) or
+  `"weight"`.
 - Building the palette from each predator's own tree: colours then differ
   between panels.
-- `base_rank = 2` (phylum): Teleostei and every other chordate share a hue.
-  Use 3 (class).
 - Saving with `htmltools::save_html()` without `libdir`: the JavaScript lands
   in a `lib/` folder next to the file; the file does not work without it. For
   one self-contained file per figure, use
@@ -335,8 +334,8 @@ HTML file with both side by side, written to `out_dir`."
 
 ::: {.callout-tip}
 ## Expected result
-`dv_palette_tree(pooled cod + whiting tree, base_rank = 3)`; 221 node ids are
-shared by the two trees and get identical colours in both figures (the check
+`dv_palette(unique(dv_tree(pooled cod + whiting)$label))`; the node ids
+shared by the two trees get identical colours in both figures (the check
 with `plotly::plotly_build(fig)$x$data[[1]]` passes). The HTML file is
 written in `out_dir`.
 :::
@@ -357,7 +356,8 @@ Deck: [09-digestion](../slides/09-digestion.qmd). Exercises 2.5–2.6:
 - `dv_digestion_diagnostic(prep, by = )`: for each digestion level, the share
   of records (and of weight) whose finest resolved rank is kingdom … species,
   or unresolved. It needs `digestion` in the spec (the setup's `spec` maps it
-  to `digestion_label`).
+  to `digestion_label`). The grouping column of the result is named after
+  `by` (`predator_common`), not `by`.
 - As digestion advances, records shift to coarse ranks. That is the
   mechanism behind the bias: prey that digest fast are under-identified.
 - The labels of ICES codes 0/1/2 are inferred. Say it.

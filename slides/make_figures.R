@@ -11,7 +11,8 @@
 # rmarkdown (+ pandoc, for the self-contained dashboard). Sunbursts and the
 # dashboard are screenshotted with headless Chromium through Playwright
 # (slides/screenshot.js); set NODE_PATH to the folder holding the
-# 'playwright' Node module and PLAYWRIGHT_BROWSERS_PATH to its browsers. If
+# 'playwright' Node module and PLAYWRIGHT_BROWSERS_PATH to its browsers
+# (or CHROME_PATH to an installed Chrome). If
 # that is not available, those PNGs are skipped with a message and the
 # others are still made.
 #
@@ -108,8 +109,8 @@ steps <- list(
   "Non-food items"                = prey$item_type == "non_food",
   "Pooled samples"                = prey$n_fish_pooled %in% 2)
 clean <- prey[!Reduce(`|`, steps), ]
-clean$period <- dv_add_period(clean$year, breaks = c(2021.5, 2022, 2024),
-                              labels = c("2022", "2023-2024"))
+clean$period <- cut(clean$year, breaks = c(2021.5, 2022, 2024),
+                    labels = c("2022", "2023-2024"), include.lowest = TRUE)
 length_breaks <- list("Atlantic cod"      = c(0, 20, 30, 40, 120),
                       "Whiting"           = c(0, 15, 20, 25, 60),
                       "European plaice"   = c(0, 20, 25, 30, 60),
@@ -118,7 +119,8 @@ clean$length_class <- NA_character_
 for (p in unique(clean$predator_common)) {
   i <- clean$predator_common == p
   b <- if (p %in% names(length_breaks)) length_breaks[[p]] else c(0, 20, 40, 150)
-  clean$length_class[i] <- as.character(dv_size_bins(clean$length_cm[i], breaks = b))
+  clean$length_class[i] <- as.character(cut(clean$length_cm[i], breaks = b, right = FALSE,
+    labels = paste0("[", head(b, -1), "-", tail(b, -1), "[")))
 }
 spec <- dv_spec(predator = "predator_common", predator_latin = "predator_latin",
                 stomach = "stomach_id", prey_id = "prey_aphia_id", prey_name = "prey_name",
@@ -254,7 +256,7 @@ save_fig(p, "s2_na_tree.png", 9, 3.2)
 tree_cod <- dv_tree(prep_cod)
 tree_whi <- dv_tree(prep_whi)
 tree_pool <- dv_tree(subset_prep(prep, prep$data$predator_common %in% c("Atlantic cod", "Whiting")))
-pal <- dv_palette_tree(tree_pool, base_rank = 3)
+pal <- dv_palette(unique(tree_pool$label))
 save_sunburst(dv_sunburst(tree_cod, mode = "occurrence", colors = pal, title = "Atlantic cod",
                           subtitle = "share of prey records (2,304)"), "s2_sunburst_cod_records.png")
 save_sunburst(dv_sunburst(tree_cod, mode = "weight", colors = pal, title = "Atlantic cod",
@@ -286,7 +288,7 @@ save_fig(p, "s2_cod_currencies.png", 8, 4.4)
 
 # S2-d. %FO vs record share at class rank, cod and whiting --------------------
 fo_vs_share <- function(prep_x, who) {
-  fo <- dv_fo_table(prep_x, rank = "class")
+  fo <- dv_foodweb(prep_x, rank = "class")
   sh <- rank_share(dv_tree(prep_x), "Class")
   out <- merge(fo[, c("taxon", "pct_fo")], sh[, c("label", "pct_occ")], by.x = "taxon", by.y = "label")
   out$predator <- who
@@ -317,16 +319,16 @@ dig_levels <- c("0 pristine", "1 affected", "2 skeletal remains", "not recorded"
 dg$digestion <- factor(dg$digestion, levels = dig_levels)
 rank_lv <- c("Unresolved", "Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species")
 dg$finest_rank <- factor(dg$finest_rank, levels = rank_lv)
-nlab <- dg %>% group_by(by, digestion) %>% summarise(n = sum(n_records), .groups = "drop")
+nlab <- dg %>% group_by(predator_common, digestion) %>% summarise(n = sum(n_records), .groups = "drop")
 nlab$xlab <- paste0(sub(" ", "\n", nlab$digestion), "\nn=", scales::comma(nlab$n))
-dg <- left_join(dg, nlab[, c("by", "digestion", "xlab")], by = c("by", "digestion"))
+dg <- left_join(dg, nlab[, c("predator_common", "digestion", "xlab")], by = c("predator_common", "digestion"))
 rank_cols <- c("Unresolved" = "#FFFFFF", "Kingdom" = "#EEF3F4", "Phylum" = "#D3E4E6", "Class" = "#A9CBCF",
                "Order" = "#7FB2B8", "Family" = "#4C8D95", "Genus" = "#2A737C", "Species" = "#0F5C66")
 p <- ggplot(dg, aes(digestion, p_records, fill = finest_rank)) +
   geom_col(width = 0.75, colour = "#9AA5AA", linewidth = 0.2) +
   geom_text(data = nlab, aes(digestion, 103, label = paste0("n=", scales::comma(n))),
             inherit.aes = FALSE, size = 3.2, colour = muted) +
-  facet_wrap(~by, nrow = 1) +
+  facet_wrap(~predator_common, nrow = 1) +
   scale_fill_manual(values = rank_cols, name = "Finest rank", drop = FALSE) +
   scale_x_discrete(labels = c("0", "1", "2", "n.r.")) +
   scale_y_continuous(limits = c(0, 107), breaks = seq(0, 100, 25), expand = c(0, 0)) +
@@ -397,7 +399,7 @@ cells <- do.call(rbind, lapply(split(cod, list(cod$length_class, cod$region), dr
              fish = sum(rs$pct_occ[rs$label == "Teleostei"]), lo = ci[1], hi = ci[2])
 }))
 cells$small <- ifelse(cells$stomachs < 30, "< 30 stomachs", ">= 30 stomachs")
-cells$length_class <- factor(cells$length_class, levels = c("[0, 20)", "[20, 30)", "[30, 40)", "[40, 120)"))
+cells$length_class <- factor(cells$length_class, levels = c("[0-20[", "[20-30[", "[30-40[", "[40-120["))
 p <- ggplot(cells, aes(length_class, fish, colour = region, group = region)) +
   geom_line(position = position_dodge(width = 0.35), linewidth = 0.8) +
   geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.15, position = position_dodge(width = 0.35)) +
@@ -413,37 +415,56 @@ p <- ggplot(cells, aes(length_class, fish, colour = region, group = region)) +
   theme_dv(12)
 save_fig(p, "s3_cod_length_region.png", 8.5, 4.6)
 
-# S3-b. Accumulation curves at family rank -----------------------------------
-acc <- dv_prey_accumulation(prep4, by = "predator_common", rank = "family", permutations = 50, seed = 42)
-p <- ggplot(acc, aes(n_stomachs, mean_richness, colour = predator_common, fill = predator_common)) +
-  geom_ribbon(aes(ymin = mean_richness - sd_richness, ymax = mean_richness + sd_richness),
-              alpha = 0.18, colour = NA) +
-  geom_line(linewidth = 1) +
-  scale_colour_manual(values = pred_cols, name = NULL) +
-  scale_fill_manual(values = pred_cols, name = NULL) +
-  labs(x = "Stomachs examined", y = "Families (mean of 50 orderings)",
-       title = "Prey accumulation at family rank",
-       subtitle = "Mackerel flattens because only 21.8% of its records reach family, not because it is well sampled",
+# S3-b. Overlap by rank, with the identified share behind it ------------------
+pairs <- t(combn(c("Atlantic cod", "Atlantic mackerel", "European plaice", "Whiting"), 2))
+ovc <- do.call(rbind, lapply(c("class", "family", "species"), function(rk) {
+  o <- dv_overlap(prep4, rank = rk); cv <- attr(o, "coverage")
+  data.frame(rank = rk, pair = paste(pairs[, 1], "/", pairs[, 2]),
+             overlap = o[cbind(pairs[, 1], pairs[, 2])],
+             min_coverage = pmin(cv[pairs[, 1]], cv[pairs[, 2]]))
+}))
+ovc$pair <- gsub("Atlantic |European ", "", ovc$pair)
+ovc$pair <- sub("Whiting", "whiting", ovc$pair)
+ovc$rank <- factor(ovc$rank, levels = c("class", "family", "species"))
+ovc$low <- ovc$min_coverage < 50
+p <- ggplot(ovc, aes(rank, pair)) +
+  geom_tile(aes(fill = overlap), colour = "white", linewidth = 1.2) +
+  geom_tile(data = ovc[ovc$low, ], fill = NA, colour = amber, linewidth = 1,
+            linetype = "22", width = 0.94, height = 0.9) +
+  geom_text(aes(label = sprintf("%.2f\n%.0f%% identified", overlap, min_coverage),
+                colour = overlap > 0.55), size = 3.4, lineheight = 0.95, show.legend = FALSE) +
+  scale_fill_gradient(low = "#F3F6F7", high = teal, limits = c(0, 1), breaks = c(0, 0.5, 1),
+                      name = "Schoener overlap") +
+  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = ink)) +
+  labs(x = NULL, y = NULL, title = "Diet overlap by rank, and what it rests on",
+       subtitle = paste0("Overlap on prey weight; below it, the identified share of the less identified diet.\n",
+                         "Dashed orange frame: less than 50% identified at that rank."),
        caption = caption_ices) +
-  theme_dv(12)
-save_fig(p, "s3_accumulation.png", 8.5, 4.6)
+  theme_dv(12) + theme(panel.grid = element_blank(),
+                       legend.key.width = grid::unit(1.6, "cm"))
+save_fig(p, "s3_overlap_coverage.png", 8.5, 4.8)
 
 # S3-c. Threshold sweep ------------------------------------------------------
+threshold_sweep <- function(prep, thresholds, ...)   # as in R/course-setup.R
+  do.call(rbind, lapply(thresholds, function(x) data.frame(threshold = x,
+    n_categories = attr(dv_aggregate_threshold(prep, x, ...), "aggregation")$n_categories)))
 thr <- c(1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100)
 sw <- rbind(
-  data.frame(threshold = thr, variant = "pooled", n = dv_threshold_sweep(prep4, thresholds = thr)$n_categories),
+  data.frame(threshold = thr, variant = "pooled", n = threshold_sweep(prep4, thresholds = thr)$n_categories),
   data.frame(threshold = thr, variant = "pooled, >= 2 predators",
-             n = dv_threshold_sweep(prep4, thresholds = thr, min_predators = 2)$n_categories),
+             n = threshold_sweep(prep4, thresholds = thr, min_predators = 2)$n_categories),
   data.frame(threshold = thr, variant = "per predator",
-             n = dv_threshold_sweep(prep4, thresholds = thr, scope = "per_predator")$n_categories))
+             n = threshold_sweep(prep4, thresholds = thr, scope = "per_predator")$n_categories))
 p <- ggplot(sw, aes(threshold, n, colour = variant)) +
   geom_vline(xintercept = 40, colour = amber, linetype = "dashed") +
-  annotate("text", x = 42, y = 190, label = "chosen: 40 stomachs\n-> 30 categories", hjust = 0,
+  annotate("text", x = 42, y = 190, hjust = 0,
+           label = sprintf("chosen: 40 stomachs\n-> %d categories",
+                           sw$n[sw$variant == "pooled" & sw$threshold == 40]),
            colour = amber, size = 4, fontface = "bold") +
   geom_line(linewidth = 1) + geom_point(size = 2) +
   scale_colour_manual(values = c("pooled" = teal, "pooled, >= 2 predators" = "#7FB2B8", "per predator" = "#5A6FA8"), name = NULL) +
   labs(x = "Threshold (stomachs a category must reach)", y = "Number of prey categories",
-       title = "dv_threshold_sweep(): categories vs threshold",
+       title = "Categories vs threshold (dv_aggregate_threshold())",
        subtitle = "Four main predators, 3,657 stomachs", caption = caption_ices) +
   theme_dv(12)
 save_fig(p, "s3_threshold_sweep.png", 8.5, 4.6)
@@ -509,7 +530,21 @@ fd <- normalizePath(fig_dir)
 shoot(dash, file.path(fd, "s4_dashboard_home.png"), 1280, 760,
       js = "window.scrollTo(0, 140);", wait = 3000)
 shoot(dash, file.path(fd, "s4_dashboard_cod.png"), 1280, 820,
-      js = "showTab('view_Atlantic_cod'); window.scrollTo(0, 330);", wait = 4000)
+      js = paste0("showTab('view_p1_Atlantic_cod'); document.querySelector(",
+                  "'#view_p1_Atlantic_cod .diet-band h2').scrollIntoView();"), wait = 4000)
+# Cropped versions used on the slides (magick, when installed)
+if (can_shoot && requireNamespace("magick", quietly = TRUE)) {
+  crop_png <- function(src, dst, geometry, width) {
+    if (!file.exists(src)) return(invisible(FALSE))
+    im <- magick::image_crop(magick::image_read(src), geometry)
+    magick::image_write(magick::image_resize(im, as.character(width)), dst)
+    message("wrote ", basename(dst))
+  }
+  crop_png(file.path(fd, "s4_dashboard_home.png"), file.path(fd, "s4_dashboard_home_crop.png"),
+           "2400x1480+80+0", 1760)
+  crop_png(file.path(fd, "s4_dashboard_cod.png"), file.path(fd, "s4_dashboard_cod_crop.png"),
+           "1300x1000+630+0", 900)
+}
 shoot(dash, file.path(fd, "s4_species_card.png"), 1280, 760, sel = ".species-card[data-order='1']", wait = 3000)
 
 # ---- The Shiny explorer (optional: needs a free local port) -----------------

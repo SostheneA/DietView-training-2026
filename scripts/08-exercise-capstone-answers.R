@@ -67,7 +67,7 @@ knitr::kable(res$tab[order(-res$tab$pct_occ), ], row.names = FALSE,
 # placeholder threshold):
 
 # ---- ans-4-4d ----
-res$sw[, c("threshold", "n_categories", "pct_coarser")]
+res$sw
 c(threshold = res$thr, categories = res$n_categories)
 
 # **By region** (%FO, with the number of stomachs `n_total`):
@@ -105,7 +105,11 @@ tv <- function(t, col) num(res$tab[[col]][res$tab$label == t], 1)
 #   different question (how many fish ate it) and is not additive.
 # - **Threshold:** choose it from the sweep with a written rule (exercise
 #   3.3), not the placeholder 10; state the number of stomachs and the share
-#   of records kept coarser than species.
+#   of records kept coarser than species (`threshold_sweep()` of the course
+#   setup gives it).
+# - **Comparisons:** give the identification depth (`dv_resolution()`) next
+#   to any comparison with another predator; an overlap at a rank the
+#   identifications do not reach says little (exercise 3.2).
 # - **Regions:** compare only regions with enough stomachs (`n_total`); give
 #   the small ones, but do not interpret them.
 # - **Methods paragraph:** every count from inline R, the lineage frozen and

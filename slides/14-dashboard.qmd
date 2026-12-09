@@ -161,7 +161,7 @@ whiting in quarter 4 on 121. Readers of a dashboard cannot see this unless
 you tell them: put it in the dashboard title or the accompanying text.
 :::
 
-## Deploying: `dv_deploy()`
+## Deploying: one folder, one `index.html`
 
 :::: {.columns}
 
@@ -169,9 +169,10 @@ you tell them: put it in the dashboard title or the accompanying text.
 ```{r}
 #| label: deploy
 #| eval: false
-deployed <- dv_deploy(prep4,
-  file   = "index.html",
-  dir    = file.path(out_dir, "site"),
+site_dir <- file.path(out_dir, "site")
+dir.create(site_dir, showWarnings = FALSE)
+deployed <- file.path(site_dir, "index.html")
+dv_build_html(prep4, output = deployed,
   strata = "region",
   bands  = "occurrence",
   title  = "ICES four predators (records)",
@@ -180,7 +181,7 @@ deployed <- dv_deploy(prep4,
 :::
 
 ::: {.column width="40%"}
-1. **Build**: `dv_deploy()` writes the file into a folder
+1. **Build**: `dv_build_html()` writes `index.html` into a folder
 2. **Serve**: web server, intranet share, GitHub Pages
 3. **Share**: one URL, no R needed
 :::
@@ -188,12 +189,14 @@ deployed <- dv_deploy(prep4,
 ::::
 
 ::: {.small}
-`dv_deploy()` = `dv_build_html()` into `dir`, creating it if needed, and returning the path. Name the file `index.html` and the folder URL opens it.
+A self-contained file needs nothing next to it. Name it `index.html` and the folder URL opens it.
 :::
 
 ::: notes
-[0:13–0:15] `dv_deploy()` passes everything to `dv_build_html()`. Keep a
-lighter version for the web: one stratum, one band. Check the data licence
+[0:13–0:15] Deploying is just writing the file where a web server can see
+it. Keep a lighter version for the web: one stratum, one band. Two arguments
+help readers: `min_stomachs` hides panels resting on too few stomachs, and
+`na_strata = "show"` gives covariate `NA` records their own panel. Check the data licence
 before publishing: the ICES extract can be shared with attribution, which the
 dashboard title or a note should carry. Launch 4.1.
 :::
@@ -207,7 +210,7 @@ dashboard title or a note should carry. Launch 4.1.
 2. Bands records and weight; `length_col`; time it; note the file size.
 3. Open it: which predator × quarter panels are empty, and why?
 4. Where do the 17 whiting records without a region go?
-5. `dv_deploy()` a lighter version as `index.html` in `file.path(out_dir, "site")`.
+5. Write a lighter version as `index.html` in `file.path(out_dir, "site")`.
 
 - Exercise: [07-exercise-dashboard-and-cards](../exercises/07-exercise-dashboard-and-cards.qmd)
 - Plain R script: `scripts/07-exercise-dashboard-and-cards.R`

@@ -108,8 +108,8 @@ Before you run each one, write down "error" or "warning".
 (b) A negative weight.
 
 (c) Stomach IDs shared between predators: imitate a lab that numbers fish 1,
-    2, 3… within each species. Why is this only a warning, and what would it
-    break later (think %FO in session 2)?
+    2, 3… within each species. Why does DietView stop here, and what would
+    it break later if it did not (think %FO in session 2)?
 
 (d) A declared covariate absent from the data, then the same with
     `strict_covariates = FALSE`: what happens to the spec?

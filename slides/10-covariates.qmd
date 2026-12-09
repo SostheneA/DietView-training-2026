@@ -18,7 +18,7 @@ cod <- prep_cod$data
 By the end of the session you can:
 
 1. stratify and cross diets by covariates, without over-reading small cells
-2. judge sampling sufficiency at a stated rank
+2. say at which rank predators can be compared, from identification depth
 3. aggregate rare prey to a threshold you can justify
 4. export a matrix and run a first multivariate analysis
 :::
@@ -105,10 +105,10 @@ Teleostei, % of records
 
 | Length | Baltic | North Sea |
 |:--|--:|--:|
-| [0, 20) | 4.4 | 15.7 |
-| [20, 30) | 14.3 | 18.9 |
-| [30, 40) | 29.7 | 27.0 |
-| [40, 120) | 49.2 | 41.0 |
+| [0-20[ | 4.4 | 15.7 |
+| [20-30[ | 14.3 | 18.9 |
+| [30-40[ | 29.7 | 27.0 |
+| [40-120[ | 49.2 | 41.0 |
 :::
 
 ::: {.small}
@@ -125,6 +125,39 @@ The numbers above the points are stomachs per cell; open circles are cells
 under 30 stomachs. Note how wide the Skagerrak-Kattegat intervals are.
 :::
 
+## One call: `dv_size_diet()`
+
+```{r}
+#| label: size-diet-code
+#| eval: false
+dv_size_diet(prep_cod, size = "length_class", rank = "class",
+             currency = "weight", top = 6)
+```
+
+```{r}
+#| label: size-diet
+#| echo: false
+#| fig-alt: "Stacked bars of the cod diet by length class, share of prey weight by class: Malacostraca dominate small cod and Teleostei large cod."
+sd <- dv_size_diet(prep_cod, size = "length_class", rank = "class",
+                   currency = "weight", top = 6)
+sd <- plotly::layout(sd, margin = list(t = 30, l = 50, r = 10, b = 50),
+                     font = list(size = 12))
+sd$width <- 1050; sd$height <- 430
+plotly::config(sd, displaylogo = FALSE)
+```
+
+::: {.small}
+Any size covariate, any rank, records, number or weight; `plot = FALSE` returns
+the table, with `n_stomachs` per class.
+:::
+
+::: notes
+[0:10–0:11] The pooled version of the previous figure in one call, here in
+weight. `top` keeps the largest classes and lumps the rest; the hover shows
+the stomachs behind each bar. With `plot = FALSE` you get the table, %FO
+included, for a report.
+:::
+
 ## Resample stomachs, not records
 
 ```{r}
@@ -137,8 +170,8 @@ boot_share <- function(d, taxon = "Teleostei", B = 500, seed = 1) {
                         100 * sum(per_st$k[i]) / sum(per_st$n[i]) })
   round(quantile(est, c(0.05, 0.95)), 1)
 }
-boot_share(cells[["[30, 40).Skagerrak-Kattegat"]])   # 18 stomachs
-boot_share(cells[["[30, 40).North Sea"]])            # 204 stomachs
+boot_share(cells[["[30-40[.Skagerrak-Kattegat"]])   # 18 stomachs
+boot_share(cells[["[30-40[.North Sea"]])            # 204 stomachs
 ```
 
 ::: {.small}
@@ -146,7 +179,7 @@ Records in one stomach are not independent: resampling records would make the in
 :::
 
 ::: notes
-[0:10–0:12] The bootstrap draws whole stomachs with replacement and recomputes
+[0:11–0:12] The bootstrap draws whole stomachs with replacement and recomputes
 the share of records. Same length class, two regions: 11 to 37% with 18
 stomachs, a much narrower band with 204. A 20-point difference between two
 small cells means little. Seed 1 and 500 draws, as in the answers.
@@ -209,8 +242,8 @@ every subtitle.
 :::
 
 ::: notes
-[0:14–0:15] `pal_all` is built once from the four predators at order rank
-(`dv_palette_tree(..., base_rank = 3)`), so a taxon keeps its colour in every
+[0:14–0:15] `pal_all` is built once with `dv_palette()` from the labels of
+the pooled tree of the four predators, so a taxon keeps its colour in every
 panel. Without it, each sunburst picks its own colours and readers compare
 colours, not taxa. Put n in the subtitle. Then launch 3.1.
 :::
@@ -227,15 +260,15 @@ colours, not taxa. Put n in the subtitle. Then launch 3.1.
 5. The North Sea row as sunbursts with `pal_all`, saved to one HTML file in `out_dir`.
 6. Two sentences: what you would and would not claim.
 
-- Exercise: [05-exercise-strata-and-sufficiency](../exercises/05-exercise-strata-and-sufficiency.qmd)
-- Plain R script: `scripts/05-exercise-strata-and-sufficiency.R`
+- Exercise: [05-exercise-strata-and-depth](../exercises/05-exercise-strata-and-depth.qmd)
+- Plain R script: `scripts/05-exercise-strata-and-depth.R`
 :::
 
 ::: notes
 [0:15–0:40] 25 minutes. Expected: the stomach table as on slide 4; small cells
-are Baltic [0, 20) and all four Skagerrak-Kattegat cells. Teleostei share of
+are Baltic [0-20[ and all four Skagerrak-Kattegat cells. Teleostei share of
 records: Baltic 4.4 → 14.3 → 29.7 → 49.2%; North Sea 15.7 → 18.9 → 27.0 → 41.0%.
-Widest 90% intervals: S-K [30, 40) 11.4–37.1, Baltic [30, 40) 18.4–40.3,
-S-K [40, 120) 31.6–52.6. Common mistake: counting records per cell instead of
+Widest 90% intervals: S-K [30-40[ 11.4–37.1, Baltic [30-40[ 18.4–40.3,
+S-K [40-120[ 31.6–52.6. Common mistake: counting records per cell instead of
 stomachs.
 :::

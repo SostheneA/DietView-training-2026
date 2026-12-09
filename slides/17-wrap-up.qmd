@@ -5,7 +5,7 @@ subtitle: "DietView course · Session 4 · What to keep, where to get help"
 
 ## Session 4 in four lines
 
-1. `dv_build_html()` gives one self-contained file; choose strata, crossings and bands for the reader, and `dv_deploy()` it.
+1. `dv_build_html()` gives one self-contained file; choose strata, crossings and bands for the reader, and put it online as `index.html`.
 2. Every photo on a shared page needs an author and a licence: CC0, CC BY, CC BY-SA by default; offline by default.
 3. Explore in `run_dietview()`, then confirm in code with %FO, record share and n.
 4. Your survey: declare your columns, freeze and date your lineage, script the pipeline from raw files to report.
@@ -34,7 +34,7 @@ people are tired after the capstone.
 ::: {.column width="25%"}
 **3 · Comparing diets**
 
-[strata · sufficiency · aggregation · matrices]{.small}
+[strata · identification depth · overlap · aggregation · matrices]{.small}
 :::
 
 ::: {.column width="25%"}

@@ -5,21 +5,21 @@ subtitle: "Comparing diets"
 
 ## Learning objectives
 
-Participants can (1) stratify and cross diets by covariates, (2) judge
-sampling sufficiency, (3) aggregate rare prey to a reproducible resolution
+Participants can (1) stratify and cross diets by covariates, (2) say at
+which rank diets can be compared, from their identification depth, (3) aggregate rare prey to a reproducible resolution
 and justify the threshold, and (4) export a matrix for multivariate analysis
 and run a first analysis.
 
 Materials: decks [10-covariates](../slides/10-covariates.qmd),
-[11-sampling-sufficiency](../slides/11-sampling-sufficiency.qmd),
+[11-identification-depth](../slides/11-identification-depth.qmd),
 [12-aggregation](../slides/12-aggregation.qmd),
 [13-multivariate](../slides/13-multivariate.qmd); exercises
-[05-exercise-strata-and-sufficiency](../exercises/05-exercise-strata-and-sufficiency.qmd)
-(3.1–3.2, [answers](../exercises/05-exercise-strata-and-sufficiency-answers.qmd))
+[05-exercise-strata-and-depth](../exercises/05-exercise-strata-and-depth.qmd)
+(3.1–3.2, [answers](../exercises/05-exercise-strata-and-depth-answers.qmd))
 and
 [06-exercise-aggregation-and-multivariate](../exercises/06-exercise-aggregation-and-multivariate.qmd)
 (3.3–3.4, [answers](../exercises/06-exercise-aggregation-and-multivariate-answers.qmd)).
-Plain R versions: `scripts/05-exercise-strata-and-sufficiency.R`,
+Plain R versions: `scripts/05-exercise-strata-and-depth.R`,
 `scripts/06-exercise-aggregation-and-multivariate.R`.
 
 ## Run sheet
@@ -28,11 +28,11 @@ Plain R versions: `scripts/05-exercise-strata-and-sufficiency.R`,
 |:--|:------|:--------|:------|
 | 0:00–0:05 | Recap | The setup chunk sources `R/course-setup.R` (it builds `prep4` and `pal_all`). | [10-covariates](../slides/10-covariates.qmd) |
 | 0:05–0:12 | Stratified diets | One tree per stratum; covariate NA vs taxonomic NA; small cells. Demo. | [10-covariates](../slides/10-covariates.qmd) |
-| 0:12–0:35 | Exercise 3.1 | Cod by length class × region; (1)–(3) core, (4)–(5) stretch. | [exercise 05](../exercises/05-exercise-strata-and-sufficiency.qmd) |
-| 0:35–0:40 | Debrief | What we would and would not claim. | [answers 05](../exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
-| 0:40–0:46 | How much is enough? | `dv_summary()` and accumulation at a stated rank. Demo. | [11-sampling-sufficiency](../slides/11-sampling-sufficiency.qmd) |
-| 0:46–1:08 | Exercise 3.2 | Accumulation curves, four predators, family rank. | [exercise 05](../exercises/05-exercise-strata-and-sufficiency.qmd) |
-| 1:08–1:15 | Debrief | The mackerel curve. | [answers 05](../exercises/05-exercise-strata-and-sufficiency-answers.qmd) |
+| 0:12–0:35 | Exercise 3.1 | Cod by length class × region; (1)–(3) core, (4)–(5) stretch. | [exercise 05](../exercises/05-exercise-strata-and-depth.qmd) |
+| 0:35–0:40 | Debrief | What we would and would not claim. | [answers 05](../exercises/05-exercise-strata-and-depth-answers.qmd) |
+| 0:40–0:53 | What can you compare? | `dv_summary()` at a stated rank, `dv_resolution()`, `dv_overlap()` with its coverage. Demo. | [11-identification-depth](../slides/11-identification-depth.qmd) |
+| 0:53–1:10 | Exercise 3.2 | Identification depth, overlap and coverage, four predators. | [exercise 05](../exercises/05-exercise-strata-and-depth.qmd) |
+| 1:10–1:15 | Debrief | The mackerel / whiting overlap at species rank. | [answers 05](../exercises/05-exercise-strata-and-depth-answers.qmd) |
 | 1:15–1:25 | **Break** | | |
 | 1:25–1:32 | Threshold aggregation | Collapse rare prey upward; three architectures. Demo. | [12-aggregation](../slides/12-aggregation.qmd) |
 | 1:32–1:50 | Exercise 3.3 | Sweep, pick a threshold by rule, justify it. | [exercise 06](../exercises/06-exercise-aggregation-and-multivariate.qmd) |
@@ -61,7 +61,7 @@ demo's follow-up).
 ## Block 1 (0:00–0:40): Stratified diets {#block-1}
 
 Deck: [10-covariates](../slides/10-covariates.qmd). Exercise 3.1:
-[05-exercise-strata-and-sufficiency](../exercises/05-exercise-strata-and-sufficiency.qmd).
+[05-exercise-strata-and-depth](../exercises/05-exercise-strata-and-depth.qmd).
 
 **Key messages**
 
@@ -88,15 +88,15 @@ cod <- prep_cod$data
 st <- unique(cod[, c("stomach_id", "length_class", "region")])
 xtabs(~ length_class + region, data = st)          # stomachs, not records
 ns_small <- subset_prep(prep_cod, cod$region == "North Sea" &
-                                   cod$length_class == "[0, 20)")
+                                   cod$length_class == "[0-20[")
 dv_sunburst(dv_tree(ns_small), mode = "occurrence", colors = pal_all,
             title = "Cod < 20 cm, North Sea")
 ```
 
 ### Exercise 3.1 · Cod by length class × region (23 min) {#ex-3-1}
 
-[Exercise](../exercises/05-exercise-strata-and-sufficiency.qmd) ·
-[answers](../exercises/05-exercise-strata-and-sufficiency-answers.qmd)
+[Exercise](../exercises/05-exercise-strata-and-depth.qmd) ·
+[answers](../exercises/05-exercise-strata-and-depth-answers.qmd)
 
 **Goal.** Compare strata without over-reading the small ones.
 
@@ -120,19 +120,19 @@ Cod stomachs per cell:
 
 | Length class | Baltic Sea | North Sea | Skagerrak-Kattegat |
 |:------|--:|--:|--:|
-| [0, 20) | 25 | 177 | 6 |
-| [20, 30) | 92 | 188 | 19 |
-| [30, 40) | 35 | 204 | 18 |
-| [40, 120) | 46 | 162 | 19 |
+| [0-20[ | 25 | 177 | 6 |
+| [20-30[ | 92 | 188 | 19 |
+| [30-40[ | 35 | 204 | 18 |
+| [40-120[ | 46 | 162 | 19 |
 
-- Small cells (< 30 stomachs): Baltic [0, 20) and all four
+- Small cells (< 30 stomachs): Baltic [0-20[ and all four
   Skagerrak-Kattegat cells.
 - Teleostei share of records rises with length: Baltic 4.4 → 14.3 → 29.7 →
   49.2 %; North Sea 15.7 → 18.9 → 27.0 → 41.0 %. By weight: North Sea 20.1 →
   74.4 %, Baltic 10.2 → 80.4 %.
 - Widest 90 % bootstrap intervals (fish share, B = 500, seed 1):
-  Skagerrak-Kattegat [30, 40) 11.4–37.1; Baltic [30, 40) 18.4–40.3;
-  Skagerrak-Kattegat [40, 120) 31.6–52.6.
+  Skagerrak-Kattegat [30-40[ 11.4–37.1; Baltic [30-40[ 18.4–40.3;
+  Skagerrak-Kattegat [40-120[ 31.6–52.6.
 - Covariate NA: 0 cod records without region; 17 whiting records.
 :::
 
@@ -144,26 +144,32 @@ Cod stomachs per cell:
 - Where do the 17 whiting records without a region appear? (Pooled tree:
   yes. Region panels: no.)
 
-## Block 2 (0:40–1:15): How much is enough? {#block-2}
+## Block 2 (0:40–1:15): What can you compare? Identification depth {#block-2}
 
-Deck: [11-sampling-sufficiency](../slides/11-sampling-sufficiency.qmd).
-Exercise 3.2: [05-exercise-strata-and-sufficiency](../exercises/05-exercise-strata-and-sufficiency.qmd).
+Deck: [11-identification-depth](../slides/11-identification-depth.qmd).
+Exercise 3.2: [05-exercise-strata-and-depth](../exercises/05-exercise-strata-and-depth.qmd).
 
 **Key messages**
 
 - `dv_summary(prep, by, rank)`: per predator (× `by`), stomachs, records,
-  number of taxa, records per stomach. Without `rank`, taxa are the finest
-  resolved labels, which mix ranks ("Amphipoda" and a species of amphipod
-  count as two) and inflate richness. Always state the rank.
+  number of taxa, records per stomach, and weight and count coverage.
+  Without `rank`, taxa are the finest resolved labels, which mix ranks
+  ("Amphipoda" and a species of amphipod count as two) and inflate richness.
+  Always state the rank.
+- `dv_resolution(prep, by)`: for each group, the share of records
+  (`p_records`) and of weight (`p_weight`) whose finest resolved rank is
+  phylum … species, or unresolved. Identification depth differs by predator
+  (digestion, prey type, laboratory), and it differs between records and
+  weight: large prey are named, fragments are not.
+- `dv_overlap(prep, rank, currency = "weight")`: Schoener (or Pianka) overlap
+  of every pair of predators at one rank. Material not identified at that
+  rank is left out of the index; `attr(o, "coverage")` gives, for each
+  predator, the share of its diet the index rests on. Read the two together.
+- A high overlap at a fine rank can rest on a sliver of a diet; a low one can
+  come from identification rather than diet. Report an overlap only at a rank
+  both diets mostly reach, with the coverage next to it.
 - `dv_summary()` has no vacuity index: empty stomachs are not in the record
   table.
-- `dv_prey_accumulation(prep, by, rank, permutations, seed)`: mean and sd of
-  richness against stomachs examined, over random orderings. A curve that
-  flattens suggests the diet at that rank is adequately sampled. It is a
-  descriptive diagnostic, not a test. `seed` is used for that call only.
-- Read a curve next to the share of records resolved at the rank you count. A
-  flat curve can mean "well sampled" or "identification stopped above this
-  rank".
 
 **Live demo** (4 minutes):
 
@@ -172,61 +178,58 @@ Exercise 3.2: [05-exercise-strata-and-sufficiency](../exercises/05-exercise-stra
 #| eval: false
 dv_summary(prep4)
 dv_summary(prep4, rank = "family")
-acc_cod <- dv_prey_accumulation(prep_cod, rank = "family",
-                                permutations = 20, seed = 42)
-plot(acc_cod$n_stomachs, acc_cod$mean_richness, type = "l",
-     xlab = "Stomachs", ylab = "Families")
+dv_resolution(prep4, by = "predator_common")
+o <- dv_overlap(prep4, rank = "species")
+round(o[, ], 2)
+attr(o, "coverage")
 ```
 
-### Exercise 3.2 · Accumulation curves at family rank (22 min) {#ex-3-2}
+### Exercise 3.2 · Identification depth: what can you compare? (17 min) {#ex-3-2}
 
-[Exercise](../exercises/05-exercise-strata-and-sufficiency.qmd) ·
-[answers](../exercises/05-exercise-strata-and-sufficiency-answers.qmd)
+[Exercise](../exercises/05-exercise-strata-and-depth.qmd) ·
+[answers](../exercises/05-exercise-strata-and-depth-answers.qmd)
 
-**Goal.** Judge sampling sufficiency at a stated rank.
+**Goal.** Never compare diets at a rank the identifications do not reach.
 
-**How to introduce it.** "Accumulation by predator at family rank, 50
-permutations, seed 42. Define a saturation criterion you can compute. Which
-predators are not saturated? One of them looks saturated for the wrong
-reason."
+**How to introduce it.** "Richness at a stated rank; then how deep each
+predator is identified, in records and in weight; then the overlap of every
+pair at class, family and species, with the coverage of both predators. One
+overlap in that table looks impressive and means little: find it."
 
 ::: {.callout-important}
 ## Common mistakes and how to unblock
-- `rank = "Family"`: it takes the column name, `"family"`.
-- Eyeballing saturation: ask for a number (new families per 100 stomachs over
-  the last 10 % of the sample; % of final richness at half the sample).
-- Indexing `mean_richness` at exactly half the sample: use
-  `floor(max(n_stomachs) / 2)`.
+- `rank = "Family"` in `dv_summary()` or `dv_overlap()`: they take the column
+  name, `"family"`. `dv_resolution()` returns the rank **labels** in
+  `finest_rank` (`"Family"`, `"Genus"`, `"Species"`).
+- Printing the overlap matrix and missing the coverage: `round(o, 2)` prints
+  the attributes too; `attr(o, "coverage")` is the part to read.
+- Taking `coverage` for one predator of a pair only: use the smaller of the
+  two.
 :::
 
 ::: {.callout-tip}
 ## Expected result
-50 permutations, seed 42:
-
-| Predator | Stomachs | Families | % of final at half sample | New families / 100 stomachs (last 10 %) | Saturated (< 1) |
-|:------|--:|--:|--:|--:|:--|
-| Cod | 991 | 67 | 80.3 | 2.00 | no |
-| Mackerel | 1,048 | 3 | 99.3 | 0.00 | yes (for the wrong reason) |
-| Plaice | 726 | 37 | 76.2 | 2.38 | no |
-| Whiting | 892 | 39 | 76.7 | 1.80 | no |
-
 - `dv_summary()` `n_taxa`, finest label vs family: cod 144 vs 67, whiting 101
   vs 39, plaice 69 vs 37, mackerel 10 vs 3.
-- Mackerel: only 21.8 % of records reach family, all fish (Ammodytidae 318,
-  Gadidae 17, Clupeidae 13). Its curve is flat because identification stopped
-  at coarse ranks, not because its diet is well sampled.
+- Records (weight) reaching family or finer: cod 60.6 (87.3) %, whiting 30.7
+  (60.9) %, plaice 14.3 (7.1) %, mackerel 21.8 (40.1) %.
+- Cod and whiting: overlap 0.92 at class, 0.56 at family (coverage 87 and
+  61 %), 0.36 at species.
+- Mackerel and whiting at species: 0.54, on 5.6 % of the mackerel diet.
+- The answers page computes all of these inline: if a number differs, trust
+  the rendered page.
 :::
 
 **Debrief questions**
 
-- What rank would you use for mackerel, and what would its curve look like?
-- With 991 cod stomachs still adding two families per 100, what do you say
-  about rare prey in the cod diet?
+- Which overlaps of the table would you put in a paper, and at which rank?
+- Plaice is mostly identified to class (polychaetes). What would you need to
+  compare it with cod at family rank?
 
 ## Break (1:15–1:25)
 
 "After the break we decide how fine a diet we can report. If 3.2 is not done,
-the [answers page](../exercises/05-exercise-strata-and-sufficiency-answers.qmd)
+the [answers page](../exercises/05-exercise-strata-and-depth-answers.qmd)
 has the table." Check that `vegan` is installed on every laptop for exercise
 3.4.
 
@@ -253,7 +256,8 @@ Deck: [12-aggregation](../slides/12-aggregation.qmd). Exercise 3.3:
 - The result is a `dietview_prep` with pruned rank columns and two new
   columns, `prey_category` and `prey_rank`: it goes straight into the tree,
   sunburst and matrix functions.
-- `dv_threshold_sweep(prep, thresholds)`: number of categories and
+- `threshold_sweep(prep, thresholds)` (course helper in `R/course-setup.R`,
+  around `dv_aggregate_threshold()`): number of categories and
   `pct_coarser` (share of records whose category is coarser than species) for
   each threshold. Choose by a rule written before you look, and justify the
   choice with numbers from the code.
@@ -263,7 +267,7 @@ Deck: [12-aggregation](../slides/12-aggregation.qmd). Exercise 3.3:
 ```{r}
 #| label: demo-3-3
 #| eval: false
-dv_threshold_sweep(prep4, thresholds = c(5, 10, 20, 40))
+threshold_sweep(prep4, thresholds = c(5, 10, 20, 40))
 agg <- dv_aggregate_threshold(prep4, threshold = 40)
 attr(agg, "aggregation")
 head(sort(table(agg$data$prey_category), decreasing = TRUE))
@@ -296,9 +300,9 @@ Number of categories:
 
 | Threshold | 1 | 2 | 3 | 5 | 10 | 15 | 20 | 25 | 30 | 40 | 50 | 75 | 100 |
 |:------|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| pooled | 211 | 148 | 122 | 100 | 71 | 60 | 52 | 46 | 33 | 30 | 26 | 23 | 19 |
-| pooled, ≥ 2 predators | 83 | 83 | 81 | 73 | 57 | 51 | 45 | 40 | 32 | 30 | 26 | 23 | 19 |
-| per predator | 211 | 144 | 118 | 90 | 69 | 56 | 46 | 41 | 30 | 29 | 28 | 21 | 14 |
+| pooled | 220 | 153 | 125 | 102 | 72 | 60 | 52 | 46 | 33 | 30 | 26 | 23 | 19 |
+| pooled, ≥ 2 predators | 84 | 84 | 81 | 73 | 57 | 51 | 45 | 40 | 32 | 30 | 26 | 23 | 19 |
+| per predator | 236 | 161 | 132 | 102 | 75 | 61 | 52 | 48 | 36 | 32 | 31 | 23 | 18 |
 | % coarser than species (pooled) | 83.0 | 83.6 | 84.0 | 84.8 | 85.6 | 86.5 | 86.9 | 89.2 | 90.1 | 90.1 | 92.1 | 94.8 | 96.3 |
 
 - Rule: fewer than 1 category lost per extra stomach of threshold, and a
@@ -403,7 +407,7 @@ overlap part and pairs for the rest.
 ::: {.callout-warning}
 ## Timing risks and what to cut
 - 3.1 is the longest; cut its (4) bootstrap and (5) sunbursts to a demo of
-  the [answers page](../exercises/05-exercise-strata-and-sufficiency-answers.qmd).
+  the [answers page](../exercises/05-exercise-strata-and-depth-answers.qmd).
 - 3.4 depends on vegan; check it in the break. Cut the NMDS plot, keep the
   overlap and the PERMANOVA.
 - Keep the mackerel point of 3.2 and the threshold rule of 3.3: they are the

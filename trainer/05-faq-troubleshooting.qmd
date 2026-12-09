@@ -24,7 +24,7 @@ share next to them.
 | Measure | Definition | In DietView | Additive? |
 |:------|:--------|:------|:---|
 | Record share | records of the taxon ÷ all records | `pct_occ` (currency "records") | yes |
-| %FO | stomachs containing the taxon ÷ stomachs with records | `dv_fo_table()$pct_fo` | no (sums > 100) |
+| %FO | stomachs containing the taxon ÷ stomachs with records | `dv_foodweb()$pct_fo` | no (sums > 100) |
 | %N | individuals of the taxon ÷ all individuals | `pct_occ` with `currency = "numbers"` | yes |
 | %W | weight of the taxon ÷ total weight | `pct_w` | yes |
 
@@ -33,7 +33,8 @@ much of the sorted material it is (record share), how many individuals (%N,
 which needs counts and drops records without one), how much mass (%W, which
 favours big prey and counts records without weight as 0). Report at least two,
 always named. DietView does not compute composite indices (IRI, %PSIRI); you
-can compute them from `dv_fo_table()` and the tree if your field expects them.
+can compute them from `dv_foodweb()`, which gives %FO, %N and %W of every
+prey side by side, if your field expects them.
 
 ### What about pooled stomachs? {#pooled}
 
@@ -65,7 +66,8 @@ around the figure: the input contract with unique stomach IDs, an explicit
 unidentified node per parent with rings that always sum to 100 %, %FO
 computed from stomachs, records/numbers/weight currencies, the digestion
 diagnostic, WoRMS matching with a provenance log, threshold aggregation,
-accumulation at a stated rank, matrices for vegan, and a dashboard across
+identification depth and overlap with its coverage, predator × prey tables
+and matrices for vegan, and a dashboard across
 predators and strata.
 
 ### Can I use FishBase or GBIF taxonomy instead of WoRMS? {#other-authorities}
@@ -83,10 +85,8 @@ silently within one rank.
 DietView gives point estimates; it has no built-in bootstrap or confidence
 intervals. Resample **stomachs** (not records: records in one stomach are not
 independent) and recompute the share; exercise 3.1
-([answers](../exercises/05-exercise-strata-and-sufficiency-answers.qmd))
-shows a ten-line version (`boot_share()`, B = 500, 90 % intervals). For
-accumulation curves, `dv_prey_accumulation()` gives the sd over random
-orderings. For multivariate tests, use vegan's permutation tests. The
+([answers](../exercises/05-exercise-strata-and-depth-answers.qmd))
+shows a ten-line version (`boot_share()`, B = 500, 90 % intervals). For multivariate tests, use vegan's permutation tests. The
 unidentified share is a different kind of uncertainty (what the share could
 be), shown by the bound in exercise 2.6; it is not reduced by more stomachs.
 

@@ -23,14 +23,14 @@ already carry it; add the full text on figure-heavy handouts).
 Slides: `01-why-dietview`, `02-input-contract`, `03-taxonomy`,
 `04-prepared-object`, `05-data-quality` (session 1); `06-diet-tree`,
 `07-frequency-of-occurrence`, `08-sunbursts`, `09-digestion` (session 2);
-`10-covariates`, `11-sampling-sufficiency`, `12-aggregation`,
+`10-covariates`, `11-identification-depth`, `12-aggregation`,
 `13-multivariate` (session 3); `14-dashboard`, `15-species-cards`,
 `16-shiny-and-extending`, `17-wrap-up` (session 4).
 
 Exercises: `01-exercise-input-and-taxonomy` (1.1–1.4),
 `02-exercise-covariates-and-quality` (1.5–1.6), `03-exercise-trees-and-fo`
 (2.1–2.3), `04-exercise-sunbursts-and-digestion` (2.4–2.6),
-`05-exercise-strata-and-sufficiency` (3.1–3.2),
+`05-exercise-strata-and-depth` (3.1–3.2),
 `06-exercise-aggregation-and-multivariate` (3.3–3.4),
 `07-exercise-dashboard-and-cards` (4.1–4.3), `08-exercise-capstone` (4.4).
 The capstone report template is `exercises/capstone-template.Rmd` (copied as
@@ -73,7 +73,7 @@ attaches DietView and dplyr and creates:
 | `spec` | `dv_spec()` with covariates `region`, `quarter`, `period`, `length_class` |
 | `prep` | `dv_prepare(clean, spec, taxonomy = "table", lineage = lineage)` |
 | `prep4`, `prep_cod`, `prep_whi` | `prep` restricted to `main4`, cod, whiting |
-| `pal_all` | `dv_palette_tree(dv_tree(prep4), base_rank = 3)`: one palette for every panel |
+| `pal_all` | `dv_palette(unique(dv_tree(prep4)$label))`: one colour per taxon, shared by every panel |
 | `subset_prep(prep, keep)` | a prepared object restricted to some records |
 | `rank_share(tree, rank)` | one row per taxon at a rank (the per-parent NA rows added up) |
 | `%||%` | null default |
@@ -153,8 +153,7 @@ section numbers, warnings and messages hidden).
   `../DietView_training/exercises/EXPECTED_RESULTS.md`.
 - Interpretation in prose; pitfalls in `::: {.callout-important}`;
   optional/online material in `::: {.callout-note collapse="true"}`.
-- Random steps use the seeds of the original course (accumulation `seed = 42`,
-  bootstrap `seed = 1`, NMDS/PERMANOVA `set.seed(2026)`).
+- Random steps use the seeds of the original course (bootstrap `seed = 1`, NMDS/PERMANOVA `set.seed(2026)`).
 - Keep each answers page under ~1 minute to render; heavy steps (dashboards,
   rmarkdown renders) write to `out_dir` and show a link or a screenshot from
   `slides/images/`, not the full dashboard inline.

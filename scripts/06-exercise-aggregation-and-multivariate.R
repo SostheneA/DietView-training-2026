@@ -44,9 +44,9 @@ source("R/course-setup.R")   # chunks run from the project root
 
 # ---- ex-3-3 ----
 thr <- c(1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100)
-sw_pooled  <- dv_threshold_sweep(prep4, thresholds = thr)
-sw_cross   <- dv_threshold_sweep(prep4, thresholds = thr, min_predators = ___)
-sw_perpred <- dv_threshold_sweep(prep4, thresholds = thr, scope = ___)
+sw_pooled  <- threshold_sweep(prep4, thresholds = thr)
+sw_cross   <- threshold_sweep(prep4, thresholds = thr, min_predators = ___)
+sw_perpred <- threshold_sweep(prep4, thresholds = thr, scope = ___)
 sweep <- data.frame(threshold = thr,
                     pooled = sw_pooled$n_categories,
                     pooled_2pred = ___,

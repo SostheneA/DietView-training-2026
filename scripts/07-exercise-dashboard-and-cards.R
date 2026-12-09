@@ -24,7 +24,7 @@ source("R/course-setup.R")   # chunks run from the project root
 # and `out_dir`. Every dashboard, image and HTML file goes to `out_dir`, a
 # temporary folder; open them with `browseURL()`.
 
-# Help: `?dv_build_html`, `?dv_deploy`, `?dv_species_card_assets`,
+# Help: `?dv_build_html`, `?dv_species_card_assets`,
 # `?run_dietview`, `vignette("dashboard", package = "DietView")`; the
 # "species-cards", "shiny-app" and "extending" articles on
 # <https://sosthenea.github.io/DietView/articles/>.
@@ -43,8 +43,8 @@ source("R/course-setup.R")   # chunks run from the project root
 # 2. Open it in a browser. Which predator × quarter panels are empty, and why
 #    (check with a table)? Where do the 17 whiting records without a region
 #    go?
-# 3. `dv_deploy()` a lighter version (one stratum, one band) as `index.html`
-#    in `out_dir/site`.
+# 3. Write a lighter version (one stratum, one band) as `index.html` in
+#    `out_dir/site`, the folder you would serve.
 
 # ---- ex-4-1 ----
 dash <- file.path(out_dir, "ices_main4_dashboard.html")
@@ -61,13 +61,15 @@ file.size(dash) / 1e6     # MB
 table(prep4$data$___, prep4$data$___)
 
 # 3. a lighter version, deployed
-deployed <- dv_deploy(prep4, file = "index.html", dir = file.path(out_dir, "site"), ___)
+site_dir <- file.path(out_dir, "site"); dir.create(site_dir, showWarnings = FALSE)
+deployed <- file.path(site_dir, "index.html")
+dv_build_html(prep4, output = deployed, ___)
 
 # ==== Hint ====
 # `strata = c("region", "quarter")`, `cross = list(c("length_class", "region"))`,
-# `bands = c("occurrence", "weight")`, `length_col = "length_cm"`. For
-# `dv_deploy()`, the same arguments as `dv_build_html()`: e.g.
-# `strata = "region", bands = "occurrence"`.
+# `bands = c("occurrence", "weight")`, `length_col = "length_cm"`. The
+# dashboard is a single file: deploying it means writing it where it will be
+# served. For the light version: `strata = "region", bands = "occurrence"`.
 
 # ==== Exercise 4.2 · Species cards from local photos with credits (~30 min) ====
 
@@ -163,7 +165,8 @@ if (ONLINE) {
 #    rank.
 # 2. Write down ONE pattern worth checking (e.g. a prey class whose share
 #    changes between regions for one predator).
-# 3. Check it in code: %FO by region (`dv_fo_table(by = )`) next to the record
+# 3. Check it in code: %FO by region (`dv_foodweb(by = )`, column `pct_fo`)
+#    next to the record
 #    share, with the number of stomachs per region. Does it hold? Is it
 #    supported by enough stomachs?
 
@@ -175,7 +178,7 @@ if (interactive()) {
 # ---- ex-4-3b ----
 # the check in code, e.g. for plaice
 prep_pla <- subset_prep(prep, prep$data$predator_common == ___)
-fo_reg <- dv_fo_table(prep_pla, rank = ___, by = ___)
+fo_reg <- dv_foodweb(prep_pla, rank = ___, by = ___)
 xtabs(pct_fo ~ taxon + region, data = fo_reg[fo_reg$taxon %in% c(___), ])
 unique(fo_reg[, c("region", "n_total")])
 # TODO: the record share per region (rank_share() on one tree per region)
