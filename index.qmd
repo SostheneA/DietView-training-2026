@@ -60,6 +60,7 @@ By the end of the course, participants can:
 | 2 | [Counting the diet honestly](sessions/s2-counting.qmd) | diet trees, frequency of occurrence, sunbursts, digestion |
 | 3 | [Comparing diets](sessions/s3-comparing.qmd) | strata, identification depth, aggregation, multivariate analysis |
 | 4 | [Sharing and extending](sessions/s4-sharing.qmd) | dashboard, species cards, Shiny app, capstone |
+| + | [Going further](sessions/s5-going-further.qmd) | optional: DNA metabarcoding reads, two methods on the same stomachs (development version) |
 
 Timings block by block are on the [Schedule](schedule.qmd) page.
 

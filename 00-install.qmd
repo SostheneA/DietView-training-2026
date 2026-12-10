@@ -30,6 +30,14 @@ remotes::install_github("SostheneA/DietView")
 This also installs the packages DietView needs (dplyr, plotly, htmltools,
 jsonlite, knitr).
 
+For the optional **Going further** module only, install the development
+version instead (it contains everything of 0.1.0, plus the DNA tools):
+
+```r
+pak::pak("SostheneA/DietView@DietView_dev")
+packageVersion("DietView")   # 0.1.0.9000 or later
+```
+
 ## 3. Other packages
 
 Required (the offline WoRMS rehearsal of exercise 1.4 uses testthat):

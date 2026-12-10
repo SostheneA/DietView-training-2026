@@ -69,3 +69,13 @@ coverage are in the [course plan](00-plan.qmd).
 | 1:35–2:20 | Extending and reproducing; capstone | [16](slides/16-shiny-and-extending.qmd) | [4.4](exercises/08-exercise-capstone.qmd) | [answers](exercises/08-exercise-capstone-answers.qmd) |
 | 2:20–2:30 | Wrap-up, evaluation, getting help | [17](slides/17-wrap-up.qmd) | — | — |
 
+### Going further · Beyond stomach contents (optional)
+
+About 75 minutes, after session 4 or as self-study. Needs the development
+version of DietView (`pak::pak("SostheneA/DietView@DietView_dev")`).
+
+| Time | Block | Slides | Exercises | Answers |
+|:--|:----|:--|:--|:--|
+| 0:00–0:35 | From DNA reads to a diet | [18](slides/18-dna-reads.qmd) | [5.1–5.2](exercises/09-exercise-beyond-stomachs.qmd) | [answers](exercises/09-exercise-beyond-stomachs-answers.qmd) |
+| 0:35–1:15 | Two methods, the same stomachs | [19](slides/19-two-methods.qmd) | [5.3–5.4](exercises/09-exercise-beyond-stomachs.qmd) | [answers](exercises/09-exercise-beyond-stomachs-answers.qmd) |
+

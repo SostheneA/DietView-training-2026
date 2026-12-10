@@ -103,6 +103,26 @@ reproducible.
 | 1:35–2:20 | **Extending and reproducing**: your own column names and ranks, freshwater/terrestrial prey, a lineage you check and freeze, a scripted pipeline (renv, targets or a Quarto report), exporting for other tools. | all; website article "Adapting DietView to your survey" | 4.4 capstone: end-to-end analysis of one predator (or participants' own data) as a Quarto/R Markdown report |
 | 2:20–2:30 | **Wrap-up**, evaluation, where to get help (issues, documentation site, citation). | `citation("DietView")` | — |
 
+## Going further · Beyond stomach contents (optional)
+
+About 75 minutes, after session 4 or as self-study. It uses the development
+version of DietView (0.1.0.9000), installed with
+`pak::pak("SostheneA/DietView@DietView_dev")`, and its example data: the
+visual and COI metabarcoding diets of the same 185 beaked redfish stomachs
+(Brown-Vuillemin et al. 2025) and the harbour seal scats of the Salish Sea
+(Thomas et al. 2022).
+
+Learning objectives: participants can (1) inspect and clean DNA reads with a
+logged filter, (2) turn reads into relative read abundance and report the
+read threshold as a sensitivity, (3) compare two methods applied to the same
+stomachs, (4) bring wide ASV tables, lineage strings and combined marker
+proportions into DietView.
+
+| Time | Block | Functions / content | Exercise |
+|:--|:------|:----|:------|
+| 0:00–0:35 | **From DNA reads to a diet**: what the reads are assigned to, sample depth, host, parasites and contaminants, relative read abundance, the read threshold. | `dv_read_filter()`, `dv_spec(weight_type = "rra")`, `dv_resolution()` | 5.1 what is in the reads; 5.2 filter, RRA diet, threshold sensitivity |
+| 0:35–1:15 | **Two methods, the same stomachs**: paired comparison by prey, bootstrap intervals, by size class, the rank both methods reach; other DNA formats. | `dv_compare_methods()`, `dv_from_wide()`, `dv_parse_lineage()`, `dv_spec(weight_type = "proportion", merge_note)`, `dv_taxonomy_gbif()` | 5.3 visual vs DNA at order, by size class, species vs genus; 5.4 a wide ASV table and the seal diet fractions |
+
 ## Materials per block
 
 | Session | Slides | Exercises (and answers) |

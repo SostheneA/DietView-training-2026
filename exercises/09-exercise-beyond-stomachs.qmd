@@ -1,0 +1,249 @@
+---
+title: "Exercises 5.1–5.4: Beyond stomach contents"
+subtitle: "Going further · development version"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(DietView)
+```
+
+::: {.callout-note}
+## How to use this page
+These exercises follow the slides
+[18 · From DNA reads to a diet](../slides/18-dna-reads.qmd) (5.1–5.2) and
+[19 · Two methods, the same stomachs](../slides/19-two-methods.qmd)
+(5.3–5.4). Time: about 55 minutes. Copy each chunk into your own script or
+Quarto file, replace every `___` and run it. The same exercises as a plain R
+script: `scripts/09-exercise-beyond-stomachs.R`.
+Answers: [09-exercise-beyond-stomachs-answers](09-exercise-beyond-stomachs-answers.qmd).
+:::
+
+::: {.callout-important}
+## Development version required
+This module uses functions that are not in DietView 0.1.0
+(`dv_read_filter()`, `dv_compare_methods()`, `dv_from_wide()`,
+`dv_parse_lineage()`). Install the development version first:
+
+```r
+pak::pak("SostheneA/DietView@DietView_dev")
+packageVersion("DietView")   # 0.1.0.9000 or later
+```
+
+Functions and arguments may still change before its release. The course
+objects of `R/course-setup.R` are not used here: the data ship with the
+package.
+:::
+
+The data: 185 beaked redfish stomachs from the estuary and northern Gulf of
+St. Lawrence, each examined by eye (`gsl_redfish_sca`, prey weighed in grams)
+and by COI DNA metabarcoding (`gsl_redfish_dna`, reads per taxon), with one
+frozen WoRMS lineage for both (`gsl_redfish_lineage`); Brown-Vuillemin et al.
+(2025), CC0. In 5.4, harbour seal scats from the Salish Sea
+(`salish_seal_dna`, Thomas et al. 2022, CC0).
+
+```{r}
+#| label: ex-setup
+#| eval: false
+library(DietView)
+stopifnot(packageVersion("DietView") >= "0.1.0.9000")
+ranks <- c("kingdom", "phylum", "class", "order", "family", "genus", "species")
+lin <- gsl_redfish_lineage[c("prey_name", ranks)]
+
+# the visual diet, prepared as in the course
+spec_v <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "prey_weight_g", covariates = "size_class")
+vis <- dv_prepare(gsl_redfish_sca, spec_v, taxonomy = "table", lineage = lin,
+                  verbose = FALSE)
+```
+
+# Exercise 5.1 · What is in the reads (~10 min)
+
+**Goal:** look at a read table before treating it as a diet.
+
+**Task**
+
+1. Join the reads to the lineage. What share of all reads goes to each
+   kingdom? Which of these reads cannot be prey of a redfish?
+2. How many reads does each stomach have? How many stomachs have fewer than
+   1,000 reads?
+3. Which groups would you exclude, and which of these exclusions is a choice
+   you must report rather than an obvious cleaning step?
+
+```{r}
+#| label: ex-5-1
+#| eval: false
+d0 <- merge(gsl_redfish_dna, gsl_redfish_lineage, by = "prey_name", all.x = TRUE)
+
+# 1. share of reads by kingdom
+k <- ifelse(is.na(d0$kingdom), "(not placed)", d0$kingdom)
+round(100 * tapply(d0$reads, ___, sum) / sum(d0$reads), 2)
+
+# 2. depth per stomach
+depth <- tapply(d0$reads, d0$___, sum)
+summary(depth)
+sum(depth < ___)
+```
+
+::: {.callout-tip collapse="true"}
+## Hint
+The host (*Sebastes*), parasites (Nematoda) and land or freshwater groups
+(Insecta, Collembola, Mammalia…) cannot be prey. Algae and protists
+(Chromista, Plantae) may be in the water or in the prey's own gut: excluding
+them is a choice.
+:::
+
+# Exercise 5.2 · From reads to a diet (~15 min)
+
+**Goal:** clean the reads with a log, turn them into relative read abundance,
+and see what the threshold changes.
+
+**Task**
+
+1. Run `dv_read_filter()` with the exclusions below, drop unresolved reads,
+   a minimum of 1,000 prey reads per stomach and `min_rra = 0.01`. Read the
+   log: which step removes the most records? The most reads?
+2. Prepare the DNA diet with `weight_type = "rra"` and compare
+   `dv_resolution()` of the visual and DNA diets.
+3. Rerun the filter with `min_rra` = 0, 0.001, 0.01 and 0.05. For each, the
+   number of DNA records and species, and the DNA frequency of occurrence of
+   Calanoida. Which numbers move?
+
+```{r}
+#| label: ex-5-2
+#| eval: false
+not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
+              "Psocodea", "Mammalia", "Amoebozoa", "Rotifera", "Chromista",
+              "Plantae")
+
+# 1. the filter and its log
+d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+                    exclude = ___, drop_unresolved = TRUE,
+                    min_sample_reads = ___, min_rra = ___)
+attr(d, "read_filter")
+
+# 2. RRA diet and identification depth
+spec_d <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "reads", weight_type = ___,
+                  covariates = "size_class")
+dna <- dv_prepare(d, spec_d, taxonomy = "columns", verbose = FALSE)
+dv_resolution(vis)
+dv_resolution(___)
+
+# 3. threshold sensitivity
+sweep <- do.call(rbind, lapply(c(0, 0.001, 0.01, 0.05), function(th) {
+  di <- dv_read_filter(d0, "sample_id", "reads", exclude = not_prey,
+                       drop_unresolved = TRUE, min_sample_reads = 1000,
+                       min_rra = ___, verbose = FALSE)
+  pi <- dv_prepare(di, spec_d, taxonomy = "columns", verbose = FALSE)
+  cmp <- dv_compare_methods(vis, pi, rank = "order")
+  data.frame(min_rra = th, records = nrow(di),
+             species = length(unique(stats::na.omit(di$species))),
+             fo_calanoida = cmp$fo_b[cmp$taxon == ___])
+}))
+sweep
+```
+
+# Exercise 5.3 · Two methods, the same stomachs (~20 min)
+
+**Goal:** a paired comparison at a rank both methods reach.
+
+**Task**
+
+1. Compare the two methods at order with `dv_compare_methods()`, bootstrap
+   intervals included (`ci = TRUE, n_boot = 999, seed = 2025`). How many
+   stomachs are compared, and why not 185?
+2. Which orders does each method find alone (`detected_by`)? For which
+   orders does the interval of the difference in frequency exclude 0?
+3. Read `attr(cmp, "summary")`: the Schoener overlap of the shares and the
+   mean per-stomach Jaccard. What does each one measure?
+4. Repeat by `size_class`. Do both methods see the redfish move from copepods
+   (Calanoida) to shrimp (Decapoda) as they grow?
+5. Compare *Pasiphaea multidentata* at species and *Pasiphaea* at genus.
+   What do you conclude about the rank of detection claims?
+
+```{r}
+#| label: ex-5-3
+#| eval: false
+# 1-3. paired comparison at order
+cmp <- dv_compare_methods(vis, dna, rank = ___, labels = c("Visual", "DNA"),
+                          ci = TRUE, n_boot = 999, seed = 2025)
+attr(cmp, "summary")$n_units
+table(cmp$detected_by)
+cmp[cmp$fo_diff_lo > 0 | cmp$fo_diff_hi < 0, c("taxon", "fo_a", "fo_b")]
+attr(cmp, "summary")[, c("schoener", "schoener_lo", "schoener_hi", "jaccard_mean")]
+
+# 4. by size class
+bs <- dv_compare_methods(vis, dna, rank = "order", labels = c("Visual", "DNA"),
+                         by = ___)
+bs[bs$taxon %in% c("Calanoida", "Decapoda"),
+   c("size_class", "taxon", "fo_a", "fo_b", "share_a", "share_b")]
+
+# 5. species against genus
+sp <- dv_compare_methods(vis, dna, rank = "species")
+gn <- dv_compare_methods(vis, dna, rank = ___)
+sp[sp$taxon == "Pasiphaea multidentata", c("taxon", "fo_a", "fo_b")]
+gn[gn$taxon == "Pasiphaea", c("taxon", "fo_a", "fo_b")]
+```
+
+# Exercise 5.4 · Other DNA data, same object (~10 min)
+
+**Goal:** bring the two other common DNA formats into DietView.
+
+**Task**
+
+1. A pipeline gives an ASV-by-sample table with a lineage string (below).
+   Make it long with `dv_from_wide()`, adding up the two ASVs of herring, then
+   split the lineage with `dv_parse_lineage()`. What becomes of the
+   `Unassigned` reads?
+2. The seal data hold a diet fraction already combined from two markers by
+   the authors (`diet_fraction`). Prepare it with
+   `weight_type = "proportion"` and a `merge_note`, then print the prepared
+   object. Where will the note appear?
+3. Which family leads the seal diet in fraction (`pct_w`), and which in
+   occurrence (`pct_occ`)?
+
+```{r}
+#| label: ex-5-4
+#| eval: false
+# 1. a wide ASV table
+asv <- data.frame(
+  asv = c("ASV1", "ASV2", "ASV3", "ASV4"),
+  taxonomy = c(
+    "k__Animalia;p__Chordata;c__Teleostei;o__Clupeiformes;f__Clupeidae;g__Clupea;s__Clupea harengus",
+    "k__Animalia;p__Chordata;c__Teleostei;o__Clupeiformes;f__Clupeidae;g__Clupea;s__Clupea harengus",
+    "k__Animalia;p__Arthropoda;c__Copepoda;o__Calanoida;f__Calanidae;g__;s__",
+    "Unassigned"),
+  S1 = c(500, 120, 30, 10), S2 = c(0, 0, 800, 40), S3 = c(60, 0, 0, 5))
+
+long <- dv_from_wide(asv, taxa_in = ___, id_cols = c("asv", "taxonomy"),
+                     sample_col = "sample", value_col = "reads",
+                     collapse_by = ___)
+long <- dv_parse_lineage(long, col = ___)
+long[, c("sample", "reads", "prey_name", "family", "species")]
+
+# 2. proportions combined by the authors
+spec_s <- dv_spec(predator = "predator", stomach = "sample_id",
+                  prey_name = "prey_label", weight = "diet_fraction",
+                  weight_type = ___, unit_label = "scat",
+                  covariates = c("site", "year", "season", "lab"),
+                  merge_note = ___)
+seal <- dv_prepare(salish_seal_dna, spec_s, taxonomy = "table",
+                   lineage = salish_seal_lineage, verbose = FALSE)
+seal
+
+# 3. families
+fam <- dv_rank_table(dv_tree(seal), "Family")
+head(fam[order(-fam$pct_w), c("label", "pct_occ", "pct_w")], 5)
+```
+
+::: {.callout-tip collapse="true"}
+## For prey outside WoRMS
+Terrestrial and freshwater prey (birds, insects, rodents in scats) are better
+placed with the GBIF Backbone: `dv_taxonomy_gbif(names)` returns one lineage
+per name with how it was matched. It needs internet access, so it is not run
+here.
+:::

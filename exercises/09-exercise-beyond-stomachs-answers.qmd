@@ -1,0 +1,245 @@
+---
+title: "Exercises 5.1–5.4: Beyond stomach contents (answers)"
+subtitle: "Going further · development version"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(DietView)
+num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
+```
+
+Exercises: [09-exercise-beyond-stomachs](09-exercise-beyond-stomachs.qmd).
+Every chunk below is run when the site is rendered, with DietView
+`r packageVersion("DietView")`, so the numbers on this page are the ones your
+code should give. The one random step uses `seed = 2025`.
+
+```{r}
+#| label: ans-setup
+library(DietView)
+stopifnot(packageVersion("DietView") >= "0.1.0.9000")
+ranks <- c("kingdom", "phylum", "class", "order", "family", "genus", "species")
+lin <- gsl_redfish_lineage[c("prey_name", ranks)]
+spec_v <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "prey_weight_g", covariates = "size_class")
+vis <- dv_prepare(gsl_redfish_sca, spec_v, taxonomy = "table", lineage = lin,
+                  verbose = FALSE)
+```
+
+The warning is expected: 14 visual records of unidentifiable prey have no
+name. They are kept as unidentified material, so every ring of the visual
+sunburst still accounts for all the prey mass.
+
+# Exercise 5.1 · What is in the reads
+
+```{r}
+#| label: ans-5-1
+d0 <- merge(gsl_redfish_dna, gsl_redfish_lineage, by = "prey_name", all.x = TRUE)
+
+k <- ifelse(is.na(d0$kingdom), "(not placed)", d0$kingdom)
+kshare <- round(100 * tapply(d0$reads, k, sum) / sum(d0$reads), 2)
+kshare
+
+depth <- tapply(d0$reads, d0$sample_id, sum)
+summary(depth)
+sum(depth < 1000)
+```
+
+**Expected result.** `r kshare[["Animalia"]]` % of the reads are animals;
+Chromista (algae, dinoflagellates) take `r kshare[["Chromista"]]` % and Fungi
+`r kshare[["Fungi"]]` %. A typical stomach has about
+`r num(median(depth))` reads, but `r sum(depth < 1000)` have fewer than 1,000
+in all (the shallowest `r num(min(depth))`), and one more falls under 1,000
+once the non-prey reads are removed (exercise 5.2): in those, a few stray
+sequences make the whole "diet".
+
+- Cannot be prey: the host (*Sebastes*), the parasite *Anisakis* (Nematoda),
+  and land or freshwater groups (Fungi, Insecta, Collembola, Psocodea,
+  Mammalia, Amoebozoa, Rotifera), which come from the laboratory or the
+  reagents.
+- A choice to report: Chromista and Plantae. They are almost certainly the
+  prey of the prey or the water, but a reader should know they were removed.
+
+# Exercise 5.2 · From reads to a diet
+
+```{r}
+#| label: ans-5-2a
+not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
+              "Psocodea", "Mammalia", "Amoebozoa", "Rotifera", "Chromista",
+              "Plantae")
+d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+                    exclude = not_prey, drop_unresolved = TRUE,
+                    min_sample_reads = 1000, min_rra = 0.01)
+log <- attr(d, "read_filter")
+log
+```
+
+The exclusions remove the most reads
+(`r num(log$reads_removed[log$step == "exclude"])`); the 1 % threshold removes
+the most records (`r num(log$records_removed[log$step == "min_rra"])`) but few
+reads: they were mostly traces. The depth filter empties
+`r log$samples_emptied[log$step == "min_sample_reads"]` stomachs.
+Exclusion runs before the thresholds, so depth and RRA are measured on prey
+reads only.
+
+```{r}
+#| label: ans-5-2b
+spec_d <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "reads", weight_type = "rra",
+                  covariates = "size_class")
+dna <- dv_prepare(d, spec_d, taxonomy = "columns", verbose = FALSE)
+rv <- dv_resolution(vis); rd <- dv_resolution(dna)
+rv
+rd
+```
+
+DNA records reach species far more often
+(`r round(rd$p_records[rd$finest_rank == "Species"], 1)` % against
+`r round(rv$p_records[rv$finest_rank == "Species"], 1)` %). In shares of the
+diet, each method reaches species for about half of its material
+(`r round(rd$p_weight[rd$finest_rank == "Species"], 1)` % of the RRA,
+`r round(rv$p_weight[rv$finest_rank == "Species"], 1)` % of the visual mass):
+visual examination names the large prey, DNA the small and digested ones.
+
+```{r}
+#| label: ans-5-2c
+sweep <- do.call(rbind, lapply(c(0, 0.001, 0.01, 0.05), function(th) {
+  di <- dv_read_filter(d0, "sample_id", "reads", exclude = not_prey,
+                       drop_unresolved = TRUE, min_sample_reads = 1000,
+                       min_rra = th, verbose = FALSE)
+  pi <- dv_prepare(di, spec_d, taxonomy = "columns", verbose = FALSE)
+  cmp <- dv_compare_methods(vis, pi, rank = "order")
+  data.frame(min_rra = th, records = nrow(di),
+             species = length(unique(stats::na.omit(di$species))),
+             fo_calanoida = round(cmp$fo_b[cmp$taxon == "Calanoida"], 1),
+             schoener = round(attr(cmp, "schoener"), 2),
+             jaccard = round(attr(cmp, "jaccard_mean"), 2))
+}))
+sweep
+```
+
+Without a threshold, DNA finds copepods in
+`r sweep$fo_calanoida[sweep$min_rra == 0]` % of the stomachs; at 1 %, in
+`r sweep$fo_calanoida[sweep$min_rra == 0.01]` %. The number of species also
+falls sharply. The Schoener overlap of the shares barely moves, because the
+records under the threshold carry almost no RRA; the per-stomach Jaccard
+moves more. Occurrence-based results are the fragile ones: report the
+threshold, with this table as a sensitivity.
+
+# Exercise 5.3 · Two methods, the same stomachs
+
+```{r}
+#| label: ans-5-3a
+cmp <- dv_compare_methods(vis, dna, rank = "order", labels = c("Visual", "DNA"),
+                          ci = TRUE, n_boot = 999, seed = 2025)
+s <- attr(cmp, "summary")
+s$n_units
+table(cmp$detected_by)
+sig <- cmp[cmp$fo_diff_lo > 0 | cmp$fo_diff_hi < 0,
+           c("taxon", "fo_a", "fo_b", "fo_diff_lo", "fo_diff_hi")]
+sig[-1] <- lapply(sig[-1], round, 1)
+sig
+round(s[, c("schoener", "schoener_lo", "schoener_hi", "jaccard_mean")], 2)
+```
+
+**Expected result.** `r s$n_units` stomachs are compared: the
+`r 185 - s$n_units` stomachs emptied by the depth filter are left out of the
+visual side too, so the comparison stays paired.
+`r sum(cmp$detected_by == "DNA")` orders are found by DNA alone (soft or small
+prey: polychaetes, ostracods, pteropods, small fishes) and
+`r sum(cmp$detected_by == "Visual")` by visual examination alone. DNA finds
+Calanoida, Decapoda and Mysida in more stomachs (intervals above 0): that is
+the digested material. Amphipoda go the other way, but their interval
+includes 0; most of their DNA falls under the 1 % threshold.
+
+The Schoener overlap (`r sprintf("%.2f", s$schoener)`) compares the two diets
+as shares, pooled over stomachs. The mean Jaccard
+(`r sprintf("%.2f", s$jaccard_mean)`) compares the prey lists stomach by
+stomach. The intervals are not adjusted for the number of orders compared:
+read them as a guide.
+
+```{r}
+#| label: ans-5-3b
+bs <- dv_compare_methods(vis, dna, rank = "order", labels = c("Visual", "DNA"),
+                         by = "size_class")
+key <- bs[bs$taxon %in% c("Calanoida", "Decapoda"),
+          c("size_class", "taxon", "fo_a", "fo_b", "share_a", "share_b")]
+key[3:6] <- lapply(key[3:6], round, 1)
+key[order(key$taxon, key$size_class), ]
+```
+
+Both methods see the shift in the shares: Calanoida fall and Decapoda rise
+from small to large redfish, in mass and in RRA. In occurrence, the 1 %
+per-stomach threshold is what lets DNA see it; without it, DNA finds copepods
+in almost every redfish of every size.
+
+```{r}
+#| label: ans-5-3c
+sp <- dv_compare_methods(vis, dna, rank = "species")
+gn <- dv_compare_methods(vis, dna, rank = "genus")
+psp <- sp[sp$taxon == "Pasiphaea multidentata", c("taxon", "fo_a", "fo_b")]
+pgn <- gn[gn$taxon == "Pasiphaea", c("taxon", "fo_a", "fo_b")]
+rbind(psp, pgn)
+```
+
+At species, DNA seems to miss *Pasiphaea multidentata*
+(`r round(psp$fo_b, 1)` % against `r round(psp$fo_a, 1)` %); at genus, DNA
+finds *Pasiphaea* in `r round(pgn$fo_b, 1)` % of the stomachs, almost three
+times the visual `r round(pgn$fo_a, 1)` %. Most of its reads match several
+species equally well and stop at genus. Make detection claims at the finest
+rank both methods resolve, as for identification depth in session 3.
+
+# Exercise 5.4 · Other DNA data, same object
+
+```{r}
+#| label: ans-5-4a
+asv <- data.frame(
+  asv = c("ASV1", "ASV2", "ASV3", "ASV4"),
+  taxonomy = c(
+    "k__Animalia;p__Chordata;c__Teleostei;o__Clupeiformes;f__Clupeidae;g__Clupea;s__Clupea harengus",
+    "k__Animalia;p__Chordata;c__Teleostei;o__Clupeiformes;f__Clupeidae;g__Clupea;s__Clupea harengus",
+    "k__Animalia;p__Arthropoda;c__Copepoda;o__Calanoida;f__Calanidae;g__;s__",
+    "Unassigned"),
+  S1 = c(500, 120, 30, 10), S2 = c(0, 0, 800, 40), S3 = c(60, 0, 0, 5))
+
+long <- dv_from_wide(asv, taxa_in = "rows", id_cols = c("asv", "taxonomy"),
+                     sample_col = "sample", value_col = "reads",
+                     collapse_by = "taxonomy")
+long <- dv_parse_lineage(long, col = "taxonomy")
+long[, c("sample", "reads", "prey_name", "family", "species")]
+```
+
+The two herring ASVs of S1 become one record of 620 reads (`collapse_by`
+adds up ASVs with the same assignment, within each sample). Empty ranks
+(`g__`, `s__`) become `NA`, so the copepod record stops at family. The
+`Unassigned` reads stay in the table with no name: they remain in the
+denominator as unidentified material instead of disappearing (remove them with
+`dv_read_filter(drop_unresolved = TRUE)` if that is your choice, and say so).
+
+```{r}
+#| label: ans-5-4b
+spec_s <- dv_spec(predator = "predator", stomach = "sample_id",
+                  prey_name = "prey_label", weight = "diet_fraction",
+                  weight_type = "proportion", unit_label = "scat",
+                  covariates = c("site", "year", "season", "lab"),
+                  merge_note = "16S and COI fractions combined by the authors (Thomas et al. 2022)")
+seal <- dv_prepare(salish_seal_dna, spec_s, taxonomy = "table",
+                   lineage = salish_seal_lineage, verbose = FALSE)
+seal
+
+fam <- dv_rank_table(dv_tree(seal), "Family")
+top <- head(fam[order(-fam$pct_w), c("label", "pct_occ", "pct_w")], 5)
+top[-1] <- lapply(top[-1], round, 1)
+top
+```
+
+`weight_type = "proportion"` takes the fractions as they are (only checked,
+never rescaled). The `merge_note` is printed with the prepared object and is
+shown in the dashboard (`dv_build_html()`) and in the Shiny app, so a reader
+knows how the proportions were made. `r top$label[1]` lead in diet fraction
+(`r top$pct_w[1]` %), while `r fam$label[which.max(fam$pct_occ)]` lead in
+occurrence (`r round(max(fam$pct_occ), 1)` % of the records): a frequent prey
+is not necessarily a large part of the diet.

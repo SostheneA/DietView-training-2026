@@ -1,0 +1,61 @@
+---
+title: "Going further · Beyond stomach contents"
+subtitle: "Optional module, about 75 minutes · development version of DietView"
+image: "../slides/images/s5_two_methods.png"
+description: "DNA metabarcoding reads, read filtering, two methods on the same stomachs, other DNA formats"
+toc: true
+toc-depth: 2
+---
+
+::: {.question}
+**By the end of this module:** participants can (1) inspect and clean a table of DNA reads with a logged filter, (2) turn reads into a diet in relative read abundance and report the read threshold as a sensitivity, (3) compare visual examination and DNA metabarcoding of the same stomachs, prey by prey and stratum by stratum, (4) bring wide ASV tables, lineage strings and combined marker proportions into DietView.
+:::
+
+::: {.callout-important}
+## Development version required
+This module uses functions that are not in DietView 0.1.0. Install the
+development version before starting:
+`pak::pak("SostheneA/DietView@DietView_dev")`, then check that
+`packageVersion("DietView")` is 0.1.0.9000 or later. Functions and arguments
+may still change before its release.
+:::
+
+Trainer notes for this module: [Going further notes](../trainer/07-going-further-notes.qmd) (not for participants).
+
+## From DNA reads to a diet
+
+<span class='block-time'>0:00–0:35</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/18-dna-reads.html" loading="lazy" title="Slides: From DNA reads to a diet"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/18-dna-reads.html' target='_blank'>View slides in full screen</a> <a href='../exercises/09-exercise-beyond-stomachs.html'>Exercises 5.1–5.2</a> <a href='../exercises/09-exercise-beyond-stomachs-answers.html'>Answers</a>
+:::
+
+## Two methods, the same stomachs
+
+<span class='block-time'>0:35–1:15</span>
+
+```{=html}
+<iframe class="slide-deck" src="../slides/19-two-methods.html" loading="lazy" title="Slides: Two methods, the same stomachs"></iframe>
+```
+
+::: {.block-links}
+<a href='../slides/19-two-methods.html' target='_blank'>View slides in full screen</a> <a href='../exercises/09-exercise-beyond-stomachs.html'>Exercises 5.3–5.4</a> <a href='../exercises/09-exercise-beyond-stomachs-answers.html'>Answers</a>
+:::
+
+## Data
+
+- `gsl_redfish_sca`, `gsl_redfish_dna`, `gsl_redfish_lineage`: 185 beaked
+  redfish stomachs, estuary and northern Gulf of St. Lawrence, visual and COI
+  metabarcoding. Brown-Vuillemin et al. (2025) *Environmental DNA*,
+  doi:10.1002/edn3.70045. CC0.
+- `salish_seal_dna`, `salish_seal_lineage`: 4,625 harbour seal scats, Salish
+  Sea, 2012–2018. Thomas et al. (2022) *Scientific Data*,
+  doi:10.1038/s41597-022-01152-5. CC0.
+
+Both ship with the development version of DietView; see `?gsl_redfish_dna`
+and `?salish_seal_dna`. The package article "Two methods, the same stomachs"
+goes further on the redfish case (comparison with the published analysis).

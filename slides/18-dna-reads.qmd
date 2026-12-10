@@ -1,0 +1,242 @@
+---
+title: "From DNA reads to a diet"
+subtitle: "DietView course · Going further · Development version"
+format:
+  revealjs:
+    footer: "DietView course · Going further · Data: Brown-Vuillemin et al. 2025 (CC0), Thomas et al. 2022 (CC0)"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(DietView)
+ranks <- c("kingdom", "phylum", "class", "order", "family", "genus", "species")
+lin <- gsl_redfish_lineage[c("prey_name", ranks)]
+spec_v <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "prey_weight_g", covariates = "size_class")
+vis <- suppressWarnings(dv_prepare(gsl_redfish_sca, spec_v, taxonomy = "table",
+                                   lineage = lin, verbose = FALSE))
+d0 <- merge(gsl_redfish_dna, gsl_redfish_lineage, by = "prey_name", all.x = TRUE)
+not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
+              "Psocodea", "Mammalia", "Amoebozoa", "Rotifera", "Chromista",
+              "Plantae")
+d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+                    exclude = not_prey, drop_unresolved = TRUE,
+                    min_sample_reads = 1000, min_rra = 0.01, verbose = FALSE)
+spec_d <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "reads", weight_type = "rra",
+                  covariates = "size_class")
+dna <- dv_prepare(d, spec_d, taxonomy = "columns", verbose = FALSE)
+depth <- tapply(d0$reads, d0$sample_id, sum)
+kshare <- round(100 * tapply(d0$reads, ifelse(is.na(d0$kingdom), "(not placed)", d0$kingdom), sum) / sum(d0$reads), 1)
+num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
+```
+
+## Where this module sits
+
+- The four sessions used **one** kind of data: prey seen and weighed in
+  stomachs.
+- Diet studies now also use **DNA metabarcoding** of stomachs and scats, often
+  next to visual examination.
+- The development version of DietView (0.1.0.9000) reads those data into the
+  same prepared object, so every tool of the course applies.
+
+::: {.key}
+This module needs the development version:
+`pak::pak("SostheneA/DietView@DietView_dev")`. Functions and arguments may
+still change before its release.
+:::
+
+::: notes
+Optional module, about 75 minutes, after session 4 or as self-study. Check
+that `packageVersion("DietView")` is 0.1.0.9000 or later on every laptop
+before starting: the new functions do not exist in 0.1.0.
+:::
+
+## The case: one set of stomachs, two methods
+
+- `r num(length(unique(gsl_redfish_sca$sample_id)))` beaked redfish stomachs,
+  estuary and northern Gulf of St. Lawrence (Brown-Vuillemin et al. 2025, CC0).
+- Each stomach examined **twice**:
+  - by eye, prey weighed in grams: `gsl_redfish_sca`;
+  - by COI metabarcoding, reads per taxon: `gsl_redfish_dna`.
+- One frozen WoRMS lineage for both: `gsl_redfish_lineage`.
+- Covariate: `size_class` (< 20 cm, 20–30 cm, ≥ 30 cm).
+
+::: {.small}
+A secondary analysis of the published taxon tables, not a rerun of the
+sequence pipeline.
+:::
+
+::: notes
+The sampling unit is the same in both tables (`sample_id`): that is what
+makes a paired comparison possible in the next deck.
+:::
+
+## A read table is not a diet yet
+
+```{r}
+#| label: kingdom
+d0 <- merge(gsl_redfish_dna, gsl_redfish_lineage, by = "prey_name", all.x = TRUE)
+k <- ifelse(is.na(d0$kingdom), "(not placed)", d0$kingdom)
+round(100 * tapply(d0$reads, k, sum) / sum(d0$reads), 1)   # % of all reads
+summary(tapply(d0$reads, d0$sample_id, sum))               # reads per stomach
+```
+
+- Fungi, algae, protists: contaminants, water, or the prey of the prey.
+- Some stomachs have a few dozen reads, against ~100,000 for most.
+
+::: notes
+`r kshare[["Chromista"]]` % of reads are Chromista and `r kshare[["Fungi"]]` %
+Fungi. The shallowest stomach has `r num(min(depth))` reads: a handful of stray
+sequences can make its whole "diet".
+:::
+
+## `dv_read_filter()`: one logged pass
+
+```{r}
+#| label: read-filter
+#| eval: false
+not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
+              "Psocodea", "Mammalia", "Amoebozoa", "Rotifera",
+              "Chromista", "Plantae")
+d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+                    exclude = not_prey,       # host, parasites, contaminants
+                    drop_unresolved = TRUE,   # reads with no assignment
+                    min_sample_reads = 1000,  # shallow stomachs
+                    min_rra = 0.01)           # < 1 % of a stomach's prey reads
+```
+
+```{r}
+#| label: read-filter-log
+#| echo: false
+attr(d, "read_filter")
+```
+
+::: notes
+Fixed order: blanks, exclusions, unresolved, sample depth, rare taxa, then
+per-record thresholds. Exclusion comes first, so depth and RRA are measured on
+prey reads, not on a total inflated by host DNA. `blanks =` takes the ids of
+extraction and PCR blanks and subtracts, per taxon, the largest count seen in
+a blank. The published redfish reads already had the blanks removed.
+:::
+
+## Every choice is written down
+
+- `exclude`: by name or by rank (*Sebastes* is the host; Nematoda a parasite;
+  Chromista and Plantae a choice to report).
+- The log says how many records, reads and stomachs each step removed.
+- `r num(length(unique(d$sample_id)))` of `r num(length(unique(d0$sample_id)))`
+  stomachs keep prey reads; `r num(nrow(d))` of `r num(nrow(d0))` records.
+
+::: {.key}
+Report the log in the methods: each exclusion, the depth and the threshold.
+:::
+
+## Reads become relative read abundance
+
+```{r}
+#| label: rra
+#| eval: false
+spec_d <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "reads", weight_type = "rra",
+                  covariates = "size_class")
+dna <- dv_prepare(d, spec_d, taxonomy = "columns", verbose = FALSE)
+```
+
+- `weight_type = "rra"`: reads are turned into proportions **within each
+  stomach**, then averaged; every stomach counts once.
+- `taxonomy = "columns"`: the lineage is already in the table.
+- Everything else is the course: `dv_tree()`, `dv_sunburst()`,
+  `dv_resolution()`, `dv_foodweb()`, `dv_build_html()`.
+
+::: notes
+Pooled reads would give a deep library more weight than a shallow one; mean
+RRA gives each stomach the same weight. Say which one you report.
+:::
+
+## Identification depth: DNA goes deeper
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Visual**
+
+```{r}
+#| label: res-vis
+#| echo: false
+r <- dv_resolution(vis); r$p_records <- round(r$p_records, 1); r$p_weight <- round(r$p_weight, 1)
+r[, c("finest_rank", "p_records", "p_weight")]
+```
+:::
+
+::: {.column width="50%"}
+**DNA (RRA)**
+
+```{r}
+#| label: res-dna
+#| echo: false
+r <- dv_resolution(dna); r$p_records <- round(r$p_records, 1); r$p_weight <- round(r$p_weight, 1)
+r[, c("finest_rank", "p_records", "p_weight")]
+```
+:::
+
+::::
+
+::: notes
+Most DNA records reach species, against about a fifth of the visual ones. In
+shares of the diet each method reaches species for about half of its
+material: visual examination names the large prey, DNA the small and digested
+ones.
+:::
+
+## The threshold is a result
+
+```{r}
+#| label: sweep
+#| echo: false
+sweep <- do.call(rbind, lapply(c(0, 0.001, 0.01, 0.05), function(th) {
+  di <- dv_read_filter(d0, "sample_id", "reads", exclude = not_prey,
+                       drop_unresolved = TRUE, min_sample_reads = 1000,
+                       min_rra = th, verbose = FALSE)
+  pi <- dv_prepare(di, spec_d, taxonomy = "columns", verbose = FALSE)
+  cmp <- dv_compare_methods(vis, pi, rank = "order", labels = c("Visual", "DNA"))
+  data.frame(min_rra = th, records = nrow(di),
+             species = length(unique(stats::na.omit(di$species))),
+             fo_calanoida = round(cmp$fo_b[cmp$taxon == "Calanoida"], 1),
+             fo_amphipoda = round(cmp$fo_b[cmp$taxon == "Amphipoda"], 1),
+             schoener = round(attr(cmp, "schoener"), 2),
+             jaccard = round(attr(cmp, "jaccard_mean"), 2))
+}))
+sweep
+```
+
+::: {.key}
+Frequencies of occurrence move with the read threshold; shares of the diet
+hardly do. Report the threshold as a sensitivity, not as a detail.
+:::
+
+::: notes
+Without a threshold, DNA "detects" copepods in nearly every stomach, often
+from a handful of reads. Low-abundance records carry almost no RRA, so the
+Schoener overlap barely moves; the per-stomach Jaccard does. Occurrence-based
+conclusions are the fragile ones (Deagle et al. 2019).
+:::
+
+## Exercises 5.1–5.2 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~25 min): from reads to a diet
+
+1. What are the reads assigned to? How deep is each stomach?
+2. Filter with `dv_read_filter()` and read its log.
+3. Prepare the DNA diet in RRA; compare its identification depth with the
+   visual one.
+4. Vary `min_rra`: which numbers move, which do not?
+
+- Exercise: [09-exercise-beyond-stomachs](../exercises/09-exercise-beyond-stomachs.qmd)
+- Plain R script: `scripts/09-exercise-beyond-stomachs.R`
+:::

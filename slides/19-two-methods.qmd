@@ -1,0 +1,201 @@
+---
+title: "Two methods, the same stomachs"
+subtitle: "DietView course · Going further · Development version"
+format:
+  revealjs:
+    footer: "DietView course · Going further · Data: Brown-Vuillemin et al. 2025 (CC0), Thomas et al. 2022 (CC0)"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(DietView)
+ranks <- c("kingdom", "phylum", "class", "order", "family", "genus", "species")
+lin <- gsl_redfish_lineage[c("prey_name", ranks)]
+spec_v <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "prey_weight_g", covariates = "size_class")
+vis <- suppressWarnings(dv_prepare(gsl_redfish_sca, spec_v, taxonomy = "table",
+                                   lineage = lin, verbose = FALSE))
+d0 <- merge(gsl_redfish_dna, gsl_redfish_lineage, by = "prey_name", all.x = TRUE)
+not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
+              "Psocodea", "Mammalia", "Amoebozoa", "Rotifera", "Chromista",
+              "Plantae")
+d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+                    exclude = not_prey, drop_unresolved = TRUE,
+                    min_sample_reads = 1000, min_rra = 0.01, verbose = FALSE)
+spec_d <- dv_spec(predator = "predator", predator_latin = "predator_latin",
+                  stomach = "sample_id", prey_name = "prey_name",
+                  weight = "reads", weight_type = "rra",
+                  covariates = "size_class")
+dna <- dv_prepare(d, spec_d, taxonomy = "columns", verbose = FALSE)
+cmp <- dv_compare_methods(vis, dna, rank = "order", labels = c("Visual", "DNA"),
+                          ci = TRUE, n_boot = 999, seed = 2025)
+s <- attr(cmp, "summary")
+r1 <- function(x) sprintf("%.1f", x)
+r2 <- function(x) sprintf("%.2f", x)
+row <- function(t) cmp[cmp$taxon == t, ]
+```
+
+## Paired questions
+
+When both methods are applied to the **same stomachs**:
+
+- which prey does each method detect?
+- in how many stomachs does each method detect it?
+- does a prey's share of the diet depend on the method?
+- how much of that depends on how the reads were cleaned?
+
+::: {.key}
+Neither method is the true diet. Visual examination weighs what is still
+recognizable; DNA detects what is digested beyond recognition.
+:::
+
+## `dv_compare_methods()`
+
+```{r}
+#| label: compare-code
+#| eval: false
+cmp <- dv_compare_methods(vis, dna, rank = "order",
+                          labels = c("Visual", "DNA"),
+                          ci = TRUE, n_boot = 999, seed = 2025)
+```
+
+- Only stomachs present in **both** objects: `r s$n_units` here (the 12
+  emptied by the depth filter are left out of the visual side too).
+- Per prey: `fo_a`, `fo_b` (frequency of occurrence), `n_both`, `n_only_a`,
+  `n_only_b`, `share_a`, `share_b`, `detected_by`.
+- `ci = TRUE`: paired bootstrap on stomachs, an interval for every frequency,
+  share and difference (B minus A).
+- `attr(cmp, "summary")`: Schoener overlap of the shares, mean per-stomach
+  Jaccard of the prey lists.
+
+## Read the table row by row
+
+```{r}
+#| label: compare-table
+#| echo: false
+t <- head(cmp[, c("taxon", "fo_a", "fo_b", "n_both", "n_only_a", "n_only_b",
+                  "share_a", "share_b")], 8)
+num <- vapply(t, is.numeric, TRUE); t[num] <- lapply(t[num], round, 1)
+t
+```
+
+::: notes
+Calanoida, Decapoda, Mysida: both methods find them, DNA in more stomachs
+(`n_only_b`), the digested material. Amphipoda: visual examination alone finds
+them in `r row("Amphipoda")$n_only_a` stomachs; most of that DNA is under the
+1 % threshold. Decapoda: `r r1(row("Decapoda")$share_a)` % of the visual mass
+but `r r1(row("Decapoda")$share_b)` % of the RRA: mass and RRA are different
+currencies.
+:::
+
+## One method against the other
+
+```{r}
+#| label: compare-plot
+#| echo: false
+#| fig-alt: "Frequency of occurrence of each prey order by DNA against visual examination, with bootstrap intervals; most orders lie above the diagonal."
+p <- dv_compare_methods(vis, dna, rank = "order", labels = c("Visual", "DNA"),
+                        ci = TRUE, n_boot = 199, seed = 2025, plot = TRUE, metric = "fo")
+p$width <- 1000; p$height <- 470
+p
+```
+
+## What the summary says
+
+- Schoener overlap of the diet shares: **`r r2(s$schoener)`**
+  [`r r2(s$schoener_lo)`–`r r2(s$schoener_hi)`].
+- Mean per-stomach Jaccard of the prey lists: **`r r2(s$jaccard_mean)`**.
+- `r attr(cmp, "n_empty_a")` stomachs have no visual prey identified to order:
+  they count in both denominators but cannot hold a detection at this rank.
+
+::: {.key}
+The intervals are not adjusted for the number of orders compared: read them
+as a guide, not as a series of tests.
+:::
+
+## Compare at a rank both methods reach
+
+```{r}
+#| label: species-genus
+sp <- dv_compare_methods(vis, dna, rank = "species", labels = c("Visual", "DNA"))
+gn <- dv_compare_methods(vis, dna, rank = "genus", labels = c("Visual", "DNA"))
+x <- rbind(sp[sp$taxon == "Pasiphaea multidentata", c("taxon", "fo_a", "fo_b")],
+           gn[gn$taxon == "Pasiphaea", c("taxon", "fo_a", "fo_b")])
+x$fo_a <- round(x$fo_a, 1); x$fo_b <- round(x$fo_b, 1); x
+```
+
+- Most *Pasiphaea* reads match several species equally well: DNA stops at
+  genus. At species, DNA seems to miss a shrimp it finds most often.
+
+::: notes
+Same rule as identification depth in session 3: make detection claims at the
+finest rank that both methods resolve.
+:::
+
+## `by =`: is the size shift method dependent?
+
+```{r}
+#| label: by-size
+#| echo: false
+bs <- dv_compare_methods(vis, dna, rank = "order", labels = c("Visual", "DNA"),
+                         by = "size_class")
+k <- bs[bs$taxon %in% c("Calanoida", "Decapoda"),
+        c("size_class", "taxon", "fo_a", "fo_b", "share_a", "share_b")]
+num <- vapply(k, is.numeric, TRUE); k[num] <- lapply(k[num], round, 1)
+k$size_class <- factor(k$size_class, c("< 20 cm", "20-30 cm", ">= 30 cm"))
+k <- k[order(k$taxon, k$size_class), ]; rownames(k) <- NULL; k
+```
+
+::: notes
+Both methods see redfish move from copepods to shrimp as they grow, in mass
+and RRA alike. For occurrence, the per-stomach 1 % threshold decides: without
+it, DNA finds copepods in almost every redfish and the shift disappears.
+:::
+
+## Other DNA data, same object
+
+- **Wide tables** (ASV × sample): `dv_from_wide()` makes the long table;
+  `collapse_by` adds up ASVs with the same assignment.
+- **Lineage strings** (`k__Animalia;p__Chordata;…`): `dv_parse_lineage()`
+  makes the rank columns; placeholders become `NA`.
+- **Proportions you combined yourself** (two markers):
+  `weight_type = "proportion"` keeps them as they are; `merge_note` says how
+  they were made, and is shown in the dashboard and the app.
+- **Terrestrial or freshwater prey**: `dv_taxonomy_gbif()`, the GBIF Backbone,
+  with a per-name log of how each name was matched.
+
+::: notes
+Example data: `salish_seal_dna` (Thomas et al. 2022), 4,625 harbour seal
+scats, with a diet fraction already combined from 16S and COI by the authors.
+:::
+
+## Exercises 5.3–5.4 {.exercise-slide}
+
+::: {.callout-note}
+## Your turn (~30 min): two methods, the same stomachs
+
+1. Compare the two methods at order, with intervals. Which prey does each
+   method see alone?
+2. Repeat by size class. Do both methods see the size shift?
+3. Species against genus for *Pasiphaea*.
+4. Bring in other DNA data: a wide ASV table, and the seal diet fractions.
+
+- Exercise: [09-exercise-beyond-stomachs](../exercises/09-exercise-beyond-stomachs.qmd)
+- Plain R script: `scripts/09-exercise-beyond-stomachs.R`
+:::
+
+## What to report
+
+- Every exclusion of `dv_read_filter()` and why; the blanks; the depth and
+  the read threshold, with a sensitivity.
+- The currency of each method (mass, mean RRA, proportions as supplied).
+- The rank of every comparison, and the stomachs left out.
+- Intervals from the paired bootstrap, read as a guide.
+
+::: {.small}
+Brown-Vuillemin et al. (2025) Environmental DNA, doi:10.1002/edn3.70045 ·
+Thomas et al. (2022) Scientific Data, doi:10.1038/s41597-022-01152-5 ·
+Deagle et al. (2019) Molecular Ecology 28: 391–406.
+:::

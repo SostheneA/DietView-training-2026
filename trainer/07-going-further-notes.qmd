@@ -1,0 +1,64 @@
+---
+title: "Going further: trainer notes"
+subtitle: "Optional module · development version of DietView"
+---
+
+::: {.callout-warning}
+Trainer notes — not for participants.
+:::
+
+## Before the module
+
+- Every laptop needs the **development version**:
+  `pak::pak("SostheneA/DietView@DietView_dev")`, then
+  `packageVersion("DietView")` 0.1.0.9000 or later. Check it at the break
+  before the module: installing from GitHub on a locked-down laptop can take
+  ten minutes or fail behind a proxy.
+- Participants who stay on 0.1.0 can follow the decks and read the answers
+  page, which is rendered with its output.
+- The data ship with the package: no download, no network. Only
+  `dv_taxonomy_gbif()` needs internet, and it is only mentioned.
+
+## Timing
+
+| Time | Block | Deck | Exercises |
+|:--|:--|:--|:--|
+| 0:00–0:15 | From DNA reads to a diet | 18 | — |
+| 0:15–0:35 | Exercises | | 5.1–5.2 |
+| 0:35–0:50 | Two methods, the same stomachs | 19 | — |
+| 0:50–1:15 | Exercises and debrief | | 5.3–5.4 |
+
+## Key messages
+
+- A read table is not a diet: host DNA, parasites, contaminants, and shallow
+  samples come first. `dv_read_filter()` removes them in a fixed order and
+  logs every step; the log goes in the methods.
+- `weight_type = "rra"` turns reads into proportions within each stomach and
+  averages them: each stomach counts once. Pooled reads would favour deep
+  libraries.
+- The read threshold changes frequencies of occurrence a lot and diet shares
+  very little. Report it with a sensitivity (exercise 5.2).
+- `dv_compare_methods()` is paired: only the stomachs present in both objects
+  are compared, and the bootstrap resamples stomachs with both methods
+  together. The intervals are a guide, not a series of tests.
+- Compare at a rank both methods reach (the *Pasiphaea* case), the same rule
+  as identification depth in session 3.
+- Mass and RRA are different currencies: a large shrimp weighs a lot without
+  yielding more DNA than a few copepods.
+
+## Common mistakes and how to unblock
+
+- `could not find function "dv_read_filter"`: still on 0.1.0. Restart R
+  after installing the development version.
+- `dv_prepare()` on the DNA table with `taxonomy = "table"`: the lineage is
+  already in the merged table, use `taxonomy = "columns"`.
+- Forgetting `weight_type = "rra"`: reads are then summed as if they were
+  grams, and deep stomachs dominate.
+- Reading `n_only_b` as "DNA is better": many DNA-only detections sit just
+  above the threshold; rerun 5.3 with `min_rra = 0` to see how many.
+
+## Debrief questions
+
+- Which of your exclusions would a reviewer question?
+- Would you report the diet in occurrence or in shares from DNA alone? Why?
+- In your own data, which rank do both methods reach?
