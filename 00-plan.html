@@ -147,6 +147,11 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./sessions/s4-sharing.html">
  <span class="dropdown-text">4 · Sharing and extending</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./sessions/s5-going-further.html">
+ <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -186,6 +191,11 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./exercises/08-exercise-capstone.html">
  <span class="dropdown-text">4.4 · Capstone report</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./exercises/09-exercise-beyond-stomachs.html">
+ <span class="dropdown-text">5.1–5.4 · Beyond stomach contents (going further)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -220,6 +230,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="./trainer/06-quiz-and-feedback.html">
  <span class="dropdown-text">Quiz and feedback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./trainer/07-going-further-notes.html">
+ <span class="dropdown-text">Going further notes</span></a>
   </li>  
     </ul>
   </li>
@@ -257,6 +271,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#session-2-counting-the-diet-honestly" id="toc-session-2-counting-the-diet-honestly" class="nav-link" data-scroll-target="#session-2-counting-the-diet-honestly">Session 2 · Counting the diet honestly</a></li>
   <li><a href="#session-3-comparing-diets" id="toc-session-3-comparing-diets" class="nav-link" data-scroll-target="#session-3-comparing-diets">Session 3 · Comparing diets</a></li>
   <li><a href="#session-4-sharing-and-extending" id="toc-session-4-sharing-and-extending" class="nav-link" data-scroll-target="#session-4-sharing-and-extending">Session 4 · Sharing and extending</a></li>
+  <li><a href="#going-further-beyond-stomach-contents-optional" id="toc-going-further-beyond-stomach-contents-optional" class="nav-link" data-scroll-target="#going-further-beyond-stomach-contents-optional">Going further · Beyond stomach contents (optional)</a></li>
   <li><a href="#materials-per-block" id="toc-materials-per-block" class="nav-link" data-scroll-target="#materials-per-block">Materials per block</a></li>
   <li><a href="#function-coverage-all-23-exports" id="toc-function-coverage-all-23-exports" class="nav-link" data-scroll-target="#function-coverage-all-23-exports">Function coverage (all 23 exports)</a></li>
   </ul>
@@ -521,6 +536,41 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><strong>Wrap-up</strong>, evaluation, where to get help (issues, documentation site, citation).</td>
 <td style="text-align: left;"><code>citation("DietView")</code></td>
 <td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="going-further-beyond-stomach-contents-optional" class="level2">
+<h2 class="anchored" data-anchor-id="going-further-beyond-stomach-contents-optional">Going further · Beyond stomach contents (optional)</h2>
+<p>About 75 minutes, after session 4 or as self-study. It uses the development version of DietView (0.1.0.9000), installed with <code>pak::pak("SostheneA/DietView@DietView_dev")</code>, and its example data: the visual and COI metabarcoding diets of the same 185 beaked redfish stomachs (Brown-Vuillemin et al.&nbsp;2025) and the harbour seal scats of the Salish Sea (Thomas et al.&nbsp;2022).</p>
+<p>Learning objectives: participants can (1) inspect and clean DNA reads with a logged filter, (2) turn reads into relative read abundance and report the read threshold as a sensitivity, (3) compare two methods applied to the same stomachs, (4) bring wide ASV tables, lineage strings and combined marker proportions into DietView.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 31%">
+<col style="width: 22%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Time</th>
+<th style="text-align: left;">Block</th>
+<th style="text-align: left;">Functions / content</th>
+<th style="text-align: left;">Exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0:00–0:35</td>
+<td style="text-align: left;"><strong>From DNA reads to a diet</strong>: what the reads are assigned to, sample depth, host, parasites and contaminants, relative read abundance, the read threshold.</td>
+<td style="text-align: left;"><code>dv_read_filter()</code>, <code>dv_spec(weight_type = "rra")</code>, <code>dv_resolution()</code></td>
+<td style="text-align: left;">5.1 what is in the reads; 5.2 filter, RRA diet, threshold sensitivity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0:35–1:15</td>
+<td style="text-align: left;"><strong>Two methods, the same stomachs</strong>: paired comparison by prey, bootstrap intervals, by size class, the rank both methods reach; other DNA formats.</td>
+<td style="text-align: left;"><code>dv_compare_methods()</code>, <code>dv_from_wide()</code>, <code>dv_parse_lineage()</code>, <code>dv_spec(weight_type = "proportion", merge_note)</code>, <code>dv_taxonomy_gbif()</code></td>
+<td style="text-align: left;">5.3 visual vs DNA at order, by size class, species vs genus; 5.4 a wide ASV table and the seal diet fractions</td>
 </tr>
 </tbody>
 </table>

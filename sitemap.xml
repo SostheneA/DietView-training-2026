@@ -1,100 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/06-quiz-and-feedback.html</loc>
-    <lastmod>2026-12-08T19:54:12.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/07-going-further-notes.html</loc>
+    <lastmod>2026-12-10T12:29:54.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/04-session-notes.html</loc>
-    <lastmod>2026-12-08T19:44:38.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/05-faq-troubleshooting.html</loc>
+    <lastmod>2026-12-08T19:44:46.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/02-session-notes.html</loc>
-    <lastmod>2026-12-08T19:55:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/00-before-the-course.html</loc>
-    <lastmod>2026-12-08T19:44:28.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/08-exercise-capstone-answers.html</loc>
-    <lastmod>2026-12-08T19:27:54.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/07-exercise-dashboard-and-cards-answers.html</loc>
-    <lastmod>2026-12-08T19:27:08.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/06-exercise-aggregation-and-multivariate-answers.html</loc>
-    <lastmod>2026-12-08T19:26:20.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/05-exercise-strata-and-depth-answers.html</loc>
-    <lastmod>2026-12-08T19:47:26.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/04-exercise-sunbursts-and-digestion-answers.html</loc>
-    <lastmod>2026-12-08T19:24:50.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/03-exercise-trees-and-fo-answers.html</loc>
-    <lastmod>2026-12-08T19:55:06.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/02-exercise-covariates-and-quality-answers.html</loc>
-    <lastmod>2026-12-08T19:23:38.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/01-exercise-input-and-taxonomy-answers.html</loc>
-    <lastmod>2026-12-08T19:23:56.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/00-template-answers.html</loc>
-    <lastmod>2026-10-21T17:37:55.268Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/16-shiny-and-extending.html</loc>
-    <lastmod>2026-12-08T19:55:18.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/14-dashboard.html</loc>
-    <lastmod>2026-12-08T19:41:34.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/12-aggregation.html</loc>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/03-session-notes.html</loc>
     <lastmod>2026-12-08T19:53:46.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/10-covariates.html</loc>
-    <lastmod>2026-12-08T19:59:22.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/01-session-notes.html</loc>
+    <lastmod>2026-12-08T19:54:06.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/08-sunbursts.html</loc>
-    <lastmod>2026-12-08T19:39:34.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/09-exercise-beyond-stomachs.html</loc>
+    <lastmod>2026-12-10T12:28:40.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/06-diet-tree.html</loc>
-    <lastmod>2026-12-08T19:55:00.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/08-exercise-capstone.html</loc>
+    <lastmod>2026-12-08T19:27:54.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/04-prepared-object.html</loc>
-    <lastmod>2026-12-08T19:39:04.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/07-exercise-dashboard-and-cards.html</loc>
+    <lastmod>2026-12-08T19:27:08.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/02-input-contract.html</loc>
-    <lastmod>2026-12-08T19:54:12.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/06-exercise-aggregation-and-multivariate.html</loc>
+    <lastmod>2026-12-08T19:26:20.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/00-template.html</loc>
-    <lastmod>2026-10-21T17:37:56.325Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/05-exercise-strata-and-depth.html</loc>
+    <lastmod>2026-12-08T19:25:42.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/data.html</loc>
-    <lastmod>2026-10-21T17:37:54.936Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/04-exercise-sunbursts-and-digestion.html</loc>
+    <lastmod>2026-12-08T19:24:50.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/00-plan.html</loc>
-    <lastmod>2026-12-08T19:42:52.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/03-exercise-trees-and-fo.html</loc>
+    <lastmod>2026-12-08T19:55:06.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/02-exercise-covariates-and-quality.html</loc>
+    <lastmod>2026-12-08T19:23:38.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/01-exercise-input-and-taxonomy.html</loc>
+    <lastmod>2026-12-08T19:23:56.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/00-template.html</loc>
+    <lastmod>2026-10-21T17:37:55.284Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/19-two-methods.html</loc>
+    <lastmod>2026-12-10T12:28:06.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/17-wrap-up.html</loc>
+    <lastmod>2026-12-08T19:41:34.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/15-species-cards.html</loc>
+    <lastmod>2026-12-08T19:41:34.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/13-multivariate.html</loc>
+    <lastmod>2026-12-08T19:42:06.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/11-identification-depth.html</loc>
+    <lastmod>2026-12-08T19:41:12.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/09-digestion.html</loc>
+    <lastmod>2026-12-08T19:39:38.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/07-frequency-of-occurrence.html</loc>
+    <lastmod>2026-12-08T19:39:26.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/05-data-quality.html</loc>
+    <lastmod>2026-10-21T17:37:56.615Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/03-taxonomy.html</loc>
+    <lastmod>2026-12-08T19:58:42.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/01-why-dietview.html</loc>
+    <lastmod>2026-12-08T19:38:46.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/cheatsheet.html</loc>
+    <lastmod>2026-10-21T17:37:54.815Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/00-install.html</loc>
+    <lastmod>2026-12-10T12:30:14.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/sessions/s5-going-further.html</loc>
+    <lastmod>2026-12-10T12:29:54.000Z</lastmod>
   </url>
   <url>
     <loc>https://sosthenea.github.io/DietView-training-2026/sessions/s3-comparing.html</loc>
@@ -106,11 +118,11 @@
   </url>
   <url>
     <loc>https://sosthenea.github.io/DietView-training-2026/index.html</loc>
-    <lastmod>2026-12-09T14:53:16.000Z</lastmod>
+    <lastmod>2026-12-10T12:30:14.000Z</lastmod>
   </url>
   <url>
     <loc>https://sosthenea.github.io/DietView-training-2026/schedule.html</loc>
-    <lastmod>2026-12-09T16:02:04.434Z</lastmod>
+    <lastmod>2026-12-10T12:30:14.000Z</lastmod>
   </url>
   <url>
     <loc>https://sosthenea.github.io/DietView-training-2026/sessions/s2-counting.html</loc>
@@ -121,95 +133,107 @@
     <lastmod>2026-10-21T20:56:48.002Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/00-install.html</loc>
-    <lastmod>2026-12-08T19:42:52.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/00-plan.html</loc>
+    <lastmod>2026-12-10T12:30:14.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/cheatsheet.html</loc>
-    <lastmod>2026-10-21T17:37:54.815Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/data.html</loc>
+    <lastmod>2026-10-21T17:37:54.936Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/01-why-dietview.html</loc>
-    <lastmod>2026-12-08T19:38:46.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/00-template.html</loc>
+    <lastmod>2026-10-21T17:37:56.325Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/03-taxonomy.html</loc>
-    <lastmod>2026-12-08T19:58:42.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/02-input-contract.html</loc>
+    <lastmod>2026-12-08T19:54:12.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/05-data-quality.html</loc>
-    <lastmod>2026-10-21T17:37:56.615Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/04-prepared-object.html</loc>
+    <lastmod>2026-12-08T19:39:04.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/07-frequency-of-occurrence.html</loc>
-    <lastmod>2026-12-08T19:39:26.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/06-diet-tree.html</loc>
+    <lastmod>2026-12-08T19:55:00.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/09-digestion.html</loc>
-    <lastmod>2026-12-08T19:39:38.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/08-sunbursts.html</loc>
+    <lastmod>2026-12-08T19:39:34.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/11-identification-depth.html</loc>
-    <lastmod>2026-12-08T19:41:12.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/10-covariates.html</loc>
+    <lastmod>2026-12-08T19:59:22.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/13-multivariate.html</loc>
-    <lastmod>2026-12-08T19:42:06.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/15-species-cards.html</loc>
-    <lastmod>2026-12-08T19:41:34.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/slides/17-wrap-up.html</loc>
-    <lastmod>2026-12-08T19:41:34.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/00-template.html</loc>
-    <lastmod>2026-10-21T17:37:55.284Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/01-exercise-input-and-taxonomy.html</loc>
-    <lastmod>2026-12-08T19:23:56.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/02-exercise-covariates-and-quality.html</loc>
-    <lastmod>2026-12-08T19:23:38.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/03-exercise-trees-and-fo.html</loc>
-    <lastmod>2026-12-08T19:55:06.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/04-exercise-sunbursts-and-digestion.html</loc>
-    <lastmod>2026-12-08T19:24:50.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/05-exercise-strata-and-depth.html</loc>
-    <lastmod>2026-12-08T19:25:42.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/06-exercise-aggregation-and-multivariate.html</loc>
-    <lastmod>2026-12-08T19:26:20.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/07-exercise-dashboard-and-cards.html</loc>
-    <lastmod>2026-12-08T19:27:08.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/08-exercise-capstone.html</loc>
-    <lastmod>2026-12-08T19:27:54.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/01-session-notes.html</loc>
-    <lastmod>2026-12-08T19:54:06.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/03-session-notes.html</loc>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/12-aggregation.html</loc>
     <lastmod>2026-12-08T19:53:46.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/05-faq-troubleshooting.html</loc>
-    <lastmod>2026-12-08T19:44:46.000Z</lastmod>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/14-dashboard.html</loc>
+    <lastmod>2026-12-08T19:41:34.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/16-shiny-and-extending.html</loc>
+    <lastmod>2026-12-08T19:55:18.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/slides/18-dna-reads.html</loc>
+    <lastmod>2026-12-10T12:26:36.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/00-template-answers.html</loc>
+    <lastmod>2026-10-21T17:37:55.268Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/01-exercise-input-and-taxonomy-answers.html</loc>
+    <lastmod>2026-12-08T19:23:56.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/02-exercise-covariates-and-quality-answers.html</loc>
+    <lastmod>2026-12-08T19:23:38.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/03-exercise-trees-and-fo-answers.html</loc>
+    <lastmod>2026-12-08T19:55:06.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/04-exercise-sunbursts-and-digestion-answers.html</loc>
+    <lastmod>2026-12-08T19:24:50.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/05-exercise-strata-and-depth-answers.html</loc>
+    <lastmod>2026-12-08T19:47:26.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/06-exercise-aggregation-and-multivariate-answers.html</loc>
+    <lastmod>2026-12-08T19:26:20.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/07-exercise-dashboard-and-cards-answers.html</loc>
+    <lastmod>2026-12-08T19:27:08.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/08-exercise-capstone-answers.html</loc>
+    <lastmod>2026-12-08T19:27:54.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/exercises/09-exercise-beyond-stomachs-answers.html</loc>
+    <lastmod>2026-12-10T12:31:54.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/00-before-the-course.html</loc>
+    <lastmod>2026-12-08T19:44:28.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/02-session-notes.html</loc>
+    <lastmod>2026-12-08T19:55:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/04-session-notes.html</loc>
+    <lastmod>2026-12-08T19:44:38.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sosthenea.github.io/DietView-training-2026/trainer/06-quiz-and-feedback.html</loc>
+    <lastmod>2026-12-08T19:54:12.000Z</lastmod>
   </url>
 </urlset>
