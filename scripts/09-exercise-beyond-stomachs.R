@@ -19,7 +19,7 @@ library(DietView)
 
 # ==== Development version required ====
 # This module uses functions that are not in DietView 0.1.0
-# (`dv_read_filter()`, `dv_compare_methods()`, `dv_from_wide()`,
+# (`dv_filter_reads()`, `dv_compare_methods()`, `dv_wide_to_long()`,
 # `dv_parse_lineage()`). Install the development version first:
 
 # pak::pak("SostheneA/DietView@DietView_dev")
@@ -87,7 +87,7 @@ sum(depth < ___)
 
 # **Task**
 
-# 1. Run `dv_read_filter()` with the exclusions below, drop unresolved reads,
+# 1. Run `dv_filter_reads()` with the exclusions below, drop unresolved reads,
 #    a minimum of 1,000 prey reads per stomach and `min_rra = 0.01`. Read the
 #    log: which step removes the most records? The most reads?
 # 2. Prepare the DNA diet with `weight_type = "rra"` and compare
@@ -102,7 +102,7 @@ not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
               "Plantae")
 
 # 1. the filter and its log
-d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+d <- dv_filter_reads(d0, sample = "sample_id", reads = "reads",
                     exclude = ___, drop_unresolved = TRUE,
                     min_sample_reads = ___, min_rra = ___)
 attr(d, "read_filter")
@@ -118,7 +118,7 @@ dv_resolution(___)
 
 # 3. threshold sensitivity
 sweep <- do.call(rbind, lapply(c(0, 0.001, 0.01, 0.05), function(th) {
-  di <- dv_read_filter(d0, "sample_id", "reads", exclude = not_prey,
+  di <- dv_filter_reads(d0, "sample_id", "reads", exclude = not_prey,
                        drop_unresolved = TRUE, min_sample_reads = 1000,
                        min_rra = ___, verbose = FALSE)
   pi <- dv_prepare(di, spec_d, taxonomy = "columns", verbose = FALSE)
@@ -175,7 +175,7 @@ gn[gn$taxon == "Pasiphaea", c("taxon", "fo_a", "fo_b")]
 # **Task**
 
 # 1. A pipeline gives an ASV-by-sample table with a lineage string (below).
-#    Make it long with `dv_from_wide()`, adding up the two ASVs of herring, then
+#    Make it long with `dv_wide_to_long()`, adding up the two ASVs of herring, then
 #    split the lineage with `dv_parse_lineage()`. What becomes of the
 #    `Unassigned` reads?
 # 2. The seal data hold a diet fraction already combined from two markers by
@@ -196,7 +196,7 @@ asv <- data.frame(
     "Unassigned"),
   S1 = c(500, 120, 30, 10), S2 = c(0, 0, 800, 40), S3 = c(60, 0, 0, 5))
 
-long <- dv_from_wide(asv, taxa_in = ___, id_cols = c("asv", "taxonomy"),
+long <- dv_wide_to_long(asv, taxa_in = ___, id_cols = c("asv", "taxonomy"),
                      sample_col = "sample", value_col = "reads",
                      collapse_by = ___)
 long <- dv_parse_lineage(long, col = ___)

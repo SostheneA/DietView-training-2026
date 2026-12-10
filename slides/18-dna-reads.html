@@ -290,12 +290,12 @@
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2><code>dv_read_filter()</code>: one logged pass</h2>
+<h2><code>dv_filter_reads()</code>: one logged pass</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>not_prey <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Sebastes"</span>, <span class="st">"Nematoda"</span>, <span class="st">"Fungi"</span>, <span class="st">"Insecta"</span>, <span class="st">"Collembola"</span>,</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>              <span class="st">"Psocodea"</span>, <span class="st">"Mammalia"</span>, <span class="st">"Amoebozoa"</span>, <span class="st">"Rotifera"</span>,</span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>              <span class="st">"Chromista"</span>, <span class="st">"Plantae"</span>)</span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">dv_read_filter</span>(d0, <span class="at">sample =</span> <span class="st">"sample_id"</span>, <span class="at">reads =</span> <span class="st">"reads"</span>,</span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">dv_filter_reads</span>(d0, <span class="at">sample =</span> <span class="st">"sample_id"</span>, <span class="at">reads =</span> <span class="st">"reads"</span>,</span>
 <span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>                    <span class="at">exclude =</span> not_prey,       <span class="co"># host, parasites, contaminants</span></span>
 <span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>                    <span class="at">drop_unresolved =</span> <span class="cn">TRUE</span>,   <span class="co"># reads with no assignment</span></span>
 <span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a>                    <span class="at">min_sample_reads =</span> <span class="dv">1000</span>,  <span class="co"># shallow stomachs</span></span>
@@ -347,7 +347,7 @@
 <ul>
 <li><code>weight_type = "rra"</code>: reads are turned into proportions <strong>within each stomach</strong>, then averaged; every stomach counts once.</li>
 <li><code>taxonomy = "columns"</code>: the lineage is already in the table.</li>
-<li>Everything else is the course: <code>dv_tree()</code>, <code>dv_sunburst()</code>, <code>dv_resolution()</code>, <code>dv_foodweb()</code>, <code>dv_build_html()</code>.</li>
+<li>Everything else is the course: <code>dv_tree()</code>, <code>dv_sunburst()</code>, <code>dv_resolution()</code>, <code>dv_foodweb()</code>, <code>dv_export_dashboard()</code>.</li>
 </ul>
 <aside class="notes">
 <p>Pooled reads would give a deep library more weight than a shallow one; mean RRA gives each stomach the same weight. Say which one you report.</p>
@@ -442,7 +442,7 @@
 <div class="callout-content">
 <ol type="1">
 <li>What are the reads assigned to? How deep is each stomach?</li>
-<li>Filter with <code>dv_read_filter()</code> and read its log.</li>
+<li>Filter with <code>dv_filter_reads()</code> and read its log.</li>
 <li>Prepare the DNA diet in RRA; compare its identification depth with the visual one.</li>
 <li>Vary <code>min_rra</code>: which numbers move, which do not?</li>
 </ol>

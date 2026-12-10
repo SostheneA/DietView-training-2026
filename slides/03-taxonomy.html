@@ -505,7 +505,7 @@
 <h2>Freeze the lineage for an analysis</h2>
 <div class="grid4">
 <div class="card">
-<p><span class="ct">1 · Resolve</span> <code>taxonomy = "worms"</code> once, with a cache (<code>dv_cache_clear()</code> resets it)</p>
+<p><span class="ct">1 · Resolve</span> <code>taxonomy = "worms"</code> once, with a cache (<code>dv_clear_cache()</code> resets it)</p>
 </div>
 <div class="card">
 <p><span class="ct">2 · Review</span> <code>dv_taxonomy_report()</code>: fuzzy, unresolved, homonyms</p>
@@ -541,9 +541,9 @@
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Check the frozen lineage: <code>dv_lineage_check()</code></h2>
+<h2>Check the frozen lineage: <code>dv_check_lineage()</code></h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>lc <span class="ot">&lt;-</span> <span class="fu">dv_lineage_check</span>(lineage)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>lc <span class="ot">&lt;-</span> <span class="fu">dv_check_lineage</span>(lineage)</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>lc[, <span class="fu">c</span>(<span class="st">"check"</span>, <span class="st">"label"</span>, <span class="st">"variant"</span>)]</span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            check                    label                  variant</span></span>
 <span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 near_duplicate                Aphrodita                Aphrodite</span></span>
@@ -554,7 +554,7 @@
 <p>Two spellings of one taxon make two wedges and two categories. Check the lineage before the first figure, offline, in one call.</p>
 </div>
 <aside class="notes">
-<p>[1:00–1:01] <code>dv_lineage_check()</code> flags near-duplicate labels under the same parent, labels with two parents, and binomials whose genus does not match. The course lineage has 3 near-duplicates (e.g.&nbsp;<em>Trisopterus esmarki</em> / <em>esmarkii</em>): the ICES export kept two spellings. We leave them in the course data on purpose; in your own work, fix the prey names and re-freeze. Pass the prepared object instead of the lineage to get the number of records behind each flag.</p>
+<p>[1:00–1:01] <code>dv_check_lineage()</code> flags near-duplicate labels under the same parent, labels with two parents, and binomials whose genus does not match. The course lineage has 3 near-duplicates (e.g.&nbsp;<em>Trisopterus esmarki</em> / <em>esmarkii</em>): the ICES export kept two spellings. We leave them in the course data on purpose; in your own work, fix the prey names and re-freeze. Pass the prepared object instead of the lineage to get the number of records behind each flag.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

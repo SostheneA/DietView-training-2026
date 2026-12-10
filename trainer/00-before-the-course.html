@@ -405,7 +405,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">From stomachs to a DietView object: the data contract, taxonomy, covariates, a data-quality clinic</td>
 <td style="text-align: left;"><code>01</code>–<code>05</code></td>
 <td style="text-align: left;">1.1–1.6: <a href="../exercises/01-exercise-input-and-taxonomy.html">01</a>, <a href="../exercises/02-exercise-covariates-and-quality.html">02</a></td>
-<td style="text-align: left;"><code>dv_spec()</code>, <code>dv_validate()</code>, <code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code>, <code>dv_lineage_check()</code>, base <code>cut()</code></td>
+<td style="text-align: left;"><code>dv_spec()</code>, <code>dv_validate()</code>, <code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code>, <code>dv_check_lineage()</code>, base <code>cut()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2 · <a href="../trainer/02-session-notes.html">notes</a></td>
@@ -419,14 +419,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">Comparing diets: strata, identification depth and overlap, threshold aggregation, matrices, NMDS and PERMANOVA</td>
 <td style="text-align: left;"><code>10</code>–<code>13</code></td>
 <td style="text-align: left;">3.1–3.4: <a href="../exercises/05-exercise-strata-and-depth.html">05</a>, <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06</a></td>
-<td style="text-align: left;"><code>dv_summary()</code>, <code>dv_resolution()</code>, <code>dv_overlap()</code>, <code>dv_size_diet()</code>, <code>threshold_sweep()</code>, <code>dv_aggregate_threshold()</code>, <code>dv_matrix()</code></td>
+<td style="text-align: left;"><code>dv_summary()</code>, <code>dv_resolution()</code>, <code>dv_overlap()</code>, <code>dv_size_diet()</code>, <code>threshold_sweep()</code>, <code>dv_aggregate_rare_prey()</code>, <code>dv_diet_matrix()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4 · <a href="../trainer/04-session-notes.html">notes</a></td>
 <td style="text-align: left;">Sharing and extending: dashboard, species cards, the Shiny explorer, a capstone report</td>
 <td style="text-align: left;"><code>14</code>–<code>17</code></td>
 <td style="text-align: left;">4.1–4.4: <a href="../exercises/07-exercise-dashboard-and-cards.html">07</a>, <a href="../exercises/08-exercise-capstone.html">08</a></td>
-<td style="text-align: left;"><code>dv_build_html()</code>, <code>dv_species_card_assets()</code>, <code>run_dietview()</code></td>
+<td style="text-align: left;"><code>dv_export_dashboard()</code>, <code>dv_species_card_assets()</code>, <code>run_dietview()</code></td>
 </tr>
 </tbody>
 </table>
@@ -1019,12 +1019,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">1 (block 4)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_lineage_check()</code></td>
+<td style="text-align: left;"><code>dv_check_lineage()</code></td>
 <td style="text-align: left;">Flags spelling variants, two parents and genus mismatches in a lineage</td>
 <td style="text-align: left;">1 (block 3), 4</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_cache_clear()</code></td>
+<td style="text-align: left;"><code>dv_clear_cache()</code></td>
 <td style="text-align: left;">Empties the WoRMS cache</td>
 <td style="text-align: left;">1 (block 3)</td>
 </tr>
@@ -1084,17 +1084,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">3 (3.2)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_aggregate_threshold()</code></td>
+<td style="text-align: left;"><code>dv_aggregate_rare_prey()</code></td>
 <td style="text-align: left;">Merges rare prey upward to a stomach threshold</td>
 <td style="text-align: left;">3 (3.3, 3.4)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_matrix()</code></td>
+<td style="text-align: left;"><code>dv_diet_matrix()</code></td>
 <td style="text-align: left;">Unit × category matrix for multivariate tools</td>
 <td style="text-align: left;">3 (3.4)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_build_html()</code></td>
+<td style="text-align: left;"><code>dv_export_dashboard()</code></td>
 <td style="text-align: left;">Self-contained dashboard</td>
 <td style="text-align: left;">4 (4.1, 4.2)</td>
 </tr>
@@ -1121,7 +1121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Tree functions (<code>dv_rank_table()</code>, <code>rank_share()</code>) use rank labels (“Class”); <code>dv_foodweb()</code>, <code>dv_summary()</code>, <code>dv_overlap()</code>, <code>dv_matrix()</code> and <code>dv_size_diet()</code> use rank columns (“class”).</p>
+<p>Tree functions (<code>dv_rank_table()</code>, <code>rank_share()</code>) use rank labels (“Class”); <code>dv_foodweb()</code>, <code>dv_summary()</code>, <code>dv_overlap()</code>, <code>dv_diet_matrix()</code> and <code>dv_size_diet()</code> use rank columns (“class”).</p>
 </div>
 </div>
 </section>

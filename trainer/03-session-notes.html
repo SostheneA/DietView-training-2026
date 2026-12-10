@@ -423,7 +423,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td style="text-align: left;">1:55–2:00</td>
 <td style="text-align: left;">Matrices</td>
-<td style="text-align: left;"><code>dv_matrix()</code> and what to hand to vegan. Demo.</td>
+<td style="text-align: left;"><code>dv_diet_matrix()</code> and what to hand to vegan. Demo.</td>
 <td style="text-align: left;"><a href="../slides/13-multivariate.html">13-multivariate</a></td>
 </tr>
 <tr class="odd">
@@ -638,16 +638,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Deck: <a href="../slides/12-aggregation.html">12-aggregation</a>. Exercise 3.3: <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06-exercise-aggregation-and-multivariate</a>.</p>
 <p><strong>Key messages</strong></p>
 <ul>
-<li><code>dv_aggregate_threshold(prep, threshold)</code>: prey seen in fewer than <code>threshold</code> stomachs are merged upward until every category reaches it. Rare taxa are merged, not dropped.</li>
+<li><code>dv_aggregate_rare_prey(prep, threshold)</code>: prey seen in fewer than <code>threshold</code> stomachs are merged upward until every category reaches it. Rare taxa are merged, not dropped.</li>
 <li>Each record settles at the deepest ancestor whose whole subtree is found in at least <code>threshold</code> stomachs. A node’s category is its residual (records that settled there and not deeper); a residual below the threshold moves up again. Residuals of a node that also has retained descendants are labelled <code>"&lt;taxon&gt; (other)"</code>. Records that reach the threshold at no rank go to <code>"other (below threshold)"</code> (default <code>other_label</code>), the only category allowed below the threshold.</li>
 <li>Three architectures: pooled (default), pooled cross-predator (<code>min_predators = 2</code>: a category must span at least two predators), per predator (<code>scope = "per_predator"</code>: each predator its own tree).</li>
 <li>The result is a <code>dietview_prep</code> with pruned rank columns and two new columns, <code>prey_category</code> and <code>prey_rank</code>: it goes straight into the tree, sunburst and matrix functions.</li>
-<li><code>threshold_sweep(prep, thresholds)</code> (course helper in <code>R/course-setup.R</code>, around <code>dv_aggregate_threshold()</code>): number of categories and <code>pct_coarser</code> (share of records whose category is coarser than species) for each threshold. Choose by a rule written before you look, and justify the choice with numbers from the code.</li>
+<li><code>threshold_sweep(prep, thresholds)</code> (course helper in <code>R/course-setup.R</code>, around <code>dv_aggregate_rare_prey()</code>): number of categories and <code>pct_coarser</code> (share of records whose category is coarser than species) for each threshold. Choose by a rule written before you look, and justify the choice with numbers from the code.</li>
 </ul>
 <p><strong>Live demo</strong> (4 minutes):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">threshold_sweep</span>(prep4, <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>))</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_threshold</span>(prep4, <span class="at">threshold =</span> <span class="dv">40</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_rare_prey</span>(prep4, <span class="at">threshold =</span> <span class="dv">40</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">sort</span>(<span class="fu">table</span>(agg<span class="sc">$</span>data<span class="sc">$</span>prey_category), <span class="at">decreasing =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -806,14 +806,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Deck: <a href="../slides/13-multivariate.html">13-multivariate</a>. Exercise 3.4: <a href="../exercises/06-exercise-aggregation-and-multivariate.html">06-exercise-aggregation-and-multivariate</a>.</p>
 <p><strong>Key messages</strong></p>
 <ul>
-<li><code>dv_matrix(prep, category, unit, rank, currency, include_na)</code>: a unit × category matrix. Unit = stomach by default; category = <code>prey_category</code> if present, else the finest label, or a stated <code>rank</code>. <code>currency = "weight"</code> (default), <code>"occurrence"</code> (records) or <code>"fo"</code> (presence/absence).</li>
+<li><code>dv_diet_matrix(prep, category, unit, rank, currency, include_na)</code>: a unit × category matrix. Unit = stomach by default; category = <code>prey_category</code> if present, else the finest label, or a stated <code>rank</code>. <code>currency = "weight"</code> (default), <code>"occurrence"</code> (records) or <code>"fo"</code> (presence/absence).</li>
 <li>Stomach × prey matrices are mostly zeros (42.8 % of stomachs hold one record). Pool to a sampling unit that makes sense (here haul × predator, at least 3 stomachs).</li>
 <li>Including the unidentified column inflates similarity: shared ignorance looks like a shared diet. Report the version without it, and say so.</li>
 <li>PERMANOVA reacts to differences in spread as well as location: always pair it with <code>betadisper</code>.</li>
 </ul>
 <p><strong>Live demo</strong> (3 minutes; <code>agg</code> from the block 3 demo):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(m_pred); <span class="fu">round</span>(m_pred[, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>

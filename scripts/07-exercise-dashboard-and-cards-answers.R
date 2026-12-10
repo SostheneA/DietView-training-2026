@@ -25,7 +25,7 @@ num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mar
 # ---- ans-4-1 ----
 dash <- file.path(out_dir, "ices_main4_dashboard.html")
 t0 <- Sys.time()
-dv_build_html(prep4, output = dash,
+dv_export_dashboard(prep4, output = dash,
               strata = c("region", "quarter"),
               cross  = list(c("length_class", "region")),
               bands  = c("occurrence", "weight"),
@@ -62,7 +62,7 @@ q_tab
 site_dir <- file.path(out_dir, "site")
 dir.create(site_dir, showWarnings = FALSE)
 deployed <- file.path(site_dir, "index.html")
-dv_build_html(prep4, output = deployed,
+dv_export_dashboard(prep4, output = deployed,
               strata = "region", bands = "occurrence",
               title = "ICES four predators (records)",
               self_contained = rmarkdown::pandoc_available())
@@ -73,7 +73,7 @@ basename(deployed)
 qv <- function(p, q) num(q_tab[p, as.character(q)])
 
 # ==== Expected result ====
-# `dv_build_html()` for the four predators (strata region + quarter, length
+# `dv_export_dashboard()` for the four predators (strata region + quarter, length
 # class × region, records and weight bands): **`r num(dash_mb, 1)` MB
 # self-contained**, built in about `r round(dash_secs)` s on the machine that
 # rendered this page (about 40 s on a laptop). Records by quarter: cod
@@ -147,7 +147,7 @@ cards
 # The dashboard with the cards (photos are embedded: the file keeps working
 # after img_dir is deleted)
 dash_cards <- file.path(out_dir, "ices_cards_dashboard.html")
-dv_build_html(prep4, output = dash_cards, strata = "region", bands = "occurrence",
+dv_export_dashboard(prep4, output = dash_cards, strata = "region", bands = "occurrence",
               length_col = "length_cm", species_info = species_info,
               image_dir = img_dir, title = "ICES four predators, with cards",
               self_contained = rmarkdown::pandoc_available())
@@ -174,7 +174,7 @@ if (ONLINE) {
   print(a[c("credit", "author", "license", "source", "url")])
   list.files(inat_dir)    # the photo and its .json credit file
   # several sources, tried in order:
-  # dv_build_html(prep4, output = ..., photo_source = c("inaturalist", "wikipedia"),
+  # dv_export_dashboard(prep4, output = ..., photo_source = c("inaturalist", "wikipedia"),
   #               licenses = c("cc0", "cc-by", "cc-by-sa"), image_dir = inat_dir)
 }
 

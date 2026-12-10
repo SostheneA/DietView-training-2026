@@ -486,7 +486,7 @@
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>prep <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(mydata, spec, <span class="at">taxonomy =</span> <span class="st">"worms"</span>)   <span class="co"># once, online</span></span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_taxonomy_report</span>(prep)                               <span class="co"># fix what it lists</span></span>
-<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_lineage_check</span>(prep)                                 <span class="co"># spelling variants, two parents</span></span>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_check_lineage</span>(prep)                                 <span class="co"># spelling variants, two parents</span></span>
 <span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a>lineage <span class="ot">&lt;-</span> <span class="fu">unique</span>(prep<span class="sc">$</span>data[, <span class="fu">c</span>(spec<span class="sc">$</span>prey_name, prep<span class="sc">$</span>ranks)])</span>
 <span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(lineage, <span class="st">"lineage_2026-10-21.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -541,10 +541,10 @@
 <section class="slide level2">
 <h2>Exporting for other tools</h2>
 <ul>
-<li><code>dv_matrix()</code>: units × categories for vegan, mvabund, compositional models</li>
+<li><code>dv_diet_matrix()</code>: units × categories for vegan, mvabund, compositional models</li>
 <li><code>dv_foodweb(format = "matrix")</code>: predator × prey, for food-web and mass-balance models</li>
 <li><code>dv_tree()</code> and <code>dv_rank_table()</code> return data frames: <code>write.csv()</code> them</li>
-<li><code>prey_category</code> / <code>prey_rank</code> after <code>dv_aggregate_threshold()</code>: one column to join on</li>
+<li><code>prey_category</code> / <code>prey_rank</code> after <code>dv_aggregate_rare_prey()</code>: one column to join on</li>
 <li>the dashboard: one HTML file for readers without R</li>
 </ul>
 <div class="small">

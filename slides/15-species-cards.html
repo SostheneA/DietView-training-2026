@@ -217,7 +217,7 @@
 <li>stomachs and length range (from the data)</li>
 <li>a photo, <strong>with its credit line</strong>: author, licence, link</li>
 </ul>
-<p><code>dv_species_card_assets()</code> resolves the photo, description and credit for one predator; <code>dv_build_html()</code> calls it for every card.</p>
+<p><code>dv_species_card_assets()</code> resolves the photo, description and credit for one predator; <code>dv_export_dashboard()</code> calls it for every card.</p>
 </div></div>
 <aside class="notes">
 <p>[0:35–0:37] Block 2, 30 minutes: about 10 minutes of input, then exercise 4.2, offline by default. The photo is what people notice first, and the part most often shared without permission. The card carries no taxonomy; the numbers come from the prepared data.</p>
@@ -443,7 +443,7 @@
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="st">"Atlantic cod"</span> <span class="ot">=</span> <span class="fu">list</span>(<span class="at">desc =</span> <span class="st">"Demersal gadid; ..."</span>, <span class="at">author =</span> <span class="st">"..."</span>,</span>
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>                        <span class="at">license =</span> <span class="st">"CC BY"</span>, <span class="at">url =</span> <span class="st">"https://example.org/cod"</span>),</span>
 <span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="st">"Whiting"</span>      <span class="ot">=</span> <span class="fu">list</span>(<span class="at">desc =</span> <span class="st">"Gadid of the shelf; ..."</span>))   <span class="co"># no credit!</span></span>
-<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"cards.html"</span>),</span>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"cards.html"</span>),</span>
 <span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>, <span class="at">length_col =</span> <span class="st">"length_cm"</span>,</span>
 <span id="cb5-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">species_info =</span> species_info, <span class="at">image_dir =</span> img_dir)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -451,7 +451,7 @@
 <p><code>species_info</code>, <code>image_dir</code>, <code>photo_source</code> and <code>licenses</code> are passed to <code>dv_species_card_assets()</code> for each predator.</p>
 </div>
 <aside class="notes">
-<p>[0:46–0:47] The same arguments go through <code>dv_build_html()</code>. In the exercise, four photos reach the dashboard through the four routes and three of them carry a credit line. Launch 4.2.</p>
+<p>[0:46–0:47] The same arguments go through <code>dv_export_dashboard()</code>. In the exercise, four photos reach the dashboard through the four routes and three of them carry a credit line. Launch 4.2.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

@@ -461,17 +461,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Deck: <a href="../slides/14-dashboard.html">14-dashboard</a>. Exercise 4.1: <a href="../exercises/07-exercise-dashboard-and-cards.html">07-exercise-dashboard-and-cards</a>.</p>
 <p><strong>Key messages</strong></p>
 <ul>
-<li><code>dv_build_html(prep, output, strata, cross, bands, currency, length_col, species_info, image_dir, photo_source, licenses, title, self_contained)</code> writes one HTML file: a grid of predator cards, one tab per predator, and up to three bands of sunbursts (<code>"count"</code>: distinct prey items; <code>"occurrence"</code>: prey records; <code>"weight"</code>). Each band has an aggregated sunburst, one row per stratum and optional crossed rows (<code>cross = list(c(inner, outer))</code>).</li>
+<li><code>dv_export_dashboard(prep, output, strata, cross, bands, currency, length_col, species_info, image_dir, photo_source, licenses, title, self_contained)</code> writes one HTML file: a grid of predator cards, one tab per predator, and up to three bands of sunbursts (<code>"count"</code>: distinct prey items; <code>"occurrence"</code>: prey records; <code>"weight"</code>). Each band has an aggregated sunburst, one row per stratum and optional crossed rows (<code>cross = list(c(inner, outer))</code>).</li>
 <li><code>output</code> is required. By default the call touches neither the network nor the working directory; the record band counts records even if the spec declares <code>count</code> (<code>currency = "numbers"</code> for %N).</li>
 <li>Covariate levels that are <code>NA</code> are omitted from the rows by default; their records are still in the aggregated sunburst. <code>na_strata = "show"</code> gives them their own panel; <code>min_stomachs</code> hides panels resting on too few stomachs.</li>
 <li><code>self_contained = TRUE</code> needs rmarkdown and pandoc; without them you get an HTML file plus a folder of JavaScript that must travel with it.</li>
-<li>Deploying: write the dashboard as <code>index.html</code> into a folder you serve (web server, intranet share, GitHub Pages): <code>dv_build_html(prep, output = file.path(site_dir, "index.html"), ...)</code>.</li>
+<li>Deploying: write the dashboard as <code>index.html</code> into a folder you serve (web server, intranet share, GitHub Pages): <code>dv_export_dashboard(prep, output = file.path(site_dir, "index.html"), ...)</code>.</li>
 <li>Size and time grow with predators × bands × strata. The full exercise dashboard is 13.7 MB and takes about 40 s.</li>
 </ul>
 <p><strong>Live demo</strong> (5 minutes). Start the build, then talk while it runs (<code>prep_cod</code> and <code>out_dir</code> come from the setup):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dash <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"cod_demo.html"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep_cod, <span class="at">output =</span> dash, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep_cod, <span class="at">output =</span> dash, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">length_col =</span> <span class="st">"length_cm"</span>, <span class="at">title =</span> <span class="st">"Cod, ICES 2020-2024"</span>,</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interactive</span>()) <span class="fu">browseURL</span>(dash)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -514,7 +514,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The four-predator dashboard (strata region + quarter, length class × region, records and weight bands): <strong>13.7 MB self-contained, about 40 s</strong>.</li>
 <li>Records by quarter: cod Q1 1,218 / Q3 198 / Q4 888; mackerel Q2 only (1,593); plaice Q1 301 / Q3 1,586; whiting Q1 913 / Q3 571 / Q4 121. That explains the empty or missing quarter panels.</li>
 <li>The 17 whiting records without a region appear in no region panel, but are in the aggregated sunburst.</li>
-<li><code>dv_build_html(..., output = file.path(out_dir, "site", "index.html"), strata = "region", bands = "occurrence")</code> writes the lighter version.</li>
+<li><code>dv_export_dashboard(..., output = file.path(out_dir, "site", "index.html"), strata = "region", bands = "occurrence")</code> writes the lighter version.</li>
 </ul>
 </div>
 </div>
@@ -698,7 +698,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Freshwater, terrestrial and mixed prey.</strong> WoRMS name matching is restricted to marine records (<code>marine_only = TRUE</code> in <code>dv_taxonomy_worms()</code>), so freshwater or terrestrial prey named without an AphiaID will often be unresolved. Build a lineage table from an authority that covers them (GBIF, Catalogue of Life) and use <code>taxonomy = "table"</code>; say which authority supplied which part.</li>
 <li><strong>Freeze the lineage.</strong> Resolve once, review with <code>dv_taxonomy_report()</code>, save as a dated CSV, re-prepare with <code>taxonomy = "table"</code>. Archive it with the data.</li>
 <li><strong>Script the pipeline.</strong> Cleaning decisions in code with their counts; a Quarto or R Markdown report; <code>renv::init()</code> and <code>renv::snapshot()</code> to record package versions (or a <code>targets</code> pipeline for larger projects). The course project itself is an example: one shared setup file (<code>R/course-setup.R</code>) sourced by every page, and one command (<code>Rscript make.R</code>) that rebuilds everything.</li>
-<li><strong>Export.</strong> The tree (<code>id</code>, <code>parent</code>, values) and <code>dv_matrix()</code> output are plain data frames: write them to CSV for other tools.</li>
+<li><strong>Export.</strong> The tree (<code>id</code>, <code>parent</code>, values) and <code>dv_diet_matrix()</code> output are plain data frames: write them to CSV for other tools.</li>
 </ul>
 <section id="ex-4-4" class="level3">
 <h3 class="anchored" data-anchor-id="ex-4-4">Exercise 4.4 · Capstone: an end-to-end report (30 min)</h3>

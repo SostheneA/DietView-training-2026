@@ -343,20 +343,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Objects ready to use (from <code>R/course-setup.R</code>): <code>prep</code>, <code>prep4</code> (the four main predators), <code>main4</code>, <code>subset_prep()</code>, <code>rank_share()</code>, <code>%||%</code>, <code>ONLINE</code> and <code>out_dir</code>. Every dashboard, image and HTML file goes to <code>out_dir</code>, a temporary folder; open them with <code>browseURL()</code>.</p>
-<p>Help: <code>?dv_build_html</code>, <code>?dv_species_card_assets</code>, <code>?run_dietview</code>, <code>vignette("dashboard", package = "DietView")</code>; the “species-cards”, “shiny-app” and “extending” articles on <a href="https://sosthenea.github.io/DietView/articles/" class="uri">https://sosthenea.github.io/DietView/articles/</a>.</p>
+<p>Help: <code>?dv_export_dashboard</code>, <code>?dv_species_card_assets</code>, <code>?run_dietview</code>, <code>vignette("dashboard", package = "DietView")</code>; the “species-cards”, “shiny-app” and “extending” articles on <a href="https://sosthenea.github.io/DietView/articles/" class="uri">https://sosthenea.github.io/DietView/articles/</a>.</p>
 <section id="exercise-4.1-dashboard-for-the-four-main-predators-30-min" class="level1">
 <h1>Exercise 4.1 · Dashboard for the four main predators (~30 min)</h1>
 <p><strong>Goal:</strong> one self-contained HTML file a colleague can open without R.</p>
 <p><strong>Task</strong></p>
 <ol type="1">
-<li><code>dv_build_html()</code> for <code>prep4</code> into <code>out_dir</code>, with: strata <code>region</code> and <code>quarter</code>; crossed rows of <code>length_class</code> within <code>region</code>; the records and weight bands only (why might you drop the “distinct prey items” band?); length ranges on the cards (<code>length_col</code>). Time it and report the file size.</li>
+<li><code>dv_export_dashboard()</code> for <code>prep4</code> into <code>out_dir</code>, with: strata <code>region</code> and <code>quarter</code>; crossed rows of <code>length_class</code> within <code>region</code>; the records and weight bands only (why might you drop the “distinct prey items” band?); length ranges on the cards (<code>length_col</code>). Time it and report the file size.</li>
 <li>Open it in a browser. Which predator × quarter panels are empty, and why (check with a table)? Where do the 17 whiting records without a region go?</li>
 <li>Write a lighter version (one stratum, one band) as <code>index.html</code> in <code>out_dir/site</code>, the folder you would serve.</li>
 </ol>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dash <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"ices_main4_dashboard.html"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>t0 <span class="ot">&lt;-</span> <span class="fu">Sys.time</span>()</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> dash,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> dash,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">strata =</span> ___, <span class="at">cross =</span> ___, <span class="at">bands =</span> ___, <span class="at">length_col =</span> ___,</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"ICES stomach contents 2020-2024: four main predators"</span>,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span>
@@ -370,7 +370,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. a lighter version, deployed</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>site_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>); <span class="fu">dir.create</span>(site_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">file.path</span>(site_dir, <span class="st">"index.html"</span>)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> deployed, ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> deployed, ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -429,7 +429,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. the dashboard with the cards</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>dash_cards <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"ices_cards_dashboard.html"</span>)</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> dash_cards, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> dash_cards, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>              <span class="at">length_col =</span> <span class="st">"length_cm"</span>, <span class="at">species_info =</span> ___, <span class="at">image_dir =</span> ___,</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"ICES four predators, with cards"</span>,</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>              <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span>
@@ -1006,7 +1006,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>and <span class="in">`out_dir`</span>. Every dashboard, image and HTML file goes to <span class="in">`out_dir`</span>, a</span>
 <span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>temporary folder; open them with <span class="in">`browseURL()`</span>.</span>
 <span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>Help: <span class="in">`?dv_build_html`</span>, <span class="in">`?dv_species_card_assets`</span>,</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>Help: <span class="in">`?dv_export_dashboard`</span>, <span class="in">`?dv_species_card_assets`</span>,</span>
 <span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="in">`?run_dietview`</span>, <span class="in">`vignette("dashboard", package = "DietView")`</span>; the</span>
 <span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>"species-cards", "shiny-app" and "extending" articles on</span>
 <span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;https://sosthenea.github.io/DietView/articles/&gt;</span>.</span>
@@ -1017,7 +1017,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>**Task**</span>
 <span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`dv_build_html()`</span> for <span class="in">`prep4`</span> into <span class="in">`out_dir`</span>, with: strata <span class="in">`region`</span> and</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`dv_export_dashboard()`</span> for <span class="in">`prep4`</span> into <span class="in">`out_dir`</span>, with: strata <span class="in">`region`</span> and</span>
 <span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>   <span class="in">`quarter`</span>; crossed rows of <span class="in">`length_class`</span> within <span class="in">`region`</span>; the records and</span>
 <span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>   weight bands only (why might you drop the "distinct prey items" band?);</span>
 <span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>   length ranges on the cards (<span class="in">`length_col`</span>). Time it and report the file</span>
@@ -1033,7 +1033,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
 <span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>dash <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"ices_main4_dashboard.html"</span>)</span>
 <span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>t0 <span class="ot">&lt;-</span> <span class="fu">Sys.time</span>()</span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> dash,</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> dash,</span>
 <span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>              <span class="at">strata =</span> ___, <span class="at">cross =</span> ___, <span class="at">bands =</span> ___, <span class="at">length_col =</span> ___,</span>
 <span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"ICES stomach contents 2020-2024: four main predators"</span>,</span>
 <span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>              <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span>
@@ -1047,7 +1047,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. a lighter version, deployed</span></span>
 <span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>site_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>); <span class="fu">dir.create</span>(site_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">file.path</span>(site_dir, <span class="st">"index.html"</span>)</span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> deployed, ___)</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> deployed, ___)</span>
 <span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
@@ -1114,7 +1114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. the dashboard with the cards</span></span>
 <span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>dash_cards <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"ices_cards_dashboard.html"</span>)</span>
-<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> dash_cards, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> dash_cards, <span class="at">strata =</span> <span class="st">"region"</span>, <span class="at">bands =</span> <span class="st">"occurrence"</span>,</span>
 <span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>              <span class="at">length_col =</span> <span class="st">"length_cm"</span>, <span class="at">species_info =</span> ___, <span class="at">image_dir =</span> ___,</span>
 <span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"ICES four predators, with cards"</span>,</span>
 <span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>              <span class="at">self_contained =</span> rmarkdown<span class="sc">::</span><span class="fu">pandoc_available</span>())</span>

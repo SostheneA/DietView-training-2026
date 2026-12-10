@@ -348,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="pooled" class="level3">
 <h3 class="anchored" data-anchor-id="pooled">What about pooled stomachs?</h3>
-<p>A pooled sample (several fish in one stomach ID; <code>n_fish_pooled = 2</code> in the course data) is not one fish. It would count as one stomach in %FO and in aggregation thresholds, and it cannot be given one length class. DietView has no weighting by number of fish. Options: exclude pooled samples (the course does: 7 records, also in the <code>clean</code> data of <code>R/course-setup.R</code>), or analyse at a level where pooling is harmless (record or weight shares at haul level, with the haul as sampling unit in <code>dv_matrix()</code>). State which.</p>
+<p>A pooled sample (several fish in one stomach ID; <code>n_fish_pooled = 2</code> in the course data) is not one fish. It would count as one stomach in %FO and in aggregation thresholds, and it cannot be given one length class. DietView has no weighting by number of fish. Options: exclude pooled samples (the course does: 7 records, also in the <code>clean</code> data of <code>R/course-setup.R</code>), or analyse at a level where pooling is harmless (record or weight shares at haul level, with the haul as sampling unit in <code>dv_diet_matrix()</code>). State which.</p>
 </section>
 <section id="cite" class="level3">
 <h3 class="anchored" data-anchor-id="cite">How do I cite DietView?</h3>
@@ -568,7 +568,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Build paths with <code>file.path()</code> or <code>course_path()</code> (from <code>R/course-setup.R</code>); never paste backslashes (<code>"C:\Users\..."</code> is an error in R; use <code>/</code> or <code>\\</code>).</li>
 <li>OneDrive-synced folders: file locks and long paths cause random failures when rendering. Put the project outside OneDrive (e.g. <code>C:/courses/DietView-training-2026</code>).</li>
 <li>User names with accents or spaces in <code>tempdir()</code> (and so in <code>out_dir</code>) can break pandoc on old setups. Set <code>TMPDIR</code> (or <code>TMP</code> / <code>TEMP</code>) in <code>~/.Renviron</code> to a plain path such as <code>C:/Rtemp</code>.</li>
-<li><code>dv_build_html()</code> normalises the output folder itself (a Windows issue with relative paths is fixed in the corrected version). If a render still fails with “directory does not exist”, pass an absolute <code>output</code> path.</li>
+<li><code>dv_export_dashboard()</code> normalises the output folder itself (a Windows issue with relative paths is fixed in the corrected version). If a render still fails with “directory does not exist”, pass an absolute <code>output</code> path.</li>
 <li><code>rmarkdown::render()</code> changes the working directory to the <code>.Rmd</code> folder: pass absolute paths (<code>course_root</code>, <code>out_dir</code>), as in <a href="../trainer/04-session-notes.html#ex-4-4">exercise 4.4</a>.</li>
 </ul>
 </section>
@@ -576,7 +576,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="large-dashboards">Large dashboards</h3>
 <ul>
 <li>The four-predator dashboard of exercise 4.1 is 13.7 MB and takes about 40 s. Size grows with predators × bands × (1 + strata levels + crossed cells).</li>
-<li>To make it lighter: fewer bands (<code>bands = "occurrence"</code>), fewer strata, no crossed rows, aggregate first (<code>dv_aggregate_threshold()</code> makes smaller trees), or one dashboard per predator.</li>
+<li>To make it lighter: fewer bands (<code>bands = "occurrence"</code>), fewer strata, no crossed rows, aggregate first (<code>dv_aggregate_rare_prey()</code> makes smaller trees), or one dashboard per predator.</li>
 <li><code>self_contained = FALSE</code> writes a smaller HTML plus a folder of JavaScript that must be shipped with it (fine on a web server, not for email).</li>
 <li>Embedded photos add their size: resize them to a few hundred pixels wide before use.</li>
 <li>If a browser struggles, use Chrome or Firefox on a recent machine, and close other tabs.</li>

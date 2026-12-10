@@ -360,7 +360,7 @@ Warning
 <section id="key-messages" class="level2">
 <h2 class="anchored" data-anchor-id="key-messages">Key messages</h2>
 <ul>
-<li>A read table is not a diet: host DNA, parasites, contaminants, and shallow samples come first. <code>dv_read_filter()</code> removes them in a fixed order and logs every step; the log goes in the methods.</li>
+<li>A read table is not a diet: host DNA, parasites, contaminants, and shallow samples come first. <code>dv_filter_reads()</code> removes them in a fixed order and logs every step; the log goes in the methods.</li>
 <li><code>weight_type = "rra"</code> turns reads into proportions within each stomach and averages them: each stomach counts once. Pooled reads would favour deep libraries.</li>
 <li>The read threshold changes frequencies of occurrence a lot and diet shares very little. Report it with a sensitivity (exercise 5.2).</li>
 <li><code>dv_compare_methods()</code> is paired: only the stomachs present in both objects are compared, and the bootstrap resamples stomachs with both methods together. The intervals are a guide, not a series of tests.</li>
@@ -371,7 +371,7 @@ Warning
 <section id="common-mistakes-and-how-to-unblock" class="level2">
 <h2 class="anchored" data-anchor-id="common-mistakes-and-how-to-unblock">Common mistakes and how to unblock</h2>
 <ul>
-<li><code>could not find function "dv_read_filter"</code>: still on 0.1.0. Restart R after installing the development version.</li>
+<li><code>could not find function "dv_filter_reads"</code>: still on 0.1.0. Restart R after installing the development version.</li>
 <li><code>dv_prepare()</code> on the DNA table with <code>taxonomy = "table"</code>: the lineage is already in the merged table, use <code>taxonomy = "columns"</code>.</li>
 <li>Forgetting <code>weight_type = "rra"</code>: reads are then summed as if they were grams, and deep stomachs dominate.</li>
 <li>Reading <code>n_only_b</code> as “DNA is better”: many DNA-only detections sit just above the threshold; rerun 5.3 with <code>min_rra = 0</code> to see how many.</li>

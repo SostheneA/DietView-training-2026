@@ -354,7 +354,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">0:45–1:15</td>
 <td style="text-align: left;"><strong>Taxonomy</strong>: <code>taxonomy = "table"</code>, <code>"columns"</code>, <code>"worms"</code>, <code>"auto"</code>; provenance log, match types (id, id_synonym, exact, fuzzy/TAXAMATCH), homonyms, cache and <code>cache_max_age</code>; freezing and checking the lineage.</td>
-<td style="text-align: left;"><code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code>, <code>dv_lineage_check()</code>, <code>dv_cache_clear()</code></td>
+<td style="text-align: left;"><code>dv_prepare()</code>, <code>dv_taxonomy_worms()</code>, <code>dv_taxonomy_report()</code>, <code>dv_check_lineage()</code>, <code>dv_clear_cache()</code></td>
 <td style="text-align: left;">1.3 prepare the ICES data with the frozen lineage; list what stays unresolved; 1.4 (online optional) resolve a handful of names with WoRMS and compare with the frozen lineage</td>
 </tr>
 <tr class="even">
@@ -470,13 +470,13 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">1:25–1:55</td>
 <td style="text-align: left;"><strong>Resolution-robust aggregation</strong>: collapse rare prey upward, pooled vs per-predator, <code>min_predators</code>, residual “(other)” categories, choosing the threshold.</td>
-<td style="text-align: left;"><code>dv_aggregate_threshold()</code>, <code>threshold_sweep()</code></td>
+<td style="text-align: left;"><code>dv_aggregate_rare_prey()</code>, <code>threshold_sweep()</code></td>
 <td style="text-align: left;">3.3 sweep thresholds, pick one, justify it in two sentences</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1:55–2:30</td>
 <td style="text-align: left;"><strong>Matrices for multivariate work</strong>: stomach × category matrix; diet overlap; NMDS and PERMANOVA with vegan.</td>
-<td style="text-align: left;"><code>dv_matrix()</code>, <code>dv_foodweb(format = "matrix")</code>, vegan</td>
+<td style="text-align: left;"><code>dv_diet_matrix()</code>, <code>dv_foodweb(format = "matrix")</code>, vegan</td>
 <td style="text-align: left;">3.4 Schoener overlap cod vs whiting; NMDS of the four predators; PERMANOVA by predator and region</td>
 </tr>
 </tbody>
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">0:00–0:35</td>
 <td style="text-align: left;"><strong>The self-contained dashboard</strong>: bands, strata, crossed rows, currency, length ranges, <code>min_stomachs</code>, <code>na_strata</code>; deployment as <code>index.html</code>.</td>
-<td style="text-align: left;"><code>dv_build_html()</code></td>
+<td style="text-align: left;"><code>dv_export_dashboard()</code></td>
 <td style="text-align: left;">4.1 dashboard for the four main predators by region and quarter</td>
 </tr>
 <tr class="even">
@@ -563,13 +563,13 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">0:00–0:35</td>
 <td style="text-align: left;"><strong>From DNA reads to a diet</strong>: what the reads are assigned to, sample depth, host, parasites and contaminants, relative read abundance, the read threshold.</td>
-<td style="text-align: left;"><code>dv_read_filter()</code>, <code>dv_spec(weight_type = "rra")</code>, <code>dv_resolution()</code></td>
+<td style="text-align: left;"><code>dv_filter_reads()</code>, <code>dv_spec(weight_type = "rra")</code>, <code>dv_resolution()</code></td>
 <td style="text-align: left;">5.1 what is in the reads; 5.2 filter, RRA diet, threshold sensitivity</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">0:35–1:15</td>
 <td style="text-align: left;"><strong>Two methods, the same stomachs</strong>: paired comparison by prey, bootstrap intervals, by size class, the rank both methods reach; other DNA formats.</td>
-<td style="text-align: left;"><code>dv_compare_methods()</code>, <code>dv_from_wide()</code>, <code>dv_parse_lineage()</code>, <code>dv_spec(weight_type = "proportion", merge_note)</code>, <code>dv_taxonomy_gbif()</code></td>
+<td style="text-align: left;"><code>dv_compare_methods()</code>, <code>dv_wide_to_long()</code>, <code>dv_parse_lineage()</code>, <code>dv_spec(weight_type = "proportion", merge_note)</code>, <code>dv_taxonomy_gbif()</code></td>
 <td style="text-align: left;">5.3 visual vs DNA at order, by size class, species vs genus; 5.4 a wide ASV table and the seal diet fractions</td>
 </tr>
 </tbody>
@@ -634,7 +634,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">1</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_lineage_check</code>, <code>dv_cache_clear</code></td>
+<td style="text-align: left;"><code>dv_check_lineage</code>, <code>dv_clear_cache</code></td>
 <td style="text-align: left;">1 (again in 4)</td>
 </tr>
 <tr class="even">
@@ -662,11 +662,11 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">3</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>dv_aggregate_threshold</code>, <code>dv_matrix</code></td>
+<td style="text-align: left;"><code>dv_aggregate_rare_prey</code>, <code>dv_diet_matrix</code></td>
 <td style="text-align: left;">3</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>dv_build_html</code></td>
+<td style="text-align: left;"><code>dv_export_dashboard</code></td>
 <td style="text-align: left;">4</td>
 </tr>
 <tr class="even">
@@ -679,7 +679,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Two course helpers live in <code>R/course-setup.R</code>, not in the package: <code>length_bins()</code> (length classes with <code>cut()</code>) and <code>threshold_sweep()</code> (categories across thresholds of <code>dv_aggregate_threshold()</code>).</p>
+<p>Two course helpers live in <code>R/course-setup.R</code>, not in the package: <code>length_bins()</code> (length classes with <code>cut()</code>) and <code>threshold_sweep()</code> (categories across thresholds of <code>dv_aggregate_rare_prey()</code>).</p>
 <p>(Plus the <code>print()</code> method for prepared objects, session 1.)</p>
 
 

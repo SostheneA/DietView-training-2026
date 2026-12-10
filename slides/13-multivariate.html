@@ -207,14 +207,14 @@
 
 </section>
 <section class="slide level2">
-<h2><code>dv_matrix()</code>: units × categories</h2>
+<h2><code>dv_diet_matrix()</code>: units × categories</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>m_st <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)  <span class="co"># stomach rows</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>m_st <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)  <span class="co"># stomach rows</span></span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(m_st)</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2837   30</span></span>
 <span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(m_st <span class="sc">==</span> <span class="dv">0</span>), <span class="dv">1</span>)    <span class="co"># % of empty cells</span></span>
 <span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 94.4</span></span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>,</span>
+<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>,</span>
 <span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>                    <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a>m_pred[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
 <span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   Ammodytidae Amphipoda Animalia (other) Aphia minuta</span></span>
@@ -227,7 +227,7 @@
 <p>Rows: stomachs (default) or any <code>unit</code> column. Columns: <code>prey_category</code> after aggregation, or a <code>rank</code>. Currency: <code>"weight"</code> (default), <code>"occurrence"</code> (records) or <code>"fo"</code> (presence).</p>
 </div>
 <aside class="notes">
-<p>[1:55–1:58] Block 4, 35 minutes: 12 minutes of input, then exercise 3.4. DietView does not run multivariate analyses; <code>dv_matrix()</code> is the hand-off. After aggregation the columns are the 30 categories. A stomach-level matrix is almost all zeros, because many stomachs hold one or two records, so we will pool stomachs by haul × predator for the ordination.</p>
+<p>[1:55–1:58] Block 4, 35 minutes: 12 minutes of input, then exercise 3.4. DietView does not run multivariate analyses; <code>dv_diet_matrix()</code> is the hand-off. After aggregation the columns are the 30 categories. A stomach-level matrix is almost all zeros, because many stomachs hold one or two records, so we will pool stomachs by haul × predator for the ordination.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -248,7 +248,7 @@ C = 1 − ½ Σ<sub>i</sub> |p<sub>i</sub> − q<sub>i</sub>| <span class="muted
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>schoener <span class="ot">&lt;-</span> <span class="cf">function</span>(p, q) <span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">sum</span>(<span class="fu">abs</span>(p <span class="sc">-</span> q))</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>cod_whi <span class="ot">&lt;-</span> <span class="cf">function</span>(currency, include_na) {</span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> currency,</span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"predator_common"</span>, <span class="at">currency =</span> currency,</span>
 <span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>                            <span class="at">include_na =</span> include_na), <span class="dv">1</span>)</span>
 <span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">schoener</span>(m[<span class="st">"Atlantic cod"</span>, ], m[<span class="st">"Whiting"</span>, ]), <span class="dv">3</span>)</span>
 <span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>}</span>
@@ -309,7 +309,7 @@ C = 1 − ½ Σ<sub>i</sub> |p<sub>i</sub> − q<sub>i</sub>| <span class="muted
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>units <span class="ot">&lt;-</span> agg<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(unit, predator_common, region) <span class="sc">%&gt;%</span></span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(stomachs <span class="sc">&gt;=</span> <span class="dv">3</span>, <span class="sc">!</span><span class="fu">is.na</span>(region))</span>
-<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> m[<span class="fu">rownames</span>(m) <span class="sc">%in%</span> units<span class="sc">$</span>unit, ]</span>
 <span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> m[<span class="fu">rowSums</span>(m) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">colSums</span>(m) <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
 <span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a>meta <span class="ot">&lt;-</span> units[<span class="fu">match</span>(<span class="fu">rownames</span>(m), units<span class="sc">$</span>unit), ]</span>
@@ -482,8 +482,8 @@ C = 1 − ½ Σ<sub>i</sub> |p<sub>i</sub> − q<sub>i</sub>| <span class="muted
 <li>Stratify by subsetting; count <strong>stomachs</strong> per cell and flag small cells before reading diets.</li>
 <li>Bootstrap stomachs, not records.</li>
 <li>Compare diets only at a rank both reach: read <code>dv_overlap()</code> next to its coverage (<code>dv_resolution()</code> for depth).</li>
-<li><code>dv_aggregate_threshold()</code> merges rare prey upward; pick the threshold with a written rule from <code>threshold_sweep()</code>.</li>
-<li><code>dv_matrix()</code> feeds vegan; leave out the NA column for overlap, and check dispersion before reading PERMANOVA.</li>
+<li><code>dv_aggregate_rare_prey()</code> merges rare prey upward; pick the threshold with a written rule from <code>threshold_sweep()</code>.</li>
+<li><code>dv_diet_matrix()</code> feeds vegan; leave out the NA column for overlap, and check dispersion before reading PERMANOVA.</li>
 </ol>
 <aside class="notes">
 <p>[2:25–2:28] Five take-aways. If time allows, ask one person to read their <code>sprintf()</code> justification of the threshold aloud.</p>

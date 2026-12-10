@@ -47,7 +47,7 @@
 #                              (keeps spec, ranks, taxonomy source)
 #     rank_share(tree, rank)   one row per taxon at a rank (NA rows added up)
 #     threshold_sweep(prep, thresholds, ...)  categories and % coarser for each
-#                              threshold (a loop over dv_aggregate_threshold())
+#                              threshold (a loop over dv_aggregate_rare_prey())
 #     %||%                     null default (base R only from 4.4)
 #     ONLINE                   FALSE unless you set it to TRUE before sourcing
 #
@@ -170,11 +170,11 @@ rank_share <- function(tree, rank) {
 }
 
 # Number of categories and % of records reported coarser than species, for a
-# series of thresholds: a loop over dv_aggregate_threshold() (sessions 3-4)
+# series of thresholds: a loop over dv_aggregate_rare_prey() (sessions 3-4)
 threshold_sweep <- function(prep, thresholds, ...) {
   finest <- utils::tail(prep$ranks, 1)
   do.call(rbind, lapply(thresholds, function(x) {
-    a  <- dv_aggregate_threshold(prep, x, ...)
+    a  <- dv_aggregate_rare_prey(prep, x, ...)
     pr <- a$data$prey_rank
     data.frame(threshold    = x,
                n_categories = attr(a, "aggregation")$n_categories,

@@ -303,9 +303,9 @@
       }</style></aside>
 </section>
 <section class="slide level2">
-<h2><code>dv_build_html()</code>: the arguments that matter</h2>
+<h2><code>dv_export_dashboard()</code>: the arguments that matter</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4,</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">output     =</span> <span class="fu">file.path</span>(out_dir, <span class="st">"main4.html"</span>),</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">strata     =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"quarter"</span>),            <span class="co"># one row of panels each</span></span>
 <span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">cross      =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"length_class"</span>, <span class="st">"region"</span>)), <span class="co"># length class within region</span></span>
@@ -450,7 +450,7 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>site_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(out_dir, <span class="st">"site"</span>)</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(site_dir, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>deployed <span class="ot">&lt;-</span> <span class="fu">file.path</span>(site_dir, <span class="st">"index.html"</span>)</span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_build_html</span>(prep4, <span class="at">output =</span> deployed,</span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_export_dashboard</span>(prep4, <span class="at">output =</span> deployed,</span>
 <span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">strata =</span> <span class="st">"region"</span>,</span>
 <span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">bands  =</span> <span class="st">"occurrence"</span>,</span>
 <span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"ICES four predators (records)"</span>,</span>
@@ -458,7 +458,7 @@
 </div>
 </div><div class="column" style="width:40%;">
 <ol type="1">
-<li><strong>Build</strong>: <code>dv_build_html()</code> writes <code>index.html</code> into a folder</li>
+<li><strong>Build</strong>: <code>dv_export_dashboard()</code> writes <code>index.html</code> into a folder</li>
 <li><strong>Serve</strong>: web server, intranet share, GitHub Pages</li>
 <li><strong>Share</strong>: one URL, no R needed</li>
 </ol>
@@ -492,7 +492,7 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li><code>dv_build_html()</code>: strata region + quarter; length class crossed within region.</li>
+<li><code>dv_export_dashboard()</code>: strata region + quarter; length class crossed within region.</li>
 <li>Bands records and weight; <code>length_col</code>; time it; note the file size.</li>
 <li>Open it: which predator × quarter panels are empty, and why?</li>
 <li>Where do the 17 whiting records without a region go?</li>

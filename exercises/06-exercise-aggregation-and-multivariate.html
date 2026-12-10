@@ -349,7 +349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li>Sweep the thresholds <code>c(1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100)</code> pooled, pooled with <code>min_predators = 2</code>, and per predator. One table.</li>
 <li>Compute the categories lost per extra stomach of threshold between consecutive thresholds. Write a rule that picks a threshold from the sweep (no eyeballing), and apply it.</li>
-<li><code>dv_aggregate_threshold()</code> at the chosen threshold. Which ranks do the categories settle at? List the “(other)” categories: what are they?</li>
+<li><code>dv_aggregate_rare_prey()</code> at the chosen threshold. Which ranks do the categories settle at? List the “(other)” categories: what are they?</li>
 <li>Check that every category reaches the threshold. Which one is allowed not to, and why?</li>
 <li>Justify the threshold in two sentences, built with <code>sprintf()</code> so that the numbers come from the code.</li>
 </ol>
@@ -370,7 +370,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>chosen <span class="ot">&lt;-</span> ___         <span class="co"># your rule, in code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_threshold</span>(prep4, <span class="at">threshold =</span> chosen)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_rare_prey</span>(prep4, <span class="at">threshold =</span> chosen)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(agg<span class="sc">$</span>data<span class="sc">$</span>prey_rank, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -405,7 +405,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Goal:</strong> hand DietView’s matrix to multivariate tools, and read the results with care.</p>
 <p><strong>Task</strong></p>
 <ol type="1">
-<li>Schoener’s C = 1 − 0.5 × Σ|p<sub>i</sub> − q<sub>i</sub>| between cod and whiting, from <code>dv_matrix(agg, unit = "predator_common", ...)</code>: records and weight, with and without the unidentified column. Which version do you report, and why does including <code>NA</code> raise the overlap? Then all six pairs.</li>
+<li>Schoener’s C = 1 − 0.5 × Σ|p<sub>i</sub> − q<sub>i</sub>| between cod and whiting, from <code>dv_diet_matrix(agg, unit = "predator_common", ...)</code>: records and weight, with and without the unidentified column. Which version do you report, and why does including <code>NA</code> raise the overlap? Then all six pairs.</li>
 <li>NMDS: a stomach × category matrix is mostly zeros (many stomachs hold one record). Build a haul × predator unit, keep units with ≥ 3 stomachs and a region, take proportions (<code>vegan::decostand(method = "total")</code>), Bray–Curtis, <code>vegan::metaMDS(k = 2)</code>. Report the stress. Plot to a PDF in <code>out_dir</code>.</li>
 <li>PERMANOVA (<code>vegan::adonis2</code>) <code>~ predator + region</code>, <code>by = "margin"</code>. Why marginal? Report R² and p for each term.</li>
 <li><code>vegan::betadisper()</code> + <code>permutest()</code> by predator: what does it add to the reading of the PERMANOVA?</li>
@@ -415,7 +415,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  ___</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> ___, <span class="at">currency =</span> ___, <span class="at">include_na =</span> ___)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> ___, <span class="at">currency =</span> ___, <span class="at">include_na =</span> ___)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">schoener</span>(m_pred, <span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>)</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="fu">rownames</span>(m_pred), <span class="dv">2</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: all six pairs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -425,7 +425,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>units <span class="ot">&lt;-</span> agg<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(unit, predator_common, region) <span class="sc">%&gt;%</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(___)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: keep the units in `units`, drop empty rows and columns, and build</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># `meta` in the same row order as `m`</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>___</span>
@@ -979,7 +979,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Compute the categories lost per extra stomach of threshold between</span>
 <span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>   consecutive thresholds. Write a rule that picks a threshold from the</span>
 <span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>   sweep (no eyeballing), and apply it.</span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span><span class="in">`dv_aggregate_threshold()`</span> at the chosen threshold. Which ranks do the</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span><span class="in">`dv_aggregate_rare_prey()`</span> at the chosen threshold. Which ranks do the</span>
 <span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>   categories settle at? List the "(other)" categories: what are they?</span>
 <span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Check that every category reaches the threshold. Which one is allowed not</span>
 <span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>   to, and why?</span>
@@ -1008,7 +1008,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ex-3-3b</span></span>
 <span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_threshold</span>(prep4, <span class="at">threshold =</span> chosen)</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>agg <span class="ot">&lt;-</span> <span class="fu">dv_aggregate_rare_prey</span>(prep4, <span class="at">threshold =</span> chosen)</span>
 <span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(agg, <span class="st">"aggregation"</span>)</span>
 <span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(agg<span class="sc">$</span>data<span class="sc">$</span>prey_rank, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span>
 <span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
@@ -1038,7 +1038,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>**Task**</span>
 <span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Schoener's C = 1 − 0.5 × Σ|p~i~ − q~i~| between cod and whiting, from</span>
-<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>   <span class="in">`dv_matrix(agg, unit = "predator_common", ...)`</span>: records and weight, with</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>   <span class="in">`dv_diet_matrix(agg, unit = "predator_common", ...)`</span>: records and weight, with</span>
 <span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>   and without the unidentified column. Which version do you report, and why</span>
 <span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>   does including <span class="in">`NA`</span> raise the overlap? Then all six pairs.</span>
 <span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>NMDS: a stomach × category matrix is mostly zeros (many stomachs hold one</span>
@@ -1058,7 +1058,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span></span>
 <span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>  ___</span>
 <span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> ___, <span class="at">currency =</span> ___, <span class="at">include_na =</span> ___)</span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>m_pred <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> ___, <span class="at">currency =</span> ___, <span class="at">include_na =</span> ___)</span>
 <span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a><span class="fu">schoener</span>(m_pred, <span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>)</span>
 <span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">combn</span>(<span class="fu">rownames</span>(m_pred), <span class="dv">2</span>)</span>
 <span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: all six pairs</span></span>
@@ -1071,7 +1071,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a>units <span class="ot">&lt;-</span> agg<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(unit, predator_common, region) <span class="sc">%&gt;%</span></span>
 <span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">n_distinct</span>(stomach_id), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(___)</span>
-<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">dv_diet_matrix</span>(agg, <span class="at">unit =</span> <span class="st">"unit"</span>, <span class="at">currency =</span> <span class="st">"occurrence"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: keep the units in `units`, drop empty rows and columns, and build</span></span>
 <span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a><span class="co"># `meta` in the same row order as `m`</span></span>
 <span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>___</span>

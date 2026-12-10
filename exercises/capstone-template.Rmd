@@ -160,10 +160,10 @@ bar.*
 # number of categories for a series of thresholds
 sw <- do.call(rbind, lapply(c(2, 5, 10, 20, 30), function(x)
   data.frame(threshold = x,
-             n_categories = attr(dv_aggregate_threshold(prep, x), "aggregation")$n_categories)))
+             n_categories = attr(dv_aggregate_rare_prey(prep, x), "aggregation")$n_categories)))
 sw
 thr <- 10    # TODO: choose from the sweep and justify in two sentences
-agg <- dv_aggregate_threshold(prep, threshold = thr)
+agg <- dv_aggregate_rare_prey(prep, threshold = thr)
 head(sort(table(agg$data$prey_category), decreasing = TRUE), 10)
 ```
 
