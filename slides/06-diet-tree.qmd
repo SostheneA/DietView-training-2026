@@ -160,7 +160,7 @@ dv_rank_table(tree_cod, "Class") |>
 [Labels vs columns]{.ct}
 
 Tree functions take rank **labels** (`"Class"`).
-`dv_foodweb()`, `dv_summary()`, `dv_matrix()` take rank **columns**
+`dv_foodweb()`, `dv_summary()`, `dv_diet_matrix()` take rank **columns**
 (`"class"`).
 :::
 

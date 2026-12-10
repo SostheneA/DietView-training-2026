@@ -69,12 +69,12 @@ and, when available, a photo with its credit line. With
 e-mail or put on a share.
 :::
 
-## `dv_build_html()`: the arguments that matter
+## `dv_export_dashboard()`: the arguments that matter
 
 ```{r}
 #| label: build-html
 #| eval: false
-dv_build_html(prep4,
+dv_export_dashboard(prep4,
   output     = file.path(out_dir, "main4.html"),
   strata     = c("region", "quarter"),            # one row of panels each
   cross      = list(c("length_class", "region")), # length class within region
@@ -172,7 +172,7 @@ you tell them: put it in the dashboard title or the accompanying text.
 site_dir <- file.path(out_dir, "site")
 dir.create(site_dir, showWarnings = FALSE)
 deployed <- file.path(site_dir, "index.html")
-dv_build_html(prep4, output = deployed,
+dv_export_dashboard(prep4, output = deployed,
   strata = "region",
   bands  = "occurrence",
   title  = "ICES four predators (records)",
@@ -181,7 +181,7 @@ dv_build_html(prep4, output = deployed,
 :::
 
 ::: {.column width="40%"}
-1. **Build**: `dv_build_html()` writes `index.html` into a folder
+1. **Build**: `dv_export_dashboard()` writes `index.html` into a folder
 2. **Serve**: web server, intranet share, GitHub Pages
 3. **Share**: one URL, no R needed
 :::
@@ -206,7 +206,7 @@ dashboard title or a note should carry. Launch 4.1.
 ::: {.callout-note}
 ## Your turn (~20 min): a dashboard for the four main predators
 
-1. `dv_build_html()`: strata region + quarter; length class crossed within region.
+1. `dv_export_dashboard()`: strata region + quarter; length class crossed within region.
 2. Bands records and weight; `length_col`; time it; note the file size.
 3. Open it: which predator × quarter panels are empty, and why?
 4. Where do the 17 whiting records without a region go?

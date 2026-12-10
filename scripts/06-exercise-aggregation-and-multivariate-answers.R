@@ -43,7 +43,7 @@ chosen <- min(sweep$threshold[sweep$lost_per_step < 1 & sweep$threshold >= 0.005
 chosen
 
 # ---- ans-3-3b ----
-agg <- dv_aggregate_threshold(prep4, threshold = chosen)
+agg <- dv_aggregate_rare_prey(prep4, threshold = chosen)
 attr(agg, "aggregation")
 settled <- table(agg$data$prey_rank, useNA = "ifany")
 settled
@@ -114,14 +114,14 @@ schoener <- function(m, a, b) {
 overlap <- expand.grid(currency = c("occurrence", "weight"), include_na = c(TRUE, FALSE),
                        stringsAsFactors = FALSE)
 overlap$schoener <- mapply(function(cur, na) {
-  m <- dv_matrix(agg, unit = "predator_common", currency = cur, include_na = na)
+  m <- dv_diet_matrix(agg, unit = "predator_common", currency = cur, include_na = na)
   schoener(m, "Atlantic cod", "Whiting")
 }, overlap$currency, overlap$include_na)
 overlap$schoener <- round(overlap$schoener, 3)
 overlap
 
 # All pairs, records, without NA
-m_pred <- dv_matrix(agg, unit = "predator_common", currency = "occurrence", include_na = FALSE)
+m_pred <- dv_diet_matrix(agg, unit = "predator_common", currency = "occurrence", include_na = FALSE)
 pairs <- combn(rownames(m_pred), 2)
 all_pairs <- data.frame(a = pairs[1, ], b = pairs[2, ],
   schoener = round(apply(pairs, 2, function(x) schoener(m_pred, x[1], x[2])), 3))
@@ -140,7 +140,7 @@ agg$data$unit <- paste(agg$data$haul_id, agg$data$predator_common, sep = " | ")
 units <- agg$data %>% group_by(unit, predator_common, region) %>%
   summarise(stomachs = n_distinct(stomach_id), .groups = "drop") %>%
   filter(stomachs >= 3, !is.na(region))
-m <- dv_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
+m <- dv_diet_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
 m <- m[rownames(m) %in% units$unit, ]
 m <- m[rowSums(m) > 0, colSums(m) > 0]
 meta <- units[match(rownames(m), units$unit), ]

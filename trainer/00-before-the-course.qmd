@@ -92,10 +92,10 @@ Each session lasts 2 h 30 (150 minutes), including one 10-minute break.
 
 | Session | Theme | Slides | Exercises | Main functions |
 |:--|:------|:------|:------|:------|
-| 1 · [notes](01-session-notes.qmd) | From stomachs to a DietView object: the data contract, taxonomy, covariates, a data-quality clinic | `01`–`05` | 1.1–1.6: [01](../exercises/01-exercise-input-and-taxonomy.qmd), [02](../exercises/02-exercise-covariates-and-quality.qmd) | `dv_spec()`, `dv_validate()`, `dv_prepare()`, `dv_taxonomy_worms()`, `dv_taxonomy_report()`, `dv_lineage_check()`, base `cut()` |
+| 1 · [notes](01-session-notes.qmd) | From stomachs to a DietView object: the data contract, taxonomy, covariates, a data-quality clinic | `01`–`05` | 1.1–1.6: [01](../exercises/01-exercise-input-and-taxonomy.qmd), [02](../exercises/02-exercise-covariates-and-quality.qmd) | `dv_spec()`, `dv_validate()`, `dv_prepare()`, `dv_taxonomy_worms()`, `dv_taxonomy_report()`, `dv_check_lineage()`, base `cut()` |
 | 2 · [notes](02-session-notes.qmd) | Counting the diet honestly: the diet tree and its currencies, %FO, sunbursts, digestion, a known-diet simulation | `06`–`09` | 2.1–2.6: [03](../exercises/03-exercise-trees-and-fo.qmd), [04](../exercises/04-exercise-sunbursts-and-digestion.qmd) | `dv_tree()`, `dv_build_tree()`, `dv_rank_table()`, `dv_foodweb()`, `dv_sunburst()`, `dv_palette()`, `dv_digestion_diagnostic()` |
-| 3 · [notes](03-session-notes.qmd) | Comparing diets: strata, identification depth and overlap, threshold aggregation, matrices, NMDS and PERMANOVA | `10`–`13` | 3.1–3.4: [05](../exercises/05-exercise-strata-and-depth.qmd), [06](../exercises/06-exercise-aggregation-and-multivariate.qmd) | `dv_summary()`, `dv_resolution()`, `dv_overlap()`, `dv_size_diet()`, `threshold_sweep()`, `dv_aggregate_threshold()`, `dv_matrix()` |
-| 4 · [notes](04-session-notes.qmd) | Sharing and extending: dashboard, species cards, the Shiny explorer, a capstone report | `14`–`17` | 4.1–4.4: [07](../exercises/07-exercise-dashboard-and-cards.qmd), [08](../exercises/08-exercise-capstone.qmd) | `dv_build_html()`, `dv_species_card_assets()`, `run_dietview()` |
+| 3 · [notes](03-session-notes.qmd) | Comparing diets: strata, identification depth and overlap, threshold aggregation, matrices, NMDS and PERMANOVA | `10`–`13` | 3.1–3.4: [05](../exercises/05-exercise-strata-and-depth.qmd), [06](../exercises/06-exercise-aggregation-and-multivariate.qmd) | `dv_summary()`, `dv_resolution()`, `dv_overlap()`, `dv_size_diet()`, `threshold_sweep()`, `dv_aggregate_rare_prey()`, `dv_diet_matrix()` |
+| 4 · [notes](04-session-notes.qmd) | Sharing and extending: dashboard, species cards, the Shiny explorer, a capstone report | `14`–`17` | 4.1–4.4: [07](../exercises/07-exercise-dashboard-and-cards.qmd), [08](../exercises/08-exercise-capstone.qmd) | `dv_export_dashboard()`, `dv_species_card_assets()`, `run_dietview()` |
 
 ### Materials and where they live {#materials}
 
@@ -541,8 +541,8 @@ All 23 exported functions, plus the print method.
 | `dv_taxonomy_worms()` | Resolves prey against WoRMS with a provenance log (called by `dv_prepare(taxonomy = "worms")`) | 1 (1.4) |
 | `dv_taxonomy_report()` | Lists the WoRMS matches that need review | 1 (1.4) |
 | `print()` method for `dietview_prep` | Shows records, stomachs, predators, ranks, covariates, source | 1 (block 4) |
-| `dv_lineage_check()` | Flags spelling variants, two parents and genus mismatches in a lineage | 1 (block 3), 4 |
-| `dv_cache_clear()` | Empties the WoRMS cache | 1 (block 3) |
+| `dv_check_lineage()` | Flags spelling variants, two parents and genus mismatches in a lineage | 1 (block 3), 4 |
+| `dv_clear_cache()` | Empties the WoRMS cache | 1 (block 3) |
 | `dv_tree()` | Builds the diet tree from a prepared dataset (records or numbers) | 2 (2.1, 2.2) |
 | `dv_build_tree()` | Low-level tree builder on any data frame of records | 2 (2.6), 3 (3.1) |
 | `dv_rank_table()` | Within-rank importance for one rank | 2 (2.1–2.3) |
@@ -554,9 +554,9 @@ All 23 exported functions, plus the print method.
 | `dv_size_diet()` | Diet by size class (figure or table) | 3 (block 1), 4 (4.4) |
 | `dv_resolution()` | Share of records and weight by finest rank reached | 3 (3.2), 4 (4.4) |
 | `dv_overlap()` | Diet overlap of every pair at one rank, with the coverage of each diet | 3 (3.2) |
-| `dv_aggregate_threshold()` | Merges rare prey upward to a stomach threshold | 3 (3.3, 3.4) |
-| `dv_matrix()` | Unit × category matrix for multivariate tools | 3 (3.4) |
-| `dv_build_html()` | Self-contained dashboard | 4 (4.1, 4.2) |
+| `dv_aggregate_rare_prey()` | Merges rare prey upward to a stomach threshold | 3 (3.3, 3.4) |
+| `dv_diet_matrix()` | Unit × category matrix for multivariate tools | 3 (3.4) |
+| `dv_export_dashboard()` | Self-contained dashboard | 4 (4.1, 4.2) |
 | `dv_species_card_assets()` | Photo, description and credit for one predator card | 4 (4.2) |
 | `run_dietview()` | Shiny explorer | 4 (4.3) |
 
@@ -569,7 +569,7 @@ up), `length_bins()` (length classes with `cut()`) and `threshold_sweep()`
 ::: {.callout-important}
 ## Labels versus columns
 Tree functions (`dv_rank_table()`, `rank_share()`) use rank labels
-("Class"); `dv_foodweb()`, `dv_summary()`, `dv_overlap()`, `dv_matrix()` and
+("Class"); `dv_foodweb()`, `dv_summary()`, `dv_overlap()`, `dv_diet_matrix()` and
 `dv_size_diet()` use rank columns ("class").
 :::
 

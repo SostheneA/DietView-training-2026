@@ -27,7 +27,7 @@ main predators), `main4`, `subset_prep()`, `rank_share()`, `%||%`, `ONLINE`
 and `out_dir`. Every dashboard, image and HTML file goes to `out_dir`, a
 temporary folder; open them with `browseURL()`.
 
-Help: `?dv_build_html`, `?dv_species_card_assets`,
+Help: `?dv_export_dashboard`, `?dv_species_card_assets`,
 `?run_dietview`, `vignette("dashboard", package = "DietView")`; the
 "species-cards", "shiny-app" and "extending" articles on
 <https://sosthenea.github.io/DietView/articles/>.
@@ -38,7 +38,7 @@ Help: `?dv_build_html`, `?dv_species_card_assets`,
 
 **Task**
 
-1. `dv_build_html()` for `prep4` into `out_dir`, with: strata `region` and
+1. `dv_export_dashboard()` for `prep4` into `out_dir`, with: strata `region` and
    `quarter`; crossed rows of `length_class` within `region`; the records and
    weight bands only (why might you drop the "distinct prey items" band?);
    length ranges on the cards (`length_col`). Time it and report the file
@@ -54,7 +54,7 @@ Help: `?dv_build_html`, `?dv_species_card_assets`,
 #| eval: false
 dash <- file.path(out_dir, "ices_main4_dashboard.html")
 t0 <- Sys.time()
-dv_build_html(prep4, output = dash,
+dv_export_dashboard(prep4, output = dash,
               strata = ___, cross = ___, bands = ___, length_col = ___,
               title = "ICES stomach contents 2020-2024: four main predators",
               self_contained = rmarkdown::pandoc_available())
@@ -68,7 +68,7 @@ table(prep4$data$___, prep4$data$___)
 # 3. a lighter version, deployed
 site_dir <- file.path(out_dir, "site"); dir.create(site_dir, showWarnings = FALSE)
 deployed <- file.path(site_dir, "index.html")
-dv_build_html(prep4, output = deployed, ___)
+dv_export_dashboard(prep4, output = deployed, ___)
 ```
 
 ::: {.callout-note collapse="true"}
@@ -135,7 +135,7 @@ cards
 
 # 4. the dashboard with the cards
 dash_cards <- file.path(out_dir, "ices_cards_dashboard.html")
-dv_build_html(prep4, output = dash_cards, strata = "region", bands = "occurrence",
+dv_export_dashboard(prep4, output = dash_cards, strata = "region", bands = "occurrence",
               length_col = "length_cm", species_info = ___, image_dir = ___,
               title = "ICES four predators, with cards",
               self_contained = rmarkdown::pandoc_available())

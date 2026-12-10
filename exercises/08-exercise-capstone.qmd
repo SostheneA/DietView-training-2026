@@ -45,7 +45,7 @@ the course:
 | Identification and digestion | finest rank by digestion stage | 2.5 |
 | Identification depth | finest rank reached, records and weight (`dv_resolution()`) | 3.2 |
 | Diet by length | class shares of weight by length class (`dv_size_diet()`) | 3.1 |
-| Aggregated categories | threshold sweep and `dv_aggregate_threshold()` | 3.3 |
+| Aggregated categories | threshold sweep and `dv_aggregate_rare_prey()` | 3.3 |
 | By region | %FO by region with the number of stomachs | 3.1, 4.3 |
 | Methods paragraph | counts and versions written by inline R | 1.6 |
 

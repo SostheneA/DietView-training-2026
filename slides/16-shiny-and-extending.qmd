@@ -212,7 +212,7 @@ from another authority solves it; cite each authority in the methods.
 #| eval: false
 prep <- dv_prepare(mydata, spec, taxonomy = "worms")   # once, online
 dv_taxonomy_report(prep)                               # fix what it lists
-dv_lineage_check(prep)                                 # spelling variants, two parents
+dv_check_lineage(prep)                                 # spelling variants, two parents
 lineage <- unique(prep$data[, c(spec$prey_name, prep$ranks)])
 write.csv(lineage, "lineage_2026-10-21.csv", row.names = FALSE)
 
@@ -255,10 +255,10 @@ HTML file. Add `citation("DietView")` and the data attribution to the report.
 
 ## Exporting for other tools
 
-- `dv_matrix()`: units × categories for vegan, mvabund, compositional models
+- `dv_diet_matrix()`: units × categories for vegan, mvabund, compositional models
 - `dv_foodweb(format = "matrix")`: predator × prey, for food-web and mass-balance models
 - `dv_tree()` and `dv_rank_table()` return data frames: `write.csv()` them
-- `prey_category` / `prey_rank` after `dv_aggregate_threshold()`: one column to join on
+- `prey_category` / `prey_rank` after `dv_aggregate_rare_prey()`: one column to join on
 - the dashboard: one HTML file for readers without R
 
 ::: {.small}

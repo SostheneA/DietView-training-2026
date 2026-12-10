@@ -69,7 +69,7 @@ sequences make the whole "diet".
 not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
               "Psocodea", "Mammalia", "Amoebozoa", "Rotifera", "Chromista",
               "Plantae")
-d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+d <- dv_filter_reads(d0, sample = "sample_id", reads = "reads",
                     exclude = not_prey, drop_unresolved = TRUE,
                     min_sample_reads = 1000, min_rra = 0.01)
 log <- attr(d, "read_filter")
@@ -107,7 +107,7 @@ visual examination names the large prey, DNA the small and digested ones.
 ```{r}
 #| label: ans-5-2c
 sweep <- do.call(rbind, lapply(c(0, 0.001, 0.01, 0.05), function(th) {
-  di <- dv_read_filter(d0, "sample_id", "reads", exclude = not_prey,
+  di <- dv_filter_reads(d0, "sample_id", "reads", exclude = not_prey,
                        drop_unresolved = TRUE, min_sample_reads = 1000,
                        min_rra = th, verbose = FALSE)
   pi <- dv_prepare(di, spec_d, taxonomy = "columns", verbose = FALSE)
@@ -205,7 +205,7 @@ asv <- data.frame(
     "Unassigned"),
   S1 = c(500, 120, 30, 10), S2 = c(0, 0, 800, 40), S3 = c(60, 0, 0, 5))
 
-long <- dv_from_wide(asv, taxa_in = "rows", id_cols = c("asv", "taxonomy"),
+long <- dv_wide_to_long(asv, taxa_in = "rows", id_cols = c("asv", "taxonomy"),
                      sample_col = "sample", value_col = "reads",
                      collapse_by = "taxonomy")
 long <- dv_parse_lineage(long, col = "taxonomy")
@@ -217,7 +217,7 @@ adds up ASVs with the same assignment, within each sample). Empty ranks
 (`g__`, `s__`) become `NA`, so the copepod record stops at family. The
 `Unassigned` reads stay in the table with no name: they remain in the
 denominator as unidentified material instead of disappearing (remove them with
-`dv_read_filter(drop_unresolved = TRUE)` if that is your choice, and say so).
+`dv_filter_reads(drop_unresolved = TRUE)` if that is your choice, and say so).
 
 ```{r}
 #| label: ans-5-4b
@@ -238,7 +238,7 @@ top
 
 `weight_type = "proportion"` takes the fractions as they are (only checked,
 never rescaled). The `merge_note` is printed with the prepared object and is
-shown in the dashboard (`dv_build_html()`) and in the Shiny app, so a reader
+shown in the dashboard (`dv_export_dashboard()`) and in the Shiny app, so a reader
 knows how the proportions were made. `r top$label[1]` lead in diet fraction
 (`r top$pct_w[1]` %), while `r fam$label[which.max(fam$pct_occ)]` lead in
 occurrence (`r round(max(fam$pct_occ), 1)` % of the records): a frequent prey

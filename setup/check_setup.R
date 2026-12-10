@@ -131,7 +131,7 @@ if (has("DietView") && data_ok) {
                    prey_id = "aphia_id", prey_name = "verified_name", weight = "prey_weight")
     exp <- dv_prepare(ex, exs, taxonomy = "table", lineage = exl, verbose = FALSE)
     out <- file.path(tempdir(), "dietview_check.html")
-    dv_build_html(exp, output = out, self_contained = FALSE)
+    dv_export_dashboard(exp, output = out, self_contained = FALSE)
     ok <- file.exists(out); unlink(c(out, file.path(tempdir(), "dietview_check_files")),
                                    recursive = TRUE)
     stopifnot(ok)

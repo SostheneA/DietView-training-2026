@@ -31,7 +31,7 @@ Trainer notes — not for participants.
 ## Key messages
 
 - A read table is not a diet: host DNA, parasites, contaminants, and shallow
-  samples come first. `dv_read_filter()` removes them in a fixed order and
+  samples come first. `dv_filter_reads()` removes them in a fixed order and
   logs every step; the log goes in the methods.
 - `weight_type = "rra"` turns reads into proportions within each stomach and
   averages them: each stomach counts once. Pooled reads would favour deep
@@ -48,7 +48,7 @@ Trainer notes — not for participants.
 
 ## Common mistakes and how to unblock
 
-- `could not find function "dv_read_filter"`: still on 0.1.0. Restart R
+- `could not find function "dv_filter_reads"`: still on 0.1.0. Restart R
   after installing the development version.
 - `dv_prepare()` on the DNA table with `taxonomy = "table"`: the lineage is
   already in the merged table, use `taxonomy = "columns"`.

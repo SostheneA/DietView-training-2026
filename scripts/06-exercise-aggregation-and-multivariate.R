@@ -35,7 +35,7 @@ source("R/course-setup.R")   # chunks run from the project root
 # 2. Compute the categories lost per extra stomach of threshold between
 #    consecutive thresholds. Write a rule that picks a threshold from the
 #    sweep (no eyeballing), and apply it.
-# 3. `dv_aggregate_threshold()` at the chosen threshold. Which ranks do the
+# 3. `dv_aggregate_rare_prey()` at the chosen threshold. Which ranks do the
 #    categories settle at? List the "(other)" categories: what are they?
 # 4. Check that every category reaches the threshold. Which one is allowed not
 #    to, and why?
@@ -59,7 +59,7 @@ n_st4  <- n_distinct(prep4$data$stomach_id)
 chosen <- ___         # your rule, in code
 
 # ---- ex-3-3b ----
-agg <- dv_aggregate_threshold(prep4, threshold = chosen)
+agg <- dv_aggregate_rare_prey(prep4, threshold = chosen)
 attr(agg, "aggregation")
 table(agg$data$prey_rank, useNA = "ifany")
 
@@ -86,7 +86,7 @@ cat(strwrap(justification, 80), sep = "\n")
 # **Task**
 
 # 1. Schoener's C = 1 − 0.5 × Σ|p~i~ − q~i~| between cod and whiting, from
-#    `dv_matrix(agg, unit = "predator_common", ...)`: records and weight, with
+#    `dv_diet_matrix(agg, unit = "predator_common", ...)`: records and weight, with
 #    and without the unidentified column. Which version do you report, and why
 #    does including `NA` raise the overlap? Then all six pairs.
 # 2. NMDS: a stomach × category matrix is mostly zeros (many stomachs hold one
@@ -104,7 +104,7 @@ schoener <- function(m, a, b) {
   # TODO
   ___
 }
-m_pred <- dv_matrix(agg, unit = ___, currency = ___, include_na = ___)
+m_pred <- dv_diet_matrix(agg, unit = ___, currency = ___, include_na = ___)
 schoener(m_pred, "Atlantic cod", "Whiting")
 pairs <- combn(rownames(m_pred), 2)
 # TODO: all six pairs
@@ -114,7 +114,7 @@ agg$data$unit <- paste(agg$data$haul_id, agg$data$predator_common, sep = " | ")
 units <- agg$data %>% group_by(unit, predator_common, region) %>%
   summarise(stomachs = n_distinct(stomach_id), .groups = "drop") %>%
   filter(___)
-m <- dv_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
+m <- dv_diet_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
 # TODO: keep the units in `units`, drop empty rows and columns, and build
 # `meta` in the same row order as `m`
 ___

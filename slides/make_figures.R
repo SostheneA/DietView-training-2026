@@ -447,7 +447,7 @@ save_fig(p, "s3_overlap_coverage.png", 8.5, 4.8)
 # S3-c. Threshold sweep ------------------------------------------------------
 threshold_sweep <- function(prep, thresholds, ...)   # as in R/course-setup.R
   do.call(rbind, lapply(thresholds, function(x) data.frame(threshold = x,
-    n_categories = attr(dv_aggregate_threshold(prep, x, ...), "aggregation")$n_categories)))
+    n_categories = attr(dv_aggregate_rare_prey(prep, x, ...), "aggregation")$n_categories)))
 thr <- c(1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100)
 sw <- rbind(
   data.frame(threshold = thr, variant = "pooled", n = threshold_sweep(prep4, thresholds = thr)$n_categories),
@@ -464,18 +464,18 @@ p <- ggplot(sw, aes(threshold, n, colour = variant)) +
   geom_line(linewidth = 1) + geom_point(size = 2) +
   scale_colour_manual(values = c("pooled" = teal, "pooled, >= 2 predators" = "#7FB2B8", "per predator" = "#5A6FA8"), name = NULL) +
   labs(x = "Threshold (stomachs a category must reach)", y = "Number of prey categories",
-       title = "Categories vs threshold (dv_aggregate_threshold())",
+       title = "Categories vs threshold (dv_aggregate_rare_prey())",
        subtitle = "Four main predators, 3,657 stomachs", caption = caption_ices) +
   theme_dv(12)
 save_fig(p, "s3_threshold_sweep.png", 8.5, 4.6)
 
 # S3-d. NMDS of haul x predator diets -----------------------------------------
-agg <- dv_aggregate_threshold(prep4, threshold = 40)
+agg <- dv_aggregate_rare_prey(prep4, threshold = 40)
 agg$data$unit <- paste(agg$data$haul_id, agg$data$predator_common, sep = " | ")
 units <- agg$data %>% group_by(unit, predator_common, region) %>%
   summarise(stomachs = n_distinct(stomach_id), .groups = "drop") %>%
   filter(stomachs >= 3, !is.na(region))
-m <- dv_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
+m <- dv_diet_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
 m <- m[rownames(m) %in% units$unit, ]
 m <- m[rowSums(m) > 0, colSums(m) > 0]
 meta <- units[match(rownames(m), units$unit), ]
@@ -521,7 +521,7 @@ species_info <- list(
                            photo = plaice_png, author = "Course placeholder (plaice)", license = "CC BY-SA"),
   "Atlantic mackerel" = list(desc = "Pelagic; zooplankton and small fish."))
 dash <- file.path(work_dir, "dashboard.html")
-dv_build_html(prep4, output = dash, strata = c("region", "quarter"),
+dv_export_dashboard(prep4, output = dash, strata = c("region", "quarter"),
               cross = list(c("length_class", "region")), bands = c("occurrence", "weight"),
               length_col = "length_cm", species_info = species_info, image_dir = img_dir,
               title = "ICES stomach contents 2020-2024: four main predators",

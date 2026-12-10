@@ -41,10 +41,10 @@ Threshold-based aggregation in the spirit of taxonomic sufficiency
 The problem: a diet description should not depend on an arbitrary choice of
 reporting rank, and multivariate methods choke on hundreds of rare columns.
 Dropping rare prey throws away diet; lumping by eye cannot be repeated.
-`dv_aggregate_threshold()` merges upward by a rule.
+`dv_aggregate_rare_prey()` merges upward by a rule.
 :::
 
-## How `dv_aggregate_threshold()` works
+## How `dv_aggregate_rare_prey()` works
 
 1. **Count stomachs per subtree**, for every node of the prey tree.
 2. **Settle each record** at the deepest ancestor whose whole subtree occurs in at least `threshold` stomachs.
@@ -60,14 +60,14 @@ Rank columns finer than the settled rank are set to NA, so trees and sunbursts s
 category occurs in at least `threshold` stomachs, except the records that
 were unidentified to begin with and the `other_label` group of prey that
 reach the threshold at no rank. The output is a normal prepared object: feed
-it to `dv_tree()`, `dv_sunburst()` or `dv_matrix()`.
+it to `dv_tree()`, `dv_sunburst()` or `dv_diet_matrix()`.
 :::
 
 ## Aggregate at 40 stomachs
 
 ```{r}
 #| label: aggregate
-agg <- dv_aggregate_threshold(prep4, threshold = 40)
+agg <- dv_aggregate_rare_prey(prep4, threshold = 40)
 str(attr(agg, "aggregation")[c("threshold", "scope", "n_categories")])
 sort(table(agg$data$prey_rank, useNA = "ifany"), decreasing = TRUE)
 ```
@@ -165,7 +165,7 @@ sweep[sweep$threshold >= 10, ]     # all 13 rows in the exercise
 
 ::: notes
 [1:35–1:37] `threshold_sweep()`, a ten-line helper in `R/course-setup.R`,
-runs `dv_aggregate_threshold()` at many thresholds and counts categories. Three variants in one table. It takes about two
+runs `dv_aggregate_rare_prey()` at many thresholds and counts categories. Three variants in one table. It takes about two
 seconds here. `pct_coarser` says how much resolution you give up: already 83%
 at threshold 1, because most records were never named to species.
 :::
@@ -270,7 +270,7 @@ Launch 3.3.
 
 1. Sweep 13 thresholds: pooled, `min_predators = 2`, per predator, in one table.
 2. Categories lost per extra stomach; write a rule; apply it.
-3. `dv_aggregate_threshold()` at your threshold: settled ranks, "(other)" categories.
+3. `dv_aggregate_rare_prey()` at your threshold: settled ranks, "(other)" categories.
 4. Check that every category reaches the threshold. Which one may not?
 5. Justify the threshold in two sentences built with `sprintf()`.
 

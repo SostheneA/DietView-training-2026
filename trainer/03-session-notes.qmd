@@ -37,7 +37,7 @@ Plain R versions: `scripts/05-exercise-strata-and-depth.R`,
 | 1:25–1:32 | Threshold aggregation | Collapse rare prey upward; three architectures. Demo. | [12-aggregation](../slides/12-aggregation.qmd) |
 | 1:32–1:50 | Exercise 3.3 | Sweep, pick a threshold by rule, justify it. | [exercise 06](../exercises/06-exercise-aggregation-and-multivariate.qmd) |
 | 1:50–1:55 | Debrief | | [answers 06](../exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |
-| 1:55–2:00 | Matrices | `dv_matrix()` and what to hand to vegan. Demo. | [13-multivariate](../slides/13-multivariate.qmd) |
+| 1:55–2:00 | Matrices | `dv_diet_matrix()` and what to hand to vegan. Demo. | [13-multivariate](../slides/13-multivariate.qmd) |
 | 2:00–2:22 | Exercise 3.4 | Schoener overlap; NMDS; PERMANOVA; dispersion. | [exercise 06](../exercises/06-exercise-aggregation-and-multivariate.qmd) |
 | 2:22–2:28 | Debrief | | [answers 06](../exercises/06-exercise-aggregation-and-multivariate-answers.qmd) |
 | 2:28–2:30 | Close | | [13-multivariate](../slides/13-multivariate.qmd) |
@@ -240,7 +240,7 @@ Deck: [12-aggregation](../slides/12-aggregation.qmd). Exercise 3.3:
 
 **Key messages**
 
-- `dv_aggregate_threshold(prep, threshold)`: prey seen in fewer than
+- `dv_aggregate_rare_prey(prep, threshold)`: prey seen in fewer than
   `threshold` stomachs are merged upward until every category reaches it.
   Rare taxa are merged, not dropped.
 - Each record settles at the deepest ancestor whose whole subtree is found in
@@ -257,7 +257,7 @@ Deck: [12-aggregation](../slides/12-aggregation.qmd). Exercise 3.3:
   columns, `prey_category` and `prey_rank`: it goes straight into the tree,
   sunburst and matrix functions.
 - `threshold_sweep(prep, thresholds)` (course helper in `R/course-setup.R`,
-  around `dv_aggregate_threshold()`): number of categories and
+  around `dv_aggregate_rare_prey()`): number of categories and
   `pct_coarser` (share of records whose category is coarser than species) for
   each threshold. Choose by a rule written before you look, and justify the
   choice with numbers from the code.
@@ -268,7 +268,7 @@ Deck: [12-aggregation](../slides/12-aggregation.qmd). Exercise 3.3:
 #| label: demo-3-3
 #| eval: false
 threshold_sweep(prep4, thresholds = c(5, 10, 20, 40))
-agg <- dv_aggregate_threshold(prep4, threshold = 40)
+agg <- dv_aggregate_rare_prey(prep4, threshold = 40)
 attr(agg, "aggregation")
 head(sort(table(agg$data$prey_category), decreasing = TRUE))
 ```
@@ -330,7 +330,7 @@ Deck: [13-multivariate](../slides/13-multivariate.qmd). Exercise 3.4:
 
 **Key messages**
 
-- `dv_matrix(prep, category, unit, rank, currency, include_na)`: a unit ×
+- `dv_diet_matrix(prep, category, unit, rank, currency, include_na)`: a unit ×
   category matrix. Unit = stomach by default; category = `prey_category` if
   present, else the finest label, or a stated `rank`. `currency = "weight"`
   (default), `"occurrence"` (records) or `"fo"` (presence/absence).
@@ -347,7 +347,7 @@ Deck: [13-multivariate](../slides/13-multivariate.qmd). Exercise 3.4:
 ```{r}
 #| label: demo-3-4
 #| eval: false
-m_pred <- dv_matrix(agg, unit = "predator_common", currency = "occurrence",
+m_pred <- dv_diet_matrix(agg, unit = "predator_common", currency = "occurrence",
                     include_na = FALSE)
 dim(m_pred); round(m_pred[, 1:5])
 ```

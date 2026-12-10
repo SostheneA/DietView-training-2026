@@ -44,7 +44,7 @@ aggregation thresholds, and it cannot be given one length class. DietView has
 no weighting by number of fish. Options: exclude pooled samples (the course
 does: 7 records, also in the `clean` data of `R/course-setup.R`), or analyse
 at a level where pooling is harmless (record or weight shares at haul level,
-with the haul as sampling unit in `dv_matrix()`). State which.
+with the haul as sampling unit in `dv_diet_matrix()`). State which.
 
 ### How do I cite DietView? {#cite}
 
@@ -273,7 +273,7 @@ site and run chunk by chunk in RStudio, or replaced by the scripts in
 - User names with accents or spaces in `tempdir()` (and so in `out_dir`) can
   break pandoc on old setups. Set `TMPDIR` (or `TMP` / `TEMP`) in
   `~/.Renviron` to a plain path such as `C:/Rtemp`.
-- `dv_build_html()` normalises the output folder itself (a Windows issue with
+- `dv_export_dashboard()` normalises the output folder itself (a Windows issue with
   relative paths is fixed in the corrected version). If a render still fails
   with "directory does not exist", pass an absolute `output` path.
 - `rmarkdown::render()` changes the working directory to the `.Rmd` folder:
@@ -285,7 +285,7 @@ site and run chunk by chunk in RStudio, or replaced by the scripts in
 - The four-predator dashboard of exercise 4.1 is 13.7 MB and takes about 40 s.
   Size grows with predators × bands × (1 + strata levels + crossed cells).
 - To make it lighter: fewer bands (`bands = "occurrence"`), fewer strata,
-  no crossed rows, aggregate first (`dv_aggregate_threshold()` makes smaller
+  no crossed rows, aggregate first (`dv_aggregate_rare_prey()` makes smaller
   trees), or one dashboard per predator.
 - `self_contained = FALSE` writes a smaller HTML plus a folder of JavaScript
   that must be shipped with it (fine on a web server, not for email).

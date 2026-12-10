@@ -10,7 +10,7 @@ spec_v <- dv_spec(predator="predator", predator_latin="predator_latin", stomach=
 vis <- suppressWarnings(dv_prepare(gsl_redfish_sca, spec_v, taxonomy="table", lineage=lin, verbose=FALSE))
 d0 <- merge(gsl_redfish_dna, gsl_redfish_lineage, by="prey_name", all.x=TRUE)
 not_prey <- c("Sebastes","Nematoda","Fungi","Insecta","Collembola","Psocodea","Mammalia","Amoebozoa","Rotifera","Chromista","Plantae")
-d <- dv_read_filter(d0, "sample_id","reads", exclude=not_prey, drop_unresolved=TRUE, min_sample_reads=1000, min_rra=0.01, verbose=FALSE)
+d <- dv_filter_reads(d0, "sample_id","reads", exclude=not_prey, drop_unresolved=TRUE, min_sample_reads=1000, min_rra=0.01, verbose=FALSE)
 spec_d <- dv_spec(predator="predator", predator_latin="predator_latin", stomach="sample_id", prey_name="prey_name", weight="reads", weight_type="rra", covariates="size_class")
 dna <- dv_prepare(d, spec_d, taxonomy="columns", verbose=FALSE)
 cmp <- dv_compare_methods(vis, dna, rank="order", labels=c("Visual","DNA"), ci=TRUE, n_boot=999, seed=2025)

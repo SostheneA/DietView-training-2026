@@ -12,17 +12,17 @@ pred_cols <- c("Atlantic cod" = "#0F5C66", "Atlantic mackerel" = "#A8521A",
                "European plaice" = "#6E9A3C", "Whiting" = "#5A6FA8")
 theme_set(theme_minimal(base_size = 13) +
             theme(legend.position = "right", panel.grid.minor = element_blank()))
-agg <- dv_aggregate_threshold(prep4, threshold = 40)   # block 3: 30 categories
+agg <- dv_aggregate_rare_prey(prep4, threshold = 40)   # block 3: 30 categories
 ```
 
-## `dv_matrix()`: units × categories
+## `dv_diet_matrix()`: units × categories
 
 ```{r}
 #| label: matrix
-m_st <- dv_matrix(agg, currency = "occurrence", include_na = FALSE)  # stomach rows
+m_st <- dv_diet_matrix(agg, currency = "occurrence", include_na = FALSE)  # stomach rows
 dim(m_st)
 round(100 * mean(m_st == 0), 1)    # % of empty cells
-m_pred <- dv_matrix(agg, unit = "predator_common", currency = "occurrence",
+m_pred <- dv_diet_matrix(agg, unit = "predator_common", currency = "occurrence",
                     include_na = FALSE)
 m_pred[, 1:4]
 ```
@@ -33,7 +33,7 @@ Rows: stomachs (default) or any `unit` column. Columns: `prey_category` after ag
 
 ::: notes
 [1:55–1:58] Block 4, 35 minutes: 12 minutes of input, then exercise 3.4.
-DietView does not run multivariate analyses; `dv_matrix()` is the hand-off.
+DietView does not run multivariate analyses; `dv_diet_matrix()` is the hand-off.
 After aggregation the columns are the 30 categories. A stomach-level matrix
 is almost all zeros, because many stomachs hold one or two records, so we
 will pool stomachs by haul × predator for the ordination.
@@ -47,7 +47,7 @@ will pool stomachs by haul × predator for the ordination.
 #| label: schoener
 schoener <- function(p, q) 1 - 0.5 * sum(abs(p - q))
 cod_whi <- function(currency, include_na) {
-  m <- prop.table(dv_matrix(agg, unit = "predator_common", currency = currency,
+  m <- prop.table(dv_diet_matrix(agg, unit = "predator_common", currency = currency,
                             include_na = include_na), 1)
   round(schoener(m["Atlantic cod", ], m["Whiting", ]), 3)
 }
@@ -94,7 +94,7 @@ agg$data$unit <- paste(agg$data$haul_id, agg$data$predator_common, sep = " | ")
 units <- agg$data %>% group_by(unit, predator_common, region) %>%
   summarise(stomachs = n_distinct(stomach_id), .groups = "drop") %>%
   filter(stomachs >= 3, !is.na(region))
-m <- dv_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
+m <- dv_diet_matrix(agg, unit = "unit", currency = "occurrence", include_na = FALSE)
 m <- m[rownames(m) %in% units$unit, ]
 m <- m[rowSums(m) > 0, colSums(m) > 0]
 meta <- units[match(rownames(m), units$unit), ]
@@ -233,8 +233,8 @@ different stress, F and p.
 1. Stratify by subsetting; count **stomachs** per cell and flag small cells before reading diets.
 2. Bootstrap stomachs, not records.
 3. Compare diets only at a rank both reach: read `dv_overlap()` next to its coverage (`dv_resolution()` for depth).
-4. `dv_aggregate_threshold()` merges rare prey upward; pick the threshold with a written rule from `threshold_sweep()`.
-5. `dv_matrix()` feeds vegan; leave out the NA column for overlap, and check dispersion before reading PERMANOVA.
+4. `dv_aggregate_rare_prey()` merges rare prey upward; pick the threshold with a written rule from `threshold_sweep()`.
+5. `dv_diet_matrix()` feeds vegan; leave out the NA column for overlap, and check dispersion before reading PERMANOVA.
 
 ::: notes
 [2:25–2:28] Five take-aways. If time allows, ask one person to read their

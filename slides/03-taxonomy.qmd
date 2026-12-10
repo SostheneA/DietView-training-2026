@@ -250,7 +250,7 @@ doubtful rows with a lineage table, not by hand in the data.
 ::: {.grid4}
 ::: {.card}
 [1 · Resolve]{.ct}
-`taxonomy = "worms"` once, with a cache (`dv_cache_clear()` resets it)
+`taxonomy = "worms"` once, with a cache (`dv_clear_cache()` resets it)
 :::
 ::: {.card}
 [2 · Review]{.ct}
@@ -281,11 +281,11 @@ taxa, three kingdoms, 27 taxa without a class (e.g. Priapulida). Then launch
 1.3, and 1.4 for those who want it.
 :::
 
-## Check the frozen lineage: `dv_lineage_check()`
+## Check the frozen lineage: `dv_check_lineage()`
 
 ```{r}
 #| label: lineage-check
-lc <- dv_lineage_check(lineage)
+lc <- dv_check_lineage(lineage)
 lc[, c("check", "label", "variant")]
 ```
 
@@ -295,7 +295,7 @@ lineage before the first figure, offline, in one call.
 :::
 
 ::: notes
-[1:00–1:01] `dv_lineage_check()` flags near-duplicate labels under the same
+[1:00–1:01] `dv_check_lineage()` flags near-duplicate labels under the same
 parent, labels with two parents, and binomials whose genus does not match.
 The course lineage has `r nrow(lc)` near-duplicates (e.g. *Trisopterus
 esmarki* / *esmarkii*): the ICES export kept two spellings. We leave them in

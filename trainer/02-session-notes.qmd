@@ -85,7 +85,7 @@ Deck: [06-diet-tree](../slides/06-diet-tree.qmd). Exercises 2.1–2.2:
   records without a count add 0, with a warning), weight (`pct_w`; records
   without a weight add 0 g).
 - Tree functions take rank **labels** ("Class"); `dv_foodweb()`,
-  `dv_summary()`, `dv_matrix()` and `dv_overlap()` take rank
+  `dv_summary()`, `dv_diet_matrix()` and `dv_overlap()` take rank
   **columns** ("class"). Expect this mistake ten times today.
 
 **Live demo** (5 minutes, after the setup):

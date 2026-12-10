@@ -21,7 +21,7 @@ d0 <- merge(gsl_redfish_dna, gsl_redfish_lineage, by = "prey_name", all.x = TRUE
 not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
               "Psocodea", "Mammalia", "Amoebozoa", "Rotifera", "Chromista",
               "Plantae")
-d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+d <- dv_filter_reads(d0, sample = "sample_id", reads = "reads",
                     exclude = not_prey, drop_unresolved = TRUE,
                     min_sample_reads = 1000, min_rra = 0.01, verbose = FALSE)
 spec_d <- dv_spec(predator = "predator", predator_latin = "predator_latin",
@@ -94,7 +94,7 @@ Fungi. The shallowest stomach has `r num(min(depth))` reads: a handful of stray
 sequences can make its whole "diet".
 :::
 
-## `dv_read_filter()`: one logged pass
+## `dv_filter_reads()`: one logged pass
 
 ```{r}
 #| label: read-filter
@@ -102,7 +102,7 @@ sequences can make its whole "diet".
 not_prey <- c("Sebastes", "Nematoda", "Fungi", "Insecta", "Collembola",
               "Psocodea", "Mammalia", "Amoebozoa", "Rotifera",
               "Chromista", "Plantae")
-d <- dv_read_filter(d0, sample = "sample_id", reads = "reads",
+d <- dv_filter_reads(d0, sample = "sample_id", reads = "reads",
                     exclude = not_prey,       # host, parasites, contaminants
                     drop_unresolved = TRUE,   # reads with no assignment
                     min_sample_reads = 1000,  # shallow stomachs
@@ -151,7 +151,7 @@ dna <- dv_prepare(d, spec_d, taxonomy = "columns", verbose = FALSE)
   stomach**, then averaged; every stomach counts once.
 - `taxonomy = "columns"`: the lineage is already in the table.
 - Everything else is the course: `dv_tree()`, `dv_sunburst()`,
-  `dv_resolution()`, `dv_foodweb()`, `dv_build_html()`.
+  `dv_resolution()`, `dv_foodweb()`, `dv_export_dashboard()`.
 
 ::: notes
 Pooled reads would give a deep library more weight than a shallow one; mean
@@ -199,7 +199,7 @@ ones.
 #| label: sweep
 #| echo: false
 sweep <- do.call(rbind, lapply(c(0, 0.001, 0.01, 0.05), function(th) {
-  di <- dv_read_filter(d0, "sample_id", "reads", exclude = not_prey,
+  di <- dv_filter_reads(d0, "sample_id", "reads", exclude = not_prey,
                        drop_unresolved = TRUE, min_sample_reads = 1000,
                        min_rra = th, verbose = FALSE)
   pi <- dv_prepare(di, spec_d, taxonomy = "columns", verbose = FALSE)
@@ -232,7 +232,7 @@ conclusions are the fragile ones (Deagle et al. 2019).
 ## Your turn (~25 min): from reads to a diet
 
 1. What are the reads assigned to? How deep is each stomach?
-2. Filter with `dv_read_filter()` and read its log.
+2. Filter with `dv_filter_reads()` and read its log.
 3. Prepare the DNA diet in RRA; compare its identification depth with the
    visual one.
 4. Vary `min_rra`: which numbers move, which do not?

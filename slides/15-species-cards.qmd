@@ -22,7 +22,7 @@ source("R/course-setup.R")
 - stomachs and length range (from the data)
 - a photo, **with its credit line**: author, licence, link
 
-`dv_species_card_assets()` resolves the photo, description and credit for one predator; `dv_build_html()` calls it for every card.
+`dv_species_card_assets()` resolves the photo, description and credit for one predator; `dv_export_dashboard()` calls it for every card.
 :::
 
 ::::
@@ -180,7 +180,7 @@ species_info <- list(
   "Atlantic cod" = list(desc = "Demersal gadid; ...", author = "...",
                         license = "CC BY", url = "https://example.org/cod"),
   "Whiting"      = list(desc = "Gadid of the shelf; ..."))   # no credit!
-dv_build_html(prep4, output = file.path(out_dir, "cards.html"),
+dv_export_dashboard(prep4, output = file.path(out_dir, "cards.html"),
   strata = "region", bands = "occurrence", length_col = "length_cm",
   species_info = species_info, image_dir = img_dir)
 ```
@@ -190,7 +190,7 @@ dv_build_html(prep4, output = file.path(out_dir, "cards.html"),
 :::
 
 ::: notes
-[0:46–0:47] The same arguments go through `dv_build_html()`. In the exercise, four photos reach the dashboard through the
+[0:46–0:47] The same arguments go through `dv_export_dashboard()`. In the exercise, four photos reach the dashboard through the
 four routes and three of them carry a credit line. Launch 4.2.
 :::
 

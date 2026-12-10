@@ -184,7 +184,7 @@
     <div class="arrow">&#9656;</div>
     <div class="step w">
       <h3><span class="n">4</span>Taxonomy</h3>
-      <div class="fns">dv_prepare()<br>dv_taxonomy_report()<br>dv_lineage_check()</div>
+      <div class="fns">dv_prepare()<br>dv_taxonomy_report()<br>dv_check_lineage()</div>
       <p>table | columns | worms | auto</p>
     </div>
     <div class="arrow">&#9656;</div>
@@ -208,12 +208,12 @@
     <div class="arrow">&#9656;</div>
     <div class="step w">
       <h3><span class="n">8</span>Compare &amp; aggregate</h3>
-      <div class="fns">dv_resolution()<br>dv_overlap()<br>dv_aggregate_threshold()<br>dv_matrix()</div>
+      <div class="fns">dv_resolution()<br>dv_overlap()<br>dv_aggregate_rare_prey()<br>dv_diet_matrix()</div>
     </div>
     <div class="arrow">&#9656;</div>
     <div class="step">
       <h3><span class="n">9</span>Outputs</h3>
-      <div class="fns">dv_build_html()<br>dv_species_card_<br>&nbsp;assets()<br>run_dietview()</div>
+      <div class="fns">dv_export_dashboard()<br>dv_species_card_<br>&nbsp;assets()<br>run_dietview()</div>
     </div>
   </div>
 
@@ -433,9 +433,9 @@ prey$length_class <- <b>cut</b>(prey$length_cm, right = FALSE,
       <div class="box">
         <h2><span>Lineage &amp; cache</span> <span class="tag">sessions 1, 4</span></h2>
         <div class="in">
-          <div class="fn"><span class="sig"><b>dv_lineage_check</b>(x, ranks = NULL, max_dist = 2L)</span>
+          <div class="fn"><span class="sig"><b>dv_check_lineage</b>(x, ranks = NULL, max_dist = 2L)</span>
             <p>Offline check of a lineage table or a <code>prep</code>: near-duplicate spellings under one parent, a label with two parents, binomials whose genus differs.</p><p class="ret"><code>check, rank, parent, label, variant, distance, n_records</code></p></div>
-          <div class="fn"><span class="sig"><b>dv_cache_clear</b>(cache_dir = tools::R_user_dir("DietView", "cache"))</span>
+          <div class="fn"><span class="sig"><b>dv_clear_cache</b>(cache_dir = tools::R_user_dir("DietView", "cache"))</span>
             <p>Empty the WoRMS cache. Periods and length classes: base <code>cut()</code>.</p></div>
         </div>
       </div>
@@ -492,9 +492,9 @@ prey$length_class <- <b>cut</b>(prey$length_cm, right = FALSE,
       <div class="box">
         <h2><span>Aggregation &amp; matrices</span> <span class="tag">session 3</span></h2>
         <div class="in">
-          <div class="fn"><span class="sig"><b>dv_aggregate_threshold</b>(prep, threshold, scope = c("pooled", "per_predator"), min_predators = 1L, other_label = NULL)</span>
+          <div class="fn"><span class="sig"><b>dv_aggregate_rare_prey</b>(prep, threshold, scope = c("pooled", "per_predator"), min_predators = 1L, other_label = NULL)</span>
             <p>Merge prey seen in &lt; <code>threshold</code> stomachs upward until every category reaches it. Residuals: <code>"&lt;taxon&gt; (other)"</code>. <code>min_predators = 2</code>: cross-predator. Sweep thresholds with <code>attr(a, "aggregation")$n_categories</code>.</p><p class="ret"><code>dietview_prep</code> + <code>prey_category</code>, <code>prey_rank</code></p></div>
-          <div class="fn"><span class="sig"><b>dv_matrix</b>(prep, category = NULL, unit = NULL, rank = NULL, currency = c("weight", "occurrence", "fo"), include_na = TRUE)</span>
+          <div class="fn"><span class="sig"><b>dv_diet_matrix</b>(prep, category = NULL, unit = NULL, rank = NULL, currency = c("weight", "occurrence", "fo"), include_na = TRUE)</span>
             <p>Unit &times; prey-category matrix for vegan &amp; co. Unit = stomach by default; category = <code>prey_category</code> if present, else finest label; or a stated <code>rank</code>. <code>"fo"</code> = presence/absence.</p><p class="ret">numeric matrix</p></div>
         </div>
       </div>
@@ -502,7 +502,7 @@ prey$length_class <- <b>cut</b>(prey$length_cm, right = FALSE,
         <h2><span>Pitfalls</span></h2>
         <div class="in">
           <ul>
-            <li>Tree ranks are <b>labels</b> (<code>"Class"</code>); <code>dv_foodweb</code>, <code>dv_summary</code>, <code>dv_overlap</code>, <code>dv_matrix</code> take <b>columns</b> (<code>"class"</code>).</li>
+            <li>Tree ranks are <b>labels</b> (<code>"Class"</code>); <code>dv_foodweb</code>, <code>dv_summary</code>, <code>dv_overlap</code>, <code>dv_diet_matrix</code> take <b>columns</b> (<code>"class"</code>).</li>
             <li><code>currency = "numbers"</code>: records without a count (often unidentified material) add 0.</li>
             <li>Subset a <code>prep</code> via <code>$data</code>; keep <code>$spec</code>, <code>$ranks</code>.</li>
           </ul>
@@ -524,7 +524,7 @@ prey$length_class <- <b>cut</b>(prey$length_cm, right = FALSE,
       <div class="box">
         <h2><span>Share: dashboard, cards, app</span> <span class="tag">session 4</span></h2>
         <div class="in">
-          <div class="fn"><span class="sig"><b>dv_build_html</b>(prep, output, strata = prep$spec$covariates, cross = list(), bands = c("occurrence", "weight"), currency = c("records", "numbers"), length_col = NULL, species_info = list(), image_dir = …, photo_source = "none", licenses = …, na_strata = c("drop", "show"), min_stomachs = 0, colors = NULL, title = "DietView", self_contained = TRUE)</span>
+          <div class="fn"><span class="sig"><b>dv_export_dashboard</b>(prep, output, strata = prep$spec$covariates, cross = list(), bands = c("occurrence", "weight"), currency = c("records", "numbers"), length_col = NULL, species_info = list(), image_dir = …, photo_source = "none", licenses = …, na_strata = c("drop", "show"), min_stomachs = 0, colors = NULL, title = "DietView", self_contained = TRUE)</span>
             <p>Self-contained dashboard: predator cards, one tab per predator, bands of sunbursts per stratum; e.g. <code>cross = list(c("length_class", "period"))</code>. <code>output</code> required (name it <code>index.html</code> to deploy); no network access by default.</p><p class="ret">output path, invisibly</p></div>
           <div class="fn"><span class="sig"><b>dv_species_card_assets</b>(predator, latin = NA, info = NULL, image_dir = file.path(tempdir(), "dietview-images"), photo_source = "none", licenses = c("cc0", "cc-by", "cc-by-sa"))</span>
             <p>Photo, description and credit for one predator card: <code>info$photo</code>, then a file in <code>image_dir</code>, then <code>photo_source</code> <code>"inaturalist"</code> / <code>"wikipedia"</code> in the order given. Only <code>licenses</code> accepted (never &ldquo;all rights reserved&rdquo;); credit kept in a <code>.json</code> beside each image.</p><p class="ret"><code>uri, path, desc, desc_credit, credit, author, license, source, url</code></p></div>

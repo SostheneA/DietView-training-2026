@@ -91,7 +91,7 @@ about 6 % of the mackerel diet (by weight) is identified to species
 a rank both diets mostly reach, with the coverage. Exercise 3.2.
 :::
 
-**9.** What does `dv_aggregate_threshold(prep, threshold = 40)` guarantee,
+**9.** What does `dv_aggregate_rare_prey(prep, threshold = 40)` guarantee,
 and which category is the exception?
 
 ::: {.callout-tip collapse="true"}

@@ -66,7 +66,7 @@ Deck: [14-dashboard](../slides/14-dashboard.qmd). Exercise 4.1:
 
 **Key messages**
 
-- `dv_build_html(prep, output, strata, cross, bands, currency, length_col,
+- `dv_export_dashboard(prep, output, strata, cross, bands, currency, length_col,
   species_info, image_dir, photo_source, licenses, title, self_contained)`
   writes one HTML file: a grid of predator cards, one tab per predator, and up
   to three bands of sunbursts (`"count"`: distinct prey items;
@@ -84,7 +84,7 @@ Deck: [14-dashboard](../slides/14-dashboard.qmd). Exercise 4.1:
   HTML file plus a folder of JavaScript that must travel with it.
 - Deploying: write the dashboard as `index.html` into a folder you serve (web
   server, intranet share, GitHub Pages):
-  `dv_build_html(prep, output = file.path(site_dir, "index.html"), ...)`.
+  `dv_export_dashboard(prep, output = file.path(site_dir, "index.html"), ...)`.
 - Size and time grow with predators × bands × strata. The full exercise
   dashboard is 13.7 MB and takes about 40 s.
 
@@ -95,7 +95,7 @@ Deck: [14-dashboard](../slides/14-dashboard.qmd). Exercise 4.1:
 #| label: demo-4-1
 #| eval: false
 dash <- file.path(out_dir, "cod_demo.html")
-dv_build_html(prep_cod, output = dash, strata = "region", bands = "occurrence",
+dv_export_dashboard(prep_cod, output = dash, strata = "region", bands = "occurrence",
               length_col = "length_cm", title = "Cod, ICES 2020-2024",
               self_contained = rmarkdown::pandoc_available())
 if (interactive()) browseURL(dash)
@@ -136,7 +136,7 @@ lighter version."
   explains the empty or missing quarter panels.
 - The 17 whiting records without a region appear in no region panel, but are
   in the aggregated sunburst.
-- `dv_build_html(..., output = file.path(out_dir, "site", "index.html"),
+- `dv_export_dashboard(..., output = file.path(out_dir, "site", "index.html"),
   strata = "region", bands = "occurrence")` writes the lighter version.
 :::
 
@@ -339,7 +339,7 @@ vignettes):
   project itself is an example: one shared setup file (`R/course-setup.R`)
   sourced by every page, and one command (`Rscript make.R`) that rebuilds
   everything.
-- **Export.** The tree (`id`, `parent`, values) and `dv_matrix()` output are
+- **Export.** The tree (`id`, `parent`, values) and `dv_diet_matrix()` output are
   plain data frames: write them to CSV for other tools.
 
 ### Exercise 4.4 · Capstone: an end-to-end report (30 min) {#ex-4-4}
