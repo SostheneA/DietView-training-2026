@@ -1,5 +1,5 @@
 ---
-title: "Session 2 · Counting the diet honestly"
+title: "Session 2 · Counting and interpreting diet records"
 subtitle: "2 h 30, with a 10-minute break"
 image: "../slides/images/s2_sunburst_cod_weight.png"
 description: "diet trees, frequency of occurrence, sunbursts, digestion"

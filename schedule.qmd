@@ -38,7 +38,7 @@ coverage are in the [course plan](00-plan.qmd).
 | 1:25–2:00 | The prepared object; covariates | [04](slides/04-prepared-object.qmd) | [1.5](exercises/02-exercise-covariates-and-quality.qmd) | [answers](exercises/02-exercise-covariates-and-quality-answers.qmd) |
 | 2:00–2:30 | Data-quality clinic and wrap-up | [05](slides/05-data-quality.qmd) | [1.6](exercises/02-exercise-covariates-and-quality.qmd) | [answers](exercises/02-exercise-covariates-and-quality-answers.qmd) |
 
-### Session 2 · Counting the diet honestly
+### Session 2 · Counting and interpreting diet records
 
 | Time | Block | Slides | Exercises | Answers |
 |:--|:----|:--|:--|:--|
@@ -79,3 +79,13 @@ version of DietView (`pak::pak("SostheneA/DietView@DietView_dev")`).
 | 0:00–0:35 | From DNA reads to a diet | [18](slides/18-dna-reads.qmd) | [5.1–5.2](exercises/09-exercise-beyond-stomachs.qmd) | [answers](exercises/09-exercise-beyond-stomachs-answers.qmd) |
 | 0:35–1:15 | Two methods, the same stomachs | [19](slides/19-two-methods.qmd) | [5.3–5.4](exercises/09-exercise-beyond-stomachs.qmd) | [answers](exercises/09-exercise-beyond-stomachs-answers.qmd) |
 
+
+## Optional advanced track (development version)
+
+The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.
+
+- Session 5: DNA and paired-method comparisons.
+- Session 6: quantitative predator–prey indicators.
+- Session 7: hard-part detections and estimated diet contributions.
+
+See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.

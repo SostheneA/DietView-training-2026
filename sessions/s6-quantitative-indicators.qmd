@@ -1,0 +1,14 @@
+---
+title: "6 · Quantitative predator–prey indicators"
+subtitle: "Optional · 90 minutes · updated DietView DEV"
+---
+Install the updated development package (including case-study files). This module is independent of the stable core.
+
+- 0:00–0:20: concepts and demonstration.
+- 0:20–0:55: guided analysis.
+- 0:55–1:20: practical exercises.
+- 1:20–1:30: interpretation and discussion.
+
+[Slides](../slides/20-quantitative-indicators.qmd) · [Exercises](../exercises/10-exercise-quantitative.qmd) · [Answers](../exercises/10-exercise-quantitative-answers.qmd) · [Trainer notes](../trainer/08-advanced-notes.qmd)
+
+See the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.

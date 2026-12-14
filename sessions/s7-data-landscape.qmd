@@ -1,0 +1,16 @@
+---
+title: "7 · Hard parts and estimated diets"
+subtitle: "Optional · 90 minutes · updated DietView DEV"
+---
+Install the updated development package (including case-study files). This module is independent of the stable core.
+
+- 0:00–0:20: concepts and demonstration.
+- 0:20–0:55: guided analysis.
+- 0:55–1:20: practical exercises.
+- 1:20–1:30: interpretation and discussion.
+
+[Slides](../slides/21-other-measurements.qmd) · [Exercises](../exercises/11-exercise-data-landscape.qmd) · [Answers](../exercises/11-exercise-data-landscape-answers.qmd) · [Trainer notes](../trainer/08-advanced-notes.qmd)
+
+See the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.
+
+Hard parts: [Thomas et al. (2022)](https://doi.org/10.1038/s41597-022-01152-5), [CC0 source table](https://doi.org/10.6084/m9.figshare.16606634.v1). QFASA and MixSIAR examples are documented in the relevant DietView case studies. The isotope values come from the [MixSIAR output tutorial](https://brianstock.github.io/MixSIAR/articles/modify_output.html), a reconstruction rather than original field data.

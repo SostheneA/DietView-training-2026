@@ -1,0 +1,11 @@
+---
+title: "Advanced modules · Trainer notes"
+---
+## Preparation
+Install the updated DietView DEV including case-study files; run both worked answer scripts before the workshop. No live external service is required. Keep the existing four core sessions and optional DNA module intact.
+
+## Session 6
+Use the same ICES cleaned objects as sessions 1–4. Ask participants to explain why sample support, currency and taxonomic rank matter before interpreting diversity, overlap or networks. No inferential models are fitted.
+
+## Session 7
+Have participants distinguish hard-part detections, relative reads and estimated contributions. Check the independent frequency and proportion calculations. Do not present posterior means as measurements of prey mass or infer occurrence from positive mixing-model estimates. Use the case-study articles for deeper study.

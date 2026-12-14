@@ -91,7 +91,7 @@ four Skagerrak-Kattegat cells (6 to 19) fall below a working rule of 30. The
 threshold is yours, but write it down before you look at the results.
 :::
 
-## Cod eat more fish as they grow
+## Larger cod in this dataset have a higher fish share
 
 :::: {.columns}
 

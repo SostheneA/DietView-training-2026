@@ -62,7 +62,7 @@ fr <- round(100 * prop.table(table(finest)), 1)
 | Session | Theme |
 |:--|:--|
 | 1 | From stomachs to a DietView object |
-| 2 | Counting the diet honestly |
+| 2 | Counting and interpreting diet records |
 | 3 | Comparing diets |
 | 4 | Sharing and extending |
 

@@ -1,0 +1,34 @@
+---
+title: "Session 6 · Worked answers"
+---
+
+## 6.1 Composition and diversity
+
+Use one common rank and an explicit currency. Hill numbers are effective numbers of taxa, not counts of prey individuals.
+
+```{r}
+source("R/course-setup.R")
+source("R/course-advanced.R")
+c6 <- dv_composition(prep4,rank="family",include_na=FALSE)
+head(c6)
+dv_diversity(prep4,rank="family",currency="weight")
+```
+
+## 6.2 Overlap and networks
+
+Schoener is descriptive. Standardize taxonomic resolution and sampling support before comparing. Network weights are diet shares, not energetic flows.
+
+```{r}
+dv_overlap(prep4,rank="family",currency="weight",index="schoener")
+dv_network_metrics(prep4,rank="family",currency="weight",min_stomachs=20)
+```
+
+## 6.3 Turnover and interpretation
+
+Turnover between periods is descriptive and includes sampling variation. These estimates describe change; they do not test whether it is statistically significant.
+
+```{r}
+dv_turnover(prep4,by="period",rank="family",min_stomachs=20)
+```
+
+See the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.

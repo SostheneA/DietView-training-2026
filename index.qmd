@@ -1,6 +1,6 @@
 ---
-title: "DietView: a 10-hour course"
-subtitle: "Hierarchical views of predator diet from stomach-content records, with real ICES data"
+title: "DietView training"
+subtitle: "Working with predator diet data in R"
 ---
 
 ![](images/logo.png){.hero-logo fig-alt="DietView hex logo"}
@@ -9,15 +9,14 @@ A hands-on course on the R package [DietView](https://sosthenea.github.io/DietVi
 
 ---
 
-[📆  Four half-days of 2 h 30 (ten hours)]{.keyinfo}\
-[💻  R ≥ 4.1 and the DietView package (0.1.0 or later); runs offline]{.keyinfo}\
+[📆  Four half-days of 2 h 30, plus optional advanced modules]{.keyinfo}\
+[💻  R ≥ 4.1 and DietView 0.1.0 for the core course; DEV for optional modules]{.keyinfo}\
 [🐟  Public ICES stomach-content data, 2020–2024]{.keyinfo}
 
 ---
 
-DietView builds hierarchical views of predator diet from stomach-content
-records and keeps the prey that could not be identified in view at every
-taxonomic rank. Slides, exercises, answers, the cheat sheet and the course data
+DietView summarises predator diets at different taxonomic ranks without
+discarding prey that could not be identified. Slides, exercises, answers, the cheat sheet and the course data
 are all in this project.
 
 # Course overview
@@ -57,10 +56,15 @@ By the end of the course, participants can:
 |   | Session | |
 |:--|:--|:--|
 | 1 | [From stomachs to a DietView object](sessions/s1-from-stomachs.qmd) | input contract, taxonomy, the prepared object, data quality |
-| 2 | [Counting the diet honestly](sessions/s2-counting.qmd) | diet trees, frequency of occurrence, sunbursts, digestion |
+| 2 | [Counting and interpreting diet records](sessions/s2-counting.qmd) | diet trees, frequency of occurrence, sunbursts, digestion |
 | 3 | [Comparing diets](sessions/s3-comparing.qmd) | strata, identification depth, aggregation, multivariate analysis |
 | 4 | [Sharing and extending](sessions/s4-sharing.qmd) | dashboard, species cards, Shiny app, capstone |
 | + | [Going further](sessions/s5-going-further.qmd) | optional: DNA metabarcoding reads, two methods on the same stomachs (development version) |
+
+| 6 | [Quantitative indicators](sessions/s6-quantitative-indicators.qmd) | optional: composition, diversity, overlap, networks and turnover (DEV) |
+| 7 | [Hard parts and estimated diets](sessions/s7-data-landscape.qmd) | optional: hard parts, fatty acids and isotope model summaries (DEV) |
+
+The four core sessions remain 10 hours. The three optional modules add 4 h 15 min (14 h 15 min total). For independent self-study, explore the case studies on the [package portal](https://sosthenea.github.io/DietView/).
 
 Timings block by block are on the [Schedule](schedule.qmd) page.
 

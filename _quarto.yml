@@ -18,6 +18,7 @@ project:
     - cheatsheet/DietView_cheatsheet.html
     - setup/check_setup.R
     - R/course-setup.R
+    - R/course-advanced.R
     - data/*.csv
     - scripts/*.R
     - exercises/capstone-template.Rmd
@@ -27,7 +28,7 @@ execute:
 
 website:
   title: "DietView course"
-  description: "A 10-hour hands-on course on the DietView R package, with ICES stomach content data."
+  description: "A 10-hour core course with optional advanced predator–prey modules."
   favicon: images/favicon.png
   site-url: https://sosthenea.github.io/DietView-training-2026/
   repo-url: https://github.com/SostheneA/DietView-training-2026
@@ -57,7 +58,7 @@ website:
           - href: sessions/s1-from-stomachs.qmd
             text: "1 · From stomachs to a DietView object"
           - href: sessions/s2-counting.qmd
-            text: "2 · Counting the diet honestly"
+            text: "2 · Counting and interpreting diet records"
           - href: sessions/s3-comparing.qmd
             text: "3 · Comparing diets"
           - href: sessions/s4-sharing.qmd
@@ -65,6 +66,10 @@ website:
           - text: "---"
           - href: sessions/s5-going-further.qmd
             text: "Going further · Beyond stomach contents"
+          - href: sessions/s6-quantitative-indicators.qmd
+            text: "6 · Quantitative indicators (DEV)"
+          - href: sessions/s7-data-landscape.qmd
+            text: "7 · Hard parts and estimated diets (DEV)"
       - text: Exercises
         menu:
           - href: exercises/01-exercise-input-and-taxonomy.qmd
@@ -86,6 +91,10 @@ website:
           - text: "---"
           - href: exercises/09-exercise-beyond-stomachs.qmd
             text: "5.1–5.4 · Beyond stomach contents (going further)"
+          - href: exercises/10-exercise-quantitative.qmd
+            text: "6 · Quantitative indicators"
+          - href: exercises/11-exercise-data-landscape.qmd
+            text: "7 · Hard parts and estimated diets"
       - text: Trainer
         menu:
           - href: trainer/00-before-the-course.qmd
@@ -104,6 +113,8 @@ website:
             text: "Quiz and feedback"
           - href: trainer/07-going-further-notes.qmd
             text: "Going further notes"
+          - href: trainer/08-advanced-notes.qmd
+            text: "Advanced modules notes"
     right:
       - icon: box-seam
         href: https://sosthenea.github.io/DietView/

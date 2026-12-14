@@ -1,0 +1,15 @@
+{
+  "hash": "2338cc6f725a570d750f252caf6218ea",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Session 6 · Practical exercises\"\n---\nUse the current development version. Run from the course project root. Compare your results with the [answers](10-exercise-quantitative-answers.qmd).\n\n\n## 6.1 Composition and diversity\n\nUse one common rank and an explicit currency. Hill numbers are effective numbers of taxa, not counts of prey individuals.\n\nWhich families account for most of the measured diet? Compare two predators using Hill diversity.\n\n\n::: {.cell layout-align=\"center\"}\n\n```{.r .cell-code}\nsource(\"R/course-setup.R\")\nsource(\"R/course-advanced.R\")\n# Compute composition and Hill diversity at family rank.\n```\n:::\n\n\n## 6.2 Overlap and networks\n\nSchoener is descriptive. Standardize taxonomic resolution and sampling support before comparing. Network weights are diet shares, not energetic flows.\n\nIdentify a pair of predators with relatively high overlap. Explain what the network weights represent.\n\n\n::: {.cell layout-align=\"center\"}\n\n```{.r .cell-code}\n# Compute Schoener overlap and network metrics; compare their meanings.\n```\n:::\n\n\n## 6.3 Turnover and interpretation\n\nTurnover between periods is descriptive and includes sampling variation. These estimates describe change; they do not test whether it is statistically significant.\n\nCompare periods and explain why an observed change need not imply a change in the underlying population.\n\n\n::: {.cell layout-align=\"center\"}\n\n```{.r .cell-code}\n# Compare periods using turnover, with a minimum of 20 stomachs.\n```\n:::\n\n\nSee the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -56,7 +56,7 @@ vis <- dv_prepare(gsl_redfish_sca, spec_v, taxonomy = "table", lineage = lin,
 # **Task**
 
 # 1. Join the reads to the lineage. What share of all reads goes to each
-#    kingdom? Which of these reads cannot be prey of a redfish?
+#    kingdom? Which assignments are unlikely to represent redfish prey in this study?
 # 2. How many reads does each stomach have? How many stomachs have fewer than
 #    1,000 reads?
 # 3. Which groups would you exclude, and which of these exclusions is a choice
@@ -76,7 +76,7 @@ sum(depth < ___)
 
 # ==== Hint ====
 # The host (*Sebastes*), parasites (Nematoda) and land or freshwater groups
-# (Insecta, Collembola, Mammalia…) cannot be prey. Algae and protists
+# (Insecta, Collembola, Mammalia…) are unlikely dietary assignments here; review them before excluding them. Algae and protists
 # (Chromista, Plantae) may be in the water or in the prey's own gut: excluding
 # them is a choice.
 

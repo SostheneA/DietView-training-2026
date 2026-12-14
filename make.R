@@ -51,6 +51,10 @@ local({
              "# Run it from the project folder (open DietView-training-2026.Rproj).",
              "# Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed",
              "# with the R package stomachr (Lindmark 2026).", "")
+    if (grepl("^11-", basename(qmd))) {
+      out[3:4] <- c("# Data: see the exercise page for sources and citations.",
+                    "# Hard parts, QFASA and MixSIAR examples.")
+    }
     # YAML header: keep only the title
     if (length(x) && x[1] == "---") {
       end <- which(x == "---")[2]

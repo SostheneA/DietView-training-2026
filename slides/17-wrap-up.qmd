@@ -15,7 +15,7 @@ subtitle: "DietView course · Session 4 · What to keep, where to get help"
 people are tired after the capstone.
 :::
 
-## The whole course on one slide
+## What we covered
 
 :::: {.columns}
 
@@ -26,7 +26,7 @@ people are tired after the capstone.
 :::
 
 ::: {.column width="25%"}
-**2 · Counting the diet honestly**
+**2 · Counting and interpreting diet records**
 
 [explicit NA · currencies · %FO · sunbursts · digestion]{.small}
 :::
@@ -56,7 +56,7 @@ in, count honestly, compare, share. The thread through all of them is the
 box at the bottom.
 :::
 
-## Five things to keep
+## Five points to remember
 
 1. **One row per prey record**, and a spec that says which column is which.
 2. **Unidentified is data**: the white wedge stays, and every ring sums to 100%.

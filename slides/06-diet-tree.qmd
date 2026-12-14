@@ -1,6 +1,6 @@
 ---
 title: "The diet tree"
-subtitle: "DietView course · Session 2 · Counting the diet honestly"
+subtitle: "DietView course · Session 2 · Counting and interpreting diet records"
 format:
   revealjs:
     include-in-header:

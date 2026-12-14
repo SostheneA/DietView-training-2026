@@ -1,6 +1,6 @@
 ---
 title: "Session 2 notes"
-subtitle: "Counting the diet honestly"
+subtitle: "Counting and interpreting diet records"
 ---
 
 ## Learning objectives
