@@ -60,9 +60,9 @@ By the end of the course, participants can:
 | 3 | [Comparing diets](sessions/s3-comparing.qmd) | strata, identification depth, aggregation, multivariate analysis |
 | 4 | [Sharing and extending](sessions/s4-sharing.qmd) | dashboard, species cards, Shiny app, capstone |
 | + | [Going further](sessions/s5-going-further.qmd) | optional: DNA metabarcoding reads, two methods on the same stomachs (development version) |
-
-| 6 | [Quantitative indicators](sessions/s6-quantitative-indicators.qmd) | optional: composition, diversity, overlap, networks and turnover (DEV) |
-| 7 | [Hard parts and estimated diets](sessions/s7-data-landscape.qmd) | optional: hard parts, fatty acids and isotope model summaries (DEV) |
+| 5 | [Going further](sessions/s5-going-further.qmd) | Optional (DEV): DNA metabarcoding and comparison of two methods on the same stomachs |
+| 6 | [Quantitative indicators](sessions/s6-quantitative-indicators.qmd) | Optional (DEV): composition, diversity, overlap, networks and turnover |
+| 7 | [Hard parts and estimated diets](sessions/s7-data-landscape.qmd) | Optional (DEV): hard parts, fatty acids and isotope model summaries |
 
 The four core sessions remain 10 hours. The three optional modules add 4 h 15 min (14 h 15 min total). For independent self-study, explore the case studies on the [package portal](https://sosthenea.github.io/DietView/).
 
