@@ -10,7 +10,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.10.18">
 
-  <title>DietView course – How much is enough?</title>
+  <title>DietView course – Hard parts and estimated diets</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -199,248 +199,126 @@
     <div class="slides">
 
 <section class="quarto-title-block center">
-  <h1 class="title">How much is enough?</h1>
-  <p class="subtitle">DietView course · Session 3 · Sampling sufficiency</p>
+  <h1 class="title">Hard parts and estimated diets</h1>
+  <p class="subtitle">DietView advanced workshop · Session 7</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
 <section class="slide level2">
-<h2>The question</h2>
-<p>Is the sample large enough to describe the diet, <strong>and at which rank?</strong></p>
+<h2>Learning goals</h2>
 <ul>
-<li>A prey-accumulation curve: number of prey taxa against number of stomachs, averaged over random orders of the stomachs (Ferry and Cailliet 1996).</li>
-<li>Still rising at the end: more stomachs would reveal more prey.</li>
-<li>Flattening: the sample covers the diet <strong>at that rank</strong>.</li>
+<li>Hard parts: detections</li>
+<li>Fatty acids: estimated contributions</li>
+<li>Stable isotopes: regional model output</li>
 </ul>
-<div class="key">
-<p>A descriptive diagnostic, not a test. It is only as good as the rank you count at.</p>
-</div>
-<aside class="notes">
-<p>[0:40–0:42] Block 2, 35 minutes: about 8 minutes of input, then exercise 3.2. The idea is old and simple: shuffle the stomachs, count new taxa as you go, repeat, average. The catch is in the word “taxa”: what counts as one taxon?</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Richness depends on the rank you count at</h2>
+<h2>Hard parts: detections</h2>
+<p>Scat is the sampling unit. Reported categories are not a uniform species rank. A detection is not a count of consumed individuals.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>fin <span class="ot">&lt;-</span> <span class="fu">dv_summary</span>(prep4)                    <span class="co"># finest label of each record</span></span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>fam <span class="ot">&lt;-</span> <span class="fu">dv_summary</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>)   <span class="co"># only records resolved to family</span></span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">predator =</span> fin<span class="sc">$</span>predator_common, <span class="at">stomachs =</span> fin<span class="sc">$</span>n_stomachs,</span>
-<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>           <span class="at">taxa_finest =</span> fin<span class="sc">$</span>n_taxa,</span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>           <span class="at">families =</span> fam<span class="sc">$</span>n_taxa[<span class="fu">match</span>(fin<span class="sc">$</span>predator_common, fam<span class="sc">$</span>predator_common)])</span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            predator stomachs taxa_finest families</span></span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Atlantic mackerel     1048          10        3</span></span>
-<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2      Atlantic cod      991         144       67</span></span>
-<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3           Whiting      892         101       39</span></span>
-<span id="cb1-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   European plaice      726          69       37</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/course-advanced.R"</span>)</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">advanced_hardparts</span>()</span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(h<span class="sc">$</span>prep,<span class="at">rank=</span><span class="st">"category"</span>,<span class="at">include_na=</span><span class="cn">FALSE</span>)</span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>ref <span class="ot">&lt;-</span> <span class="dv">100</span><span class="sc">*</span><span class="fu">table</span>(h<span class="sc">$</span>raw<span class="sc">$</span>category)<span class="sc">/</span><span class="fu">length</span>(<span class="fu">unique</span>(h<span class="sc">$</span>raw<span class="sc">$</span>sample))</span>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(f<span class="sc">$</span>pct_fo<span class="sc">-</span><span class="fu">as.numeric</span>(ref[f<span class="sc">$</span>taxon])))<span class="sc">&lt;</span><span class="fl">1e-8</span>)</span>
+<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(f[<span class="fu">order</span>(<span class="sc">-</span>f<span class="sc">$</span>pct_fo),<span class="fu">c</span>(<span class="st">"taxon"</span>,<span class="st">"pct_fo"</span>)])</span>
+<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                     taxon    pct_fo</span></span>
+<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    Merluccius productus 34.451004</span></span>
+<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          Clupea pallasi 15.726092</span></span>
+<span id="cb1-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3      Porichthys notatus 12.727273</span></span>
+<span id="cb1-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4         Clupea pallasii 11.452184</span></span>
+<span id="cb1-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  Cymatogaster aggregata  9.893743</span></span>
+<span id="cb1-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Citharichthys stigmaeus  9.350649</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="small">
-<p>Without a rank, “Crustacea” and <em>Crangon crangon</em> both count as one taxon: richness mixes ranks and grows with digestion.</p>
-</div>
-<aside class="notes">
-<p>[0:42–0:44] <code>dv_summary()</code> without <code>rank</code> counts the finest label of each record, which mixes ranks. Cod: 144 finest labels but 67 families. Always state the rank of any richness or accumulation curve. Note also that this table holds only non-empty stomachs: a vacuity index needs the full sampling frame (<code>stomachs</code>), not the prey table.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Prey accumulation at family rank</h2>
+<h2>Fatty acids: estimated contributions</h2>
+<p>QFASA example data: repeated individual IDs across years. Positive estimates are not observed detections.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>acc <span class="ot">&lt;-</span> <span class="fu">dv_prey_accumulation</span>(prep4, <span class="at">by =</span> <span class="st">"predator_common"</span>, <span class="at">rank =</span> <span class="st">"family"</span>,</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>                            <span class="at">permutations =</span> <span class="dv">50</span>, <span class="at">seed =</span> <span class="dv">42</span>)</span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(acc, <span class="dv">4</span>)</span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   predator_common n_stomachs mean_richness sd_richness</span></span>
-<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    Atlantic cod          1          0.80   0.7284314</span></span>
-<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    Atlantic cod          2          1.62   1.0079278</span></span>
-<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    Atlantic cod          3          2.42   1.1967643</span></span>
-<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4    Atlantic cod          4          3.44   1.4591023</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">advanced_qfasa</span>()</span>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(q<span class="sc">$</span>prep,<span class="at">rank=</span><span class="st">"source"</span>,<span class="at">by=</span><span class="st">"Year"</span>)</span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.na</span>(f<span class="sc">$</span>pct_fo)))</span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>expected <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(q<span class="sc">$</span>raw[q<span class="sc">$</span>sources],<span class="fu">list</span>(<span class="at">Year=</span>q<span class="sc">$</span>raw<span class="sc">$</span>Year),mean)</span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(expected[q<span class="sc">$</span>sources])</span>
+<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">sweep</span>(m,<span class="dv">1</span>,<span class="fu">rowSums</span>(m),<span class="st">"/"</span>)<span class="sc">*</span><span class="dv">100</span></span>
+<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">match</span>(f<span class="sc">$</span>Year,expected<span class="sc">$</span>Year),<span class="fu">match</span>(f<span class="sc">$</span>taxon,q<span class="sc">$</span>sources))</span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(f<span class="sc">$</span>pct_weight<span class="sc">-</span>m[i]))<span class="sc">&lt;</span><span class="fl">1e-8</span>)</span>
+<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(f[<span class="fu">c</span>(<span class="st">"Year"</span>,<span class="st">"taxon"</span>,<span class="st">"pct_weight"</span>)])</span>
+<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Year       taxon pct_weight</span></span>
+<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    1    eulachon 33.9428866</span></span>
+<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    1 surfsmelt_s 33.6954222</span></span>
+<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    1    pilchard 25.0195808</span></span>
+<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4    1     capelin  4.2431735</span></span>
+<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    1     pollock  2.5121282</span></span>
+<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6    1       squid  0.5671092</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<ul>
-<li><code>permutations</code>: random stomach orders to average over (50 is enough for a slide; use more for a paper).</li>
-<li><code>seed</code>: used for this call only; your global random stream is left as it was.</li>
-</ul>
-<aside class="notes">
-<p>[0:44–0:45] One curve per predator, families counted, 50 random orders, seed 42 as in the answers. The result is a plain data frame: number of stomachs, mean and sd of richness. Plot it however you like; the next slide uses ggplot2.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Three curves still climb; one is flat</h2>
-
-<img data-src="11-sampling-sufficiency_files/figure-revealjs/accumulation-plot-1.png" class="quarto-figure quarto-figure-center r-stretch" alt="Accumulation curves of prey families against stomachs examined for four predators. Cod, plaice and whiting still rise at the end; mackerel is flat at three families." width="1350"><aside class="notes">
-<p>[0:45–0:47] Cod, plaice and whiting still climb at the end of their samples. Mackerel looks flat after a few dozen stomachs. Ask the room: is mackerel well sampled? Keep the answer for two slides.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section class="slide level2">
-<h2>A saturation criterion you can compute</h2>
+<h2>Stable isotopes: regional model output</h2>
+<p>Regional posterior means from the MixSIAR published example, transcribed in the package case study. Regions are not individual wolves. Marginal credible intervals are not propagated into derived indices.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>sat <span class="ot">&lt;-</span> acc <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(predator_common) <span class="sc">%&gt;%</span></span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">stomachs =</span> <span class="fu">max</span>(n_stomachs), <span class="at">families =</span> <span class="fu">round</span>(<span class="fu">max</span>(mean_richness)),</span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">at_half =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> mean_richness[n_stomachs <span class="sc">==</span> <span class="fu">floor</span>(stomachs <span class="sc">/</span> <span class="dv">2</span>)] <span class="sc">/</span></span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>                      <span class="fu">max</span>(mean_richness), <span class="dv">1</span>),</span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">new_per_100 =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (<span class="fu">max</span>(mean_richness) <span class="sc">-</span></span>
-<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>        mean_richness[n_stomachs <span class="sc">==</span> <span class="fu">floor</span>(<span class="fl">0.9</span> <span class="sc">*</span> stomachs)]) <span class="sc">/</span></span>
-<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>        (stomachs <span class="sc">-</span> <span class="fu">floor</span>(<span class="fl">0.9</span> <span class="sc">*</span> stomachs)), <span class="dv">2</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">saturated =</span> new_per_100 <span class="sc">&lt;</span> <span class="dv">1</span>)</span>
-<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(sat)</span>
-<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     predator_common stomachs families at_half new_per_100 saturated</span></span>
-<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1      Atlantic cod      991       67    80.3        2.00     FALSE</span></span>
-<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Atlantic mackerel     1048        3    99.3        0.00      TRUE</span></span>
-<span id="cb3-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   European plaice      726       37    76.2        2.38     FALSE</span></span>
-<span id="cb3-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4           Whiting      892       39    76.7        1.80     FALSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">advanced_isotopes</span>()</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(s<span class="sc">$</span>prep,<span class="at">rank=</span><span class="st">"source"</span>,<span class="at">by=</span><span class="st">"region"</span>)</span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="fu">paste</span>(f<span class="sc">$</span>region,f<span class="sc">$</span>taxon),<span class="fu">paste</span>(s<span class="sc">$</span>raw<span class="sc">$</span>region,s<span class="sc">$</span>raw<span class="sc">$</span>source))</span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(f<span class="sc">$</span>pct_weight<span class="dv">-100</span><span class="sc">*</span>s<span class="sc">$</span>raw<span class="sc">$</span>mean[i]))<span class="sc">&lt;</span><span class="fl">1e-8</span>,<span class="fu">all</span>(<span class="fu">is.na</span>(f<span class="sc">$</span>pct_fo)))</span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_overlap</span>(s<span class="sc">$</span>prep,<span class="at">rank=</span><span class="st">"source"</span>,<span class="at">group=</span><span class="st">"region"</span>,<span class="at">currency=</span><span class="st">"weight"</span>,<span class="at">index=</span><span class="st">"schoener"</span>)</span>
+<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          Region 1 Region 2 Region 3</span></span>
+<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Region 1    1.000    0.871    0.797</span></span>
+<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Region 2    0.871    1.000    0.926</span></span>
+<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Region 3    0.797    0.926    1.000</span></span>
+<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"n_stomachs")</span></span>
+<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Region 1 Region 2 Region 3 </span></span>
+<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        1        1        1 </span></span>
+<span id="cb3-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"coverage")</span></span>
+<span id="cb3-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Region 1 Region 2 Region 3 </span></span>
+<span id="cb3-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      100      100      100 </span></span>
+<span id="cb3-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"index")</span></span>
+<span id="cb3-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "schoener"</span></span>
+<span id="cb3-18"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"rank")</span></span>
+<span id="cb3-19"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "source"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="small">
-<p><code>at_half</code>: % of the final richness reached at half the sample. <code>new_per_100</code>: new families per 100 stomachs over the last 10% of the sample.</p>
-</div>
-<aside class="notes">
-<p>[0:47–0:49] Eyeballing a curve is not a criterion. Two numbers: the share of final richness reached at half the sample, and the slope over the last 10% in new families per 100 stomachs. With “fewer than 1 new family per 100 stomachs”, only mackerel passes. Cod 2.00, plaice 2.38, whiting 1.80.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Mackerel: flat for the wrong reason</h2>
+<h2>Sources</h2>
+<p>See the <a href="https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html">DietView case studies (development version)</a> and its case studies for data citations, assumptions and limitations.</p>
+<p>Hard parts: <a href="https://doi.org/10.1038/s41597-022-01152-5">Thomas et al.&nbsp;(2022)</a>, <a href="https://doi.org/10.6084/m9.figshare.16606634.v1">CC0 source table</a>. QFASA and MixSIAR examples are documented in the relevant DietView case studies. The isotope values come from the <a href="https://brianstock.github.io/MixSIAR/articles/modify_output.html">MixSIAR output tutorial</a>, a reconstruction rather than original field data.</p>
+</section>
+<section class="slide level2">
+<h2>Volume: a small illustrative example</h2>
+<p>Volume is measured, not an estimated contribution. Never relabel mL as grams.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>prep4<span class="sc">$</span>data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(predator_common) <span class="sc">%&gt;%</span></span>
-<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_records_to_family =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="sc">!</span><span class="fu">is.na</span>(family)), <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     predator_common pct_records_to_family</span></span>
-<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1      Atlantic cod                  60.6</span></span>
-<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Atlantic mackerel                  21.8</span></span>
-<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   European plaice                  14.3</span></span>
-<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4           Whiting                  30.7</span></span>
-<span id="cb4-9"><a aria-hidden="true" tabindex="-1"></a>mack <span class="ot">&lt;-</span> prep4<span class="sc">$</span>data[prep4<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">==</span> <span class="st">"Atlantic mackerel"</span>, ]</span>
-<span id="cb4-10"><a aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(mack<span class="sc">$</span>family), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb4-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Ammodytidae     Gadidae   Clupeidae </span></span>
-<span id="cb4-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         318          17          13</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">predator=</span><span class="st">"Example"</span>,<span class="at">sample=</span><span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"B"</span>),</span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>                <span class="at">prey=</span><span class="fu">c</span>(<span class="st">"Fish"</span>,<span class="st">"Crab"</span>,<span class="st">"Fish"</span>,<span class="st">"Crab"</span>),<span class="at">ml=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">3</span>))</span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>sp <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="st">"predator"</span>,<span class="st">"sample"</span>,<span class="at">prey_name=</span><span class="st">"prey"</span>,<span class="at">weight=</span><span class="st">"ml"</span>,</span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>              <span class="at">ranks=</span><span class="st">"prey"</span>,<span class="at">weight_type=</span><span class="st">"volume"</span>)</span>
+<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>pv <span class="ot">&lt;-</span> <span class="fu">dv_prepare</span>(v,sp,<span class="at">taxonomy=</span><span class="st">"columns"</span>,<span class="at">verbose=</span><span class="cn">FALSE</span>)</span>
+<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> <span class="fu">dv_composition</span>(pv,<span class="at">rank=</span><span class="st">"prey"</span>,<span class="at">include_na=</span><span class="cn">FALSE</span>)</span>
+<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">sum</span>(cv<span class="sc">$</span>metric <span class="sc">==</span> <span class="st">"pct_volume"</span>) <span class="sc">==</span> <span class="dv">2</span>,</span>
+<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">abs</span>(cv<span class="sc">$</span>estimate[cv<span class="sc">$</span>metric <span class="sc">==</span> <span class="st">"pct_volume"</span>]<span class="sc">-</span><span class="dv">50</span>)<span class="sc">&lt;</span><span class="fl">1e-8</span>))</span>
+<span id="cb4-9"><a aria-hidden="true" tabindex="-1"></a>cv</span>
+<span id="cb4-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Diet composition (%FO, %N, %V, IRI, %PSIRI)</span></span>
+<span id="cb4-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: prey | currency: volume | denominator: %FO: stomachs with food in each group; other shares: prey identified at rank</span></span>
+<span id="cb4-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out of the shares</span></span>
+<span id="cb4-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Pinkas et al. 1971; Brown et al. 2012</span></span>
+<span id="cb4-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   predator prey      metric estimate n_stomachs n_with_prey coverage</span></span>
+<span id="cb4-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  Example Fish      pct_fo      100          2           2      100</span></span>
+<span id="cb4-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  Example Crab      pct_fo      100          2           2      100</span></span>
+<span id="cb4-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  Example Fish   pct_psiri       50          2           2      100</span></span>
+<span id="cb4-18"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  Example Crab   pct_psiri       50          2           2      100</span></span>
+<span id="cb4-19"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  Example Fish pct_records       50          2           2      100</span></span>
+<span id="cb4-20"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  Example Crab pct_records       50          2           2      100</span></span>
+<span id="cb4-21"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7  Example Fish  pct_volume       50          2           2      100</span></span>
+<span id="cb4-22"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8  Example Crab  pct_volume       50          2           2      100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="key">
-<p>Read every curve next to the <strong>share of records resolved</strong> at that rank.</p>
-</div>
-<aside class="notes">
-<p>[0:49–0:50] Only 21.8% of mackerel records reach family, all of them fish: sandeels (Ammodytidae), gadids, clupeids. The rest is “Unidentified material”, “Crustacea” or “Pisces”. The curve is flat because identification stopped at coarse ranks, not because the diet is well sampled. Launch 3.2.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section class="slide level2 exercise-slide">
-<h2>Exercise 3.2</h2>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Your turn (~25 min): accumulation curves at family rank</strong></p>
-</div>
-<div class="callout-content">
-<ol type="1">
-<li>Compare <code>dv_summary(prep4)</code> with <code>dv_summary(prep4, rank = "family")</code>.</li>
-<li><code>dv_prey_accumulation()</code> by predator, family rank, 50 permutations, a seed.</li>
-<li>Define and compute a saturation criterion.</li>
-<li>Plot the four curves (mean ± sd) to a PDF in <code>out_dir</code>.</li>
-<li>Which predator looks saturated for the wrong reason? One sentence.</li>
-</ol>
-<ul>
-<li>Exercise: <a href="../exercises/05-exercise-strata-and-sufficiency.html">05-exercise-strata-and-sufficiency</a></li>
-<li>Plain R script: <code>scripts/05-exercise-strata-and-sufficiency.R</code></li>
-</ul>
-</div>
-</div>
-</div>
-<aside class="notes">
-<p>[0:50–1:15] Expected (seed 42): stomachs 991 / 1,048 / 726 / 892; families 67 / 3 / 37 / 39; % of final at half 80.3 / 99.3 / 76.2 / 76.7; new families per 100 stomachs 2.00 / 0.00 / 2.38 / 1.80 (cod / mackerel / plaice / whiting). A different seed moves the decimals, not the conclusion. Common mistake: forgetting <code>rank</code>, which gives 144 cod “taxa”.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section class="slide level2 center">
-<h2>Break</h2>
-<p><strong>1:15–1:25</strong></p>
-<p>Next: aggregating rare prey to a threshold you can defend.</p>
-<aside class="notes">
-<p>[1:15–1:25] Break. Before restarting, check that <code>dv_threshold_sweep()</code> runs on a few laptops: block 3 needs it.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 
 
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>DietView course · Data: ICES Stomach Content Database (via stomachr)</p>
+<p>Thomas et al.&nbsp;(2022); QFASA example; MixSIAR example</p>
 </div>
 </div></div>
 

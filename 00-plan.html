@@ -137,7 +137,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./sessions/s2-counting.html">
- <span class="dropdown-text">2 · Counting the diet honestly</span></a>
+ <span class="dropdown-text">2 · Counting and interpreting diet records</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./sessions/s3-comparing.html">
@@ -151,6 +151,14 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="./sessions/s5-going-further.html">
  <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sessions/s6-quantitative-indicators.html">
+ <span class="dropdown-text">6 · Quantitative indicators (DEV)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sessions/s7-data-landscape.html">
+ <span class="dropdown-text">7 · Hard parts and estimated diets (DEV)</span></a>
   </li>  
     </ul>
   </li>
@@ -196,6 +204,14 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./exercises/09-exercise-beyond-stomachs.html">
  <span class="dropdown-text">5.1–5.4 · Beyond stomach contents (going further)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./exercises/10-exercise-quantitative.html">
+ <span class="dropdown-text">6 · Quantitative indicators</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./exercises/11-exercise-data-landscape.html">
+ <span class="dropdown-text">7 · Hard parts and estimated diets</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -235,6 +251,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./trainer/07-going-further-notes.html">
  <span class="dropdown-text">Going further notes</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./trainer/08-advanced-notes.html">
+ <span class="dropdown-text">Advanced modules notes</span></a>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -268,12 +288,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#format" id="toc-format" class="nav-link active" data-scroll-target="#format">Format</a></li>
   <li><a href="#data-used-in-the-course" id="toc-data-used-in-the-course" class="nav-link" data-scroll-target="#data-used-in-the-course">Data used in the course</a></li>
   <li><a href="#session-1-from-stomachs-to-a-dietview-object" id="toc-session-1-from-stomachs-to-a-dietview-object" class="nav-link" data-scroll-target="#session-1-from-stomachs-to-a-dietview-object">Session 1 · From stomachs to a DietView object</a></li>
-  <li><a href="#session-2-counting-the-diet-honestly" id="toc-session-2-counting-the-diet-honestly" class="nav-link" data-scroll-target="#session-2-counting-the-diet-honestly">Session 2 · Counting the diet honestly</a></li>
+  <li><a href="#session-2-counting-and-interpreting-diet-records" id="toc-session-2-counting-and-interpreting-diet-records" class="nav-link" data-scroll-target="#session-2-counting-and-interpreting-diet-records">Session 2 · Counting and interpreting diet records</a></li>
   <li><a href="#session-3-comparing-diets" id="toc-session-3-comparing-diets" class="nav-link" data-scroll-target="#session-3-comparing-diets">Session 3 · Comparing diets</a></li>
   <li><a href="#session-4-sharing-and-extending" id="toc-session-4-sharing-and-extending" class="nav-link" data-scroll-target="#session-4-sharing-and-extending">Session 4 · Sharing and extending</a></li>
   <li><a href="#going-further-beyond-stomach-contents-optional" id="toc-going-further-beyond-stomach-contents-optional" class="nav-link" data-scroll-target="#going-further-beyond-stomach-contents-optional">Going further · Beyond stomach contents (optional)</a></li>
   <li><a href="#materials-per-block" id="toc-materials-per-block" class="nav-link" data-scroll-target="#materials-per-block">Materials per block</a></li>
   <li><a href="#function-coverage-all-23-exports" id="toc-function-coverage-all-23-exports" class="nav-link" data-scroll-target="#function-coverage-all-23-exports">Function coverage (all 23 exports)</a></li>
+  <li><a href="#optional-advanced-track-development-version" id="toc-optional-advanced-track-development-version" class="nav-link" data-scroll-target="#optional-advanced-track-development-version">Optional advanced track (development version)</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/00-plan.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -378,8 +399,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="session-2-counting-the-diet-honestly" class="level2">
-<h2 class="anchored" data-anchor-id="session-2-counting-the-diet-honestly">Session 2 · Counting the diet honestly</h2>
+<section id="session-2-counting-and-interpreting-diet-records" class="level2">
+<h2 class="anchored" data-anchor-id="session-2-counting-and-interpreting-diet-records">Session 2 · Counting and interpreting diet records</h2>
 <p>Learning objectives: participants can (1) compute within-rank importance in each currency and explain the explicit-NA rule, (2) distinguish record share from frequency of occurrence, (3) draw comparable sunbursts, (4) quantify identification loss with digestion and its effect on diet estimates.</p>
 <table class="caption-top table">
 <colgroup>
@@ -681,6 +702,16 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Two course helpers live in <code>R/course-setup.R</code>, not in the package: <code>length_bins()</code> (length classes with <code>cut()</code>) and <code>threshold_sweep()</code> (categories across thresholds of <code>dv_aggregate_rare_prey()</code>).</p>
 <p>(Plus the <code>print()</code> method for prepared objects, session 1.)</p>
+</section>
+<section id="optional-advanced-track-development-version" class="level2">
+<h2 class="anchored" data-anchor-id="optional-advanced-track-development-version">Optional advanced track (development version)</h2>
+<p>The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.</p>
+<ul>
+<li>Session 5: DNA and paired-method comparisons.</li>
+<li>Session 6: quantitative predator–prey indicators.</li>
+<li>Session 7: hard-part detections and estimated diet contributions.</li>
+</ul>
+<p>See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.</p>
 
 
 </section>

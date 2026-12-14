@@ -172,7 +172,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s2-counting.html">
- <span class="dropdown-text">2 · Counting the diet honestly</span></a>
+ <span class="dropdown-text">2 · Counting and interpreting diet records</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s3-comparing.html">
@@ -186,6 +186,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
  <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
+ <span class="dropdown-text">6 · Quantitative indicators (DEV)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sessions/s7-data-landscape.html">
+ <span class="dropdown-text">7 · Hard parts and estimated diets (DEV)</span></a>
   </li>  
     </ul>
   </li>
@@ -231,6 +239,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../exercises/09-exercise-beyond-stomachs.html">
  <span class="dropdown-text">5.1–5.4 · Beyond stomach contents (going further)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/10-exercise-quantitative.html">
+ <span class="dropdown-text">6 · Quantitative indicators</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercises/11-exercise-data-landscape.html">
+ <span class="dropdown-text">7 · Hard parts and estimated diets</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -269,6 +285,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li>
     <a class="dropdown-item" href="../trainer/07-going-further-notes.html">
  <span class="dropdown-text">Going further notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../trainer/08-advanced-notes.html">
+ <span class="dropdown-text">Advanced modules notes</span></a>
   </li>  
     </ul>
   </li>
@@ -378,7 +398,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Goal:</strong> look at a read table before treating it as a diet.</p>
 <p><strong>Task</strong></p>
 <ol type="1">
-<li>Join the reads to the lineage. What share of all reads goes to each kingdom? Which of these reads cannot be prey of a redfish?</li>
+<li>Join the reads to the lineage. What share of all reads goes to each kingdom? Which assignments are unlikely to represent redfish prey in this study?</li>
 <li>How many reads does each stomach have? How many stomachs have fewer than 1,000 reads?</li>
 <li>Which groups would you exclude, and which of these exclusions is a choice you must report rather than an obvious cleaning step?</li>
 </ol>
@@ -406,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The host (<em>Sebastes</em>), parasites (Nematoda) and land or freshwater groups (Insecta, Collembola, Mammalia…) cannot be prey. Algae and protists (Chromista, Plantae) may be in the water or in the prey’s own gut: excluding them is a choice.</p>
+<p>The host (<em>Sebastes</em>), parasites (Nematoda) and land or freshwater groups (Insecta, Collembola, Mammalia…) are unlikely dietary assignments here; review them before excluding them. Algae and protists (Chromista, Plantae) may be in the water or in the prey’s own gut: excluding them is a choice.</p>
 </div>
 </div>
 </div>
@@ -1074,7 +1094,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>**Task**</span>
 <span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Join the reads to the lineage. What share of all reads goes to each</span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>   kingdom? Which of these reads cannot be prey of a redfish?</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>   kingdom? Which assignments are unlikely to represent redfish prey in this study?</span>
 <span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>How many reads does each stomach have? How many stomachs have fewer than</span>
 <span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>   1,000 reads?</span>
 <span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Which groups would you exclude, and which of these exclusions is a choice</span>
@@ -1098,7 +1118,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
 <span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint</span></span>
 <span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>The host (*Sebastes*), parasites (Nematoda) and land or freshwater groups</span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>(Insecta, Collembola, Mammalia…) cannot be prey. Algae and protists</span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>(Insecta, Collembola, Mammalia…) are unlikely dietary assignments here; review them before excluding them. Algae and protists</span>
 <span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>(Chromista, Plantae) may be in the water or in the prey's own gut: excluding</span>
 <span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>them is a choice.</span>
 <span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a>:::</span>

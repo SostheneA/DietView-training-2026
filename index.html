@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>DietView: a 10-hour course – DietView course</title>
+<title>DietView training – DietView course</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -172,7 +172,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="./sessions/s2-counting.html">
- <span class="dropdown-text">2 · Counting the diet honestly</span></a>
+ <span class="dropdown-text">2 · Counting and interpreting diet records</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./sessions/s3-comparing.html">
@@ -186,6 +186,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li>
     <a class="dropdown-item" href="./sessions/s5-going-further.html">
  <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sessions/s6-quantitative-indicators.html">
+ <span class="dropdown-text">6 · Quantitative indicators (DEV)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./sessions/s7-data-landscape.html">
+ <span class="dropdown-text">7 · Hard parts and estimated diets (DEV)</span></a>
   </li>  
     </ul>
   </li>
@@ -231,6 +239,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="./exercises/09-exercise-beyond-stomachs.html">
  <span class="dropdown-text">5.1–5.4 · Beyond stomach contents (going further)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./exercises/10-exercise-quantitative.html">
+ <span class="dropdown-text">6 · Quantitative indicators</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./exercises/11-exercise-data-landscape.html">
+ <span class="dropdown-text">7 · Hard parts and estimated diets</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -269,6 +285,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li>
     <a class="dropdown-item" href="./trainer/07-going-further-notes.html">
  <span class="dropdown-text">Going further notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./trainer/08-advanced-notes.html">
+ <span class="dropdown-text">Advanced modules notes</span></a>
   </li>  
     </ul>
   </li>
@@ -317,8 +337,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">DietView: a 10-hour course</h1>
-<p class="subtitle lead">Hierarchical views of predator diet from stomach-content records, with real ICES data</p>
+<h1 class="title">DietView training</h1>
+<p class="subtitle lead">Working with predator diet data in R</p>
 </div>
 
 
@@ -338,11 +358,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="images/logo.png" class="hero-logo img-fluid" alt="DietView hex logo"></p>
 <p>A hands-on course on the R package <a href="https://sosthenea.github.io/DietView/">DietView</a></p>
 <hr>
-<p><span class="keyinfo">📆 Four half-days of 2 h 30 (ten hours)</span><br>
-<span class="keyinfo">💻 R ≥ 4.1 and the DietView package (0.1.0 or later); runs offline</span><br>
+<p><span class="keyinfo">📆 Four half-days of 2 h 30, plus optional advanced modules</span><br>
+<span class="keyinfo">💻 R ≥ 4.1 and DietView 0.1.0 for the core course; DEV for optional modules</span><br>
 <span class="keyinfo">🐟 Public ICES stomach-content data, 2020–2024</span></p>
 <hr>
-<p>DietView builds hierarchical views of predator diet from stomach-content records and keeps the prey that could not be identified in view at every taxonomic rank. Slides, exercises, answers, the cheat sheet and the course data are all in this project.</p>
+<p>DietView summarises predator diets at different taxonomic ranks without discarding prey that could not be identified. Slides, exercises, answers, the cheat sheet and the course data are all in this project.</p>
 <section id="course-overview" class="level1">
 <h1>Course overview</h1>
 <p>Four half-days of 2 h 30 (150 min each, with a 10-minute break), ten hours in all. Each session alternates short talks (the slides) with exercises on a real extract of the ICES Stomach Content Database: 10,018 prey records from 4,610 stomachs of 22 predator species, North Sea, Skagerrak-Kattegat and Baltic Sea, 2020–2024. The data have real problems in them (parasites, unit errors, placeholder rows), on purpose: finding them and deciding what to do is part of the course.</p>
@@ -380,7 +400,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
-<td style="text-align: left;"><a href="./sessions/s2-counting.html">Counting the diet honestly</a></td>
+<td style="text-align: left;"><a href="./sessions/s2-counting.html">Counting and interpreting diet records</a></td>
 <td style="text-align: left;">diet trees, frequency of occurrence, sunbursts, digestion</td>
 </tr>
 <tr class="odd">
@@ -400,6 +420,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+<div class="line-block">6 | <a href="./sessions/s6-quantitative-indicators.html">Quantitative indicators</a> | optional: composition, diversity, overlap, networks and turnover (DEV) |<br>
+7 | <a href="./sessions/s7-data-landscape.html">Hard parts and estimated diets</a> | optional: hard parts, fatty acids and isotope model summaries (DEV) |</div>
+<p>The four core sessions remain 10 hours. The three optional modules add 4 h 15 min (14 h 15 min total). For independent self-study, explore the case studies on the <a href="https://sosthenea.github.io/DietView/">package portal</a>.</p>
 <p>Timings block by block are on the <a href="./schedule.html">Schedule</a> page.</p>
 </section>
 <section id="materials" class="level1">
