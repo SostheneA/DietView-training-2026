@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
@@ -533,7 +533,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>What changes and why:</p>
 <ul>
 <li><strong>Numbers</strong>: records without a count (unidentified material, most fragments) contribute 0, so the <code>NA</code> wedge shrinks; prey eaten many at a time (small crustaceans, brittle stars, amphipods) gain.</li>
-<li><strong>Weight</strong>: fish (Teleostei) dominate: few records, heavy items; small crustaceans shrink. Records without a weight count as 0 g.</li>
+<li><strong>Weight</strong>: fish (Teleostei) dominate: few records, heavy items; small crustaceans shrink. Records without a weight add 0 g (a node none of whose records was weighed has <code>pct_w</code> <code>NA</code>).</li>
 <li><strong>Records</strong> sit in between: each record counts once, whatever it holds.</li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -627,15 +627,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          taxon n_stomachs n_total    pct_fo value_occ pct_occ</span></span>
 <span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6           NA        582     892 65.246637       707    44.0</span></span>
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Malacostraca        366     892 41.031390       536    33.4</span></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9    Teleostei        201     892 22.533632       249    15.5</span></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8   Polychaeta         45     892  5.044843        46     2.9</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8    Teleostei        201     892 22.533632       249    15.5</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7   Polychaeta         45     892  5.044843        46     2.9</span></span>
 <span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     Bivalvia         21     892  2.354260        21     1.3</span></span>
 <span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     Copepoda         21     892  2.354260        21     1.3</span></span>
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   records_per_stomach  gap</span></span>
 <span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6                1.21 21.2</span></span>
 <span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5                1.46  7.6</span></span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9                1.24  7.0</span></span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8                1.02  2.2</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8                1.24  7.0</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7                1.02  2.2</span></span>
 <span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1                1.00  1.0</span></span>
 <span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3                1.00  1.0</span></span>
 <span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
@@ -644,7 +644,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>            <span class="at">whiting =</span> <span class="fu">sum</span>(<span class="dv">100</span> <span class="sc">*</span> fo_whi<span class="sc">$</span>n_stomachs <span class="sc">/</span> fo_whi<span class="sc">$</span>n_total))</span>
 <span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>fo_sum</span>
 <span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      cod  whiting </span></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 153.1786 141.3677</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 153.1786 141.2556</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The gap is driven by two things: the number of records per stomach <em>containing the taxon</em> (several records of one class in one stomach raise the record share relative to %FO), and the number of records per stomach <em>overall</em> (the record share is divided by all records, %FO by all stomachs). <code>pct_fo / pct_occ</code> = (records per stomach overall) / (records per stomach containing the taxon):</p>
 <div class="cell" data-layout-align="center">
@@ -687,7 +687,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>Cod (991 stomachs): largest gap <strong>Malacostraca: %FO 62.36 vs 43.4 % of records (gap 19.0)</strong>; NA 32.49 vs 18.4; Polychaeta 13.72 vs 6.2; Teleostei 33.50 vs 27.1.</li>
 <li>Whiting (892 stomachs): largest gap <strong>NA (unidentified at class): %FO 65.25 vs 44.0 % (gap 21.2)</strong>; Malacostraca 41.03 vs 33.4; Teleostei 22.53 vs 15.5.</li>
-<li>Sum of %FO over classes: cod 153.2, whiting 141.4.</li>
+<li>Sum of %FO over classes: cod 153.2, whiting 141.3.</li>
 <li><code>pct_fo / pct_occ</code> = (2.32 records per cod stomach) / (records per stomach containing the taxon): 1.44 for Malacostraca (1.62 records per stomach containing it), 2.2 for Polychaeta (1.06).</li>
 <li><code>include_na = FALSE</code> leaves the taxon rows unchanged (TRUE).</li>
 </ul>
@@ -1313,130 +1313,131 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a>  fragments) contribute 0, so the <span class="in">`NA`</span> wedge shrinks; prey eaten many at a</span>
 <span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>  time (small crustaceans, brittle stars, amphipods) gain.</span>
 <span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Weight**: fish (Teleostei) dominate: few records, heavy items; small</span>
-<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>  crustaceans shrink. Records without a weight count as 0 g.</span>
-<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Records** sit in between: each record counts once, whatever it holds.</span>
-<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-2-numbers</span></span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>cc <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) cod_class[[col]][cod_class<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>co <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) cod_order[[col]][cod_order<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
-<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
-<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Class <span class="pp">|</span> % records <span class="pp">|</span> % numbers <span class="pp">|</span> % weight <span class="pp">|</span></span>
-<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>--:<span class="pp">|</span>--:<span class="pp">|</span>--:<span class="pp">|</span></span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Malacostraca <span class="pp">|</span> <span class="in">`r num(cc("Malacostraca", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Malacostraca", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Malacostraca", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Teleostei <span class="pp">|</span> <span class="in">`r num(cc("Teleostei", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Teleostei", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Teleostei", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
-<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> NA (not identified to class) <span class="pp">|</span> <span class="in">`r num(cc("NA", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("NA", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("NA", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
-<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Polychaeta <span class="pp">|</span> <span class="in">`r num(cc("Polychaeta", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Polychaeta", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Polychaeta", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
-<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ophiuroidea <span class="pp">|</span> <span class="in">`r num(cc("Ophiuroidea", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Ophiuroidea", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Ophiuroidea", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
-<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a>Numbers currency warning: **<span class="in">`r sum(is.na(prep_cod$data$prey_count))`</span> cod</span>
-<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>records have no count** (they count 0); <span class="in">`r sum(is.na(prep_cod$data$prey_weight_g))`</span></span>
-<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>cod records have no weight. Order rank: Decapoda</span>
-<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a><span class="in">`r num(co("Decapoda", "pct_records"), 1)`</span> / <span class="in">`r num(co("Decapoda", "pct_numbers"), 1)`</span> /</span>
-<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a><span class="in">`r num(co("Decapoda", "pct_weight"), 1)`</span>; Gadiformes <span class="in">`r num(co("Gadiformes", "pct_records"), 1)`</span> %</span>
-<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a>of records but **`r num(co("Gadiformes", "pct_weight"), 1)` % of weight**; Amphipoda</span>
-<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a><span class="in">`r num(co("Amphipoda", "pct_records"), 1)`</span> % records, <span class="in">`r num(co("Amphipoda", "pct_numbers"), 1)`</span> %</span>
-<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a>numbers, <span class="in">`r num(co("Amphipoda", "pct_weight"), 1)`</span> % weight.</span>
-<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.3 · %FO vs record share at class rank, cod and whiting</span></span>
-<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-3</span></span>
-<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a>fo_vs_share <span class="ot">&lt;-</span> <span class="cf">function</span>(prep_x) {</span>
-<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>  fo <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_x, <span class="at">rank =</span> <span class="st">"class"</span>)   <span class="co"># one predator: one row per class</span></span>
-<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a>  sh <span class="ot">&lt;-</span> <span class="fu">rank_share</span>(<span class="fu">dv_tree</span>(prep_x), <span class="st">"Class"</span>)</span>
-<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">merge</span>(fo[, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"n_stomachs"</span>, <span class="st">"n_total"</span>, <span class="st">"pct_fo"</span>)],</span>
-<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a>               sh[, <span class="fu">c</span>(<span class="st">"label"</span>, <span class="st">"value_occ"</span>, <span class="st">"pct_occ"</span>)],</span>
-<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a>               <span class="at">by.x =</span> <span class="st">"taxon"</span>, <span class="at">by.y =</span> <span class="st">"label"</span>)</span>
-<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>records_per_stomach <span class="ot">&lt;-</span> <span class="fu">round</span>(out<span class="sc">$</span>value_occ <span class="sc">/</span> out<span class="sc">$</span>n_stomachs, <span class="dv">2</span>)</span>
-<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>gap <span class="ot">&lt;-</span> <span class="fu">round</span>(out<span class="sc">$</span>pct_fo <span class="sc">-</span> out<span class="sc">$</span>pct_occ, <span class="dv">1</span>)</span>
-<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>pct_occ <span class="ot">&lt;-</span> <span class="fu">round</span>(out<span class="sc">$</span>pct_occ, <span class="dv">1</span>)</span>
-<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a>  out[<span class="fu">order</span>(<span class="sc">-</span><span class="fu">abs</span>(out<span class="sc">$</span>gap)), ]</span>
-<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a>fo_cod <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_cod)</span>
-<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a>fo_whi <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_whi)</span>
-<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_cod, <span class="dv">6</span>)</span>
-<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_whi, <span class="dv">6</span>)</span>
-<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a><span class="co"># %FO is not additive: a stomach holds several classes</span></span>
-<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a>fo_sum <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">cod     =</span> <span class="fu">sum</span>(<span class="dv">100</span> <span class="sc">*</span> fo_cod<span class="sc">$</span>n_stomachs <span class="sc">/</span> fo_cod<span class="sc">$</span>n_total),</span>
-<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a>            <span class="at">whiting =</span> <span class="fu">sum</span>(<span class="dv">100</span> <span class="sc">*</span> fo_whi<span class="sc">$</span>n_stomachs <span class="sc">/</span> fo_whi<span class="sc">$</span>n_total))</span>
-<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a>fo_sum</span>
-<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a>The gap is driven by two things: the number of records per stomach</span>
-<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a>*containing the taxon* (several records of one class in one stomach raise</span>
-<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a>the record share relative to %FO), and the number of records per stomach</span>
-<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a>*overall* (the record share is divided by all records, %FO by all stomachs).</span>
-<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a><span class="in">`pct_fo / pct_occ`</span> = (records per stomach overall) / (records per stomach</span>
-<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a>containing the taxon):</span>
-<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-3b</span></span>
-<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a>rps_cod <span class="ot">&lt;-</span> <span class="fu">nrow</span>(prep_cod<span class="sc">$</span>data) <span class="sc">/</span> <span class="fu">n_distinct</span>(prep_cod<span class="sc">$</span>data<span class="sc">$</span>stomach_id)</span>
-<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a>rps_cod</span>
-<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a>fo_cod<span class="sc">$</span>ratio_check <span class="ot">&lt;-</span> <span class="fu">round</span>(rps_cod <span class="sc">/</span> fo_cod<span class="sc">$</span>records_per_stomach, <span class="dv">2</span>)</span>
-<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a>fo_cod<span class="sc">$</span>ratio_obs   <span class="ot">&lt;-</span> <span class="fu">round</span>(fo_cod<span class="sc">$</span>pct_fo <span class="sc">/</span> fo_cod<span class="sc">$</span>pct_occ, <span class="dv">2</span>)</span>
-<span id="cb7-230"><a href="#cb7-230" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_cod[, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"pct_fo"</span>, <span class="st">"pct_occ"</span>, <span class="st">"records_per_stomach"</span>,</span>
-<span id="cb7-231"><a href="#cb7-231" aria-hidden="true" tabindex="-1"></a>                <span class="st">"ratio_obs"</span>, <span class="st">"ratio_check"</span>)], <span class="dv">5</span>)</span>
-<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a><span class="co"># %FO with and without the unidentified category</span></span>
-<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a>fo_na  <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a>fo_nna <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>fo_na[fo_na<span class="sc">$</span>taxon <span class="sc">==</span> <span class="st">"NA"</span>, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"n_stomachs"</span>, <span class="st">"n_total"</span>, <span class="st">"pct_fo"</span>)]</span>
-<span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a>same_rows <span class="ot">&lt;-</span> <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(fo_na<span class="sc">$</span>pct_fo[<span class="fu">match</span>(fo_nna<span class="sc">$</span>taxon, fo_na<span class="sc">$</span>taxon)],</span>
-<span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a>                              fo_nna<span class="sc">$</span>pct_fo))</span>
-<span id="cb7-239"><a href="#cb7-239" aria-hidden="true" tabindex="-1"></a>same_rows</span>
-<span id="cb7-240"><a href="#cb7-240" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-241"><a href="#cb7-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-242"><a href="#cb7-242" aria-hidden="true" tabindex="-1"></a>Dropping <span class="in">`NA`</span> removes the <span class="in">`NA`</span> row and leaves the taxon rows unchanged: the</span>
-<span id="cb7-243"><a href="#cb7-243" aria-hidden="true" tabindex="-1"></a>denominator of %FO is still all stomachs (unlike the record share, which</span>
-<span id="cb7-244"><a href="#cb7-244" aria-hidden="true" tabindex="-1"></a>would be rescaled to 100 %).</span>
-<span id="cb7-245"><a href="#cb7-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-248"><a href="#cb7-248" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-249"><a href="#cb7-249" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-3-numbers</span></span>
-<span id="cb7-250"><a href="#cb7-250" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb7-251"><a href="#cb7-251" aria-hidden="true" tabindex="-1"></a>fc <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) fo_cod[[col]][fo_cod<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
-<span id="cb7-252"><a href="#cb7-252" aria-hidden="true" tabindex="-1"></a>fw <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) fo_whi[[col]][fo_whi<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
-<span id="cb7-253"><a href="#cb7-253" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-254"><a href="#cb7-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-255"><a href="#cb7-255" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb7-256"><a href="#cb7-256" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
-<span id="cb7-257"><a href="#cb7-257" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Cod (<span class="in">`r fo_cod$n_total[1]`</span> stomachs): largest gap **Malacostraca: %FO</span>
-<span id="cb7-258"><a href="#cb7-258" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fc("Malacostraca", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("Malacostraca", "pct_occ"), 1)`</span> %</span>
-<span id="cb7-259"><a href="#cb7-259" aria-hidden="true" tabindex="-1"></a>  of records (gap <span class="in">`r num(fc("Malacostraca", "gap"), 1)`</span>)**; NA</span>
-<span id="cb7-260"><a href="#cb7-260" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fc("NA", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("NA", "pct_occ"), 1)`</span>; Polychaeta</span>
-<span id="cb7-261"><a href="#cb7-261" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fc("Polychaeta", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("Polychaeta", "pct_occ"), 1)`</span>;</span>
-<span id="cb7-262"><a href="#cb7-262" aria-hidden="true" tabindex="-1"></a>  Teleostei <span class="in">`r num(fc("Teleostei", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("Teleostei", "pct_occ"), 1)`</span>.</span>
-<span id="cb7-263"><a href="#cb7-263" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Whiting (<span class="in">`r fo_whi$n_total[1]`</span> stomachs): largest gap **NA (unidentified</span>
-<span id="cb7-264"><a href="#cb7-264" aria-hidden="true" tabindex="-1"></a>  at class): %FO <span class="in">`r num(fw("NA", "pct_fo"), 2)`</span> vs <span class="in">`r num(fw("NA", "pct_occ"), 1)`</span> %</span>
-<span id="cb7-265"><a href="#cb7-265" aria-hidden="true" tabindex="-1"></a>  (gap <span class="in">`r num(fw("NA", "gap"), 1)`</span>)**; Malacostraca</span>
-<span id="cb7-266"><a href="#cb7-266" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fw("Malacostraca", "pct_fo"), 2)`</span> vs <span class="in">`r num(fw("Malacostraca", "pct_occ"), 1)`</span>;</span>
-<span id="cb7-267"><a href="#cb7-267" aria-hidden="true" tabindex="-1"></a>  Teleostei <span class="in">`r num(fw("Teleostei", "pct_fo"), 2)`</span> vs <span class="in">`r num(fw("Teleostei", "pct_occ"), 1)`</span>.</span>
-<span id="cb7-268"><a href="#cb7-268" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sum of %FO over classes: cod <span class="in">`r num(fo_sum[["cod"]], 1)`</span>, whiting</span>
-<span id="cb7-269"><a href="#cb7-269" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fo_sum[["whiting"]], 1)`</span>.</span>
-<span id="cb7-270"><a href="#cb7-270" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`pct_fo / pct_occ`</span> = (<span class="in">`r num(rps_cod, 2)`</span> records per cod stomach) /</span>
-<span id="cb7-271"><a href="#cb7-271" aria-hidden="true" tabindex="-1"></a>  (records per stomach containing the taxon): <span class="in">`r fc("Malacostraca", "ratio_obs")`</span></span>
-<span id="cb7-272"><a href="#cb7-272" aria-hidden="true" tabindex="-1"></a>  for Malacostraca (<span class="in">`r fc("Malacostraca", "records_per_stomach")`</span> records per</span>
-<span id="cb7-273"><a href="#cb7-273" aria-hidden="true" tabindex="-1"></a>  stomach containing it), <span class="in">`r num(fc("Polychaeta", "ratio_obs"), 1)`</span> for</span>
-<span id="cb7-274"><a href="#cb7-274" aria-hidden="true" tabindex="-1"></a>  Polychaeta (<span class="in">`r fc("Polychaeta", "records_per_stomach")`</span>).</span>
-<span id="cb7-275"><a href="#cb7-275" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`include_na = FALSE`</span> leaves the taxon rows unchanged (<span class="in">`r same_rows`</span>).</span>
-<span id="cb7-276"><a href="#cb7-276" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-277"><a href="#cb7-277" aria-hidden="true" tabindex="-1"></a>%FO is the <span class="in">`pct_fo`</span> column of <span class="in">`dv_foodweb()`</span>, rounded here.</span>
-<span id="cb7-278"><a href="#cb7-278" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb7-279"><a href="#cb7-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-280"><a href="#cb7-280" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb7-281"><a href="#cb7-281" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfall</span></span>
-<span id="cb7-282"><a href="#cb7-282" aria-hidden="true" tabindex="-1"></a>%FO answers "how many fish ate it?", the record share "how much of what we</span>
-<span id="cb7-283"><a href="#cb7-283" aria-hidden="true" tabindex="-1"></a>recorded is it?". They are not interchangeable, %FO does not sum to 100, and</span>
-<span id="cb7-284"><a href="#cb7-284" aria-hidden="true" tabindex="-1"></a>it cannot be stacked into a pie or sunburst.</span>
-<span id="cb7-285"><a href="#cb7-285" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>  crustaceans shrink. Records without a weight add 0 g (a node none of whose</span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>  records was weighed has <span class="in">`pct_w`</span> <span class="in">`NA`</span>).</span>
+<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Records** sit in between: each record counts once, whatever it holds.</span>
+<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-2-numbers</span></span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>cc <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) cod_class[[col]][cod_class<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>co <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) cod_order[[col]][cod_order<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
+<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
+<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Class <span class="pp">|</span> % records <span class="pp">|</span> % numbers <span class="pp">|</span> % weight <span class="pp">|</span></span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>--:<span class="pp">|</span>--:<span class="pp">|</span>--:<span class="pp">|</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Malacostraca <span class="pp">|</span> <span class="in">`r num(cc("Malacostraca", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Malacostraca", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Malacostraca", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
+<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Teleostei <span class="pp">|</span> <span class="in">`r num(cc("Teleostei", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Teleostei", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Teleostei", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
+<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> NA (not identified to class) <span class="pp">|</span> <span class="in">`r num(cc("NA", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("NA", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("NA", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Polychaeta <span class="pp">|</span> <span class="in">`r num(cc("Polychaeta", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Polychaeta", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Polychaeta", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ophiuroidea <span class="pp">|</span> <span class="in">`r num(cc("Ophiuroidea", "pct_records"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Ophiuroidea", "pct_numbers"), 1)`</span> <span class="pp">|</span> <span class="in">`r num(cc("Ophiuroidea", "pct_weight"), 1)`</span> <span class="pp">|</span></span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>Numbers currency warning: **<span class="in">`r sum(is.na(prep_cod$data$prey_count))`</span> cod</span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>records have no count** (they count 0); <span class="in">`r sum(is.na(prep_cod$data$prey_weight_g))`</span></span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a>cod records have no weight. Order rank: Decapoda</span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a><span class="in">`r num(co("Decapoda", "pct_records"), 1)`</span> / <span class="in">`r num(co("Decapoda", "pct_numbers"), 1)`</span> /</span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a><span class="in">`r num(co("Decapoda", "pct_weight"), 1)`</span>; Gadiformes <span class="in">`r num(co("Gadiformes", "pct_records"), 1)`</span> %</span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>of records but **`r num(co("Gadiformes", "pct_weight"), 1)` % of weight**; Amphipoda</span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a><span class="in">`r num(co("Amphipoda", "pct_records"), 1)`</span> % records, <span class="in">`r num(co("Amphipoda", "pct_numbers"), 1)`</span> %</span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>numbers, <span class="in">`r num(co("Amphipoda", "pct_weight"), 1)`</span> % weight.</span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercise 2.3 · %FO vs record share at class rank, cod and whiting</span></span>
+<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-3</span></span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>fo_vs_share <span class="ot">&lt;-</span> <span class="cf">function</span>(prep_x) {</span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a>  fo <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_x, <span class="at">rank =</span> <span class="st">"class"</span>)   <span class="co"># one predator: one row per class</span></span>
+<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>  sh <span class="ot">&lt;-</span> <span class="fu">rank_share</span>(<span class="fu">dv_tree</span>(prep_x), <span class="st">"Class"</span>)</span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">merge</span>(fo[, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"n_stomachs"</span>, <span class="st">"n_total"</span>, <span class="st">"pct_fo"</span>)],</span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a>               sh[, <span class="fu">c</span>(<span class="st">"label"</span>, <span class="st">"value_occ"</span>, <span class="st">"pct_occ"</span>)],</span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a>               <span class="at">by.x =</span> <span class="st">"taxon"</span>, <span class="at">by.y =</span> <span class="st">"label"</span>)</span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>records_per_stomach <span class="ot">&lt;-</span> <span class="fu">round</span>(out<span class="sc">$</span>value_occ <span class="sc">/</span> out<span class="sc">$</span>n_stomachs, <span class="dv">2</span>)</span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>gap <span class="ot">&lt;-</span> <span class="fu">round</span>(out<span class="sc">$</span>pct_fo <span class="sc">-</span> out<span class="sc">$</span>pct_occ, <span class="dv">1</span>)</span>
+<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a>  out<span class="sc">$</span>pct_occ <span class="ot">&lt;-</span> <span class="fu">round</span>(out<span class="sc">$</span>pct_occ, <span class="dv">1</span>)</span>
+<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a>  out[<span class="fu">order</span>(<span class="sc">-</span><span class="fu">abs</span>(out<span class="sc">$</span>gap)), ]</span>
+<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a>fo_cod <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_cod)</span>
+<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a>fo_whi <span class="ot">&lt;-</span> <span class="fu">fo_vs_share</span>(prep_whi)</span>
+<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_cod, <span class="dv">6</span>)</span>
+<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_whi, <span class="dv">6</span>)</span>
+<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a><span class="co"># %FO is not additive: a stomach holds several classes</span></span>
+<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a>fo_sum <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">cod     =</span> <span class="fu">sum</span>(<span class="dv">100</span> <span class="sc">*</span> fo_cod<span class="sc">$</span>n_stomachs <span class="sc">/</span> fo_cod<span class="sc">$</span>n_total),</span>
+<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a>            <span class="at">whiting =</span> <span class="fu">sum</span>(<span class="dv">100</span> <span class="sc">*</span> fo_whi<span class="sc">$</span>n_stomachs <span class="sc">/</span> fo_whi<span class="sc">$</span>n_total))</span>
+<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a>fo_sum</span>
+<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a>The gap is driven by two things: the number of records per stomach</span>
+<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a>*containing the taxon* (several records of one class in one stomach raise</span>
+<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a>the record share relative to %FO), and the number of records per stomach</span>
+<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a>*overall* (the record share is divided by all records, %FO by all stomachs).</span>
+<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a><span class="in">`pct_fo / pct_occ`</span> = (records per stomach overall) / (records per stomach</span>
+<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a>containing the taxon):</span>
+<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-3b</span></span>
+<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a>rps_cod <span class="ot">&lt;-</span> <span class="fu">nrow</span>(prep_cod<span class="sc">$</span>data) <span class="sc">/</span> <span class="fu">n_distinct</span>(prep_cod<span class="sc">$</span>data<span class="sc">$</span>stomach_id)</span>
+<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a>rps_cod</span>
+<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a>fo_cod<span class="sc">$</span>ratio_check <span class="ot">&lt;-</span> <span class="fu">round</span>(rps_cod <span class="sc">/</span> fo_cod<span class="sc">$</span>records_per_stomach, <span class="dv">2</span>)</span>
+<span id="cb7-230"><a href="#cb7-230" aria-hidden="true" tabindex="-1"></a>fo_cod<span class="sc">$</span>ratio_obs   <span class="ot">&lt;-</span> <span class="fu">round</span>(fo_cod<span class="sc">$</span>pct_fo <span class="sc">/</span> fo_cod<span class="sc">$</span>pct_occ, <span class="dv">2</span>)</span>
+<span id="cb7-231"><a href="#cb7-231" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fo_cod[, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"pct_fo"</span>, <span class="st">"pct_occ"</span>, <span class="st">"records_per_stomach"</span>,</span>
+<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a>                <span class="st">"ratio_obs"</span>, <span class="st">"ratio_check"</span>)], <span class="dv">5</span>)</span>
+<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a><span class="co"># %FO with and without the unidentified category</span></span>
+<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a>fo_na  <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>fo_nna <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(prep_cod, <span class="at">rank =</span> <span class="st">"class"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a>fo_na[fo_na<span class="sc">$</span>taxon <span class="sc">==</span> <span class="st">"NA"</span>, <span class="fu">c</span>(<span class="st">"taxon"</span>, <span class="st">"n_stomachs"</span>, <span class="st">"n_total"</span>, <span class="st">"pct_fo"</span>)]</span>
+<span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a>same_rows <span class="ot">&lt;-</span> <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(fo_na<span class="sc">$</span>pct_fo[<span class="fu">match</span>(fo_nna<span class="sc">$</span>taxon, fo_na<span class="sc">$</span>taxon)],</span>
+<span id="cb7-239"><a href="#cb7-239" aria-hidden="true" tabindex="-1"></a>                              fo_nna<span class="sc">$</span>pct_fo))</span>
+<span id="cb7-240"><a href="#cb7-240" aria-hidden="true" tabindex="-1"></a>same_rows</span>
+<span id="cb7-241"><a href="#cb7-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-242"><a href="#cb7-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-243"><a href="#cb7-243" aria-hidden="true" tabindex="-1"></a>Dropping <span class="in">`NA`</span> removes the <span class="in">`NA`</span> row and leaves the taxon rows unchanged: the</span>
+<span id="cb7-244"><a href="#cb7-244" aria-hidden="true" tabindex="-1"></a>denominator of %FO is still all stomachs (unlike the record share, which</span>
+<span id="cb7-245"><a href="#cb7-245" aria-hidden="true" tabindex="-1"></a>would be rescaled to 100 %).</span>
+<span id="cb7-246"><a href="#cb7-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-249"><a href="#cb7-249" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-250"><a href="#cb7-250" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-2-3-numbers</span></span>
+<span id="cb7-251"><a href="#cb7-251" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb7-252"><a href="#cb7-252" aria-hidden="true" tabindex="-1"></a>fc <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) fo_cod[[col]][fo_cod<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
+<span id="cb7-253"><a href="#cb7-253" aria-hidden="true" tabindex="-1"></a>fw <span class="ot">&lt;-</span> <span class="cf">function</span>(t, col) fo_whi[[col]][fo_whi<span class="sc">$</span>taxon <span class="sc">==</span> t]</span>
+<span id="cb7-254"><a href="#cb7-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-255"><a href="#cb7-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-256"><a href="#cb7-256" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb7-257"><a href="#cb7-257" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
+<span id="cb7-258"><a href="#cb7-258" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Cod (<span class="in">`r fo_cod$n_total[1]`</span> stomachs): largest gap **Malacostraca: %FO</span>
+<span id="cb7-259"><a href="#cb7-259" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fc("Malacostraca", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("Malacostraca", "pct_occ"), 1)`</span> %</span>
+<span id="cb7-260"><a href="#cb7-260" aria-hidden="true" tabindex="-1"></a>  of records (gap <span class="in">`r num(fc("Malacostraca", "gap"), 1)`</span>)**; NA</span>
+<span id="cb7-261"><a href="#cb7-261" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fc("NA", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("NA", "pct_occ"), 1)`</span>; Polychaeta</span>
+<span id="cb7-262"><a href="#cb7-262" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fc("Polychaeta", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("Polychaeta", "pct_occ"), 1)`</span>;</span>
+<span id="cb7-263"><a href="#cb7-263" aria-hidden="true" tabindex="-1"></a>  Teleostei <span class="in">`r num(fc("Teleostei", "pct_fo"), 2)`</span> vs <span class="in">`r num(fc("Teleostei", "pct_occ"), 1)`</span>.</span>
+<span id="cb7-264"><a href="#cb7-264" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Whiting (<span class="in">`r fo_whi$n_total[1]`</span> stomachs): largest gap **NA (unidentified</span>
+<span id="cb7-265"><a href="#cb7-265" aria-hidden="true" tabindex="-1"></a>  at class): %FO <span class="in">`r num(fw("NA", "pct_fo"), 2)`</span> vs <span class="in">`r num(fw("NA", "pct_occ"), 1)`</span> %</span>
+<span id="cb7-266"><a href="#cb7-266" aria-hidden="true" tabindex="-1"></a>  (gap <span class="in">`r num(fw("NA", "gap"), 1)`</span>)**; Malacostraca</span>
+<span id="cb7-267"><a href="#cb7-267" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fw("Malacostraca", "pct_fo"), 2)`</span> vs <span class="in">`r num(fw("Malacostraca", "pct_occ"), 1)`</span>;</span>
+<span id="cb7-268"><a href="#cb7-268" aria-hidden="true" tabindex="-1"></a>  Teleostei <span class="in">`r num(fw("Teleostei", "pct_fo"), 2)`</span> vs <span class="in">`r num(fw("Teleostei", "pct_occ"), 1)`</span>.</span>
+<span id="cb7-269"><a href="#cb7-269" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sum of %FO over classes: cod <span class="in">`r num(fo_sum[["cod"]], 1)`</span>, whiting</span>
+<span id="cb7-270"><a href="#cb7-270" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r num(fo_sum[["whiting"]], 1)`</span>.</span>
+<span id="cb7-271"><a href="#cb7-271" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`pct_fo / pct_occ`</span> = (<span class="in">`r num(rps_cod, 2)`</span> records per cod stomach) /</span>
+<span id="cb7-272"><a href="#cb7-272" aria-hidden="true" tabindex="-1"></a>  (records per stomach containing the taxon): <span class="in">`r fc("Malacostraca", "ratio_obs")`</span></span>
+<span id="cb7-273"><a href="#cb7-273" aria-hidden="true" tabindex="-1"></a>  for Malacostraca (<span class="in">`r fc("Malacostraca", "records_per_stomach")`</span> records per</span>
+<span id="cb7-274"><a href="#cb7-274" aria-hidden="true" tabindex="-1"></a>  stomach containing it), <span class="in">`r num(fc("Polychaeta", "ratio_obs"), 1)`</span> for</span>
+<span id="cb7-275"><a href="#cb7-275" aria-hidden="true" tabindex="-1"></a>  Polychaeta (<span class="in">`r fc("Polychaeta", "records_per_stomach")`</span>).</span>
+<span id="cb7-276"><a href="#cb7-276" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`include_na = FALSE`</span> leaves the taxon rows unchanged (<span class="in">`r same_rows`</span>).</span>
+<span id="cb7-277"><a href="#cb7-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-278"><a href="#cb7-278" aria-hidden="true" tabindex="-1"></a>%FO is the <span class="in">`pct_fo`</span> column of <span class="in">`dv_foodweb()`</span>, rounded here.</span>
+<span id="cb7-279"><a href="#cb7-279" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-280"><a href="#cb7-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-281"><a href="#cb7-281" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb7-282"><a href="#cb7-282" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfall</span></span>
+<span id="cb7-283"><a href="#cb7-283" aria-hidden="true" tabindex="-1"></a>%FO answers "how many fish ate it?", the record share "how much of what we</span>
+<span id="cb7-284"><a href="#cb7-284" aria-hidden="true" tabindex="-1"></a>recorded is it?". They are not interchangeable, %FO does not sum to 100, and</span>
+<span id="cb7-285"><a href="#cb7-285" aria-hidden="true" tabindex="-1"></a>it cannot be stacked into a pie or sunburst.</span>
+<span id="cb7-286"><a href="#cb7-286" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
@@ -323,7 +323,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#hard-parts-detections" id="toc-hard-parts-detections" class="nav-link active" data-scroll-target="#hard-parts-detections">7.1 Hard parts: detections</a></li>
   <li><a href="#fatty-acids-estimated-contributions" id="toc-fatty-acids-estimated-contributions" class="nav-link" data-scroll-target="#fatty-acids-estimated-contributions">7.2 Fatty acids: estimated contributions</a></li>
   <li><a href="#stable-isotopes-regional-model-output" id="toc-stable-isotopes-regional-model-output" class="nav-link" data-scroll-target="#stable-isotopes-regional-model-output">7.3 Stable isotopes: regional model output</a></li>
-  <li><a href="#volume-a-small-illustrative-example" id="toc-volume-a-small-illustrative-example" class="nav-link" data-scroll-target="#volume-a-small-illustrative-example">Volume: a small illustrative example</a></li>
+  <li><a href="#volume" id="toc-volume" class="nav-link" data-scroll-target="#volume">7.4 Volume</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/exercises/11-exercise-data-landscape-answers.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -370,7 +370,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fatty-acids-estimated-contributions" class="level2">
 <h2 class="anchored" data-anchor-id="fatty-acids-estimated-contributions">7.2 Fatty acids: estimated contributions</h2>
-<p>QFASA example data: repeated individual IDs across years. Positive estimates are not observed detections.</p>
+<p>Example dataset from the QFASA package, not a described field population; seal IDs repeat across years. Positive estimates are not observed detections.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">advanced_qfasa</span>()</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">dv_foodweb</span>(q<span class="sc">$</span>prep,<span class="at">rank=</span><span class="st">"source"</span>,<span class="at">by=</span><span class="st">"Year"</span>)</span>
@@ -417,8 +417,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>See the <a href="https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html">DietView case studies (development version)</a> and its case studies for data citations, assumptions and limitations.</p>
 <p>Hard parts: <a href="https://doi.org/10.1038/s41597-022-01152-5">Thomas et al.&nbsp;(2022)</a>, <a href="https://doi.org/10.6084/m9.figshare.16606634.v1">CC0 source table</a>. QFASA and MixSIAR examples are documented in the relevant DietView case studies. The isotope values come from the <a href="https://brianstock.github.io/MixSIAR/articles/modify_output.html">MixSIAR output tutorial</a>, a reconstruction rather than original field data.</p>
 </section>
-<section id="volume-a-small-illustrative-example" class="level2">
-<h2 class="anchored" data-anchor-id="volume-a-small-illustrative-example">Volume: a small illustrative example</h2>
+<section id="volume" class="level2">
+<h2 class="anchored" data-anchor-id="volume">7.4 Volume</h2>
 <p>Volume is measured, not an estimated contribution. Never relabel mL as grams.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">predator=</span><span class="st">"Example"</span>,<span class="at">sample=</span><span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"B"</span>),</span>
@@ -926,7 +926,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7.2 Fatty acids: estimated contributions</span></span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>QFASA example data: repeated individual IDs across years. Positive estimates are not observed detections.</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>Example dataset from the QFASA package, not a described field population; seal IDs repeat across years. Positive estimates are not observed detections.</span>
 <span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">advanced_qfasa</span>()</span>
@@ -956,7 +956,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>Hard parts: <span class="co">[</span><span class="ot">Thomas et al. (2022)</span><span class="co">](https://doi.org/10.1038/s41597-022-01152-5)</span>, <span class="co">[</span><span class="ot">CC0 source table</span><span class="co">](https://doi.org/10.6084/m9.figshare.16606634.v1)</span>. QFASA and MixSIAR examples are documented in the relevant DietView case studies. The isotope values come from the <span class="co">[</span><span class="ot">MixSIAR output tutorial</span><span class="co">](https://brianstock.github.io/MixSIAR/articles/modify_output.html)</span>, a reconstruction rather than original field data.</span>
 <span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Volume: a small illustrative example</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7.4 Volume</span></span>
 <span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>Volume is measured, not an estimated contribution. Never relabel mL as grams.</span>
 <span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>

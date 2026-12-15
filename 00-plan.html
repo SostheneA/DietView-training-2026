@@ -150,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./sessions/s6-quantitative-indicators.html">
@@ -294,7 +294,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#going-further-beyond-stomach-contents-optional" id="toc-going-further-beyond-stomach-contents-optional" class="nav-link" data-scroll-target="#going-further-beyond-stomach-contents-optional">Going further · Beyond stomach contents (optional)</a></li>
   <li><a href="#materials-per-block" id="toc-materials-per-block" class="nav-link" data-scroll-target="#materials-per-block">Materials per block</a></li>
   <li><a href="#function-coverage-all-23-exports" id="toc-function-coverage-all-23-exports" class="nav-link" data-scroll-target="#function-coverage-all-23-exports">Function coverage (all 23 exports)</a></li>
-  <li><a href="#optional-advanced-track-development-version" id="toc-optional-advanced-track-development-version" class="nav-link" data-scroll-target="#optional-advanced-track-development-version">Optional advanced track (development version)</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/00-plan.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -327,7 +326,8 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Language:</strong> English.</li>
 <li><strong>Audience:</strong> advanced R users (fisheries and ecology analysts, comfortable with data frames, functions, dplyr or base R, R Markdown/Quarto, git). The course does not teach R; it teaches DietView, the reasoning behind it, and good practice with stomach-content data.</li>
-<li><strong>Duration:</strong> 4 half-days of 2 h 30 (150 min each, including one 10-min break): 10 hours.</li>
+<li>Sessions 5–7 add 4 hours and 15 minutes. See the <a href="./schedule.html#optional-sessions">optional sessions</a> for exercises and timings.</li>
+<li><strong>Core duration:</strong> 4 half-days of 2 h 30 (150 min each, including one 10-min break): 10 hours.</li>
 <li><strong>Package version:</strong> DietView 0.1.0 or later (23 exported functions; predator-prey tables with <code>dv_foodweb()</code>, <code>dv_overlap()</code>, <code>dv_size_diet()</code>; identification depth with <code>dv_resolution()</code>).</li>
 <li><strong>Software:</strong> R ≥ 4.1, DietView, dplyr, plotly, htmltools, jsonlite, knitr, testthat; optional: worrms (WoRMS, and the offline rehearsal of 1.4), shiny + DT (app), rmarkdown (self-contained HTML), vegan (session 3), withr. Quarto ≥ 1.4 to render the course website (not needed to do the exercises). See <a href="./00-install.html">Setup</a>.</li>
 </ul>
@@ -702,16 +702,6 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Two course helpers live in <code>R/course-setup.R</code>, not in the package: <code>length_bins()</code> (length classes with <code>cut()</code>) and <code>threshold_sweep()</code> (categories across thresholds of <code>dv_aggregate_rare_prey()</code>).</p>
 <p>(Plus the <code>print()</code> method for prepared objects, session 1.)</p>
-</section>
-<section id="optional-advanced-track-development-version" class="level2">
-<h2 class="anchored" data-anchor-id="optional-advanced-track-development-version">Optional advanced track (development version)</h2>
-<p>The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.</p>
-<ul>
-<li>Session 5: DNA and paired-method comparisons.</li>
-<li>Session 6: quantitative predator–prey indicators.</li>
-<li>Session 7: hard-part detections and estimated diet contributions.</li>
-</ul>
-<p>See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.</p>
 
 
 </section>

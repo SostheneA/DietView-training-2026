@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -185,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./sessions/s6-quantitative-indicators.html">
@@ -320,14 +285,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#course-overview" id="toc-course-overview" class="nav-link active" data-scroll-target="#course-overview">Course overview</a>
-  <ul class="collapse">
-  <li><a href="#is-this-course-for-me" id="toc-is-this-course-for-me" class="nav-link" data-scroll-target="#is-this-course-for-me">Is this course for me?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  </ul></li>
-  <li><a href="#sessions" id="toc-sessions" class="nav-link" data-scroll-target="#sessions">Sessions</a></li>
-  <li><a href="#materials" id="toc-materials" class="nav-link" data-scroll-target="#materials">Materials</a></li>
-  <li><a href="#using-this-project-locally" id="toc-using-this-project-locally" class="nav-link" data-scroll-target="#using-this-project-locally">Using this project locally</a></li>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#choose-your-sessions" id="toc-choose-your-sessions" class="nav-link" data-scroll-target="#choose-your-sessions">Choose your sessions</a></li>
+  <li><a href="#working-on-your-own" id="toc-working-on-your-own" class="nav-link" data-scroll-target="#working-on-your-own">Working on your own</a></li>
   <li><a href="#citation-and-data-attribution" id="toc-citation-and-data-attribution" class="nav-link" data-scroll-target="#citation-and-data-attribution">Citation and data attribution</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -356,117 +316,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><img src="images/logo.png" class="hero-logo img-fluid" alt="DietView hex logo"></p>
-<p>A hands-on course on the R package <a href="https://sosthenea.github.io/DietView/">DietView</a></p>
-<hr>
-<p><span class="keyinfo">📆 Four half-days of 2 h 30, plus optional advanced modules</span><br>
-<span class="keyinfo">💻 R ≥ 4.1 and DietView 0.1.0 for the core course; DEV for optional modules</span><br>
-<span class="keyinfo">🐟 Public ICES stomach-content data, 2020–2024</span></p>
-<hr>
-<p>DietView summarises predator diets at different taxonomic ranks without discarding prey that could not be identified. Slides, exercises, answers, the cheat sheet and the course data are all in this project.</p>
-<section id="course-overview" class="level1">
-<h1>Course overview</h1>
-<p>Four half-days of 2 h 30 (150 min each, with a 10-minute break), ten hours in all. Each session alternates short talks (the slides) with exercises on a real extract of the ICES Stomach Content Database: 10,018 prey records from 4,610 stomachs of 22 predator species, North Sea, Skagerrak-Kattegat and Baltic Sea, 2020–2024. The data have real problems in them (parasites, unit errors, placeholder rows), on purpose: finding them and deciding what to do is part of the course.</p>
-<section id="is-this-course-for-me" class="level2">
-<h2 class="anchored" data-anchor-id="is-this-course-for-me">Is this course for me?</h2>
-<p>Advanced R users: fisheries and ecology analysts at ease with data frames, functions, dplyr or base R, R Markdown or Quarto, and git. The course does not teach R. It teaches DietView, the reasoning behind it, and good practice with stomach-content data. No prior DietView experience is needed.</p>
+<p>A stomach contains five shrimp and one fish. Which prey would you put first in a report? Before you run any code, think about what you would need to know to answer that question.</p>
+<p>In this course you’ll work with real survey records in R. You’ll check the data, compare diets and make an interactive dashboard you can share with colleagues.</p>
+<p><a href="./00-install.html">Set up R and DietView</a> · <a href="./sessions/s1-from-stomachs.html">Start session 1</a> · <a href="./schedule.html">View the schedule</a></p>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p>You should be comfortable working with data frames in R. We supply the data and scripts, so you can start without bringing your own survey or installing Quarto.</p>
+<p>The <a href="./data.html">ICES extract</a> contains 10,018 prey records from 4,610 stomachs across 22 predator species. You’ll decide what to do with unidentified material, possible parasites and weights recorded in the wrong units. Keep a note of those choices. You’ll need them when you explain your results.</p>
 </section>
-<section id="learning-objectives" class="level2">
-<h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
-<p>By the end of the course, participants can:</p>
-<ol type="1">
-<li>turn raw stomach tables into the DietView input contract, validate them and attach a taxonomy (frozen lineage or WoRMS) they can audit;</li>
-<li>compute within-rank importance in records, numbers and weight, explain the explicit-NA rule, and tell record share from frequency of occurrence;</li>
-<li>draw comparable sunbursts and quantify how digestion limits identification;</li>
-<li>compare diets across strata, say at which rank diets can be compared from how deep they are identified, aggregate rare prey to a defensible resolution and run a first multivariate analysis;</li>
-<li>share results as a self-contained dashboard with credited species cards, explore them in the Shiny app, and adapt the pipeline to their own survey.</li>
-</ol>
-</section>
-</section>
-<section id="sessions" class="level1">
-<h1>Sessions</h1>
+<section id="choose-your-sessions" class="level2">
+<h2 class="anchored" data-anchor-id="choose-your-sessions">Choose your sessions</h2>
+<p>The four core sessions take <strong>10 hours</strong> with DietView 0.1.0. If you plan to take any of sessions 5–7, install the development version before you start. All seven sessions together take <strong>14 hours and 15 minutes</strong>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
+<th style="text-align: left;">No.</th>
 <th style="text-align: left;">Session</th>
-<th style="text-align: left;"></th>
+<th style="text-align: left;">Question</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1</td>
-<td style="text-align: left;"><a href="./sessions/s1-from-stomachs.html">From stomachs to a DietView object</a></td>
-<td style="text-align: left;">input contract, taxonomy, the prepared object, data quality</td>
+<td style="text-align: left;"><a href="./sessions/s1-from-stomachs.html">Preparing stomach records</a></td>
+<td style="text-align: left;">Which records need a closer look before we start counting?</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
-<td style="text-align: left;"><a href="./sessions/s2-counting.html">Counting and interpreting diet records</a></td>
-<td style="text-align: left;">diet trees, frequency of occurrence, sunbursts, digestion</td>
+<td style="text-align: left;"><a href="./sessions/s2-counting.html">Interpreting diet records</a></td>
+<td style="text-align: left;">Does the most numerous prey occur in the most stomachs?</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><a href="./sessions/s3-comparing.html">Comparing diets</a></td>
-<td style="text-align: left;">strata, identification depth, aggregation, multivariate analysis</td>
+<td style="text-align: left;">Can we compare species when some prey were identified only to family?</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4</td>
-<td style="text-align: left;"><a href="./sessions/s4-sharing.html">Sharing and extending</a></td>
-<td style="text-align: left;">dashboard, species cards, Shiny app, capstone</td>
+<td style="text-align: left;"><a href="./sessions/s4-sharing.html">Sharing results</a></td>
+<td style="text-align: left;">Can a colleague trace a figure back to the observations?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">+</td>
-<td style="text-align: left;"><a href="./sessions/s5-going-further.html">Going further</a></td>
-<td style="text-align: left;">optional: DNA metabarcoding reads, two methods on the same stomachs (development version)</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><a href="./sessions/s5-going-further.html">DNA and visual identification</a></td>
+<td style="text-align: left;">What did each method detect in the same fish?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">5</td>
-<td style="text-align: left;"><a href="./sessions/s5-going-further.html">Going further</a></td>
-<td style="text-align: left;">Optional (DEV): DNA metabarcoding and comparison of two methods on the same stomachs</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">6</td>
 <td style="text-align: left;"><a href="./sessions/s6-quantitative-indicators.html">Quantitative indicators</a></td>
-<td style="text-align: left;">Optional (DEV): composition, diversity, overlap, networks and turnover</td>
+<td style="text-align: left;">How much do two predators share in their diets?</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">7</td>
-<td style="text-align: left;"><a href="./sessions/s7-data-landscape.html">Hard parts and estimated diets</a></td>
-<td style="text-align: left;">Optional (DEV): hard parts, fatty acids and isotope model summaries</td>
+<td style="text-align: left;"><a href="./sessions/s7-data-landscape.html">Prey remains and estimated diets</a></td>
+<td style="text-align: left;">When can we report that a prey was present?</td>
 </tr>
 </tbody>
 </table>
-<p>The four core sessions remain 10 hours. The three optional modules add 4 h 15 min (14 h 15 min total). For independent self-study, explore the case studies on the <a href="https://sosthenea.github.io/DietView/">package portal</a>.</p>
-<p>Timings block by block are on the <a href="./schedule.html">Schedule</a> page.</p>
 </section>
-<section id="materials" class="level1">
-<h1>Materials</h1>
-<ul>
-<li><strong><a href="./00-install.html">Setup</a></strong>: what to install and how to check it, before session 1.</li>
-<li><strong><a href="./data.html">Data</a></strong>: provenance, attribution, columns, known issues.</li>
-<li><strong>Sessions</strong> (menu above): one page per session, with every deck embedded and links to its exercises and answers. In a deck, press <code>F</code> for full screen, <code>S</code> for the speaker view, <code>?</code> for all shortcuts.</li>
-<li><strong>Exercises</strong> (menu above) and their <strong>answers</strong>: one page per pair of blocks. Each exercise page is also available as a plain R script in <code>scripts/</code> for those who prefer to work outside Quarto.</li>
-<li><strong><a href="./cheatsheet.html">Cheat sheet</a></strong>: two A4 pages, the 23 functions.</li>
-<li><strong><a href="./00-plan.html">Course plan</a></strong>: sessions, blocks, timings, function coverage.</li>
-</ul>
+<section id="working-on-your-own" class="level2">
+<h2 class="anchored" data-anchor-id="working-on-your-own">Working on your own</h2>
+<p>Open the <a href="https://github.com/SostheneA/DietView-training-2026">course project</a> in RStudio and run the <a href="./00-install.html">setup check</a>. Each session links to slides, exercises and worked answers. If you prefer plain R, use the numbered files in <code>scripts/</code>.</p>
+<p>Try each exercise before reading the answer. If your numbers differ, first compare the samples you kept, the taxonomic rank and the denominator. Save any figures you want to keep outside the temporary output folder before closing R.</p>
+<p>For another dataset, browse the <a href="https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html">six case studies</a>. The <a href="./00-plan.html">course plan</a> lists the functions used in each session.</p>
 </section>
-<section id="using-this-project-locally" class="level1">
-<h1>Using this project locally</h1>
-<ol type="1">
-<li><p>Get the folder (clone or unzip) and open <code>DietView-training-2026.Rproj</code> in RStudio (or <code>cd</code> into the folder). Every path in the course is relative to this folder.</p></li>
-<li><p>Install the packages and run the <a href="./00-install.html">setup check</a>: <code>source("setup/check_setup.R")</code>.</p></li>
-<li><p>Work through the exercises: open <code>exercises/NN-exercise-*.qmd</code> (or <code>scripts/NN-exercise-*.R</code>). Each one starts with</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/course-setup.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>which reads the data, applies the cleaning of exercise 1.6 and builds the prepared objects (<code>prep</code>, <code>prep4</code>, …), so any exercise can be run on its own.</p></li>
-<li><p>To browse the course as a website, either preview it</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>or render everything and open <code>_site/index.html</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"make.R"</span>)                         <span class="co"># whole site + scripts/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> make.R slides/06-diet-tree.qmd   <span class="co"># one file</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-</ol>
-<p>Figures, dashboards and reports made during the exercises go to <code>out_dir</code>, a folder in <code>tempdir()</code>, never into the project.</p>
-</section>
-<section id="citation-and-data-attribution" class="level1">
-<h1>Citation and data attribution</h1>
+<section id="citation-and-data-attribution" class="level2">
+<h2 class="anchored" data-anchor-id="citation-and-data-attribution">Citation and data attribution</h2>
 <p>To cite DietView, run <code>citation("DietView")</code> in R.</p>
 <p>The course data must be attributed on every slide, handout or figure that uses them:</p>
 <div class="attribution">

@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
@@ -528,7 +528,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">S1 =</span> <span class="fu">c</span>(<span class="dv">500</span>, <span class="dv">120</span>, <span class="dv">30</span>, <span class="dv">10</span>), <span class="at">S2 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">800</span>, <span class="dv">40</span>), <span class="at">S3 =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>))</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">dv_wide_to_long</span>(asv, <span class="at">taxa_in =</span> ___, <span class="at">id_cols =</span> <span class="fu">c</span>(<span class="st">"asv"</span>, <span class="st">"taxonomy"</span>),</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>                     <span class="at">sample_col =</span> <span class="st">"sample"</span>, <span class="at">value_col =</span> <span class="st">"reads"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>                     <span class="at">sample =</span> <span class="st">"sample"</span>, <span class="at">value =</span> <span class="st">"reads"</span>,</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>                     <span class="at">collapse_by =</span> ___)</span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">dv_parse_lineage</span>(long, <span class="at">col =</span> ___)</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>long[, <span class="fu">c</span>(<span class="st">"sample"</span>, <span class="st">"reads"</span>, <span class="st">"prey_name"</span>, <span class="st">"family"</span>, <span class="st">"species"</span>)]</span>
@@ -1248,7 +1248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a>  <span class="at">S1 =</span> <span class="fu">c</span>(<span class="dv">500</span>, <span class="dv">120</span>, <span class="dv">30</span>, <span class="dv">10</span>), <span class="at">S2 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">800</span>, <span class="dv">40</span>), <span class="at">S3 =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>))</span>
 <span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">dv_wide_to_long</span>(asv, <span class="at">taxa_in =</span> ___, <span class="at">id_cols =</span> <span class="fu">c</span>(<span class="st">"asv"</span>, <span class="st">"taxonomy"</span>),</span>
-<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a>                     <span class="at">sample_col =</span> <span class="st">"sample"</span>, <span class="at">value_col =</span> <span class="st">"reads"</span>,</span>
+<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a>                     <span class="at">sample =</span> <span class="st">"sample"</span>, <span class="at">value =</span> <span class="st">"reads"</span>,</span>
 <span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>                     <span class="at">collapse_by =</span> ___)</span>
 <span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">dv_parse_lineage</span>(long, <span class="at">col =</span> ___)</span>
 <span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a>long[, <span class="fu">c</span>(<span class="st">"sample"</span>, <span class="st">"reads"</span>, <span class="st">"prey_name"</span>, <span class="st">"family"</span>, <span class="st">"species"</span>)]</span>

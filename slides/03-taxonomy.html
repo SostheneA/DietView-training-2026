@@ -466,25 +466,20 @@
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>log_w <span class="ot">&lt;-</span> prep_w<span class="sc">$</span>taxonomy_log</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>log_w[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"match_type"</span>, <span class="st">"name_check"</span>, <span class="st">"lineage_ok"</span>)]</span>
-<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name   match_type name_check lineage_ok</span></span>
-<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     Ammodytes marinus id_unchecked       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2       Crangon crangon id_unchecked       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3             Crustacea id_unchecked       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   Nephrops norvegicus id_unchecked       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     Sprattus sprattus id_unchecked       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     Ammodytes marinus        exact       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7       Crangon crangon        exact       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn        fuzzy       &lt;NA&gt;       TRUE</span></span>
-<span id="cb6-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material   unresolved       &lt;NA&gt;         NA</span></span>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name match_type name_check lineage_ok</span></span>
+<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     Ammodytes marinus         id     agrees       TRUE</span></span>
+<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2       Crangon crangon         id     agrees       TRUE</span></span>
+<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3             Crustacea         id     agrees       TRUE</span></span>
+<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   Nephrops norvegicus         id     agrees       TRUE</span></span>
+<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     Sprattus sprattus         id     agrees       TRUE</span></span>
+<span id="cb6-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     Ammodytes marinus      exact       &lt;NA&gt;       TRUE</span></span>
+<span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7       Crangon crangon      exact       &lt;NA&gt;       TRUE</span></span>
+<span id="cb6-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn      fuzzy       &lt;NA&gt;       TRUE</span></span>
+<span id="cb6-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material unresolved       &lt;NA&gt;         NA</span></span>
 <span id="cb6-13"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_taxonomy_report</span>(prep_w)[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"match_type"</span>, <span class="st">"matched_name"</span>)]</span>
-<span id="cb6-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name   match_type         matched_name</span></span>
-<span id="cb6-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     Ammodytes marinus id_unchecked                 &lt;NA&gt;</span></span>
-<span id="cb6-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2       Crangon crangon id_unchecked                 &lt;NA&gt;</span></span>
-<span id="cb6-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3             Crustacea id_unchecked                 &lt;NA&gt;</span></span>
-<span id="cb6-18"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   Nephrops norvegicus id_unchecked                 &lt;NA&gt;</span></span>
-<span id="cb6-19"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     Sprattus sprattus id_unchecked                 &lt;NA&gt;</span></span>
-<span id="cb6-20"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn        fuzzy Cerastoderma glaucum</span></span>
-<span id="cb6-21"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material   unresolved                 &lt;NA&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name match_type    matched_name</span></span>
+<span id="cb6-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn      fuzzy Crangon crangon</span></span>
+<span id="cb6-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material unresolved            &lt;NA&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><span class="small">Offline rehearsal (as in exercise 1.4): the worrms calls are answered from the frozen lineage. The mechanics are real; it says nothing about WoRMS itself.</span></p>
 <aside class="notes">

@@ -150,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
@@ -316,15 +316,21 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="preparation" class="level2">
 <h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
-<p>Install the updated DietView DEV including case-study files; run both worked answer scripts before the workshop. No live external service is required. Keep the existing four core sessions and optional DNA module intact.</p>
+<p>Install the DietView development version, which includes the case-study files (<code>pak::pak("SostheneA/DietView@DietView_dev")</code>), and run both answer pages before the workshop. No external service is needed. The four core sessions and the optional DNA module are unchanged.</p>
 </section>
 <section id="session-6" class="level2">
 <h2 class="anchored" data-anchor-id="session-6">Session 6</h2>
-<p>Use the same ICES cleaned objects as sessions 1–4. Ask participants to explain why sample support, currency and taxonomic rank matter before interpreting diversity, overlap or networks. No inferential models are fitted.</p>
+<p>Use the same cleaned ICES objects as sessions 1–4. Before interpreting diversity, overlap or networks, ask participants why sampling effort, currency and taxonomic rank matter. No inferential model is fitted.</p>
+<p>Points to bring out:</p>
+<ul>
+<li><code>dv_composition()</code> warns that the shares by number and by weight use only the measured records. A family never weighed gets <code>NA</code>, not 0.</li>
+<li><code>hill_2</code> is Levins’ B and grows with the number of stomachs; compare predators sampled with similar effort.</li>
+<li>In this extract mackerel were sampled only in 2022 and plaice only in 2023–2024. A turnover over the four predators would mostly measure which predators were sampled: exercise 6.3 restricts it to cod and whiting. Effort also changed a lot for those two (cod up, whiting down), which by itself creates and removes links.</li>
+</ul>
 </section>
 <section id="session-7" class="level2">
 <h2 class="anchored" data-anchor-id="session-7">Session 7</h2>
-<p>Have participants distinguish hard-part detections, relative reads and estimated contributions. Check the independent frequency and proportion calculations. Do not present posterior means as measurements of prey mass or infer occurrence from positive mixing-model estimates. Use the case-study articles for deeper study.</p>
+<p>Have participants tell apart hard-part detections, relative reads and estimated contributions. Check the independent frequency and proportion calculations. Do not present posterior means as measured prey mass, and do not infer occurrence from positive mixing-model estimates. The QFASA file is the package’s example dataset, not a described field population. Use the case-study articles for deeper study.</p>
 
 
 </section>

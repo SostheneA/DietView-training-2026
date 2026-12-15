@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
@@ -326,6 +326,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#course-data" id="toc-course-data" class="nav-link" data-scroll-target="#course-data">The course data</a></li>
   <li><a href="#function-list" id="toc-function-list" class="nav-link" data-scroll-target="#function-list">Function list and where each is taught</a></li>
   <li><a href="#glossary" id="toc-glossary" class="nav-link" data-scroll-target="#glossary">Glossary</a></li>
+  <li><a href="#build-the-training-site" id="toc-build-the-training-site" class="nav-link" data-scroll-target="#build-the-training-site">Build the training site</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/trainer/00-before-the-course.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -356,7 +357,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="how-to-use" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-use">How to use these notes</h2>
 <p>These notes are for the person who teaches the course. They assume you know R well (data frames, dplyr, R Markdown or Quarto, git) but not necessarily DietView in depth. Read this page a week before the course, render the answers pages once (or the whole site), then read the notes of each session the day before you teach it.</p>
-<p>Every number quoted in these notes comes from the original course’s <code>EXPECTED_RESULTS.md</code> (<code>../DietView_training/exercises/</code>), which records what the solution scripts printed (DietView 0.1.0 corrected, R 4.3.3, vegan 2.6-4, run offline). The rendered answers pages of this project (<code>exercises/NN-exercise-topic-answers.qmd</code>) run the same code on the same data and are now the reference: where a number here and a rendered answers page disagree, the answers page wins (see <code>CONTRIBUTING.md</code>). Where the <a href="../00-plan.html">course plan</a> and the data disagree, the data win.</p>
+<p>If you plan to render the entire site or teach sessions 5–7, install the development version in the <a href="../00-install.html">setup guide</a> and restart R. Use the <a href="../trainer/08-advanced-notes.html">advanced teaching notes</a> for sessions 6 and 7.</p>
+<p>Run the worked answers before class. If a result differs from the notes, compare the package version, the filters and the number of stomachs retained before changing the example.</p>
 <p>Conventions:</p>
 <ul>
 <li>Paths are relative to the project folder, <code>DietView-training-2026/</code>. Every R chunk of the site runs from that folder (<code>execute-dir: project</code>).</li>
@@ -1217,6 +1219,11 @@ A stratum with fewer stomachs than a stated rule (30 in the course).
 The mapping of your columns to DietView’s roles.
 </dd>
 </dl>
+</section>
+<section id="build-the-training-site" class="level2">
+<h2 class="anchored" data-anchor-id="build-the-training-site">Build the training site</h2>
+<p>From the project directory, run <code>quarto preview</code> to check the site locally. To rebuild all pages and regenerate the exercise scripts, run <code>source("make.R")</code> in R, then open <code>_site/index.html</code>.</p>
+<p>To rebuild a single slide deck, run <code>Rscript make.R slides/06-diet-tree.qmd</code> from the project directory.</p>
 
 
 </section>

@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./sessions/s6-quantitative-indicators.html">
@@ -328,7 +328,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#check-your-setup" id="toc-check-your-setup" class="nav-link" data-scroll-target="#check-your-setup">6. Check your setup</a></li>
   <li><a href="#offline-and-online-steps" id="toc-offline-and-online-steps" class="nav-link" data-scroll-target="#offline-and-online-steps">Offline and online steps</a></li>
   <li><a href="#getting-help" id="toc-getting-help" class="nav-link" data-scroll-target="#getting-help">Getting help</a></li>
-  <li><a href="#optional-advanced-track-development-version" id="toc-optional-advanced-track-development-version" class="nav-link" data-scroll-target="#optional-advanced-track-development-version">Optional advanced track (development version)</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/SostheneA/DietView-training-2026/blob/main/00-install.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/SostheneA/DietView-training-2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -372,9 +371,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"SostheneA/DietView"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This also installs the packages DietView needs (dplyr, plotly, htmltools, jsonlite, knitr).</p>
-<p>For the optional <strong>Going further</strong> module only, install the development version instead (it contains everything of 0.1.0, plus the DNA tools):</p>
+<p>For <strong>sessions 5, 6 or 7</strong>, use the development version for the whole course. Restart R before installing it if you have already loaded DietView.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"SostheneA/DietView@DietView_dev"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">"DietView"</span>)   <span class="co"># 0.1.0.9000 or later</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After installation, restart R. For sessions 6 and 7, run <code>source("R/course-advanced.R")</code> from the course project. If the examples are missing, reinstall from the development branch and restart R.</p>
 </section>
 <section id="other-packages" class="level2">
 <h2 class="anchored" data-anchor-id="other-packages">3. Other packages</h2>
@@ -585,16 +585,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Articles (extending, covariates, tour, exploration, within-rank-na, species-cards, shiny-app): <a href="https://sosthenea.github.io/DietView/articles/" class="uri">https://sosthenea.github.io/DietView/articles/</a>.</li>
 <li>Issues: <a href="https://github.com/SostheneA/DietView/issues" class="uri">https://github.com/SostheneA/DietView/issues</a>.</li>
 </ul>
-</section>
-<section id="optional-advanced-track-development-version" class="level2">
-<h2 class="anchored" data-anchor-id="optional-advanced-track-development-version">Optional advanced track (development version)</h2>
-<p>The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.</p>
-<ul>
-<li>Session 5: DNA and paired-method comparisons.</li>
-<li>Session 6: quantitative predator–prey indicators.</li>
-<li>Session 7: hard-part detections and estimated diet contributions.</li>
-</ul>
-<p>See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.</p>
 
 
 </section>

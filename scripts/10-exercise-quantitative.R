@@ -5,32 +5,54 @@
 
 # Session 6 · Practical exercises
 
-# Use the current development version. Run from the course project root. Compare your results with the [answers](10-exercise-quantitative-answers.qmd).
-
-# ==== 6.1 Composition and diversity ====
-
-# Use one common rank and an explicit currency. Hill numbers are effective numbers of taxa, not counts of prey individuals.
-
-# Which families account for most of the measured diet? Compare two predators using Hill diversity.
+# Use the development version of DietView and run from the course project root.
+# Compare your results with the [answers](10-exercise-quantitative-answers.qmd).
 
 source("R/course-setup.R")
 source("R/course-advanced.R")
-# Compute composition and Hill diversity at family rank.
+
+# ==== 6.1 Composition and diversity ====
+
+# Use one common rank and an explicit currency. Hill numbers are effective
+# numbers of taxa, not counts of prey individuals.
+
+# 1. Compute the composition of the four predators at family rank. Which three
+#    families make up most of the cod diet by weight? Read the warning: what
+#    does it say about records without a count or a weight?
+# 2. Compare the effective number of families (`hill_1`, `hill_2`) of the four
+#    predators. Why check `n_stomachs` before comparing them?
+
+c6 <- dv_composition(prep4, rank = "family", include_na = FALSE)
+# keep metric == "pct_weight" for Atlantic cod and sort it
+d <- dv_diversity(prep4, rank = "family", currency = "weight")
 
 # ==== 6.2 Overlap and networks ====
 
-# Schoener is descriptive. Standardize taxonomic resolution and sampling support before comparing. Network weights are diet shares, not energetic flows.
+# Schoener's index is descriptive. Network weights are diet shares, not energy
+# flows.
 
-# Identify a pair of predators with relatively high overlap. Explain what the network weights represent.
+# 1. Which pair of predators has the highest overlap by weight? Which pairs were
+#    never sampled in the same period?
+# 2. Compute the network metrics. What does `connectance` measure here?
 
-# Compute Schoener overlap and network metrics; compare their meanings.
+# dv_overlap(..., index = "schoener")
+# dv_network_metrics(..., min_stomachs = 20)
 
-# ==== 6.3 Turnover and interpretation ====
+# ==== 6.3 Turnover between periods ====
 
-# Turnover between periods is descriptive and includes sampling variation. These estimates describe change; they do not test whether it is statistically significant.
+# 1. Count the stomachs of each predator in each period. What would a turnover
+#    computed on all four predators measure?
+# 2. Keep the predators sampled in both periods (`subset_prep()`) and compute
+#    the turnover. How much of `beta_wn` is rewiring (`beta_os`) and how much is
+#    prey gained or lost (`beta_st`)?
+# 3. Why does a change in links not necessarily mean a change in what the fish
+#    eat?
 
-# Compare periods and explain why an observed change need not imply a change in the underlying population.
+# tapply(prep4$data$stomach_id,
+#        list(prep4$data$period, prep4$data$predator_common),
+#        function(x) length(unique(x)))
+# prep_cw <- subset_prep(prep4, ___)
+# dv_turnover(prep_cw, by = "period", rank = "family", min_stomachs = 20)
 
-# Compare periods using turnover, with a minimum of 20 stomachs.
-
-# See the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.
+# Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed
+# with the R package stomachr (Lindmark 2026).

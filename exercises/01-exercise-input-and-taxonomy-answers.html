@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
@@ -389,7 +389,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates     =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"quarter"</span>, <span class="st">"year"</span>)</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(<span class="fu">unclass</span>(spec11), <span class="at">give.attr =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 10</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 16</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ predator      : chr "predator_common"</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ stomach       : chr "stomach_id"</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ prey_name     : chr "prey_name"</span></span>
@@ -400,20 +400,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ covariates    : chr [1:3] "region" "quarter" "year"</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ ranks         : chr [1:7] "kingdom" "phylum" "class" "order" ...</span></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ predator_latin: chr "predator_latin"</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>checked <span class="ot">&lt;-</span> <span class="fu">dv_validate</span>(prey, spec11)</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>report  <span class="ot">&lt;-</span> <span class="fu">attr</span>(checked, <span class="st">"dv_report"</span>)</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(report)</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 6</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_records               : int 10018</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_stomachs              : int 4610</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_predators             : int 22</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_single_record_stomachs: int 1974</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_missing_weight        : int 1001</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_no_prey_key           : int 0</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">missing_digestion_stage =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(prey<span class="sc">$</span>digestion_stage)))</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; missing_digestion_stage </span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                    3628</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ weight_type   : chr "mass"</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ unit_label    : chr "stomach"</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ merge_note    : NULL</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_pooled      : NULL</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ prey_size     : NULL</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ prey_stage    : NULL</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>checked <span class="ot">&lt;-</span> <span class="fu">dv_validate</span>(prey, spec11)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>report  <span class="ot">&lt;-</span> <span class="fu">attr</span>(checked, <span class="st">"dv_report"</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(report)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 6</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_records               : int 10018</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_stomachs              : int 4610</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_predators             : int 22</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_single_record_stomachs: int 1974</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_missing_weight        : int 1001</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ n_no_prey_key           : int 0</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">missing_digestion_stage =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(prey<span class="sc">$</span>digestion_stage)))</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; missing_digestion_stage </span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                    3628</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Choices worth discussing:</p>
 <ul>
@@ -717,63 +723,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The offline rehearsal answers the four <code>worrms</code> calls from the frozen lineage. It says nothing about WoRMS itself; it only shows the mechanics.</p>
+<p>The offline rehearsal answers the <code>worrms</code> calls from the frozen lineage. It says nothing about WoRMS itself; it only shows the mechanics.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>ONLINE) {</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  ranks7 <span class="ot">&lt;-</span> spec_min<span class="sc">$</span>ranks</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  fake_record <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">AphiaID =</span> id, <span class="at">scientificname =</span> lineage<span class="sc">$</span>scientific_name[i],</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>               <span class="at">status =</span> <span class="st">"accepted"</span>, <span class="at">valid_AphiaID =</span> id,</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>               <span class="at">valid_name =</span> lineage<span class="sc">$</span>scientific_name[i])</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  fake_classification <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">unlist</span>(lineage[i, ranks7]); keep <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(v)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">rank =</span> tools<span class="sc">::</span><span class="fu">toTitleCase</span>(ranks7[keep]), <span class="at">scientificname =</span> v[keep])</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  fake_names <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[i]))</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  fake_taxamatch <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {     <span class="co"># crude stand-in for TAXAMATCH</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fu">adist</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">min</span>(d) <span class="sc">&gt;</span> <span class="dv">2</span>) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[<span class="fu">which.min</span>(d)]))</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> testthat<span class="sc">::</span><span class="fu">with_mocked_bindings</span>(</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressWarnings</span>(<span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>,</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>                                <span class="at">cache_dir =</span> <span class="cn">NULL</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)),</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_record =</span> fake_record, <span class="at">wm_classification =</span> fake_classification,</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_records_names =</span> fake_names, <span class="at">wm_records_taxamatch =</span> fake_taxamatch,</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">.package =</span> <span class="st">"worrms"</span>)</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>prep_w</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dietview_prep&gt;</span></span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   records   : 9 </span></span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   stomachs  : 9 </span></span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   predators : 3 </span></span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ranks     : kingdom &gt; phylum &gt; class &gt; order &gt; family &gt; genus &gt; species </span></span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   covariates:  </span></span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   source    : worms </span></span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   taxonomy  : id=0, id_synonym=0, id_unchecked=5, id_fallback_name=0, exact=2, fuzzy=1, unresolved=1</span></span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               review: dv_taxonomy_report(prep)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(i))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">AphiaID =</span> id, <span class="at">scientificname =</span> lineage<span class="sc">$</span>scientific_name[i],</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>               <span class="at">status =</span> <span class="st">"accepted"</span>, <span class="at">valid_AphiaID =</span> id,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>               <span class="at">valid_name =</span> lineage<span class="sc">$</span>scientific_name[i])</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  fake_classification <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">unlist</span>(lineage[i, ranks7])</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    keep <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(v)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">rank =</span> tools<span class="sc">::</span><span class="fu">toTitleCase</span>(ranks7[keep]), <span class="at">scientificname =</span> v[keep])</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># The same exercise works with single requests and with batches of IDs.</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  fake_batch <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(id, <span class="cf">function</span>(x) <span class="fu">cbind</span>(<span class="at">id =</span> x, <span class="fu">fake_classification</span>(x))))</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  lookup <span class="ot">&lt;-</span> <span class="cf">function</span>(name, <span class="at">fuzzy =</span> <span class="cn">FALSE</span>, ...) {</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fu">adist</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">min</span>(d) <span class="sc">&gt;</span> (<span class="cf">if</span> (fuzzy) <span class="dv">2</span> <span class="cf">else</span> <span class="dv">0</span>)) <span class="fu">return</span>(<span class="fu">data.frame</span>())</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[<span class="fu">which.min</span>(d)])</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  fake_names <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) <span class="fu">lapply</span>(name, lookup)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  fake_taxamatch <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) <span class="fu">lapply</span>(name, lookup, <span class="at">fuzzy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> testthat<span class="sc">::</span><span class="fu">with_mocked_bindings</span>(</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressWarnings</span>(<span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>,</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>                                <span class="at">cache_dir =</span> <span class="cn">NULL</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)),</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_record =</span> fake_record, <span class="at">wm_classification =</span> fake_classification,</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_classification_ =</span> fake_batch, <span class="at">wm_records_name =</span> lookup,</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_records_names =</span> fake_names, <span class="at">wm_records_taxamatch =</span> fake_taxamatch,</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">.package =</span> <span class="st">"worrms"</span>)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>prep_w</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dietview_prep&gt;</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   records   : 9 </span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   stomachs  : 9 </span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   predators : 3 </span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ranks     : kingdom &gt; phylum &gt; class &gt; order &gt; family &gt; genus &gt; species </span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   covariates:  </span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   source    : worms </span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   taxonomy  : id=5, id_synonym=0, id_unchecked=0, id_fallback_name=0, exact=2, fuzzy=1, higherrank=0, unresolved=1</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               review: dv_taxonomy_report(prep)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>log_w <span class="ot">&lt;-</span> prep_w<span class="sc">$</span>taxonomy_log</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>log_w[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"prey_id"</span>, <span class="st">"match_type"</span>, <span class="st">"name_check"</span>, <span class="st">"matched_name"</span>,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>          <span class="st">"aphia_used"</span>, <span class="st">"lineage_ok"</span>, <span class="st">"family"</span>)]</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name prey_id   match_type name_check         matched_name</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     Ammodytes marinus  126751 id_unchecked       &lt;NA&gt;                 &lt;NA&gt;</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2       Crangon crangon  107552 id_unchecked       &lt;NA&gt;                 &lt;NA&gt;</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3             Crustacea    1066 id_unchecked       &lt;NA&gt;                 &lt;NA&gt;</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   Nephrops norvegicus  107254 id_unchecked       &lt;NA&gt;                 &lt;NA&gt;</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     Sprattus sprattus  126425 id_unchecked       &lt;NA&gt;                 &lt;NA&gt;</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     Ammodytes marinus      NA        exact       &lt;NA&gt;    Ammodytes marinus</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7       Crangon crangon      NA        exact       &lt;NA&gt;      Crangon crangon</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn      NA        fuzzy       &lt;NA&gt; Cerastoderma glaucum</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material      NA   unresolved       &lt;NA&gt;                 &lt;NA&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name prey_id match_type name_check        matched_name</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     Ammodytes marinus  126751         id     agrees   Ammodytes marinus</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2       Crangon crangon  107552         id     agrees     Crangon crangon</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3             Crustacea    1066         id     agrees           Crustacea</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   Nephrops norvegicus  107254         id     agrees Nephrops norvegicus</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     Sprattus sprattus  126425         id     agrees   Sprattus sprattus</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     Ammodytes marinus      NA      exact       &lt;NA&gt;   Ammodytes marinus</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7       Crangon crangon      NA      exact       &lt;NA&gt;     Crangon crangon</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn      NA      fuzzy       &lt;NA&gt;     Crangon crangon</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material      NA unresolved       &lt;NA&gt;                &lt;NA&gt;</span></span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   aphia_used lineage_ok      family</span></span>
 <span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     126751       TRUE Ammodytidae</span></span>
 <span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     107552       TRUE Crangonidae</span></span>
@@ -782,30 +792,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     126425       TRUE   Clupeidae</span></span>
 <span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     126751       TRUE Ammodytidae</span></span>
 <span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7     107552       TRUE Crangonidae</span></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8     138999       TRUE   Cardiidae</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8     107552       TRUE Crangonidae</span></span>
 <span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9         NA         NA        &lt;NA&gt;</span></span>
 <span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>flagged <span class="ot">&lt;-</span> <span class="fu">dv_taxonomy_report</span>(prep_w)            <span class="co"># what needs a human eye</span></span>
 <span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>flagged[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"match_type"</span>, <span class="st">"matched_name"</span>, <span class="st">"n_records"</span>)]</span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name   match_type         matched_name n_records</span></span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     Ammodytes marinus id_unchecked                 &lt;NA&gt;         1</span></span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2       Crangon crangon id_unchecked                 &lt;NA&gt;         1</span></span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3             Crustacea id_unchecked                 &lt;NA&gt;         1</span></span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4   Nephrops norvegicus id_unchecked                 &lt;NA&gt;         1</span></span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     Sprattus sprattus id_unchecked                 &lt;NA&gt;         1</span></span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn        fuzzy Cerastoderma glaucum         1</span></span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material   unresolved                 &lt;NA&gt;         1</span></span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with the frozen lineage, rank by rank</span></span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>frozen <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id, lineage<span class="sc">$</span>prey_aphia_id), prep_w<span class="sc">$</span>ranks]</span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>frozen_by_name <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(<span class="fu">tolower</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_name),</span>
-<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>                                <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name)), prep_w<span class="sc">$</span>ranks]</span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>no_id <span class="ot">&lt;-</span> <span class="fu">is.na</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id)</span>
-<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>frozen[no_id, ] <span class="ot">&lt;-</span> frozen_by_name[no_id, ]</span>
-<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>agree <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="cf">function</span>(a, b) <span class="fu">identical</span>(a, b) <span class="sc">|</span> (<span class="fu">is.na</span>(a) <span class="sc">&amp;</span> <span class="fu">is.na</span>(b)),</span>
-<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>                <span class="fu">as.matrix</span>(prep_w<span class="sc">$</span>data[, prep_w<span class="sc">$</span>ranks]), <span class="fu">as.matrix</span>(frozen))</span>
-<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">agree =</span> <span class="fu">sum</span>(agree), <span class="at">cells =</span> <span class="fu">length</span>(agree))</span>
-<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; agree cells </span></span>
-<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    56    63</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey_name match_type    matched_name n_records</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8      Crangon crangonn      fuzzy Crangon crangon         1</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 Unidentified material unresolved            &lt;NA&gt;         1</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with the frozen lineage, rank by rank</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>frozen <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id, lineage<span class="sc">$</span>prey_aphia_id), prep_w<span class="sc">$</span>ranks]</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>frozen_by_name <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(<span class="fu">tolower</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_name),</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>                                <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name)), prep_w<span class="sc">$</span>ranks]</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>no_id <span class="ot">&lt;-</span> <span class="fu">is.na</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id)</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>frozen[no_id, ] <span class="ot">&lt;-</span> frozen_by_name[no_id, ]</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>agree <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="cf">function</span>(a, b) <span class="fu">identical</span>(a, b) <span class="sc">|</span> (<span class="fu">is.na</span>(a) <span class="sc">&amp;</span> <span class="fu">is.na</span>(b)),</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>                <span class="fu">as.matrix</span>(prep_w<span class="sc">$</span>data[, prep_w<span class="sc">$</span>ranks]), <span class="fu">as.matrix</span>(frozen))</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">agree =</span> <span class="fu">sum</span>(agree), <span class="at">cells =</span> <span class="fu">length</span>(agree))</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; agree cells </span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    56    63</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Offline, the cells agree by construction, except the misspelt name: the frozen table cannot find “Crangon crangonn”, but (fuzzy) matching rescues it, and the report flags it for a human check. Online, differences come from WoRMS edits since the lineage was frozen: that is exactly why a lineage is frozen and dated for an analysis.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -818,7 +823,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>9 demo records; match types exact = 2, fuzzy = 1, id_unchecked = 5, unresolved = 1. <code>dv_taxonomy_report()</code> flags 7 rows: the misspelt “Crangon crangonn” (fuzzy → <em>Crangon crangon</em>) and “Unidentified material” (unresolved). 56 of 63 rank cells agree with the frozen lineage; the 7 others are the misspelt name.</p>
+<p>9 demo records; match types exact = 2, fuzzy = 1, id = 5, unresolved = 1. <code>dv_taxonomy_report()</code> flags 2 rows: the misspelt “Crangon crangonn” (fuzzy → <em>Crangon crangon</em>) and “Unidentified material” (unresolved). 56 of 63 rank cells agree with the frozen lineage; the 7 others are the misspelt name.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -1570,7 +1575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-289"><a href="#cb11-289" aria-hidden="true" tabindex="-1"></a>Online results depend on the state of WoRMS at the time of the run.</span>
 <span id="cb11-290"><a href="#cb11-290" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb11-291"><a href="#cb11-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-292"><a href="#cb11-292" aria-hidden="true" tabindex="-1"></a>The offline rehearsal answers the four <span class="in">`worrms`</span> calls from the frozen</span>
+<span id="cb11-292"><a href="#cb11-292" aria-hidden="true" tabindex="-1"></a>The offline rehearsal answers the <span class="in">`worrms`</span> calls from the frozen</span>
 <span id="cb11-293"><a href="#cb11-293" aria-hidden="true" tabindex="-1"></a>lineage. It says nothing about WoRMS itself; it only shows the mechanics.</span>
 <span id="cb11-294"><a href="#cb11-294" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-297"><a href="#cb11-297" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
@@ -1578,79 +1583,83 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-299"><a href="#cb11-299" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>ONLINE) {</span>
 <span id="cb11-300"><a href="#cb11-300" aria-hidden="true" tabindex="-1"></a>  ranks7 <span class="ot">&lt;-</span> spec_min<span class="sc">$</span>ranks</span>
 <span id="cb11-301"><a href="#cb11-301" aria-hidden="true" tabindex="-1"></a>  fake_record <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
-<span id="cb11-302"><a href="#cb11-302" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
-<span id="cb11-303"><a href="#cb11-303" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">AphiaID =</span> id, <span class="at">scientificname =</span> lineage<span class="sc">$</span>scientific_name[i],</span>
-<span id="cb11-304"><a href="#cb11-304" aria-hidden="true" tabindex="-1"></a>               <span class="at">status =</span> <span class="st">"accepted"</span>, <span class="at">valid_AphiaID =</span> id,</span>
-<span id="cb11-305"><a href="#cb11-305" aria-hidden="true" tabindex="-1"></a>               <span class="at">valid_name =</span> lineage<span class="sc">$</span>scientific_name[i])</span>
-<span id="cb11-306"><a href="#cb11-306" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb11-307"><a href="#cb11-307" aria-hidden="true" tabindex="-1"></a>  fake_classification <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
-<span id="cb11-308"><a href="#cb11-308" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id); <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"unknown AphiaID"</span>)</span>
-<span id="cb11-309"><a href="#cb11-309" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">unlist</span>(lineage[i, ranks7]); keep <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(v)</span>
-<span id="cb11-310"><a href="#cb11-310" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">rank =</span> tools<span class="sc">::</span><span class="fu">toTitleCase</span>(ranks7[keep]), <span class="at">scientificname =</span> v[keep])</span>
-<span id="cb11-311"><a href="#cb11-311" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb11-312"><a href="#cb11-312" aria-hidden="true" tabindex="-1"></a>  fake_names <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {</span>
-<span id="cb11-313"><a href="#cb11-313" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
-<span id="cb11-314"><a href="#cb11-314" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.na</span>(i)) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
-<span id="cb11-315"><a href="#cb11-315" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[i]))</span>
-<span id="cb11-316"><a href="#cb11-316" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb11-317"><a href="#cb11-317" aria-hidden="true" tabindex="-1"></a>  fake_taxamatch <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) {     <span class="co"># crude stand-in for TAXAMATCH</span></span>
-<span id="cb11-318"><a href="#cb11-318" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fu">adist</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
-<span id="cb11-319"><a href="#cb11-319" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">min</span>(d) <span class="sc">&gt;</span> <span class="dv">2</span>) <span class="fu">stop</span>(<span class="st">"no match"</span>)</span>
-<span id="cb11-320"><a href="#cb11-320" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[<span class="fu">which.min</span>(d)]))</span>
-<span id="cb11-321"><a href="#cb11-321" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb11-322"><a href="#cb11-322" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> testthat<span class="sc">::</span><span class="fu">with_mocked_bindings</span>(</span>
-<span id="cb11-323"><a href="#cb11-323" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressWarnings</span>(<span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>,</span>
-<span id="cb11-324"><a href="#cb11-324" aria-hidden="true" tabindex="-1"></a>                                <span class="at">cache_dir =</span> <span class="cn">NULL</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)),</span>
-<span id="cb11-325"><a href="#cb11-325" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_record =</span> fake_record, <span class="at">wm_classification =</span> fake_classification,</span>
-<span id="cb11-326"><a href="#cb11-326" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_records_names =</span> fake_names, <span class="at">wm_records_taxamatch =</span> fake_taxamatch,</span>
-<span id="cb11-327"><a href="#cb11-327" aria-hidden="true" tabindex="-1"></a>    <span class="at">.package =</span> <span class="st">"worrms"</span>)</span>
-<span id="cb11-328"><a href="#cb11-328" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb11-329"><a href="#cb11-329" aria-hidden="true" tabindex="-1"></a>prep_w</span>
-<span id="cb11-330"><a href="#cb11-330" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-331"><a href="#cb11-331" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-334"><a href="#cb11-334" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb11-335"><a href="#cb11-335" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-1-4b</span></span>
-<span id="cb11-336"><a href="#cb11-336" aria-hidden="true" tabindex="-1"></a>log_w <span class="ot">&lt;-</span> prep_w<span class="sc">$</span>taxonomy_log</span>
-<span id="cb11-337"><a href="#cb11-337" aria-hidden="true" tabindex="-1"></a>log_w[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"prey_id"</span>, <span class="st">"match_type"</span>, <span class="st">"name_check"</span>, <span class="st">"matched_name"</span>,</span>
-<span id="cb11-338"><a href="#cb11-338" aria-hidden="true" tabindex="-1"></a>          <span class="st">"aphia_used"</span>, <span class="st">"lineage_ok"</span>, <span class="st">"family"</span>)]</span>
-<span id="cb11-339"><a href="#cb11-339" aria-hidden="true" tabindex="-1"></a>flagged <span class="ot">&lt;-</span> <span class="fu">dv_taxonomy_report</span>(prep_w)            <span class="co"># what needs a human eye</span></span>
-<span id="cb11-340"><a href="#cb11-340" aria-hidden="true" tabindex="-1"></a>flagged[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"match_type"</span>, <span class="st">"matched_name"</span>, <span class="st">"n_records"</span>)]</span>
-<span id="cb11-341"><a href="#cb11-341" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-342"><a href="#cb11-342" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with the frozen lineage, rank by rank</span></span>
-<span id="cb11-343"><a href="#cb11-343" aria-hidden="true" tabindex="-1"></a>frozen <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id, lineage<span class="sc">$</span>prey_aphia_id), prep_w<span class="sc">$</span>ranks]</span>
-<span id="cb11-344"><a href="#cb11-344" aria-hidden="true" tabindex="-1"></a>frozen_by_name <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(<span class="fu">tolower</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_name),</span>
-<span id="cb11-345"><a href="#cb11-345" aria-hidden="true" tabindex="-1"></a>                                <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name)), prep_w<span class="sc">$</span>ranks]</span>
-<span id="cb11-346"><a href="#cb11-346" aria-hidden="true" tabindex="-1"></a>no_id <span class="ot">&lt;-</span> <span class="fu">is.na</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id)</span>
-<span id="cb11-347"><a href="#cb11-347" aria-hidden="true" tabindex="-1"></a>frozen[no_id, ] <span class="ot">&lt;-</span> frozen_by_name[no_id, ]</span>
-<span id="cb11-348"><a href="#cb11-348" aria-hidden="true" tabindex="-1"></a>agree <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="cf">function</span>(a, b) <span class="fu">identical</span>(a, b) <span class="sc">|</span> (<span class="fu">is.na</span>(a) <span class="sc">&amp;</span> <span class="fu">is.na</span>(b)),</span>
-<span id="cb11-349"><a href="#cb11-349" aria-hidden="true" tabindex="-1"></a>                <span class="fu">as.matrix</span>(prep_w<span class="sc">$</span>data[, prep_w<span class="sc">$</span>ranks]), <span class="fu">as.matrix</span>(frozen))</span>
-<span id="cb11-350"><a href="#cb11-350" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">agree =</span> <span class="fu">sum</span>(agree), <span class="at">cells =</span> <span class="fu">length</span>(agree))</span>
-<span id="cb11-351"><a href="#cb11-351" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-352"><a href="#cb11-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-353"><a href="#cb11-353" aria-hidden="true" tabindex="-1"></a>Offline, the cells agree by construction, except the misspelt name: the</span>
-<span id="cb11-354"><a href="#cb11-354" aria-hidden="true" tabindex="-1"></a>frozen table cannot find "Crangon crangonn", but (fuzzy) matching rescues</span>
-<span id="cb11-355"><a href="#cb11-355" aria-hidden="true" tabindex="-1"></a>it, and the report flags it for a human check. Online, differences come from</span>
-<span id="cb11-356"><a href="#cb11-356" aria-hidden="true" tabindex="-1"></a>WoRMS edits since the lineage was frozen: that is exactly why a lineage is</span>
-<span id="cb11-357"><a href="#cb11-357" aria-hidden="true" tabindex="-1"></a>frozen and dated for an analysis.</span>
-<span id="cb11-358"><a href="#cb11-358" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-359"><a href="#cb11-359" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb11-360"><a href="#cb11-360" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
-<span id="cb11-361"><a href="#cb11-361" aria-hidden="true" tabindex="-1"></a><span class="in">`r nrow(few)`</span> demo records; match types</span>
-<span id="cb11-362"><a href="#cb11-362" aria-hidden="true" tabindex="-1"></a><span class="in">`r paste(names(table(log_w$match_type)), table(log_w$match_type), sep = " = ", collapse = ", ")`</span>.</span>
-<span id="cb11-363"><a href="#cb11-363" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_taxonomy_report()`</span> flags <span class="in">`r nrow(flagged)`</span> rows: the misspelt</span>
-<span id="cb11-364"><a href="#cb11-364" aria-hidden="true" tabindex="-1"></a>"Crangon crangonn" (fuzzy → *Crangon crangon*) and "Unidentified material"</span>
-<span id="cb11-365"><a href="#cb11-365" aria-hidden="true" tabindex="-1"></a>(unresolved). <span class="in">`r sum(agree)`</span> of <span class="in">`r length(agree)`</span> rank cells agree with the</span>
-<span id="cb11-366"><a href="#cb11-366" aria-hidden="true" tabindex="-1"></a>frozen lineage; the <span class="in">`r length(agree) - sum(agree)`</span> others are the misspelt</span>
-<span id="cb11-367"><a href="#cb11-367" aria-hidden="true" tabindex="-1"></a>name.</span>
-<span id="cb11-368"><a href="#cb11-368" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb11-369"><a href="#cb11-369" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-370"><a href="#cb11-370" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb11-371"><a href="#cb11-371" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfall</span></span>
-<span id="cb11-372"><a href="#cb11-372" aria-hidden="true" tabindex="-1"></a><span class="in">`testthat::with_mocked_bindings()`</span> is only a teaching device here. In a real</span>
-<span id="cb11-373"><a href="#cb11-373" aria-hidden="true" tabindex="-1"></a>analysis, either use the frozen lineage (<span class="in">`taxonomy = "table"`</span>) or WoRMS</span>
-<span id="cb11-374"><a href="#cb11-374" aria-hidden="true" tabindex="-1"></a>itself, and keep the retrieval date (<span class="in">`attr(prep_w$taxonomy_log, "retrieved")`</span>)</span>
-<span id="cb11-375"><a href="#cb11-375" aria-hidden="true" tabindex="-1"></a>with the results.</span>
-<span id="cb11-376"><a href="#cb11-376" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-302"><a href="#cb11-302" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id)</span>
+<span id="cb11-303"><a href="#cb11-303" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(i))</span>
+<span id="cb11-304"><a href="#cb11-304" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">AphiaID =</span> id, <span class="at">scientificname =</span> lineage<span class="sc">$</span>scientific_name[i],</span>
+<span id="cb11-305"><a href="#cb11-305" aria-hidden="true" tabindex="-1"></a>               <span class="at">status =</span> <span class="st">"accepted"</span>, <span class="at">valid_AphiaID =</span> id,</span>
+<span id="cb11-306"><a href="#cb11-306" aria-hidden="true" tabindex="-1"></a>               <span class="at">valid_name =</span> lineage<span class="sc">$</span>scientific_name[i])</span>
+<span id="cb11-307"><a href="#cb11-307" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-308"><a href="#cb11-308" aria-hidden="true" tabindex="-1"></a>  fake_classification <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb11-309"><a href="#cb11-309" aria-hidden="true" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">match</span>(id, lineage<span class="sc">$</span>prey_aphia_id)</span>
+<span id="cb11-310"><a href="#cb11-310" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> <span class="fu">unlist</span>(lineage[i, ranks7])</span>
+<span id="cb11-311"><a href="#cb11-311" aria-hidden="true" tabindex="-1"></a>    keep <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(v)</span>
+<span id="cb11-312"><a href="#cb11-312" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">rank =</span> tools<span class="sc">::</span><span class="fu">toTitleCase</span>(ranks7[keep]), <span class="at">scientificname =</span> v[keep])</span>
+<span id="cb11-313"><a href="#cb11-313" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-314"><a href="#cb11-314" aria-hidden="true" tabindex="-1"></a>  <span class="co"># The same exercise works with single requests and with batches of IDs.</span></span>
+<span id="cb11-315"><a href="#cb11-315" aria-hidden="true" tabindex="-1"></a>  fake_batch <span class="ot">&lt;-</span> <span class="cf">function</span>(id, ...) {</span>
+<span id="cb11-316"><a href="#cb11-316" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(id, <span class="cf">function</span>(x) <span class="fu">cbind</span>(<span class="at">id =</span> x, <span class="fu">fake_classification</span>(x))))</span>
+<span id="cb11-317"><a href="#cb11-317" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-318"><a href="#cb11-318" aria-hidden="true" tabindex="-1"></a>  lookup <span class="ot">&lt;-</span> <span class="cf">function</span>(name, <span class="at">fuzzy =</span> <span class="cn">FALSE</span>, ...) {</span>
+<span id="cb11-319"><a href="#cb11-319" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fu">adist</span>(<span class="fu">tolower</span>(name), <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name))</span>
+<span id="cb11-320"><a href="#cb11-320" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">min</span>(d) <span class="sc">&gt;</span> (<span class="cf">if</span> (fuzzy) <span class="dv">2</span> <span class="cf">else</span> <span class="dv">0</span>)) <span class="fu">return</span>(<span class="fu">data.frame</span>())</span>
+<span id="cb11-321"><a href="#cb11-321" aria-hidden="true" tabindex="-1"></a>    <span class="fu">fake_record</span>(lineage<span class="sc">$</span>prey_aphia_id[<span class="fu">which.min</span>(d)])</span>
+<span id="cb11-322"><a href="#cb11-322" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-323"><a href="#cb11-323" aria-hidden="true" tabindex="-1"></a>  fake_names <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) <span class="fu">lapply</span>(name, lookup)</span>
+<span id="cb11-324"><a href="#cb11-324" aria-hidden="true" tabindex="-1"></a>  fake_taxamatch <span class="ot">&lt;-</span> <span class="cf">function</span>(name, ...) <span class="fu">lapply</span>(name, lookup, <span class="at">fuzzy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-325"><a href="#cb11-325" aria-hidden="true" tabindex="-1"></a>  prep_w <span class="ot">&lt;-</span> testthat<span class="sc">::</span><span class="fu">with_mocked_bindings</span>(</span>
+<span id="cb11-326"><a href="#cb11-326" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressWarnings</span>(<span class="fu">dv_prepare</span>(few, spec_min, <span class="at">taxonomy =</span> <span class="st">"worms"</span>,</span>
+<span id="cb11-327"><a href="#cb11-327" aria-hidden="true" tabindex="-1"></a>                                <span class="at">cache_dir =</span> <span class="cn">NULL</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)),</span>
+<span id="cb11-328"><a href="#cb11-328" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_record =</span> fake_record, <span class="at">wm_classification =</span> fake_classification,</span>
+<span id="cb11-329"><a href="#cb11-329" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_classification_ =</span> fake_batch, <span class="at">wm_records_name =</span> lookup,</span>
+<span id="cb11-330"><a href="#cb11-330" aria-hidden="true" tabindex="-1"></a>    <span class="at">wm_records_names =</span> fake_names, <span class="at">wm_records_taxamatch =</span> fake_taxamatch,</span>
+<span id="cb11-331"><a href="#cb11-331" aria-hidden="true" tabindex="-1"></a>    <span class="at">.package =</span> <span class="st">"worrms"</span>)</span>
+<span id="cb11-332"><a href="#cb11-332" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-333"><a href="#cb11-333" aria-hidden="true" tabindex="-1"></a>prep_w</span>
+<span id="cb11-334"><a href="#cb11-334" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-335"><a href="#cb11-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-338"><a href="#cb11-338" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb11-339"><a href="#cb11-339" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-1-4b</span></span>
+<span id="cb11-340"><a href="#cb11-340" aria-hidden="true" tabindex="-1"></a>log_w <span class="ot">&lt;-</span> prep_w<span class="sc">$</span>taxonomy_log</span>
+<span id="cb11-341"><a href="#cb11-341" aria-hidden="true" tabindex="-1"></a>log_w[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"prey_id"</span>, <span class="st">"match_type"</span>, <span class="st">"name_check"</span>, <span class="st">"matched_name"</span>,</span>
+<span id="cb11-342"><a href="#cb11-342" aria-hidden="true" tabindex="-1"></a>          <span class="st">"aphia_used"</span>, <span class="st">"lineage_ok"</span>, <span class="st">"family"</span>)]</span>
+<span id="cb11-343"><a href="#cb11-343" aria-hidden="true" tabindex="-1"></a>flagged <span class="ot">&lt;-</span> <span class="fu">dv_taxonomy_report</span>(prep_w)            <span class="co"># what needs a human eye</span></span>
+<span id="cb11-344"><a href="#cb11-344" aria-hidden="true" tabindex="-1"></a>flagged[, <span class="fu">c</span>(<span class="st">"prey_name"</span>, <span class="st">"match_type"</span>, <span class="st">"matched_name"</span>, <span class="st">"n_records"</span>)]</span>
+<span id="cb11-345"><a href="#cb11-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-346"><a href="#cb11-346" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare with the frozen lineage, rank by rank</span></span>
+<span id="cb11-347"><a href="#cb11-347" aria-hidden="true" tabindex="-1"></a>frozen <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id, lineage<span class="sc">$</span>prey_aphia_id), prep_w<span class="sc">$</span>ranks]</span>
+<span id="cb11-348"><a href="#cb11-348" aria-hidden="true" tabindex="-1"></a>frozen_by_name <span class="ot">&lt;-</span> lineage[<span class="fu">match</span>(<span class="fu">tolower</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_name),</span>
+<span id="cb11-349"><a href="#cb11-349" aria-hidden="true" tabindex="-1"></a>                                <span class="fu">tolower</span>(lineage<span class="sc">$</span>scientific_name)), prep_w<span class="sc">$</span>ranks]</span>
+<span id="cb11-350"><a href="#cb11-350" aria-hidden="true" tabindex="-1"></a>no_id <span class="ot">&lt;-</span> <span class="fu">is.na</span>(prep_w<span class="sc">$</span>data<span class="sc">$</span>prey_aphia_id)</span>
+<span id="cb11-351"><a href="#cb11-351" aria-hidden="true" tabindex="-1"></a>frozen[no_id, ] <span class="ot">&lt;-</span> frozen_by_name[no_id, ]</span>
+<span id="cb11-352"><a href="#cb11-352" aria-hidden="true" tabindex="-1"></a>agree <span class="ot">&lt;-</span> <span class="fu">mapply</span>(<span class="cf">function</span>(a, b) <span class="fu">identical</span>(a, b) <span class="sc">|</span> (<span class="fu">is.na</span>(a) <span class="sc">&amp;</span> <span class="fu">is.na</span>(b)),</span>
+<span id="cb11-353"><a href="#cb11-353" aria-hidden="true" tabindex="-1"></a>                <span class="fu">as.matrix</span>(prep_w<span class="sc">$</span>data[, prep_w<span class="sc">$</span>ranks]), <span class="fu">as.matrix</span>(frozen))</span>
+<span id="cb11-354"><a href="#cb11-354" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">agree =</span> <span class="fu">sum</span>(agree), <span class="at">cells =</span> <span class="fu">length</span>(agree))</span>
+<span id="cb11-355"><a href="#cb11-355" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-356"><a href="#cb11-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-357"><a href="#cb11-357" aria-hidden="true" tabindex="-1"></a>Offline, the cells agree by construction, except the misspelt name: the</span>
+<span id="cb11-358"><a href="#cb11-358" aria-hidden="true" tabindex="-1"></a>frozen table cannot find "Crangon crangonn", but (fuzzy) matching rescues</span>
+<span id="cb11-359"><a href="#cb11-359" aria-hidden="true" tabindex="-1"></a>it, and the report flags it for a human check. Online, differences come from</span>
+<span id="cb11-360"><a href="#cb11-360" aria-hidden="true" tabindex="-1"></a>WoRMS edits since the lineage was frozen: that is exactly why a lineage is</span>
+<span id="cb11-361"><a href="#cb11-361" aria-hidden="true" tabindex="-1"></a>frozen and dated for an analysis.</span>
+<span id="cb11-362"><a href="#cb11-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-363"><a href="#cb11-363" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb11-364"><a href="#cb11-364" aria-hidden="true" tabindex="-1"></a><span class="fu">## Expected result</span></span>
+<span id="cb11-365"><a href="#cb11-365" aria-hidden="true" tabindex="-1"></a><span class="in">`r nrow(few)`</span> demo records; match types</span>
+<span id="cb11-366"><a href="#cb11-366" aria-hidden="true" tabindex="-1"></a><span class="in">`r paste(names(table(log_w$match_type)), table(log_w$match_type), sep = " = ", collapse = ", ")`</span>.</span>
+<span id="cb11-367"><a href="#cb11-367" aria-hidden="true" tabindex="-1"></a><span class="in">`dv_taxonomy_report()`</span> flags <span class="in">`r nrow(flagged)`</span> rows: the misspelt</span>
+<span id="cb11-368"><a href="#cb11-368" aria-hidden="true" tabindex="-1"></a>"Crangon crangonn" (fuzzy → *Crangon crangon*) and "Unidentified material"</span>
+<span id="cb11-369"><a href="#cb11-369" aria-hidden="true" tabindex="-1"></a>(unresolved). <span class="in">`r sum(agree)`</span> of <span class="in">`r length(agree)`</span> rank cells agree with the</span>
+<span id="cb11-370"><a href="#cb11-370" aria-hidden="true" tabindex="-1"></a>frozen lineage; the <span class="in">`r length(agree) - sum(agree)`</span> others are the misspelt</span>
+<span id="cb11-371"><a href="#cb11-371" aria-hidden="true" tabindex="-1"></a>name.</span>
+<span id="cb11-372"><a href="#cb11-372" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-373"><a href="#cb11-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-374"><a href="#cb11-374" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb11-375"><a href="#cb11-375" aria-hidden="true" tabindex="-1"></a><span class="fu">## Common pitfall</span></span>
+<span id="cb11-376"><a href="#cb11-376" aria-hidden="true" tabindex="-1"></a><span class="in">`testthat::with_mocked_bindings()`</span> is only a teaching device here. In a real</span>
+<span id="cb11-377"><a href="#cb11-377" aria-hidden="true" tabindex="-1"></a>analysis, either use the frozen lineage (<span class="in">`taxonomy = "table"`</span>) or WoRMS</span>
+<span id="cb11-378"><a href="#cb11-378" aria-hidden="true" tabindex="-1"></a>itself, and keep the retrieval date (<span class="in">`attr(prep_w$taxonomy_log, "retrieved")`</span>)</span>
+<span id="cb11-379"><a href="#cb11-379" aria-hidden="true" tabindex="-1"></a>with the results.</span>
+<span id="cb11-380"><a href="#cb11-380" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

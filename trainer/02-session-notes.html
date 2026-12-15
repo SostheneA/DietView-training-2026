@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../sessions/s5-going-further.html">
- <span class="dropdown-text">Going further · Beyond stomach contents</span></a>
+ <span class="dropdown-text">5 · DNA and visual identification (DEV)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../sessions/s6-quantitative-indicators.html">
@@ -490,7 +490,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Invariants: each ring (rank) sums to 100 %, NA included; a parent equals the sum of its children. Draw the three-ring diagram from the cheat sheet on the board (Arthropoda 60 = Malacostraca 50 + NA 10).</li>
 <li>Tree columns: <code>id</code> (path “Animalia|Arthropoda|…”), <code>parent</code>, <code>label</code>, <code>rank</code> (a label such as “Class”), <code>value_item</code> (distinct prey items under the node), <code>value_occ</code> (records, or individuals with the numbers currency), <code>pct_occ</code>, <code>value_w</code>, <code>pct_w</code>.</li>
 <li>One “NA” node per parent: records named only to Arthropoda and records named to nothing are different things, and the tree keeps them apart. To get one line per taxon at a rank, add the NA rows up (the course helper <code>rank_share()</code> in <code>R/course-setup.R</code>).</li>
-<li>Currencies: records (default: each record counts 1), numbers (<code>dv_tree(prep, currency = "numbers")</code>: each record counts its <code>count</code>; records without a count add 0, with a warning), weight (<code>pct_w</code>; records without a weight add 0 g).</li>
+<li>Currencies: records (default: each record counts 1), numbers (<code>dv_tree(prep, currency = "numbers")</code>: each record counts its <code>count</code>; records without a count add 0, with a warning), weight (<code>pct_w</code>; records without a weight add 0 g, and a node with no weighed record has <code>pct_w</code> <code>NA</code>).</li>
 <li>Tree functions take rank <strong>labels</strong> (“Class”); <code>dv_foodweb()</code>, <code>dv_summary()</code>, <code>dv_diet_matrix()</code> and <code>dv_overlap()</code> take rank <strong>columns</strong> (“class”). Expect this mistake ten times today.</li>
 </ul>
 <p><strong>Live demo</strong> (5 minutes, after the setup):</p>
@@ -518,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <ul>
 <li>Comparing floating-point sums with <code>==</code>: use <code>isTRUE(all.equal(...))</code> for weights and percentages.</li>
-<li>Summing the weight with <code>NA</code>s: <code>sum(..., na.rm = TRUE)</code> (the tree counts missing weights as 0).</li>
+<li>Summing the weight with <code>NA</code>s: <code>sum(..., na.rm = TRUE)</code> (in <code>value_w</code> the tree adds missing weights as 0; <code>pct_w</code> is <code>NA</code> for a node never weighed).</li>
 <li>For (3), <code>aggregate(cbind(value_occ, value_w, value_item) ~ parent, data = tree[tree$parent != "", ], FUN = sum)</code>, then match to the parents’ ids.</li>
 <li>For (5), merging by-hand class shares with <code>dv_rank_table()</code> without first adding up the NA rows: the row counts differ.</li>
 </ul>

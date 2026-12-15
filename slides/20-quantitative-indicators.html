@@ -200,7 +200,7 @@
 
 <section class="quarto-title-block center">
   <h1 class="title">Quantitative predator–prey indicators</h1>
-  <p class="subtitle">DietView advanced workshop · Session 6</p>
+  <p class="subtitle">DietView course · Session 6 · Development version</p>
 
 <div class="quarto-title-authors">
 </div>
@@ -209,135 +209,142 @@
 <section class="slide level2">
 <h2>Learning goals</h2>
 <ul>
-<li>Composition and diversity</li>
-<li>Overlap and networks</li>
-<li>Turnover and interpretation</li>
+<li>Composition and diversity: one rank, one named currency</li>
+<li>Overlap and networks: what a shared diet share means</li>
+<li>Turnover between periods: compare like with like</li>
 </ul>
 </section>
 <section class="slide level2">
-<h2>Composition and diversity</h2>
-<p>Use one common rank and an explicit currency. Hill numbers are effective numbers of taxa, not counts of prey individuals.</p>
+<h2>Composition: one table, every metric</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/course-setup.R"</span>)</span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/course-advanced.R"</span>)</span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>c6 <span class="ot">&lt;-</span> <span class="fu">dv_composition</span>(prep4,<span class="at">rank=</span><span class="st">"family"</span>,<span class="at">include_na=</span><span class="cn">FALSE</span>)</span>
-<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(c6)</span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Diet composition (%FO, %N, %W, IRI, %PSIRI)</span></span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: all | denominator: %FO: stomachs with food in each group; other shares: prey identified at rank</span></span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out of the shares</span></span>
-<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Pinkas et al. 1971; Brown et al. 2012</span></span>
-<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   predator_common         prey metric estimate n_stomachs n_with_prey coverage</span></span>
-<span id="cb1-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    Atlantic cod      Gadidae    iri   621.40        991          99     60.6</span></span>
-<span id="cb1-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    Atlantic cod  Crangonidae    iri   280.70        991         161     60.6</span></span>
-<span id="cb1-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    Atlantic cod     Gobiidae    iri   210.30        991         128     60.6</span></span>
-<span id="cb1-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4    Atlantic cod    Paguridae    iri    63.74        991          83     60.6</span></span>
-<span id="cb1-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    Atlantic cod Aphroditidae    iri    62.88        991          67     60.6</span></span>
-<span id="cb1-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6    Atlantic cod   Polybiidae    iri    54.93        991          63     60.6</span></span>
-<span id="cb1-16"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_diversity</span>(prep4,<span class="at">rank=</span><span class="st">"family"</span>,<span class="at">currency=</span><span class="st">"weight"</span>)</span>
-<span id="cb1-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Diet diversity and niche breadth</span></span>
-<span id="cb1-18"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: weight | denominator: prey shares pooled over each group's stomachs, by weight</span></span>
-<span id="cb1-19"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out</span></span>
-<span id="cb1-20"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Hill 1973; Levins 1968; Hurlbert 1978</span></span>
-<span id="cb1-21"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      predator_common     metric estimate n_stomachs coverage</span></span>
-<span id="cb1-22"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1            Whiting   richness 39.00000        892     30.7</span></span>
-<span id="cb1-23"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2            Whiting    shannon  1.77900        892     30.7</span></span>
-<span id="cb1-24"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3            Whiting    simpson  0.72800        892     30.7</span></span>
-<span id="cb1-25"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4            Whiting     hill_1  5.92200        892     30.7</span></span>
-<span id="cb1-26"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5            Whiting     hill_2  3.67600        892     30.7</span></span>
-<span id="cb1-27"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6            Whiting     pielou  0.48550        892     30.7</span></span>
-<span id="cb1-28"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7            Whiting levins_std  0.07043        892     30.7</span></span>
-<span id="cb1-29"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8       Atlantic cod   richness 67.00000        991     60.6</span></span>
-<span id="cb1-30"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9       Atlantic cod    shannon  1.97300        991     60.6</span></span>
-<span id="cb1-31"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10      Atlantic cod    simpson  0.70070        991     60.6</span></span>
-<span id="cb1-32"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11      Atlantic cod     hill_1  7.19300        991     60.6</span></span>
-<span id="cb1-33"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12      Atlantic cod     hill_2  3.34100        991     60.6</span></span>
-<span id="cb1-34"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 13      Atlantic cod     pielou  0.46930        991     60.6</span></span>
-<span id="cb1-35"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 14      Atlantic cod levins_std  0.03546        991     60.6</span></span>
-<span id="cb1-36"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 15 Atlantic mackerel   richness  3.00000       1048     21.8</span></span>
-<span id="cb1-37"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 16 Atlantic mackerel    shannon  0.48750       1048     21.8</span></span>
-<span id="cb1-38"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 17 Atlantic mackerel    simpson  0.25230       1048     21.8</span></span>
-<span id="cb1-39"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 18 Atlantic mackerel     hill_1  1.62800       1048     21.8</span></span>
-<span id="cb1-40"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 19 Atlantic mackerel     hill_2  1.33700       1048     21.8</span></span>
-<span id="cb1-41"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 20 Atlantic mackerel     pielou  0.44380       1048     21.8</span></span>
-<span id="cb1-42"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 21 Atlantic mackerel levins_std  0.16870       1048     21.8</span></span>
-<span id="cb1-43"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 22   European plaice   richness 37.00000        726     14.3</span></span>
-<span id="cb1-44"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 23   European plaice    shannon  2.62000        726     14.3</span></span>
-<span id="cb1-45"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 24   European plaice    simpson  0.87770        726     14.3</span></span>
-<span id="cb1-46"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 25   European plaice     hill_1 13.73000        726     14.3</span></span>
-<span id="cb1-47"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 26   European plaice     hill_2  8.17600        726     14.3</span></span>
-<span id="cb1-48"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 27   European plaice     pielou  0.72550        726     14.3</span></span>
-<span id="cb1-49"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 28   European plaice levins_std  0.19930        726     14.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>c6 <span class="ot">&lt;-</span> <span class="fu">dv_composition</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">include_na =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(c6<span class="sc">$</span>metric)</span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "iri"         "pct_fo"      "pct_iri"     "pct_number"  "pct_psiri"  </span></span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] "pct_records" "pct_weight"</span></span>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> c6[c6<span class="sc">$</span>metric <span class="sc">==</span> <span class="st">"pct_weight"</span> <span class="sc">&amp;</span> c6<span class="sc">$</span>predator_common <span class="sc">==</span> <span class="st">"Atlantic cod"</span>, ]</span>
+<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(w[<span class="fu">order</span>(<span class="sc">-</span>w<span class="sc">$</span>estimate), <span class="fu">c</span>(<span class="st">"prey"</span>, <span class="st">"estimate"</span>, <span class="st">"n_stomachs"</span>)], <span class="dv">3</span>)</span>
+<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Diet composition (%FO, %N, %W, IRI, %PSIRI)</span></span>
+<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: all | denominator: %FO: stomachs with food in each group; other shares: prey identified at rank</span></span>
+<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out of the shares; count missing on 203 of 2506 identified records (8.1%): shares are of the measured records; 6 group x prey never measured are NA; weight missing on 14 of 2506 identified records (0.6%): shares are of the measured records</span></span>
+<span id="cb1-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Pinkas et al. 1971; Brown et al. 2012</span></span>
+<span id="cb1-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               prey estimate n_stomachs</span></span>
+<span id="cb1-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 403        Gadidae   52.760        991</span></span>
+<span id="cb1-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 404 Pleuronectidae    7.555        991</span></span>
+<span id="cb1-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 405     Carcinidae    7.127        991</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Read the warning: shares by number and by weight are shares of the measured records only. A family never weighed in a group gets <code>NA</code>, not 0.</p>
+</section>
+<section class="slide level2">
+<h2>Diversity: effective numbers of families</h2>
+<p>Hill numbers are effective numbers of taxa, not counts of prey individuals. <code>hill_2</code> is Levins’ B; it grows with the number of stomachs, so compare predators sampled with similar effort.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">dv_diversity</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>)</span>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>d[d<span class="sc">$</span>metric <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"richness"</span>, <span class="st">"hill_1"</span>, <span class="st">"hill_2"</span>),</span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"predator_common"</span>, <span class="st">"metric"</span>, <span class="st">"estimate"</span>, <span class="st">"n_stomachs"</span>)]</span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Diet diversity and niche breadth</span></span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: weight | denominator: prey shares pooled over each group's stomachs, by weight</span></span>
+<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out</span></span>
+<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Hill 1973; Levins 1968; Hurlbert 1978</span></span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      predator_common   metric estimate n_stomachs</span></span>
+<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1       Atlantic cod richness   67.000        991</span></span>
+<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4       Atlantic cod   hill_1    7.193        991</span></span>
+<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5       Atlantic cod   hill_2    3.341        991</span></span>
+<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8  Atlantic mackerel richness    3.000       1048</span></span>
+<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 11 Atlantic mackerel   hill_1    1.628       1048</span></span>
+<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12 Atlantic mackerel   hill_2    1.337       1048</span></span>
+<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 15   European plaice richness   37.000        726</span></span>
+<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 18   European plaice   hill_1   13.730        726</span></span>
+<span id="cb2-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 19   European plaice   hill_2    8.176        726</span></span>
+<span id="cb2-18"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 22           Whiting richness   39.000        892</span></span>
+<span id="cb2-19"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 25           Whiting   hill_1    5.922        892</span></span>
+<span id="cb2-20"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 26           Whiting   hill_2    3.676        892</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section class="slide level2">
-<h2>Overlap and networks</h2>
-<p>Schoener is descriptive. Standardize taxonomic resolution and sampling support before comparing. Network weights are diet shares, not energetic flows.</p>
+<h2>Overlap</h2>
+<p>Schoener’s index is descriptive and biased upwards when stomachs are few. Use the same rank and comparable sampling for every predator.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_overlap</span>(prep4,<span class="at">rank=</span><span class="st">"family"</span>,<span class="at">currency=</span><span class="st">"weight"</span>,<span class="at">index=</span><span class="st">"schoener"</span>)</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   Atlantic cod Atlantic mackerel European plaice   Whiting</span></span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Atlantic cod         1.0000000        0.11446776      0.11460048 0.5571634</span></span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Atlantic mackerel    0.1144678        1.00000000      0.07725044 0.1952709</span></span>
-<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; European plaice      0.1146005        0.07725044      1.00000000 0.1109366</span></span>
-<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Whiting              0.5571634        0.19527086      0.11093657 1.0000000</span></span>
-<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"n_stomachs")</span></span>
-<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      Atlantic cod Atlantic mackerel   European plaice           Whiting </span></span>
-<span id="cb2-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               991              1048               726               892 </span></span>
-<span id="cb2-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"coverage")</span></span>
-<span id="cb2-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      Atlantic cod Atlantic mackerel   European plaice           Whiting </span></span>
-<span id="cb2-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         87.262500         40.148231          7.126354         60.946818 </span></span>
-<span id="cb2-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"index")</span></span>
-<span id="cb2-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "schoener"</span></span>
-<span id="cb2-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"rank")</span></span>
-<span id="cb2-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "family"</span></span>
-<span id="cb2-17"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_network_metrics</span>(prep4,<span class="at">rank=</span><span class="st">"family"</span>,<span class="at">currency=</span><span class="st">"weight"</span>,<span class="at">min_stomachs=</span><span class="dv">20</span>)</span>
-<span id="cb2-18"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Structure of the predator-prey network</span></span>
-<span id="cb2-19"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: weight | denominator: links = predator x prey at rank with %FO &gt; 0; weights: weight (diet)</span></span>
-<span id="cb2-20"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out; predators with &gt;= 20 stomachs per level</span></span>
-<span id="cb2-21"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Bersier et al. 2002; Dormann et al. 2009</span></span>
-<span id="cb2-22"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            metric estimate n_stomachs</span></span>
-<span id="cb2-23"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     n_predators   4.0000       3657</span></span>
-<span id="cb2-24"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          n_prey  95.0000       3657</span></span>
-<span id="cb2-25"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3         n_links 146.0000       3657</span></span>
-<span id="cb2-26"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     connectance   0.3842       3657</span></span>
-<span id="cb2-27"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    link_density   1.4750       3657</span></span>
-<span id="cb2-28"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6      generality  36.5000       3657</span></span>
-<span id="cb2-29"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7   vulnerability   1.5370       3657</span></span>
-<span id="cb2-30"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8    generality_w   7.1180       3657</span></span>
-<span id="cb2-31"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 vulnerability_w   1.8250       3657</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">dv_overlap</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>, <span class="at">index =</span> <span class="st">"schoener"</span>), <span class="dv">2</span>)</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   Atlantic cod Atlantic mackerel European plaice Whiting</span></span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Atlantic cod              1.00              0.11            0.11    0.56</span></span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Atlantic mackerel         0.11              1.00            0.08    0.20</span></span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; European plaice           0.11              0.08            1.00    0.11</span></span>
+<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Whiting                   0.56              0.20            0.11    1.00</span></span>
+<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"n_stomachs")</span></span>
+<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      Atlantic cod Atlantic mackerel   European plaice           Whiting </span></span>
+<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;               991              1048               726               892 </span></span>
+<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"coverage")</span></span>
+<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      Atlantic cod Atlantic mackerel   European plaice           Whiting </span></span>
+<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         87.262500         40.148231          7.126354         60.946818 </span></span>
+<span id="cb3-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"index")</span></span>
+<span id="cb3-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "schoener"</span></span>
+<span id="cb3-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; attr(,"rank")</span></span>
+<span id="cb3-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "family"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The four predators are pooled over 2022–2024: mackerel were sampled only in 2022 and plaice only in 2023–2024.</p>
+</section>
+<section class="slide level2">
+<h2>Network</h2>
+<p>Network weights are diet shares, not energy flows.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_network_metrics</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>, <span class="at">min_stomachs =</span> <span class="dv">20</span>)</span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Structure of the predator-prey network</span></span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: weight | denominator: links = predator x prey at rank with %FO &gt; 0; weights: weight (diet)</span></span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out; predators with &gt;= 20 stomachs per level</span></span>
+<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Bersier et al. 2002; Dormann et al. 2009</span></span>
+<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;            metric estimate n_stomachs</span></span>
+<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     n_predators   4.0000       3657</span></span>
+<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          n_prey  95.0000       3657</span></span>
+<span id="cb4-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3         n_links 146.0000       3657</span></span>
+<span id="cb4-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     connectance   0.3842       3657</span></span>
+<span id="cb4-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5    link_density   1.4750       3657</span></span>
+<span id="cb4-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6      generality  36.5000       3657</span></span>
+<span id="cb4-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7   vulnerability   1.5370       3657</span></span>
+<span id="cb4-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8    generality_w   7.1180       3657</span></span>
+<span id="cb4-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9 vulnerability_w   1.8250       3657</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section class="slide level2">
-<h2>Turnover and interpretation</h2>
-<p>Turnover between periods is descriptive and includes sampling variation. These estimates describe change; they do not test whether it is statistically significant.</p>
+<h2>Turnover: compare like with like</h2>
+<p>Mackerel appear only in 2022 and plaice only in 2023–2024. With all four predators, turnover would mostly measure <em>which predators were sampled</em>. Keep the predators sampled in both periods.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_turnover</span>(prep4,<span class="at">by=</span><span class="st">"period"</span>,<span class="at">rank=</span><span class="st">"family"</span>,<span class="at">min_stomachs=</span><span class="dv">20</span>)</span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Turnover of predator-prey links (beta diversity of interactions)</span></span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: presence | denominator: links = predator x prey at rank with %FO &gt; 0</span></span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out; predators with &gt;= 20 stomachs per level</span></span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Poisot et al. 2012; partition of Fruend 2021</span></span>
-<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    level_a   level_b        metric estimate n_stomachs_a n_stomachs_b</span></span>
-<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     2022 2023-2024        beta_s   0.4245         1896         1744</span></span>
-<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2022 2023-2024       beta_wn   0.6222         1896         1744</span></span>
-<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     2022 2023-2024       beta_os   0.1778         1896         1744</span></span>
-<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     2022 2023-2024       beta_st   0.4444         1896         1744</span></span>
-<span id="cb3-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     2022 2023-2024     n_links_a  68.0000         1896         1744</span></span>
-<span id="cb3-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     2022 2023-2024     n_links_b 112.0000         1896         1744</span></span>
-<span id="cb3-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7     2022 2023-2024  links_shared  34.0000         1896         1744</span></span>
-<span id="cb3-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8     2022 2023-2024    links_lost  34.0000         1896         1744</span></span>
-<span id="cb3-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9     2022 2023-2024  links_gained  78.0000         1896         1744</span></span>
-<span id="cb3-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10    2022 2023-2024 links_rewired  32.0000         1896         1744</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>prep_cw <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep4, prep4<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>))</span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_turnover</span>(prep_cw, <span class="at">by =</span> <span class="st">"period"</span>, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">min_stomachs =</span> <span class="dv">20</span>)</span>
+<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;dv_result&gt; Turnover of predator-prey links (beta diversity of interactions)</span></span>
+<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rank: family | currency: presence | denominator: links = predator x prey at rank with %FO &gt; 0</span></span>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   filters: records not identified at rank left out; predators with &gt;= 20 stomachs per level</span></span>
+<span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ref: Poisot et al. 2012; partition of Fruend 2021</span></span>
+<span id="cb5-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    level_a   level_b        metric estimate n_stomachs_a n_stomachs_b</span></span>
+<span id="cb5-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     2022 2023-2024        beta_s   0.3276          848         1018</span></span>
+<span id="cb5-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2022 2023-2024       beta_wn   0.5143          848         1018</span></span>
+<span id="cb5-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     2022 2023-2024       beta_os   0.2214          848         1018</span></span>
+<span id="cb5-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     2022 2023-2024       beta_st   0.2929          848         1018</span></span>
+<span id="cb5-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5     2022 2023-2024     n_links_a  65.0000          848         1018</span></span>
+<span id="cb5-13"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6     2022 2023-2024     n_links_b  75.0000          848         1018</span></span>
+<span id="cb5-14"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7     2022 2023-2024  links_shared  34.0000          848         1018</span></span>
+<span id="cb5-15"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8     2022 2023-2024    links_lost  31.0000          848         1018</span></span>
+<span id="cb5-16"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 9     2022 2023-2024  links_gained  41.0000          848         1018</span></span>
+<span id="cb5-17"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10    2022 2023-2024 links_rewired  31.0000          848         1018</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section class="slide level2">
+<h2>Reading the turnover</h2>
+<ul>
+<li><code>beta_wn</code> = <code>beta_os</code> (links rewired among shared prey) + <code>beta_st</code> (prey gained or lost).</li>
+<li>Cod went from 223 to 764 stomachs and whiting from 625 to 254: links appear and disappear with sampling effort alone.</li>
+<li>These indices describe change; they do not test it.</li>
+</ul>
 </section>
 <section class="slide level2">
 <h2>Sources</h2>
-<p>See the <a href="https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html">DietView case studies (development version)</a> and its case studies for data citations, assumptions and limitations.</p>
+<p>ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the R package stomachr (Lindmark 2026). Methods and references: the <a href="https://sosthenea.github.io/DietView/dev/articles/diet-metrics.html">diet metrics article</a> and the <a href="https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html">case studies</a> (development version).</p>
 
 
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ICES stomach content data (via stomachr)</p>
+<p>DietView course · Session 6 · Data: ICES Stomach Content Database (via stomachr)</p>
 </div>
 </div></div>
 
