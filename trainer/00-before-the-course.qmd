@@ -11,14 +11,9 @@ DietView in depth. Read this page a week before the course, render the
 answers pages once (or the whole site), then read the notes of each session
 the day before you teach it.
 
-Every number quoted in these notes comes from the original course's
-`EXPECTED_RESULTS.md` (`../DietView_training/exercises/`), which records what
-the solution scripts printed (DietView 0.1.0 corrected, R 4.3.3, vegan 2.6-4,
-run offline). The rendered answers pages of this project
-(`exercises/NN-exercise-topic-answers.qmd`) run the same code on the same
-data and are now the reference: where a number here and a rendered answers
-page disagree, the answers page wins (see `CONTRIBUTING.md`). Where the
-[course plan](../00-plan.qmd) and the data disagree, the data win.
+If you plan to render the entire site or teach sessions 5–7, install the development version in the [setup guide](../00-install.qmd) and restart R. Use the [advanced teaching notes](08-advanced-notes.qmd) for sessions 6 and 7.
+
+Run the worked answers before class. If a result differs from the notes, compare the package version, the filters and the number of stomachs retained before changing the example.
 
 Conventions:
 
@@ -636,3 +631,13 @@ Small cell
 
 Spec (`dietview_spec`)
 : The mapping of your columns to DietView's roles.
+
+
+## Build the training site
+
+From the project directory, run `quarto preview` to check the site locally.
+To rebuild all pages and regenerate the exercise scripts, run `source("make.R")`
+in R, then open `_site/index.html`.
+
+To rebuild a single slide deck, run `Rscript make.R slides/06-diet-tree.qmd`
+from the project directory.

@@ -11,6 +11,8 @@ Four half-days of 2 h 30 for advanced R users (fisheries and ecology
 analysts), on a real extract of the ICES Stomach Content Database
 (2020–2024, North Sea, Skagerrak-Kattegat, Baltic Sea).
 
+For sessions 5–7 or a full website build, install the development version with `pak::pak("SostheneA/DietView@DietView_dev")`. These sessions add 4 hours and 15 minutes.
+
 ## Quick start
 
 1. Open `DietView-training-2026.Rproj` in RStudio.
@@ -63,13 +65,3 @@ The layout follows the
 
 `extras/powerpoint/` holds the same course as four PowerPoint decks with speaker
 notes, for rooms without a browser. The Quarto decks in `slides/` are the reference.
-
-## Optional advanced track (development version)
-
-The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.
-
-- Session 5: DNA and paired-method comparisons.
-- Session 6: quantitative predator–prey indicators.
-- Session 7: hard-part detections and estimated diet contributions.
-
-See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.

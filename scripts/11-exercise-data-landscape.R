@@ -19,7 +19,7 @@ h <- advanced_hardparts()
 
 # ==== 7.2 Fatty acids: estimated contributions ====
 
-# QFASA example data: repeated individual IDs across years. Positive estimates are not observed detections.
+# Example dataset from the QFASA package, not a described field population; seal IDs repeat across years. Positive estimates are not observed detections.
 
 # Compare mean estimated contributions by year. Why is a positive estimate not a detection?
 

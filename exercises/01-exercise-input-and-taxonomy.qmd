@@ -263,7 +263,7 @@ if (ONLINE) {
 }
 ```
 
-Offline rehearsal: the four `worrms` functions DietView calls, answered from
+Offline rehearsal: the `worrms` functions DietView calls, answered from
 the frozen lineage. Read them: they show what DietView expects back. This
 chunk has no blanks; it runs once `few` exists.
 
@@ -273,30 +273,34 @@ chunk has no blanks; it runs once `few` exists.
 if (!ONLINE) {
   ranks7 <- spec_min$ranks
   fake_record <- function(id, ...) {
-    i <- match(id, lineage$prey_aphia_id); if (is.na(i)) stop("unknown AphiaID")
+    i <- match(id, lineage$prey_aphia_id)
+    stopifnot(!anyNA(i))
     data.frame(AphiaID = id, scientificname = lineage$scientific_name[i],
                status = "accepted", valid_AphiaID = id,
                valid_name = lineage$scientific_name[i])
   }
   fake_classification <- function(id, ...) {
-    i <- match(id, lineage$prey_aphia_id); if (is.na(i)) stop("unknown AphiaID")
-    v <- unlist(lineage[i, ranks7]); keep <- !is.na(v)
+    i <- match(id, lineage$prey_aphia_id)
+    v <- unlist(lineage[i, ranks7])
+    keep <- !is.na(v)
     data.frame(rank = tools::toTitleCase(ranks7[keep]), scientificname = v[keep])
   }
-  fake_names <- function(name, ...) {
-    i <- match(tolower(name), tolower(lineage$scientific_name))
-    if (is.na(i)) stop("no match")
-    list(fake_record(lineage$prey_aphia_id[i]))
+  # The same exercise works with single requests and with batches of IDs.
+  fake_batch <- function(id, ...) {
+    do.call(rbind, lapply(id, function(x) cbind(id = x, fake_classification(x))))
   }
-  fake_taxamatch <- function(name, ...) {     # crude stand-in for TAXAMATCH
+  lookup <- function(name, fuzzy = FALSE, ...) {
     d <- adist(tolower(name), tolower(lineage$scientific_name))
-    if (min(d) > 2) stop("no match")
-    list(fake_record(lineage$prey_aphia_id[which.min(d)]))
+    if (min(d) > (if (fuzzy) 2 else 0)) return(data.frame())
+    fake_record(lineage$prey_aphia_id[which.min(d)])
   }
+  fake_names <- function(name, ...) lapply(name, lookup)
+  fake_taxamatch <- function(name, ...) lapply(name, lookup, fuzzy = TRUE)
   prep_w <- testthat::with_mocked_bindings(
     suppressWarnings(dv_prepare(few, spec_min, taxonomy = "worms",
                                 cache_dir = NULL, verbose = FALSE)),
     wm_record = fake_record, wm_classification = fake_classification,
+    wm_classification_ = fake_batch, wm_records_name = lookup,
     wm_records_names = fake_names, wm_records_taxamatch = fake_taxamatch,
     .package = "worrms")
 }

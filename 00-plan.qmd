@@ -15,7 +15,8 @@ data) win; see [Data](data.qmd#known-issues).
   with data frames, functions, dplyr or base R, R Markdown/Quarto, git). The
   course does not teach R; it teaches DietView, the reasoning behind it, and
   good practice with stomach-content data.
-- **Duration:** 4 half-days of 2 h 30 (150 min each, including one 10-min
+- Sessions 5–7 add 4 hours and 15 minutes. See the [optional sessions](schedule.qmd#optional-sessions) for exercises and timings.
+- **Core duration:** 4 half-days of 2 h 30 (150 min each, including one 10-min
   break): 10 hours.
 - **Package version:** DietView 0.1.0 or later (23 exported functions;
   predator-prey tables with `dv_foodweb()`, `dv_overlap()`, `dv_size_diet()`;
@@ -158,13 +159,3 @@ Two course helpers live in `R/course-setup.R`, not in the package:
 (categories across thresholds of `dv_aggregate_rare_prey()`).
 
 (Plus the `print()` method for prepared objects, session 1.)
-
-## Optional advanced track (development version)
-
-The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.
-
-- Session 5: DNA and paired-method comparisons.
-- Session 6: quantitative predator–prey indicators.
-- Session 7: hard-part detections and estimated diet contributions.
-
-See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.

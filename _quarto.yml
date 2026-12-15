@@ -65,7 +65,7 @@ website:
             text: "4 · Sharing and extending"
           - text: "---"
           - href: sessions/s5-going-further.qmd
-            text: "Going further · Beyond stomach contents"
+            text: "5 · DNA and visual identification (DEV)"
           - href: sessions/s6-quantitative-indicators.qmd
             text: "6 · Quantitative indicators (DEV)"
           - href: sessions/s7-data-landscape.qmd

@@ -1,44 +1,96 @@
 ---
 title: "Quantitative predator–prey indicators"
-subtitle: "DietView advanced workshop · Session 6"
+subtitle: "DietView course · Session 6 · Development version"
 format:
   revealjs:
-    footer: "ICES stomach content data (via stomachr)"
+    footer: "DietView course · Session 6 · Data: ICES Stomach Content Database (via stomachr)"
 ---
-## Learning goals
-- Composition and diversity
-- Overlap and networks
-- Turnover and interpretation
-
-## Composition and diversity
-
-Use one common rank and an explicit currency. Hill numbers are effective numbers of taxa, not counts of prey individuals.
 
 ```{r}
+#| label: setup
+#| include: false
 source("R/course-setup.R")
 source("R/course-advanced.R")
-c6 <- dv_composition(prep4,rank="family",include_na=FALSE)
-head(c6)
-dv_diversity(prep4,rank="family",currency="weight")
 ```
 
-## Overlap and networks
+## Learning goals
 
-Schoener is descriptive. Standardize taxonomic resolution and sampling support before comparing. Network weights are diet shares, not energetic flows.
+- Composition and diversity: one rank, one named currency
+- Overlap and networks: what a shared diet share means
+- Turnover between periods: compare like with like
+
+## Composition: one table, every metric
 
 ```{r}
-dv_overlap(prep4,rank="family",currency="weight",index="schoener")
-dv_network_metrics(prep4,rank="family",currency="weight",min_stomachs=20)
+#| label: composition
+c6 <- dv_composition(prep4, rank = "family", include_na = FALSE)
+unique(c6$metric)
+w <- c6[c6$metric == "pct_weight" & c6$predator_common == "Atlantic cod", ]
+head(w[order(-w$estimate), c("prey", "estimate", "n_stomachs")], 3)
 ```
 
-## Turnover and interpretation
+Read the warning: shares by number and by weight are shares of the measured
+records only. A family never weighed in a group gets `NA`, not 0.
 
-Turnover between periods is descriptive and includes sampling variation. These estimates describe change; they do not test whether it is statistically significant.
+## Diversity: effective numbers of families
+
+Hill numbers are effective numbers of taxa, not counts of prey individuals.
+`hill_2` is Levins' B; it grows with the number of stomachs, so compare
+predators sampled with similar effort.
 
 ```{r}
-dv_turnover(prep4,by="period",rank="family",min_stomachs=20)
+#| label: diversity
+d <- dv_diversity(prep4, rank = "family", currency = "weight")
+d[d$metric %in% c("richness", "hill_1", "hill_2"),
+  c("predator_common", "metric", "estimate", "n_stomachs")]
 ```
+
+## Overlap
+
+Schoener's index is descriptive and biased upwards when stomachs are few.
+Use the same rank and comparable sampling for every predator.
+
+```{r}
+#| label: overlap
+round(dv_overlap(prep4, rank = "family", currency = "weight", index = "schoener"), 2)
+```
+
+The four predators are pooled over 2022–2024: mackerel were sampled only in
+2022 and plaice only in 2023–2024.
+
+## Network
+
+Network weights are diet shares, not energy flows.
+
+```{r}
+#| label: network
+dv_network_metrics(prep4, rank = "family", currency = "weight", min_stomachs = 20)
+```
+
+## Turnover: compare like with like
+
+Mackerel appear only in 2022 and plaice only in 2023–2024. With all four
+predators, turnover would mostly measure *which predators were sampled*.
+Keep the predators sampled in both periods.
+
+```{r}
+#| label: turnover
+prep_cw <- subset_prep(prep4, prep4$data$predator_common %in% c("Atlantic cod", "Whiting"))
+dv_turnover(prep_cw, by = "period", rank = "family", min_stomachs = 20)
+```
+
+## Reading the turnover
+
+- `beta_wn` = `beta_os` (links rewired among shared prey) + `beta_st` (prey
+  gained or lost).
+- Cod went from 223 to 764 stomachs and whiting from 625 to 254: links appear
+  and disappear with sampling effort alone.
+- These indices describe change; they do not test it.
 
 ## Sources
 
-See the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.
+ICES Stomach Content Database, ICES, Copenhagen; extract distributed with the
+R package stomachr (Lindmark 2026). Methods and references: the
+[diet metrics article](https://sosthenea.github.io/DietView/dev/articles/diet-metrics.html)
+and the [case studies](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html)
+(development version).

@@ -1,14 +1,17 @@
 ---
 title: "6 · Quantitative predator–prey indicators"
-subtitle: "Optional · 90 minutes · updated DietView DEV"
+description: "Diet composition, diversity, overlap and turnover"
+subtitle: "Optional · 90 minutes · DietView development version"
 ---
-Install the updated development package (including case-study files). This module is independent of the stable core.
+How similar are the diets of two predators? We'll use ICES stomach-content records to compare what they eat. You'll calculate diet composition, diversity and overlap, then explore prey sharing and turnover. As you compare results, check which taxonomic rank the records can support.
 
-- 0:00–0:20: concepts and demonstration.
-- 0:20–0:55: guided analysis.
-- 0:55–1:20: practical exercises.
-- 1:20–1:30: interpretation and discussion.
+Before you start, [install the development version of DietView](../00-install.qmd).
+
+- 0:00–0:20: Choose a measure and taxonomic rank.
+- 0:20–0:55: Compare diets using the ICES records.
+- 0:55–1:20: Try the exercises.
+- 1:20–1:30: Discuss what changes when prey identifications are less precise.
 
 [Slides](../slides/20-quantitative-indicators.qmd) · [Exercises](../exercises/10-exercise-quantitative.qmd) · [Answers](../exercises/10-exercise-quantitative-answers.qmd) · [Trainer notes](../trainer/08-advanced-notes.qmd)
 
-See the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.
+See the [DietView case studies](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) for data sources and interpretation notes.

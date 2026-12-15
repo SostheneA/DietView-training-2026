@@ -1,6 +1,6 @@
 ---
 title: "Hard parts and estimated diets"
-subtitle: "DietView advanced workshop · Session 7"
+subtitle: "DietView course · Session 7 · Development version"
 format:
   revealjs:
     footer: "Thomas et al. (2022); QFASA example; MixSIAR example"
@@ -25,7 +25,7 @@ head(f[order(-f$pct_fo),c("taxon","pct_fo")])
 
 ## Fatty acids: estimated contributions
 
-QFASA example data: repeated individual IDs across years. Positive estimates are not observed detections.
+Example dataset from the QFASA package, not a described field population; seal IDs repeat across years. Positive estimates are not observed detections.
 
 ```{r}
 q <- advanced_qfasa()

@@ -188,7 +188,7 @@ asv <- data.frame(
   S1 = c(500, 120, 30, 10), S2 = c(0, 0, 800, 40), S3 = c(60, 0, 0, 5))
 
 long <- dv_wide_to_long(asv, taxa_in = "rows", id_cols = c("asv", "taxonomy"),
-                     sample_col = "sample", value_col = "reads",
+                     sample = "sample", value = "reads",
                      collapse_by = "taxonomy")
 long <- dv_parse_lineage(long, col = "taxonomy")
 long[, c("sample", "reads", "prey_name", "family", "species")]

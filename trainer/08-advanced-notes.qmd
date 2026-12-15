@@ -2,10 +2,32 @@
 title: "Advanced modules · Trainer notes"
 ---
 ## Preparation
-Install the updated DietView DEV including case-study files; run both worked answer scripts before the workshop. No live external service is required. Keep the existing four core sessions and optional DNA module intact.
+Install the DietView development version, which includes the case-study files
+(`pak::pak("SostheneA/DietView@DietView_dev")`), and run both answer pages
+before the workshop. No external service is needed. The four core sessions and
+the optional DNA module are unchanged.
 
 ## Session 6
-Use the same ICES cleaned objects as sessions 1–4. Ask participants to explain why sample support, currency and taxonomic rank matter before interpreting diversity, overlap or networks. No inferential models are fitted.
+Use the same cleaned ICES objects as sessions 1–4. Before interpreting
+diversity, overlap or networks, ask participants why sampling effort, currency
+and taxonomic rank matter. No inferential model is fitted.
+
+Points to bring out:
+
+- `dv_composition()` warns that the shares by number and by weight use only
+  the measured records. A family never weighed gets `NA`, not 0.
+- `hill_2` is Levins' B and grows with the number of stomachs; compare
+  predators sampled with similar effort.
+- In this extract mackerel were sampled only in 2022 and plaice only in
+  2023–2024. A turnover over the four predators would mostly measure which
+  predators were sampled: exercise 6.3 restricts it to cod and whiting.
+  Effort also changed a lot for those two (cod up, whiting down), which by
+  itself creates and removes links.
 
 ## Session 7
-Have participants distinguish hard-part detections, relative reads and estimated contributions. Check the independent frequency and proportion calculations. Do not present posterior means as measurements of prey mass or infer occurrence from positive mixing-model estimates. Use the case-study articles for deeper study.
+Have participants tell apart hard-part detections, relative reads and
+estimated contributions. Check the independent frequency and proportion
+calculations. Do not present posterior means as measured prey mass, and do not
+infer occurrence from positive mixing-model estimates. The QFASA file is the
+package's example dataset, not a described field population. Use the
+case-study articles for deeper study.

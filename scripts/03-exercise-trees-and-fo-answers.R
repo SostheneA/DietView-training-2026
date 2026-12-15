@@ -128,7 +128,8 @@ c(records_without_count  = sum(is.na(prep_cod$data$prey_count)),
 #   fragments) contribute 0, so the `NA` wedge shrinks; prey eaten many at a
 #   time (small crustaceans, brittle stars, amphipods) gain.
 # - **Weight**: fish (Teleostei) dominate: few records, heavy items; small
-#   crustaceans shrink. Records without a weight count as 0 g.
+#   crustaceans shrink. Records without a weight add 0 g (a node none of whose
+#   records was weighed has `pct_w` `NA`).
 # - **Records** sit in between: each record counts once, whatever it holds.
 
 # ---- ans-2-2-numbers ----

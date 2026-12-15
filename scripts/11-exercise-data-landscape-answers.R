@@ -18,7 +18,7 @@ head(f[order(-f$pct_fo),c("taxon","pct_fo")])
 
 # ==== 7.2 Fatty acids: estimated contributions ====
 
-# QFASA example data: repeated individual IDs across years. Positive estimates are not observed detections.
+# Example dataset from the QFASA package, not a described field population; seal IDs repeat across years. Positive estimates are not observed detections.
 
 q <- advanced_qfasa()
 f <- dv_foodweb(q$prep,rank="source",by="Year")
@@ -44,7 +44,7 @@ dv_overlap(s$prep,rank="source",group="region",currency="weight",index="schoener
 
 # Hard parts: [Thomas et al. (2022)](https://doi.org/10.1038/s41597-022-01152-5), [CC0 source table](https://doi.org/10.6084/m9.figshare.16606634.v1). QFASA and MixSIAR examples are documented in the relevant DietView case studies. The isotope values come from the [MixSIAR output tutorial](https://brianstock.github.io/MixSIAR/articles/modify_output.html), a reconstruction rather than original field data.
 
-# ==== Volume: a small illustrative example ====
+# ==== 7.4 Volume ====
 
 # Volume is measured, not an estimated contribution. Never relabel mL as grams.
 

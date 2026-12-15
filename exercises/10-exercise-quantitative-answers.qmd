@@ -2,33 +2,92 @@
 title: "Session 6 · Worked answers"
 ---
 
-## 6.1 Composition and diversity
-
-Use one common rank and an explicit currency. Hill numbers are effective numbers of taxa, not counts of prey individuals.
-
 ```{r}
+#| label: setup
+#| message: false
 source("R/course-setup.R")
 source("R/course-advanced.R")
-c6 <- dv_composition(prep4,rank="family",include_na=FALSE)
-head(c6)
-dv_diversity(prep4,rank="family",currency="weight")
 ```
+
+## 6.1 Composition and diversity
+
+```{r}
+#| label: ans-6-1-composition
+c6 <- dv_composition(prep4, rank = "family", include_na = FALSE)
+unique(c6$metric)
+w <- c6[c6$metric == "pct_weight" & c6$predator_common == "Atlantic cod", ]
+top <- head(w[order(-w$estimate), c("prey", "estimate", "n_stomachs")], 3)
+top
+```
+
+By weight, the cod diet is dominated by `r top$prey[1]`
+(`r round(top$estimate[1])`%), `r top$prey[2]` and `r top$prey[3]`. The
+warning says that the shares by number and by weight are computed over the
+records that have a count or a weight; a family never weighed in a group gets
+`NA`, never 0. Report how many records were measured next to the shares.
+
+```{r}
+#| label: ans-6-1-diversity
+d <- dv_diversity(prep4, rank = "family", currency = "weight")
+hd <- d[d$metric %in% c("richness", "hill_1", "hill_2"),
+        c("predator_common", "metric", "estimate", "n_stomachs")]
+hd
+```
+
+Mackerel eat few families (an effective number close to 1: one family carries
+almost all the weight); plaice have the broadest diet. `hill_2` is Levins' B:
+it grows with the number of stomachs, so a predator sampled with fewer
+stomachs looks narrower than it is. Compare predators with similar
+`n_stomachs`, or subsample to a common number.
 
 ## 6.2 Overlap and networks
 
-Schoener is descriptive. Standardize taxonomic resolution and sampling support before comparing. Network weights are diet shares, not energetic flows.
-
 ```{r}
-dv_overlap(prep4,rank="family",currency="weight",index="schoener")
-dv_network_metrics(prep4,rank="family",currency="weight",min_stomachs=20)
+#| label: ans-6-2-overlap
+ov <- dv_overlap(prep4, rank = "family", currency = "weight", index = "schoener")
+round(ov, 2)
 ```
 
-## 6.3 Turnover and interpretation
-
-Turnover between periods is descriptive and includes sampling variation. These estimates describe change; they do not test whether it is statistically significant.
+Cod and whiting overlap most (`r round(ov["Atlantic cod", "Whiting"], 2)`).
+Mackerel were sampled only in 2022 and plaice only in 2023–2024, so the
+mackerel–plaice overlap compares diets from different years. Schoener's index
+is also biased upwards when stomachs are few.
 
 ```{r}
-dv_turnover(prep4,by="period",rank="family",min_stomachs=20)
+#| label: ans-6-2-network
+dv_network_metrics(prep4, rank = "family", currency = "weight", min_stomachs = 20)
 ```
 
-See the [DietView case studies (development version)](https://sosthenea.github.io/DietView/dev/articles/stomach-content-case-studies.html) and its case studies for data citations, assumptions and limitations.
+`connectance` is the share of the possible predator–family links that are
+observed. The weights are diet shares, not energy flows, and the number of
+links grows with the number of stomachs.
+
+## 6.3 Turnover between periods
+
+```{r}
+#| label: ans-6-3-effort
+tapply(prep4$data$stomach_id,
+       list(prep4$data$period, prep4$data$predator_common),
+       function(x) length(unique(x)))
+```
+
+Mackerel exist only in 2022 and plaice only in 2023–2024: with all four
+predators, every mackerel link is "lost" and every plaice link is "gained".
+The turnover would measure the change in sampled predators, not in diets.
+
+```{r}
+#| label: ans-6-3-turnover
+prep_cw <- subset_prep(prep4, prep4$data$predator_common %in% c("Atlantic cod", "Whiting"))
+tv <- dv_turnover(prep_cw, by = "period", rank = "family", min_stomachs = 20)
+tv
+b <- setNames(tv$estimate, tv$metric)
+```
+
+For cod and whiting, `beta_wn` = `r round(b[["beta_wn"]], 2)`: `r round(b[["beta_os"]], 2)` comes
+from links rewired among shared prey (`beta_os`) and `r round(b[["beta_st"]], 2)` from
+prey gained or lost (`beta_st`). Effort changed a lot between the periods
+(cod went up, whiting went down), and rare prey are found or missed with
+effort alone. These indices describe change; they do not test it.
+
+Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed
+with the R package stomachr (Lindmark 2026).

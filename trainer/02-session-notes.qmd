@@ -83,7 +83,8 @@ Deck: [06-diet-tree](../slides/06-diet-tree.qmd). Exercises 2.1–2.2:
 - Currencies: records (default: each record counts 1), numbers
   (`dv_tree(prep, currency = "numbers")`: each record counts its `count`;
   records without a count add 0, with a warning), weight (`pct_w`; records
-  without a weight add 0 g).
+  without a weight add 0 g, and a node with no weighed record has `pct_w`
+  `NA`).
 - Tree functions take rank **labels** ("Class"); `dv_foodweb()`,
   `dv_summary()`, `dv_diet_matrix()` and `dv_overlap()` take rank
   **columns** ("class"). Expect this mistake ten times today.
@@ -115,8 +116,8 @@ node NA? And how many NA rows does the Class ring have?"
 ## Common mistakes and how to unblock
 - Comparing floating-point sums with `==`: use `isTRUE(all.equal(...))` for
   weights and percentages.
-- Summing the weight with `NA`s: `sum(..., na.rm = TRUE)` (the tree counts
-  missing weights as 0).
+- Summing the weight with `NA`s: `sum(..., na.rm = TRUE)` (in `value_w` the
+  tree adds missing weights as 0; `pct_w` is `NA` for a node never weighed).
 - For (3), `aggregate(cbind(value_occ, value_w, value_item) ~ parent, data =
   tree[tree$parent != "", ], FUN = sum)`, then match to the parents' ids.
 - For (5), merging by-hand class shares with `dv_rank_table()` without first

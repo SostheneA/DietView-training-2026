@@ -1,6 +1,6 @@
 ---
 title: "Schedule"
-subtitle: "Four half-days of 2 h 30, ten hours in all"
+subtitle: "10 hours of core training plus 4 hours and 15 minutes of optional sessions"
 listing:
   - id: sessions
     contents:
@@ -69,7 +69,7 @@ coverage are in the [course plan](00-plan.qmd).
 | 1:35–2:20 | Extending and reproducing; capstone | [16](slides/16-shiny-and-extending.qmd) | [4.4](exercises/08-exercise-capstone.qmd) | [answers](exercises/08-exercise-capstone-answers.qmd) |
 | 2:20–2:30 | Wrap-up, evaluation, getting help | [17](slides/17-wrap-up.qmd) | — | — |
 
-### Going further · Beyond stomach contents (optional)
+### Session 5 · DNA and visual identification (optional)
 
 About 75 minutes, after session 4 or as self-study. Needs the development
 version of DietView (`pak::pak("SostheneA/DietView@DietView_dev")`).
@@ -79,13 +79,11 @@ version of DietView (`pak::pak("SostheneA/DietView@DietView_dev")`).
 | 0:00–0:35 | From DNA reads to a diet | [18](slides/18-dna-reads.qmd) | [5.1–5.2](exercises/09-exercise-beyond-stomachs.qmd) | [answers](exercises/09-exercise-beyond-stomachs-answers.qmd) |
 | 0:35–1:15 | Two methods, the same stomachs | [19](slides/19-two-methods.qmd) | [5.3–5.4](exercises/09-exercise-beyond-stomachs.qmd) | [answers](exercises/09-exercise-beyond-stomachs-answers.qmd) |
 
+### Sessions 6 and 7 (optional) {#optional-sessions}
 
-## Optional advanced track (development version)
+Allow 90 minutes for each session. Use the [development version](00-install.qmd) for both.
 
-The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.
-
-- Session 5: DNA and paired-method comparisons.
-- Session 6: quantitative predator–prey indicators.
-- Session 7: hard-part detections and estimated diet contributions.
-
-See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.
+| Session | Slides | Exercises | Answers |
+|:--|:--|:--|:--|
+| [6 · Quantitative indicators](sessions/s6-quantitative-indicators.qmd) | [20](slides/20-quantitative-indicators.qmd) | [Compare diets](exercises/10-exercise-quantitative.qmd) | [Worked example](exercises/10-exercise-quantitative-answers.qmd) |
+| [7 · Prey remains and estimated diets](sessions/s7-data-landscape.qmd) | [21](slides/21-other-measurements.qmd) | [Interpret the evidence](exercises/11-exercise-data-landscape.qmd) | [Worked example](exercises/11-exercise-data-landscape-answers.qmd) |

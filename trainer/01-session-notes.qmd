@@ -357,10 +357,9 @@ at phylum?"
 lookup with the frozen lineage.
 
 **How to introduce it.** Run it offline (the default, `ONLINE` is `FALSE`).
-"The rehearsal replaces the four `worrms` functions DietView calls by
+"The rehearsal replaces the `worrms` functions DietView calls by
 look-ups in the frozen lineage. Read the fake functions: they show what
-DietView expects back. The log and the report work exactly as online; they
-just say nothing about WoRMS itself." If time is short, build `few` together
+DietView expects back. The example shows how to read the log. It cannot verify a live WoRMS match." If time is short, build `few` together
 on the projector and let participants read the log.
 
 If you go online (optional): set `ONLINE <- TRUE` and source

@@ -31,10 +31,11 @@ share next to them.
 They answer different questions: how often a prey is encountered (%FO), how
 much of the sorted material it is (record share), how many individuals (%N,
 which needs counts and drops records without one), how much mass (%W, which
-favours big prey and counts records without weight as 0). Report at least two,
-always named. DietView does not compute composite indices (IRI, %PSIRI); you
-can compute them from `dv_foodweb()`, which gives %FO, %N and %W of every
-prey side by side, if your field expects them.
+favours big prey and is computed over the weighed records only). Report at
+least two, always named. DietView 0.1.0 does not compute composite indices
+(IRI, %PSIRI); you can compute them from `dv_foodweb()`, which gives %FO, %N
+and %W of every prey side by side. The development version computes them with
+`dv_composition()` (optional session 6).
 
 ### What about pooled stomachs? {#pooled}
 

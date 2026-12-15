@@ -30,13 +30,14 @@ remotes::install_github("SostheneA/DietView")
 This also installs the packages DietView needs (dplyr, plotly, htmltools,
 jsonlite, knitr).
 
-For the optional **Going further** module only, install the development
-version instead (it contains everything of 0.1.0, plus the DNA tools):
+For **sessions 5, 6 or 7**, use the development version for the whole course. Restart R before installing it if you have already loaded DietView.
 
 ```r
 pak::pak("SostheneA/DietView@DietView_dev")
 packageVersion("DietView")   # 0.1.0.9000 or later
 ```
+
+After installation, restart R. For sessions 6 and 7, run `source("R/course-advanced.R")` from the course project. If the examples are missing, reinstall from the development branch and restart R.
 
 ## 3. Other packages
 
@@ -124,13 +125,3 @@ to switch them on).
 - Articles (extending, covariates, tour, exploration, within-rank-na,
   species-cards, shiny-app): <https://sosthenea.github.io/DietView/articles/>.
 - Issues: <https://github.com/SostheneA/DietView/issues>.
-
-## Optional advanced track (development version)
-
-The stable 0.1.0 core remains four sessions / 10 hours. Optional sessions 5–7 add 75 + 90 + 90 minutes. The entire site must be rendered using the updated development package with case-study files; individual core materials can still be used with 0.1.0.
-
-- Session 5: DNA and paired-method comparisons.
-- Session 6: quantitative predator–prey indicators.
-- Session 7: hard-part detections and estimated diet contributions.
-
-See the session pages for slides, exercises, answers and trainer notes. The original cheat sheet covers the stable core only.
