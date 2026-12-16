@@ -16,7 +16,7 @@ toc-depth: 2
 This module uses functions that are not in DietView 0.1.0. Install the
 development version before starting:
 `pak::pak("SostheneA/DietView@DietView_dev")`, then check that
-`packageVersion("DietView")` is 0.1.0.9000 or later. Functions and arguments
+`packageVersion("DietView")` is 0.2.0 or later. Functions and arguments
 may still change before its release.
 :::
 

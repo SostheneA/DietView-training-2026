@@ -107,7 +107,7 @@ reproducible.
 ## Going further · Beyond stomach contents (optional)
 
 About 75 minutes, after session 4 or as self-study. It uses the development
-version of DietView (0.1.0.9000), installed with
+version of DietView (0.2.0), installed with
 `pak::pak("SostheneA/DietView@DietView_dev")`, and its example data: the
 visual and COI metabarcoding diets of the same 185 beaked redfish stomachs
 (Brown-Vuillemin et al. 2025) and the harbour seal scats of the Salish Sea

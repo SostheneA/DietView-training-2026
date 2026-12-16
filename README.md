@@ -60,8 +60,5 @@ The ICES data policy and terms of use apply
 (`data/raw/ICES_data_terms_Disclaimer.txt`); stomachr and DietView are under
 the MIT licence. See `data.qmd` for details.
 
-The layout follows the
-[sdmTMB DSAF 2026 workshop](https://github.com/sdmTMB/sdmTMB-DSAF-2026).
-
 `extras/powerpoint/` holds the same course as four PowerPoint decks with speaker
 notes, for rooms without a browser. The Quarto decks in `slides/` are the reference.

@@ -34,7 +34,7 @@ For **sessions 5, 6 or 7**, use the development version for the whole course. Re
 
 ```r
 pak::pak("SostheneA/DietView@DietView_dev")
-packageVersion("DietView")   # 0.1.0.9000 or later
+packageVersion("DietView")   # 0.2.0 or later
 ```
 
 After installation, restart R. For sessions 6 and 7, run `source("R/course-advanced.R")` from the course project. If the examples are missing, reinstall from the development branch and restart R.

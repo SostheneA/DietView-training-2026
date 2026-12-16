@@ -53,6 +53,3 @@ package stomachr (Lindmark 2026).
 
 The ICES data policy and terms of use apply; see [Data](data.qmd). stomachr and
 DietView are under the MIT licence.
-
-This project's layout follows the
-[sdmTMB DSAF 2026 workshop](https://github.com/sdmTMB/sdmTMB-DSAF-2026).
