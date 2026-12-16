@@ -16,7 +16,7 @@ num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mar
 
 # ---- ans-setup ----
 library(DietView)
-stopifnot(packageVersion("DietView") >= "0.1.0.9000")
+stopifnot(packageVersion("DietView") >= "0.2.0")
 ranks <- c("kingdom", "phylum", "class", "order", "family", "genus", "species")
 lin <- gsl_redfish_lineage[c("prey_name", ranks)]
 spec_v <- dv_spec(predator = "predator", predator_latin = "predator_latin",

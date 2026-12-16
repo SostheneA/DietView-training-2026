@@ -350,10 +350,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Exercises: <a href="../exercises/09-exercise-beyond-stomachs.html">09-exercise-beyond-stomachs</a>. Every chunk below is run when the site is rendered, with DietView 0.1.0.9000, so the numbers on this page are the ones your code should give. The one random step uses <code>seed = 2025</code>.</p>
+<p>Exercises: <a href="../exercises/09-exercise-beyond-stomachs.html">09-exercise-beyond-stomachs</a>. Every chunk below is run when the site is rendered, with DietView 0.2.0, so the numbers on this page are the ones your code should give. The one random step uses <code>seed = 2025</code>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DietView)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">packageVersion</span>(<span class="st">"DietView"</span>) <span class="sc">&gt;=</span> <span class="st">"0.1.0.9000"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">packageVersion</span>(<span class="st">"DietView"</span>) <span class="sc">&gt;=</span> <span class="st">"0.2.0"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ranks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"kingdom"</span>, <span class="st">"phylum"</span>, <span class="st">"class"</span>, <span class="st">"order"</span>, <span class="st">"family"</span>, <span class="st">"genus"</span>, <span class="st">"species"</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>lin <span class="ot">&lt;-</span> gsl_redfish_lineage[<span class="fu">c</span>(<span class="st">"prey_name"</span>, ranks)]</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>spec_v <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator"</span>, <span class="at">predator_latin =</span> <span class="st">"predator_latin"</span>,</span>
@@ -1054,7 +1054,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-setup</span></span>
 <span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DietView)</span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">packageVersion</span>(<span class="st">"DietView"</span>) <span class="sc">&gt;=</span> <span class="st">"0.1.0.9000"</span>)</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">packageVersion</span>(<span class="st">"DietView"</span>) <span class="sc">&gt;=</span> <span class="st">"0.2.0"</span>)</span>
 <span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>ranks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"kingdom"</span>, <span class="st">"phylum"</span>, <span class="st">"class"</span>, <span class="st">"order"</span>, <span class="st">"family"</span>, <span class="st">"genus"</span>, <span class="st">"species"</span>)</span>
 <span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>lin <span class="ot">&lt;-</span> gsl_redfish_lineage[<span class="fu">c</span>(<span class="st">"prey_name"</span>, ranks)]</span>
 <span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>spec_v <span class="ot">&lt;-</span> <span class="fu">dv_spec</span>(<span class="at">predator =</span> <span class="st">"predator"</span>, <span class="at">predator_latin =</span> <span class="st">"predator_latin"</span>,</span>
