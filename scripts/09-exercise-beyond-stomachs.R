@@ -23,7 +23,7 @@ library(DietView)
 # `dv_parse_lineage()`). Install the development version first:
 
 # pak::pak("SostheneA/DietView@DietView_dev")
-# packageVersion("DietView")   # 0.1.0.9000 or later
+# packageVersion("DietView")   # 0.2.0 or later
 
 # Functions and arguments may still change before its release. The course
 # objects of `R/course-setup.R` are not used here: the data ship with the
@@ -38,7 +38,7 @@ library(DietView)
 
 # ---- ex-setup ----
 library(DietView)
-stopifnot(packageVersion("DietView") >= "0.1.0.9000")
+stopifnot(packageVersion("DietView") >= "0.2.0")
 ranks <- c("kingdom", "phylum", "class", "order", "family", "genus", "species")
 lin <- gsl_redfish_lineage[c("prey_name", ranks)]
 

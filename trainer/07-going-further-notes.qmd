@@ -11,7 +11,7 @@ Trainer notes — not for participants.
 
 - Every laptop needs the **development version**:
   `pak::pak("SostheneA/DietView@DietView_dev")`, then
-  `packageVersion("DietView")` 0.1.0.9000 or later. Check it at the break
+  `packageVersion("DietView")` 0.2.0 or later. Check it at the break
   before the module: installing from GitHub on a locked-down laptop can take
   ten minutes or fail behind a proxy.
 - Participants who stay on 0.1.0 can follow the decks and read the answers

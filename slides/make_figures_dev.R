@@ -1,5 +1,5 @@
 # DietView course - figure of the "Going further" module (session 5)
-# Needs the development version of DietView (0.1.0.9000 or later):
+# Needs the development version of DietView (0.2.0 or later):
 #   pak::pak("SostheneA/DietView@DietView_dev")
 # Run from the course root: Rscript slides/make_figures_dev.R
 

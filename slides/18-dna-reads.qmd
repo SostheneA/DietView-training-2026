@@ -40,7 +40,7 @@ num <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mar
   stomachs.
 - Diet studies now also use **DNA metabarcoding** of stomachs and scats, often
   next to visual examination.
-- The development version of DietView (0.1.0.9000) reads those data into the
+- The development version of DietView (0.2.0) reads those data into the
   same prepared object, so every tool of the course applies.
 
 ::: {.key}
@@ -51,7 +51,7 @@ still change before its release.
 
 ::: notes
 Optional module, about 75 minutes, after session 4 or as self-study. Check
-that `packageVersion("DietView")` is 0.1.0.9000 or later on every laptop
+that `packageVersion("DietView")` is 0.2.0 or later on every laptop
 before starting: the new functions do not exist in 0.1.0.
 :::
 

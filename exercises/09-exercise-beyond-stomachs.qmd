@@ -28,7 +28,7 @@ This module uses functions that are not in DietView 0.1.0
 
 ```r
 pak::pak("SostheneA/DietView@DietView_dev")
-packageVersion("DietView")   # 0.1.0.9000 or later
+packageVersion("DietView")   # 0.2.0 or later
 ```
 
 Functions and arguments may still change before its release. The course
@@ -47,7 +47,7 @@ frozen WoRMS lineage for both (`gsl_redfish_lineage`); Brown-Vuillemin et al.
 #| label: ex-setup
 #| eval: false
 library(DietView)
-stopifnot(packageVersion("DietView") >= "0.1.0.9000")
+stopifnot(packageVersion("DietView") >= "0.2.0")
 ranks <- c("kingdom", "phylum", "class", "order", "family", "genus", "species")
 lin <- gsl_redfish_lineage[c("prey_name", ranks)]
 

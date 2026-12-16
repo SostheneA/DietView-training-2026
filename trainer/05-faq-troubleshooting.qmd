@@ -50,8 +50,8 @@ with the haul as sampling unit in `dv_diet_matrix()`). State which.
 ### How do I cite DietView? {#cite}
 
 Run `citation("DietView")` (also in `CITATION.cff`). The current entry is a
-software manual (Akia 2026, R package version 0.1.0, with a placeholder DOI
-until a Zenodo DOI exists). Cite also: the data source (for the course data,
+software manual (Akia 2026), with the version you installed (0.1.0, or 0.2.0 for
+the development version); it has no DOI yet. Cite also: the data source (for the course data,
 the ICES attribution on the [Data](../data.qmd) page); WoRMS if you used it
 (WoRMS Editorial Board, doi:10.14284/170), with the `worrms` version and the
 retrieval date from the taxonomy log; the lineage file you froze, with its
