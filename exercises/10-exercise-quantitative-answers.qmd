@@ -36,8 +36,7 @@ hd
 
 Mackerel eat few families (an effective number close to 1: one family carries
 almost all the weight); plaice have the broadest diet. `hill_2` is Levins' B:
-it grows with the number of stomachs, so a predator sampled with fewer
-stomachs looks narrower than it is. Compare predators with similar
+it depends on relative prey shares. With shares of 0.5 and 0.5 it equals 2. Adding a stomach can shift those shares to 0.9 and 0.1, reducing it to about 1.22. Compare predators with similar
 `n_stomachs`, or subsample to a common number.
 
 ## 6.2 Overlap and networks

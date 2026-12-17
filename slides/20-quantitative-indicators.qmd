@@ -35,8 +35,7 @@ records only. A family never weighed in a group gets `NA`, not 0.
 ## Diversity: effective numbers of families
 
 Hill numbers are effective numbers of taxa, not counts of prey individuals.
-`hill_2` is Levins' B; it grows with the number of stomachs, so compare
-predators sampled with similar effort.
+`hill_2` is Levins' B; it depends on relative prey shares. More stomachs can increase or decrease the estimate, or leave it unchanged. Compare sampling effort and uncertainty.
 
 ```{r}
 #| label: diversity

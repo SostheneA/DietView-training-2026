@@ -28,7 +28,7 @@ remotes::install_github("SostheneA/DietView")
 ```
 
 This also installs the packages DietView needs (dplyr, plotly, htmltools,
-jsonlite, knitr).
+jsonlite). Install knitr explicitly for this course.
 
 For **sessions 5, 6 or 7**, use the development version for the whole course. Restart R before installing it if you have already loaded DietView.
 
@@ -37,14 +37,14 @@ pak::pak("SostheneA/DietView@DietView_dev")
 packageVersion("DietView")   # 0.2.0 or later
 ```
 
-After installation, restart R. For sessions 6 and 7, run `source("R/course-advanced.R")` from the course project. If the examples are missing, reinstall from the development branch and restart R.
+After installation, restart R. For sessions 5–7, run `options(dietview.advanced = TRUE)` before sourcing `setup/check_setup.R`. For sessions 6 and 7, run `source("R/course-advanced.R")` from the course project. If the examples are missing, reinstall from the development branch and restart R.
 
 ## 3. Other packages
 
 Required (the offline WoRMS rehearsal of exercise 1.4 uses testthat):
 
 ```r
-install.packages("testthat")
+install.packages(c("testthat", "knitr", "worrms"))
 ```
 
 Optional, needed by some exercises:
@@ -53,7 +53,7 @@ Optional, needed by some exercises:
 install.packages(c("vegan",       # NMDS and PERMANOVA (exercise 3.4)
                    "rmarkdown",   # self-contained dashboards, capstone report (4.1, 4.4)
                    "shiny", "DT", # the Shiny explorer (4.3)
-                   "worrms",      # exercise 1.4 (offline rehearsal and online WoRMS)
+                   "ragg",        # ragg_png for exercise page rendering
                    "withr",
                    "here"))       # finds the project folder (R/course-setup.R has a fallback)
 ```

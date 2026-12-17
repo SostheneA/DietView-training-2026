@@ -16,8 +16,7 @@ Points to bring out:
 
 - `dv_composition()` warns that the shares by number and by weight use only
   the measured records. A family never weighed gets `NA`, not 0.
-- `hill_2` is Levins' B and grows with the number of stomachs; compare
-  predators sampled with similar effort.
+- `hill_2` is Levins' B and depends on prey shares. Duplicating every stomach leaves it unchanged. A new dominant prey can reduce it. Compare effort and uncertainty.
 - In this extract mackerel were sampled only in 2022 and plaice only in
   2023–2024. A turnover over the four predators would mostly measure which
   predators were sampled: exercise 6.3 restricts it to cod and whiting.

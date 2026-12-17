@@ -19,7 +19,7 @@ For sessions 5–7 or a full website build, install the development version with
 2. Install the packages (see `00-install.qmd`) and check them:
    `source("setup/check_setup.R")`.
 3. Do the exercises: `exercises/NN-exercise-*.qmd`, or the plain R versions
-   in `scripts/`. Each one starts with `source("R/course-setup.R")`.
+   in `scripts/`. Run the setup lines in each file. Fill the blanks in learner scripts before running them. Worked answers can be run directly.
 4. Build and browse the site: `source("make.R")` (or `Rscript make.R`), then
    open `_site/index.html`; or run `quarto preview`.
 
