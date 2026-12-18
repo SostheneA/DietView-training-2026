@@ -51,6 +51,10 @@ local({
              "# Run it from the project folder (open DietView-training-2026.Rproj).",
              "# Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed",
              "# with the R package stomachr (Lindmark 2026).", "")
+    if (grepl("^09-", basename(qmd))) {
+      out[3:4] <- c("# Data: see the DietView documentation for gsl_redfish_* and salish_seal_*.",
+                    "# Visual stomach contents and DNA metabarcoding.")
+    }
     if (grepl("^11-", basename(qmd))) {
       out[3:4] <- c("# Data: see the exercise page for sources and citations.",
                     "# Hard parts, QFASA and MixSIAR examples.")
@@ -85,7 +89,10 @@ local({
     }
     out <- out[!(c(FALSE, out[-1] == "" & out[-length(out)] == ""))]   # squeeze blank lines
     dir.create(dirname(r), showWarnings = FALSE, recursive = TRUE)
-    writeLines(out, r, useBytes = TRUE)
+    # Binary mode preserves LF on Windows and Unix.
+    con <- file(r, open = "wb")
+    tryCatch(writeLines(enc2utf8(out), con, useBytes = TRUE),
+             finally = close(con))
     r
   }
   ex <- list.files("exercises", pattern = "^[0-9]{2}-exercise-.*\\.qmd$", full.names = TRUE)
