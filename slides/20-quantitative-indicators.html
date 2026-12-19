@@ -236,7 +236,7 @@
 </section>
 <section class="slide level2">
 <h2>Diversity: effective numbers of families</h2>
-<p>Hill numbers are effective numbers of taxa, not counts of prey individuals. <code>hill_2</code> is Levins’ B; it grows with the number of stomachs, so compare predators sampled with similar effort.</p>
+<p>Hill numbers are effective numbers of taxa, not counts of prey individuals. <code>hill_2</code> is Levins’ B; it depends on relative prey shares. More stomachs can increase or decrease the estimate, or leave it unchanged. Compare sampling effort and uncertainty.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">dv_diversity</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>)</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>d[d<span class="sc">$</span>metric <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"richness"</span>, <span class="st">"hill_1"</span>, <span class="st">"hill_2"</span>),</span>

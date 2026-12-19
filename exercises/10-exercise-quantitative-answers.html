@@ -395,7 +395,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 25           Whiting   hill_1    5.922        892</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 26           Whiting   hill_2    3.676        892</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Mackerel eat few families (an effective number close to 1: one family carries almost all the weight); plaice have the broadest diet. <code>hill_2</code> is Levins’ B: it grows with the number of stomachs, so a predator sampled with fewer stomachs looks narrower than it is. Compare predators with similar <code>n_stomachs</code>, or subsample to a common number.</p>
+<p>Mackerel eat few families (an effective number close to 1: one family carries almost all the weight); plaice have the broadest diet. <code>hill_2</code> is Levins’ B: it depends on relative prey shares. With shares of 0.5 and 0.5 it equals 2. Adding a stomach can shift those shares to 0.9 and 0.1, reducing it to about 1.22. Compare predators with similar <code>n_stomachs</code>, or subsample to a common number.</p>
 </section>
 <section id="overlap-and-networks" class="level2">
 <h2 class="anchored" data-anchor-id="overlap-and-networks">6.2 Overlap and networks</h2>
@@ -973,61 +973,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>Mackerel eat few families (an effective number close to 1: one family carries</span>
 <span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>almost all the weight); plaice have the broadest diet. <span class="in">`hill_2`</span> is Levins' B:</span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>it grows with the number of stomachs, so a predator sampled with fewer</span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>stomachs looks narrower than it is. Compare predators with similar</span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="in">`n_stomachs`</span>, or subsample to a common number.</span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6.2 Overlap and networks</span></span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-2-overlap</span></span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>ov <span class="ot">&lt;-</span> <span class="fu">dv_overlap</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>, <span class="at">index =</span> <span class="st">"schoener"</span>)</span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ov, <span class="dv">2</span>)</span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>Cod and whiting overlap most (<span class="in">`r round(ov["Atlantic cod", "Whiting"], 2)`</span>).</span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>Mackerel were sampled only in 2022 and plaice only in 2023–2024, so the</span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>mackerel–plaice overlap compares diets from different years. Schoener's index</span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>is also biased upwards when stomachs are few.</span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-2-network</span></span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_network_metrics</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>, <span class="at">min_stomachs =</span> <span class="dv">20</span>)</span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="in">`connectance`</span> is the share of the possible predator–family links that are</span>
-<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>observed. The weights are diet shares, not energy flows, and the number of</span>
-<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>links grows with the number of stomachs.</span>
-<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6.3 Turnover between periods</span></span>
-<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-3-effort</span></span>
-<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>stomach_id,</span>
-<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>       <span class="fu">list</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>period, prep4<span class="sc">$</span>data<span class="sc">$</span>predator_common),</span>
-<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>       <span class="cf">function</span>(x) <span class="fu">length</span>(<span class="fu">unique</span>(x)))</span>
-<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>Mackerel exist only in 2022 and plaice only in 2023–2024: with all four</span>
-<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>predators, every mackerel link is "lost" and every plaice link is "gained".</span>
-<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>The turnover would measure the change in sampled predators, not in diets.</span>
-<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-3-turnover</span></span>
-<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>prep_cw <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep4, prep4<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>))</span>
-<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>tv <span class="ot">&lt;-</span> <span class="fu">dv_turnover</span>(prep_cw, <span class="at">by =</span> <span class="st">"period"</span>, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">min_stomachs =</span> <span class="dv">20</span>)</span>
-<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>tv</span>
-<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">setNames</span>(tv<span class="sc">$</span>estimate, tv<span class="sc">$</span>metric)</span>
-<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>For cod and whiting, <span class="in">`beta_wn`</span> = <span class="in">`r round(b[["beta_wn"]], 2)`</span>: <span class="in">`r round(b[["beta_os"]], 2)`</span> comes</span>
-<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>from links rewired among shared prey (<span class="in">`beta_os`</span>) and <span class="in">`r round(b[["beta_st"]], 2)`</span> from</span>
-<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>prey gained or lost (<span class="in">`beta_st`</span>). Effort changed a lot between the periods</span>
-<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>(cod went up, whiting went down), and rare prey are found or missed with</span>
-<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>effort alone. These indices describe change; they do not test it.</span>
-<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed</span>
-<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>with the R package stomachr (Lindmark 2026).</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>it depends on relative prey shares. With shares of 0.5 and 0.5 it equals 2. Adding a stomach can shift those shares to 0.9 and 0.1, reducing it to about 1.22. Compare predators with similar</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a><span class="in">`n_stomachs`</span>, or subsample to a common number.</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6.2 Overlap and networks</span></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-2-overlap</span></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>ov <span class="ot">&lt;-</span> <span class="fu">dv_overlap</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>, <span class="at">index =</span> <span class="st">"schoener"</span>)</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ov, <span class="dv">2</span>)</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>Cod and whiting overlap most (<span class="in">`r round(ov["Atlantic cod", "Whiting"], 2)`</span>).</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>Mackerel were sampled only in 2022 and plaice only in 2023–2024, so the</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>mackerel–plaice overlap compares diets from different years. Schoener's index</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>is also biased upwards when stomachs are few.</span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-2-network</span></span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="fu">dv_network_metrics</span>(prep4, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">currency =</span> <span class="st">"weight"</span>, <span class="at">min_stomachs =</span> <span class="dv">20</span>)</span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a><span class="in">`connectance`</span> is the share of the possible predator–family links that are</span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>observed. The weights are diet shares, not energy flows, and the number of</span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>links grows with the number of stomachs.</span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6.3 Turnover between periods</span></span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-3-effort</span></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>stomach_id,</span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>       <span class="fu">list</span>(prep4<span class="sc">$</span>data<span class="sc">$</span>period, prep4<span class="sc">$</span>data<span class="sc">$</span>predator_common),</span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>       <span class="cf">function</span>(x) <span class="fu">length</span>(<span class="fu">unique</span>(x)))</span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>Mackerel exist only in 2022 and plaice only in 2023–2024: with all four</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>predators, every mackerel link is "lost" and every plaice link is "gained".</span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>The turnover would measure the change in sampled predators, not in diets.</span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ans-6-3-turnover</span></span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>prep_cw <span class="ot">&lt;-</span> <span class="fu">subset_prep</span>(prep4, prep4<span class="sc">$</span>data<span class="sc">$</span>predator_common <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Atlantic cod"</span>, <span class="st">"Whiting"</span>))</span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>tv <span class="ot">&lt;-</span> <span class="fu">dv_turnover</span>(prep_cw, <span class="at">by =</span> <span class="st">"period"</span>, <span class="at">rank =</span> <span class="st">"family"</span>, <span class="at">min_stomachs =</span> <span class="dv">20</span>)</span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>tv</span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">setNames</span>(tv<span class="sc">$</span>estimate, tv<span class="sc">$</span>metric)</span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a>For cod and whiting, <span class="in">`beta_wn`</span> = <span class="in">`r round(b[["beta_wn"]], 2)`</span>: <span class="in">`r round(b[["beta_os"]], 2)`</span> comes</span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>from links rewired among shared prey (<span class="in">`beta_os`</span>) and <span class="in">`r round(b[["beta_st"]], 2)`</span> from</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>prey gained or lost (<span class="in">`beta_st`</span>). Effort changed a lot between the periods</span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>(cod went up, whiting went down), and rare prey are found or missed with</span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>effort alone. These indices describe change; they do not test it.</span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>Data: ICES Stomach Content Database, ICES, Copenhagen; extract distributed</span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>with the R package stomachr (Lindmark 2026).</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

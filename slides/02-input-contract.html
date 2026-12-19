@@ -373,7 +373,7 @@
 </div>
 </div><div class="column" style="width:42%;">
 <ul>
-<li>Default <code>ranks</code>: kingdom &lt;U+2192&gt; phylum &lt;U+2192&gt; class &lt;U+2192&gt; order &lt;U+2192&gt; family &lt;U+2192&gt; genus &lt;U+2192&gt; species</li>
+<li>Default <code>ranks</code>: kingdom → phylum → class → order → family → genus → species</li>
 <li><code>digestion_label</code> keeps <strong>“not recorded”</strong> visible</li>
 <li><code>count</code> is used only by <code>currency = "numbers"</code></li>
 <li><code>length_cm</code>, <code>n_fish_pooled</code>, <code>stomach_empty</code>: no role; they feed covariates and exclusions</li>
@@ -436,7 +436,8 @@
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>broken <span class="ot">&lt;-</span> prey[, <span class="fu">names</span>(prey) <span class="sc">!=</span> <span class="st">"stomach_id"</span>]</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">dv_validate</span>(broken, spec1)</span>
-<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error: Missing required column(s): stomach_id</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error:</span></span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! Missing required column(s): stomach_id</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="key">
 <p>Stomach IDs numbered 1, 2, 3… <em>within</em> each species would silently merge fish of different predators in stomach counts and %FO: <code>dv_validate()</code> <strong>stops</strong>, and its message gives the fix.</p>

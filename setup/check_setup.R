@@ -8,7 +8,7 @@
 # (it also works from a subfolder of the project: it looks for the .Rproj
 # upward from the working directory).
 #
-# It checks R and the packages, that DietView is version 0.1.0, that
+# It checks R and the packages, that DietView meets the selected version requirement, that
 # the course data can be read, and runs a short offline smoke test. It ends
 # with an OK / TODO list. It installs nothing and writes only to tempdir().
 
@@ -72,7 +72,7 @@ add("Quarto (optional: render the course website)", nzchar(quarto_bin),
                                      error = function(e) "")
     else "https://quarto.org/docs/get-started/ (RStudio bundles it); not needed for the exercises")
 
-# ---- DietView is version 0.1.0 ---------------------------------------
+# ---- DietView requirements ---------------------------------------
 if (has("DietView")) {
   ns_exports <- getNamespaceExports("DietView")
   v <- utils::packageVersion("DietView")
@@ -82,8 +82,45 @@ if (has("DietView")) {
   add("DietView is version 0.1.0 or later", current,
       if (current) as.character(v)
       else paste(v, "- old version: reinstall with pak::pak('SostheneA/DietView')"))
-  add("DietView exports the 23 course functions", length(ns_exports) >= 23,
-      paste(length(ns_exports), "exports"))
+  core <- c("dv_aggregate_rare_prey",
+    "dv_build_tree",
+    "dv_check_lineage",
+    "dv_clear_cache",
+    "dv_diet_matrix",
+    "dv_digestion_diagnostic",
+    "dv_export_dashboard",
+    "dv_foodweb",
+    "dv_overlap",
+    "dv_palette",
+    "dv_prepare",
+    "dv_rank_table",
+    "dv_resolution",
+    "dv_size_diet",
+    "dv_spec",
+    "dv_species_card_assets",
+    "dv_summary",
+    "dv_sunburst",
+    "dv_taxonomy_report",
+    "dv_taxonomy_worms",
+    "dv_tree",
+    "dv_validate",
+    "run_dietview")
+  missing_core <- setdiff(core, ns_exports)
+  add("Core exports", !length(missing_core), paste(missing_core, collapse = ", "))
+  if (isTRUE(getOption("dietview.advanced", FALSE))) {
+    needed <- c("dv_filter_reads","dv_compare_methods","dv_parse_lineage",
+                "dv_wide_to_long","dv_taxonomy_gbif","dv_composition",
+                "dv_diversity","dv_network_metrics","dv_turnover")
+    missing_adv <- setdiff(needed, ns_exports)
+    add("Sessions 5-7: DietView >= 0.2.0 and required exports",
+        v >= "0.2.0" && !length(missing_adv), paste(missing_adv, collapse = ", "))
+    samples <- c("gsl_redfish_lineage","gsl_redfish_sca","gsl_redfish_dna",
+                 "salish_seal_dna","salish_seal_lineage")
+    absent <- setdiff(samples, utils::data(package="DietView")$results[, "Item"])
+    add("DNA datasets", !length(absent), paste(absent, collapse=", "))
+    for (nm in c("qfasa-balanced.csv","Harbour_Seal_Hardparts_Diet_Data.csv"))
+      add(nm, nzchar(system.file("extdata","case-studies",nm,package="DietView")))
+  }
 }
 
 # ---- course data ---------------------------------------------------------------
@@ -148,7 +185,7 @@ req_items <- !grepl("^optional|^pandoc|^Quarto", status$item)
 todo_req <- status[req_items & !status$ok, ]
 todo_opt <- status[!req_items & !status$ok, ]
 if (nrow(todo_req) == 0) {
-  cat("OK: everything required for the course is in place.\n")
+  cat(if (isTRUE(getOption("dietview.advanced", FALSE))) "Core and advanced package checks passed.\n" else "Core package checks passed. Sessions 5-7 were not checked.\n")
 } else {
   cat("TODO before the course (required):\n")
   cat(sprintf("  - %s: %s\n", todo_req$item, todo_req$note), sep = "")

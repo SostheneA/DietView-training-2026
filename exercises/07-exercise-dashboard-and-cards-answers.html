@@ -366,7 +366,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>dash_secs <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">difftime</span>(<span class="fu">Sys.time</span>(), t0, <span class="at">units =</span> <span class="st">"secs"</span>))</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>dash_mb   <span class="ot">&lt;-</span> <span class="fu">file.size</span>(dash) <span class="sc">/</span> <span class="fl">1e6</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sprintf</span>(<span class="st">"dashboard: %.1f MB, built in %.0f s"</span>, dash_mb, dash_secs)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "dashboard: 3.9 MB, built in 5 s"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "dashboard: 3.9 MB, built in 14 s"</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># browseURL(dash)</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Which predator x quarter panels are empty?</span></span>
@@ -423,7 +423,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>dv_export_dashboard()</code> for the four predators (strata region + quarter, length class × region, records and weight bands): <strong>3.9 MB self-contained</strong>, built in about 5 s on the machine that rendered this page (about 40 s on a laptop). Records by quarter: cod Q1 1,218 / Q3 198 / Q4 888; mackerel Q2 only (1,593); plaice Q1 301 / Q3 1,586; whiting Q1 913 / Q3 571 / Q4 121.</p>
+<p><code>dv_export_dashboard()</code> for the four predators (strata region + quarter, length class × region, records and weight bands): <strong>3.9 MB self-contained</strong>, built in about 14 s on the machine that rendered this page (about 40 s on a laptop). Records by quarter: cod Q1 1,218 / Q3 198 / Q4 888; mackerel Q2 only (1,593); plaice Q1 301 / Q3 1,586; whiting Q1 913 / Q3 571 / Q4 121.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
